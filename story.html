@@ -124,7 +124,7 @@ function draw(v, k) {
   else for (let yy = y0 + 1; yy <= y1; yy += yStep) el('text', { x: x(M.dayOf(yy + '-01-01')), y: H - 6, 'text-anchor': 'middle', 'font-size': 11, fill: 'var(--mute)' }, svg, W < 500 && yStep === 1 ? "'" + String(yy).slice(2) : yy);
   const g = el('g', { 'clip-path': 'url(#cp)' }, svg);
   for (const h of M.HALVINGS.slice(1)) { const hd = M.dayOf(h.date); if (hd > v.a && hd < v.b) { el('line', { x1: x(hd), x2: x(hd), y1: T, y2: H - B, stroke: 'var(--acc)', 'stroke-dasharray': '3 4', 'stroke-opacity': 0.8 }, g); if (span < 4000 || W > 700) el('text', { x: x(hd) + 4, y: T + 12, 'font-size': 11, fill: 'var(--acc2)' }, g, h.estimate ? 'next halving' : 'halving'); } }
-  const step = Math.max(1, Math.floor(span / W / 1.5)), pts = (d0, d1) => { const o = []; for (let d = Math.max(S.day0, d0); d <= Math.min(LAST, d1); d += step) o.push(x(d).toFixed(1) + ',' + y(S.at(d)).toFixed(1)); return o.join(' '); };
+  const step = Math.max(1, Math.floor(span / W / 1.5)), pts = (d0, d1) => { const o = []; for (let d = Math.max(S.day0, Math.ceil(d0)); d <= Math.min(LAST, d1); d += step) o.push(x(d).toFixed(1) + ',' + y(S.at(d)).toFixed(1)); return o.join(' '); };
   el('polyline', { points: pts(v.a - span, v.b + span), fill: 'none', stroke: 'var(--mute)', 'stroke-opacity': 0.5, 'stroke-width': 1.2 }, g);
   if (k >= 0) { const f = F[k]; el('polyline', { points: pts(f.a, f.b), fill: 'none', stroke: 'var(--acc)', 'stroke-width': 2.4 }, g);
     for (const iso of CH[k].ev) { const d = M.dayOf(iso); if (d < S.day0 || d > LAST) continue; const ev = EV.find((e) => e.date === iso); el('circle', { cx: x(d), cy: y(S.at(d)), r: 4.5, fill: ev && ev.dir === 'down' ? 'var(--dn)' : 'var(--up)', stroke: 'var(--bg)', 'stroke-width': 1.5 }, g); }
@@ -132,7 +132,7 @@ function draw(v, k) {
 }
 function viewFor(k) {
   if (k < 0) { let hi = -Infinity; for (let d = S.day0; d <= LAST; d++) hi = Math.max(hi, S.at(d)); return { a: S.day0, b: LAST, lo: S.at(S.day0) - 0.2, hi: hi + 0.2 }; }
-  const f = F[k], pad = Math.max(30, (f.b - f.a) * 0.18); let lo = Infinity, hi = -Infinity; const a = Math.max(S.day0, f.a - pad), b = Math.min(LAST, f.b + pad);
+  const f = F[k], pad = Math.round(Math.max(30, (f.b - f.a) * 0.18)); let lo = Infinity, hi = -Infinity; const a = Math.max(S.day0, f.a - pad), b = Math.min(LAST, f.b + pad);
   for (let d = a; d <= b; d++) { lo = Math.min(lo, S.at(d)); hi = Math.max(hi, S.at(d)); } const m = Math.max(0.12, (hi - lo) * 0.12);
   return { a, b: Math.max(b, a + 60), lo: lo - m, hi: hi + m };
 }
