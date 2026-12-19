@@ -1370,7 +1370,7 @@ function trNode(n) {
 }
 async function setLang(l, fromLoad) {
   if (l === LANG) return;
-  if (LANG !== 'en' || l === 'en') { try { localStorage.setItem('btc-lang', l); } catch (e) {} const u = new URL(location.href); u.hash = '#' + viewHash().replace(/-(ms|zh)\b/, '') + (l === 'en' ? '' : '-' + l); location.replace(u.href); location.reload(); return; }
+  if (LANG !== 'en' || l === 'en') { try { localStorage.setItem('btc-lang', l); } catch (e) {} LANG = l; try { history.replaceState(null, '', '#' + viewHash()); } catch (e) {} location.reload(); return; }
   try { DICT = await (await fetch('lang/' + l + '.json', { cache: 'no-cache' })).json(); } catch (e) { return; }
   LANG = l; document.documentElement.lang = l === 'zh' ? 'zh-Hans' : 'ms';
   for (const b of document.querySelectorAll('#langseg button')) b.setAttribute('aria-pressed', b.dataset.lang === l ? 'true' : 'false');
