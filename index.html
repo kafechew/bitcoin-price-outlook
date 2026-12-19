@@ -544,9 +544,9 @@ function presets() {
   for (let d = ath; d <= LAST; d++) if (S.at(d) < S.at(lowD)) lowD = d;
   const r0 = (x) => Math.round(Math.pow(10, x));
   const list = [
-    ['$100,000 by the end of 2027', 100000, '2027-12-31'],
-    [`New low under ${money(r0(S.at(lowD)))} within 3 months`, r0(S.at(lowD)), M.isoOf(LAST + 91)],
-    [`Back to the ${money(r0(S.at(ath)))} record by the next halving`, r0(S.at(ath)), M.HALVINGS[5].date],
+    [`${money(100000)} by the end of 2027`, 100000, '2027-12-31'],
+    [`New low under ${money(Math.pow(10, S.at(lowD)))} within 3 months`, r0(S.at(lowD)), M.isoOf(LAST + 91)],
+    [`Back to the ${money(Math.pow(10, S.at(ath)))} record by the next halving`, r0(S.at(ath)), M.HALVINGS[5].date],
   ];
   $('presets').innerHTML = list.map(([l], i) => `<button type="button" class="pre" data-i="${i}">${esc(l)}</button>`).join('');
   $('presets').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const [, p, d] = list[+b.dataset.i]; st.asOf = LAST; $('asof').value = LAST; $('target').value = Math.round(p * CUR.rate); $('tdate').value = d; render(); };
@@ -593,17 +593,20 @@ function drawDrawdown() {
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   const cs = cyclePeaks(), maxT = 650, L = 44, R = 14, T = 12, B = 28;
   const x = (t) => L + t / maxT * (W - L - R), y = (f) => T + (-f) / 0.9 * (H - T - B); // f = 0 .. -0.9
-  for (const f of [0, -0.2, -0.4, -0.6, -0.8]) { el('line', { x1: L, x2: W - R, y1: y(f), y2: y(f), stroke: f === 0 ? 'var(--mute)' : 'var(--line)' }, svg); el('text', { x: L - 6, y: y(f) + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mute)' }, svg, f === 0 ? 'Peak' : `${Math.round(f * 100)}%`); }
+  for (const f of [0, -0.2, -0.4, -0.6, -0.8]) { el('line', { x1: L, x2: W - R, y1: y(f), y2: y(f), stroke: f === 0 ? 'var(--mute)' : 'var(--line)' }, svg); el('text', { x: L - 6, y: y(f) + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mute)' }, svg, f === 0 ? 'Peak' : pct(f)); }
   for (let t = 0; t <= maxT; t += 100) el('text', { x: x(t), y: H - 8, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--mute)' }, svg, t === 0 ? 'Day 0' : t);
   const shade = { 1: 0.3, 2: 0.5, 3: 0.75 };
+  const labs = [], HALO = { stroke: 'var(--bg)', 'stroke-width': 4, 'paint-order': 'stroke', 'stroke-linejoin': 'round' };
   cs.forEach((c) => {
     let p = ''; const top = S.at(c.pk), endT = Math.min(maxT, LAST - c.pk);
     for (let t = 0; t <= endT; t += 2) p += `${x(t)},${y(Math.pow(10, S.at(c.pk + t) - top) - 1)} `;
     el('polyline', { points: p, fill: 'none', stroke: c.cur ? 'var(--acc)' : 'var(--ink)', 'stroke-opacity': c.cur ? 1 : shade[c.k], 'stroke-width': c.cur ? 3 : 1.6 }, svg);
     const lt = c.tr - c.pk, lf = Math.pow(10, S.at(c.tr) - top) - 1;
-    if (!c.cur && lt <= maxT) { el('circle', { cx: x(lt), cy: y(lf), r: 4, fill: 'var(--ink)', 'fill-opacity': shade[c.k] }, svg); el('text', { x: x(lt) + 6, y: y(lf) + 14, 'font-size': 12, fill: 'var(--mute)' }, svg, `${M.isoOf(c.pk).slice(0, 4)} peak`); }
-    if (c.cur) { const nt = LAST - c.pk, nf = Math.pow(10, S.at(LAST) - top) - 1; el('circle', { cx: x(nt), cy: y(nf), r: 6, fill: 'var(--acc)', stroke: 'var(--bg)', 'stroke-width': 2 }, svg); el('text', { x: x(nt) + (x(nt) > W * 0.7 ? -8 : 8), y: y(nf) - 10, 'text-anchor': x(nt) > W * 0.7 ? 'end' : 'start', 'font-size': 13, 'font-weight': 700, fill: 'var(--acc2)' }, svg, `Now: ${Math.round(nf * 100)}%, day ${nt}`); }
+    if (!c.cur && lt <= maxT) { el('circle', { cx: x(lt), cy: y(lf), r: 4, fill: 'var(--ink)', 'fill-opacity': shade[c.k] }, svg); labs.push({ x: x(lt) - 8, y: y(lf) + 4, t: `low after ${M.isoOf(c.pk).slice(0, 4)} peak` }); }
+    if (c.cur) { const nt = LAST - c.pk, nf = Math.pow(10, S.at(LAST) - top) - 1; el('circle', { cx: x(nt), cy: y(nf), r: 6, fill: 'var(--acc)', stroke: 'var(--bg)', 'stroke-width': 2 }, svg); el('text', { x: x(nt) + (x(nt) > W * 0.7 ? -8 : 8), y: y(nf) - 10, 'text-anchor': x(nt) > W * 0.7 ? 'end' : 'start', 'font-size': 13, 'font-weight': 700, fill: 'var(--acc2)', ...HALO }, svg, `Now: ${pct(nf)}, day ${nt}`); }
   });
+  labs.sort((a, b) => a.y - b.y); let lastY = -1e9;
+  for (const l of labs) { l.y = Math.max(l.y, lastY + 15); lastY = l.y; el('text', { x: l.x, y: l.y, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mute)', ...HALO }, svg, l.t); }
   const past = cs.filter((c) => !c.cur), cur = cs.find((c) => c.cur);
   const days = past.map((c) => c.tr - c.pk), falls = past.map((c) => 1 - Math.pow(10, S.at(c.tr) - S.at(c.pk)));
   const nowDays = LAST - cur.pk, nowFall = 1 - Math.pow(10, S.at(LAST) - S.at(cur.pk)), deep = 1 - Math.pow(10, S.at(cur.tr) - S.at(cur.pk));
@@ -663,7 +666,7 @@ function drawDCA() {
   const top = Math.max(...pts.map((p) => Math.max(p[1], p[2]))) * 1.08, L = 58, R = 14, T = 12, B = 28;
   const x = (d) => L + (d - pts[0][0]) / Math.max(1, LAST - pts[0][0]) * (W - L - R), y = (v) => T + (1 - v / top) * (H - T - B);
   const stepv = (() => { const raw = top * CUR.rate / 4, e = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 5, 10].map((m) => m * e).find((m) => m >= raw) / CUR.rate; })();
-  for (let v = 0; v <= top; v += stepv) { el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: 'var(--line)' }, svg); el('text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mute)' }, svg, tickLabel(Math.log10(Math.max(v * CUR.rate, 1)))); }
+  for (let v = 0; v <= top; v += stepv) { el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: 'var(--line)' }, svg); el('text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mute)' }, svg, (v === 0 ? CUR.sym + '0' : tickLabel(Math.log10(v * CUR.rate)))); }
   const y0 = new Date(M.GENESIS + pts[0][0] * M.DAY).getUTCFullYear(), y1 = new Date(M.GENESIS + LAST * M.DAY).getUTCFullYear(), ev = Math.max(1, Math.ceil((y1 - y0) / (W / 70)));
   for (let yr = y0 + 1; yr <= y1; yr += ev) { const d = M.dayOf(yr + '-01-01'); el('text', { x: x(d), y: H - 8, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--mute)' }, svg, yr); }
   el('polyline', { points: pts.map((p) => `${x(p[0])},${y(p[1])}`).join(' '), fill: 'none', stroke: 'var(--mute)', 'stroke-width': 2, 'stroke-dasharray': '5 4' }, svg);
