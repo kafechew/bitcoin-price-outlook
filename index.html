@@ -416,7 +416,7 @@ function cycleTable() {
     html += `<tr${cur ? ' class="hl"' : ''}><td>${M.HALVINGS[k].date.slice(0, 4)}</td><td class="wide">${money(P(hd))}</td><td>${money(P(pk))}, ${(P(pk) / P(hd)).toFixed(1)}x<br><small>day ${pk - hd}</small></td><td>${money(P(tr))}<br><small>day ${tr - hd}${cur ? ', so far' : ''}</small></td><td class="dn">${Math.round((1 - P(tr) / P(pk)) * 100)}%</td></tr>`;
   }
   $('cyctab').innerHTML = html + '</tbody>';
-  const now = CLOSE - M.HALVINGS[4].day, lows = rows.filter((r) => r.k < 4).map((r) => r.tr - r.hd);
+  const now = LAST - M.HALVINGS[4].day, lows = rows.filter((r) => r.k < 4).map((r) => r.tr - r.hd);
   $('cycTitle').textContent = `Day ${now} after the 2024 halving: earlier cycles had bottomed by day ${Math.max(...lows)}`;
 }
 
