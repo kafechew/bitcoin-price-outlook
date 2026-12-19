@@ -1233,7 +1233,7 @@ function replayStart() {
   if (RP) { replayStop(); return; }
   const box = $('replaybox'); box.hidden = false; $('replay').setAttribute('aria-pressed', 'true'); $('replay').textContent = '\u25a0 Stop replay';
   const svg = $('rsvg'); svg.replaceChildren(); const W = svg.clientWidth, H = svg.clientHeight; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  const d0 = S.day0, d1 = LAST, L = 52, R = 14, T = 16, B = 28; let lo = Infinity, hi = -Infinity;
+  const d0 = S.day0, d1 = LAST, L = 52, R = 14, T = W < 600 ? 70 : 60, B = 28; let lo = Infinity, hi = -Infinity;
   for (let d = d0; d <= d1; d++) { lo = Math.min(lo, S.at(d)); hi = Math.max(hi, S.at(d)); } lo -= 0.1; hi += 0.15;
   const x = (d) => L + (d - d0) / (d1 - d0) * (W - L - R), y = (v) => T + (hi - v) / (hi - lo) * (H - T - B), off = Math.log10(CUR.rate);
   niceTicks(lo + off, hi + off).filter((v, i, a) => a.length < 9 || Math.abs(v - Math.round(v)) < 1e-9).forEach((v) => { el('line', { x1: L, x2: W - R, y1: y(v - off), y2: y(v - off), stroke: 'var(--line)' }, svg); el('text', { x: L - 6, y: y(v - off) + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mute)' }, svg, tickLabel(v)); });
@@ -1245,7 +1245,7 @@ function replayStart() {
   let ath = d0, scanned = d0; const dur = 22000, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   RP = { raf: 0, t0: performance.now(), mi: 0, pi: 0, s: '' };
   const frame = (now) => {
-    if (!RP) return; const t = reduce ? 1 : Math.min(1, (now - RP.t0) / dur), dc = Math.round(d0 + (d1 - d0) * t);
+    if (!RP) return; const t = reduce ? 1 : Math.max(0, Math.min(1, (now - RP.t0) / dur)), dc = Math.round(d0 + (d1 - d0) * t);
     while (RP.pi < pts.length && pts[RP.pi][0] <= dc) { RP.s += pts[RP.pi][1] + ' '; RP.pi++; } lineEl.setAttribute('points', RP.s);
     for (; scanned <= dc; scanned++) if (S.at(scanned) > S.at(ath)) ath = scanned;
     head.setAttribute('cx', x(dc)); head.setAttribute('cy', y(S.at(dc)));
