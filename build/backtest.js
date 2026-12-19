@@ -19,4 +19,18 @@ for (const h of H) {
     out.horizons[h][k] = { n: s.n, coverage: k === 'naive' ? null : +(s.inBand / s.n).toFixed(3), below: +(s.below / s.n).toFixed(3), above: +(s.above / s.n).toFixed(3),
       medianMissPct: +((Math.pow(10, med) - 1) * 100).toFixed(1), direction: k === 'naive' ? null : +(s.dirOk / s.n).toFixed(3) }; }
 }
+// Calibration of the target odds: targets at 0.5x, 0.75x, 1x, 1.5x and 2x the start price.
+out.calibration = {};
+for (const h of [90, 365]) {
+  const bins = [[0, 0.2], [0.2, 0.4], [0.4, 0.6], [0.6, 0.8], [0.8, 1.01]].map(([a, b]) => ({ from: a, to: Math.min(b, 1), n: 0, said: 0, got: 0 }));
+  for (let y = 2016; y <= 2026; y++) for (let m = 0; m < 12; m++) {
+    const d = M.dayOf(`${y}-${String(m + 1).padStart(2, '0')}-01`); if (d + h > last) continue;
+    const p0 = Math.pow(10, S.at(d));
+    for (const mult of [0.5, 0.75, 1, 1.5, 2]) {
+      const o = M.odds(S, d, h, p0 * mult), hit = S.at(d + h) >= Math.log10(p0 * mult) ? 1 : 0;
+      const b = bins.find((x) => o.bl >= x.from && o.bl < (x.to === 1 ? 1.01 : x.to)); b.n++; b.said += o.bl; b.got += hit;
+    }
+  }
+  out.calibration[h] = bins.filter((b) => b.n).map((b) => ({ from: b.from, to: b.to, n: b.n, said: +(b.said / b.n).toFixed(2), got: +(b.got / b.n).toFixed(2) }));
+}
 console.log(JSON.stringify(out, null, 1));

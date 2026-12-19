@@ -9,8 +9,9 @@ Open `index.html` through any web server (for example GitHub Pages, or `python3 
 - Price history on a log scale with halvings, events, the long-run power-law trend band and a forecast fan.
 - Low / middle / high forecasts for 3 months to 2 years from three models and their blend:
   - **Power-law trend:** log price against log days since the genesis block, with today's distance from the trend fading at its historical rate.
-  - **Halving-cycle analog:** the move earlier cycles made from the same day after their halving; older cycles shrunk to 60% per cycle back (adjustable).
+  - **Halving-cycle analog:** the move earlier cycles made from the same day after their halving sets the middle; older cycles shrunk to 60% per cycle back (adjustable). Its range is the spread of the last four years of moves around that middle.
   - **Last 4 years of moves:** the 10th to 90th percentile of every move of the same length in the last four years.
+- Price target odds: each model's chance of closing at or above a price on a date up to two years ahead, with how reliable such odds were in the backtest.
 - A time machine to rerun the models as of any day since 2016 and compare with what happened.
 - All four halving cycles lined up from day 0.
 - Events with the price move 30 and 90 days after.

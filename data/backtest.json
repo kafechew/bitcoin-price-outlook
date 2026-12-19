@@ -13,9 +13,9 @@
    },
    "ca": {
     "n": 124,
-    "coverage": 0.185,
-    "below": 0.403,
-    "above": 0.411,
+    "coverage": 0.79,
+    "below": 0.113,
+    "above": 0.097,
     "medianMissPct": 15.3,
     "direction": 0.548
    },
@@ -55,9 +55,9 @@
    },
    "ca": {
     "n": 122,
-    "coverage": 0.189,
-    "below": 0.426,
-    "above": 0.385,
+    "coverage": 0.844,
+    "below": 0.074,
+    "above": 0.082,
     "medianMissPct": 23.5,
     "direction": 0.656
    },
@@ -97,9 +97,9 @@
    },
    "ca": {
     "n": 119,
-    "coverage": 0.21,
-    "below": 0.395,
-    "above": 0.395,
+    "coverage": 0.941,
+    "below": 0.008,
+    "above": 0.05,
     "medianMissPct": 32.9,
     "direction": 0.773
    },
@@ -139,9 +139,9 @@
    },
    "ca": {
     "n": 113,
-    "coverage": 0.142,
-    "below": 0.442,
-    "above": 0.416,
+    "coverage": 1,
+    "below": 0,
+    "above": 0,
     "medianMissPct": 48.4,
     "direction": 0.841
    },
@@ -181,9 +181,9 @@
    },
    "ca": {
     "n": 101,
-    "coverage": 0.109,
-    "below": 0.396,
-    "above": 0.495,
+    "coverage": 1,
+    "below": 0,
+    "above": 0,
     "medianMissPct": 53.5,
     "direction": 0.782
    },
@@ -212,5 +212,74 @@
     "direction": null
    }
   }
+ },
+ "calibration": {
+  "90": [
+   {
+    "from": 0,
+    "to": 0.2,
+    "n": 137,
+    "said": 0.11,
+    "got": 0.08
+   },
+   {
+    "from": 0.2,
+    "to": 0.4,
+    "n": 113,
+    "said": 0.27,
+    "got": 0.21
+   },
+   {
+    "from": 0.4,
+    "to": 0.6,
+    "n": 70,
+    "said": 0.53,
+    "got": 0.47
+   },
+   {
+    "from": 0.6,
+    "to": 0.8,
+    "n": 101,
+    "said": 0.69,
+    "got": 0.76
+   },
+   {
+    "from": 0.8,
+    "to": 1,
+    "n": 224,
+    "said": 0.92,
+    "got": 0.97
+   }
+  ],
+  "365": [
+   {
+    "from": 0.2,
+    "to": 0.4,
+    "n": 63,
+    "said": 0.33,
+    "got": 0.11
+   },
+   {
+    "from": 0.4,
+    "to": 0.6,
+    "n": 148,
+    "said": 0.5,
+    "got": 0.39
+   },
+   {
+    "from": 0.6,
+    "to": 0.8,
+    "n": 186,
+    "said": 0.71,
+    "got": 0.74
+   },
+   {
+    "from": 0.8,
+    "to": 1,
+    "n": 203,
+    "said": 0.87,
+    "got": 0.98
+   }
+  ]
  }
 }

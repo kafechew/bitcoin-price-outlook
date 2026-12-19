@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bitcoin price outlook</title>
-<meta name="claude:search" content="An interactive Bitcoin price forecast built from daily prices since 2010, the four halving cycles and 50 dated market events. Pick a horizon and see low, middle and high prices from a power-law trend, a halving-cycle analog and recent history, then move a time machine back to test the models against what really happened. Includes a cycle overlay chart, an event table and the models' track record.">
+<meta name="claude:search" content="An interactive Bitcoin price forecast built from daily prices since 2010, the four halving cycles and 50 dated market events. Pick a horizon and see low, middle and high prices from a power-law trend, a halving-cycle analog and recent history, check the odds of reaching a target price by a date, and move a time machine back to test the models against what really happened. Includes a cycle overlay chart, an event table and the models' track record.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
@@ -30,7 +30,9 @@ h2{font-stretch:112%;font-weight:800;font-size:clamp(24px,3vw,32px);line-height:
 .sub{color:var(--mute);margin:0 0 16px;max-width:75ch}
 .ctl{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;margin:0 0 12px}
 .ctl label{display:flex;flex-direction:column;font-size:14px;color:var(--mute);gap:4px}
-select,button,input[type=range]{font:inherit;font-size:16px}
+select,button,input[type=range],input[type=number],input[type=date]{font:inherit;font-size:16px}
+input[type=number],input[type=date]{min-height:44px;padding:0 10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;width:12em}
+.ctl button.pre{font-weight:500;border-width:1px}
 select,button{min-height:44px;padding:0 12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0}
 button{cursor:pointer;font-weight:600}
 button:hover{background:var(--ink);color:var(--bg)}
@@ -128,6 +130,23 @@ footer p{max-width:80ch}
         <input type="range" id="damp" min="0.3" max="1" value="0.6" step="0.05">
       </label>
     </div>
+  </section>
+
+  <section id="odds">
+    <h2>Price target odds</h2>
+    <p class="sub">Type a price and a date to see each model's chance that bitcoin closes at or above it on that day. The odds start from the time machine date above, and reach up to two years ahead.</p>
+    <div class="ctl">
+      <label>Price in US dollars
+        <input type="number" id="target" min="1" step="1000" value="100000" inputmode="numeric">
+      </label>
+      <label>On this date
+        <input type="date" id="tdate" value="2027-12-31">
+      </label>
+    </div>
+    <div class="ctl" id="presets"></div>
+    <div class="scroll"><table id="oddstab" class="stack"></table></div>
+    <p class="verdict" id="oddsv"></p>
+    <p class="note" id="oddsnote"></p>
   </section>
 
   <section id="cycles">
@@ -298,7 +317,7 @@ function drawTable() {
   const endIso = M.isoOf(end), start = fmtDate(M.isoOf(st.asOf));
   let v = `From ${money(P(y0))} on ${start}, the blend's middle for ${fmtDate(endIso)} is ${money(P(f.bl.at.mid))}, with an 80% range of ${money(P(f.bl.at.lo))} to ${money(P(f.bl.at.hi))}. In the four years before ${start}, bitcoin was higher ${h} days later ${Math.round(f.rh.pUp * 100)}% of the time.`;
   if (past) v += ` It was really ${money(P(act))}.`;
-  if (f.ca.analogs.length) v += ` Cycle analogs used: ${f.ca.analogs.map((a) => `${a.label} cycle ${pct(Math.pow(10, a.raw) - 1)} (shrunk to ${pct(Math.pow(10, a.r) - 1)})`).join(', ')}.`;
+  if (f.ca.analogs.length) v += ` Cycle analogs used: ${f.ca.analogs.map((a) => `${a.label} cycle ${pct(Math.pow(10, a.raw) - 1)} (shrunk to ${pct(Math.pow(10, a.r) - 1)})`).join(', ')}. They set the analog's middle; its range is the spread of the last four years of moves around that middle.`;
   $('verdict').textContent = v;
 }
 
@@ -371,7 +390,8 @@ function backtestTable() {
   }
   $('bt').innerHTML = html + '</tbody>';
   const y1 = BT.horizons[365];
-  $('btv').textContent = `For one month to three months ahead, no model beat simply assuming the price stays where it is. From six months out the models help: at one year the power-law trend's typical miss was ${y1.pl.medianMissPct}% against ${y1.naive.medianMissPct}% for "no change". Even then a miss of half the price is normal, and the cycle analog's range, built from only two or three earlier cycles, held the real price just ${Math.round(y1.ca.coverage * 100)}% of the time. Based on ${y1.bl.n} one-year forecasts, data to ${fmtDate(BT.generated)}.`;
+  const cov = []; for (const h of Object.keys(BT.horizons)) for (const k of ['pl', 'ca', 'rh', 'bl']) cov.push(BT.horizons[h][k].coverage);
+  $('btv').textContent = `For one month to three months ahead, no model beat simply assuming the price stays where it is. From six months out the models help: at one year the power-law trend's typical miss was ${Math.round(y1.pl.medianMissPct)}% against ${Math.round(y1.naive.medianMissPct)}% for "no change". Even then a miss of half the price is normal. The 80% ranges held the real price ${Math.round(Math.min(...cov) * 100)}-${Math.round(Math.max(...cov) * 100)}% of the time; at one and two years the cycle analog's range is wider than it needs to be. Based on ${y1.bl.n} one-year forecasts, data to ${fmtDate(BT.generated)}.`;
 }
 
 function headline() {
@@ -382,7 +402,45 @@ function headline() {
   $('figs').innerHTML = figs.map(([b, s, a]) => `<div class="fig"><b${a ? ' class="acc"' : ''}>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
 }
 
-function render() { $('asofOut').textContent = fmtDate(M.isoOf(st.asOf)); $('dampOut').textContent = Math.round(st.damp * 100) + '%'; drawMain(); drawTable(); }
+
+function drawOdds() {
+  const tgt = +$('target').value, td = $('tdate').value;
+  const tab = $('oddstab'), v = $('oddsv'), note = $('oddsnote');
+  if (!(tgt > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(td)) { tab.innerHTML = ''; v.textContent = 'Enter a price and a date.'; note.textContent = ''; return; }
+  let h = M.dayOf(td) - st.asOf, clipped = false;
+  if (h < 7) { tab.innerHTML = ''; v.textContent = `Pick a date at least a week after ${fmtDate(M.isoOf(st.asOf))}.`; note.textContent = ''; return; }
+  if (h > 730) { h = 730; clipped = true; }
+  const endIso = M.isoOf(st.asOf + h), o = M.odds(S, st.asOf, h, tgt, st.damp), p0 = Math.pow(10, S.at(st.asOf));
+  const P = (x) => x == null ? 'n/a' : (x < 0.01 ? 'under 1%' : x > 0.99 ? 'over 99%' : Math.round(x * 100) + '%');
+  const rows = [['bl', o.bl], ['pl', o.pl], ['ca', o.ca], ['rh', o.rh]];
+  tab.innerHTML = `<thead><tr><th>Model</th><th>At or above ${esc(money(tgt))}</th><th>Below ${esc(money(tgt))}</th></tr></thead><tbody>` +
+    rows.map(([k, x]) => `<tr${k === 'bl' ? ' class="hl"' : ''}><td>${MODELS[k]}</td><td>${P(x)}</td><td>${x == null ? 'n/a' : P(1 - x)}</td></tr>`).join('') + '</tbody>';
+  const t = o.touch, dir = tgt < p0 ? 'below' : 'above';
+  let txt = `From ${money(p0)} on ${fmtDate(M.isoOf(st.asOf))}, the blend gives ${tgt < p0 ? P(1 - o.bl) + ' for a close below' : P(o.bl) + ' for a close at or above'} ${money(tgt)} on ${fmtDate(endIso)}${clipped ? ' (two years ahead, the furthest the odds go)' : ''}. `;
+  txt += tgt < p0 ? `In the last four years of moves, the price went down to ${money(tgt)} or lower at some point within ${h} days ${P(t.below)} of the time.` : `In the last four years of moves, the price reached ${money(tgt)} or higher at some point within ${h} days ${P(t.above)} of the time.`;
+  const end = st.asOf + h;
+  if (end <= LAST) { const a = Math.pow(10, S.at(end)); txt += ` It really closed at ${money(a)}, ${a >= tgt ? 'at or above' : 'below'} the target.`; }
+  v.textContent = txt;
+  if (BT && BT.calibration) {
+    const c = BT.calibration[h < 200 ? 90 : 365], b = c.find((x) => o.bl >= x.from && o.bl < (x.to === 1 ? 1.01 : x.to));
+    note.textContent = b ? `How reliable: in the backtest, when the blend gave ${Math.round(b.from * 100)}-${Math.round(b.to * 100)}% for a target ${h < 200 ? '3 months' : '1 year'} ahead (${b.n} cases, average ${Math.round(b.said * 100)}%), the price ended at or above it ${Math.round(b.got * 100)}% of the time.` : '';
+  } else note.textContent = '';
+}
+
+function presets() {
+  let ath = S.day0, lowD = M.HALVINGS[4].day; for (let d = S.day0; d <= LAST; d++) if (S.at(d) > S.at(ath)) ath = d;
+  for (let d = ath; d <= LAST; d++) if (S.at(d) < S.at(lowD)) lowD = d;
+  const r0 = (x) => Math.round(Math.pow(10, x));
+  const list = [
+    ['$100,000 by the end of 2027', 100000, '2027-12-31'],
+    [`New low under ${money(r0(S.at(lowD)))} within 3 months`, r0(S.at(lowD)), M.isoOf(LAST + 91)],
+    [`Back to the ${money(r0(S.at(ath)))} record by the next halving`, r0(S.at(ath)), M.HALVINGS[5].date],
+  ];
+  $('presets').innerHTML = list.map(([l], i) => `<button type="button" class="pre" data-i="${i}">${esc(l)}</button>`).join('');
+  $('presets').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const [, p, d] = list[+b.dataset.i]; st.asOf = LAST; $('asof').value = LAST; $('target').value = p; $('tdate').value = d; render(); };
+}
+
+function render() { $('asofOut').textContent = fmtDate(M.isoOf(st.asOf)); $('dampOut').textContent = Math.round(st.damp * 100) + '%'; drawMain(); drawTable(); drawOdds(); }
 
 async function load() {
   const res = await fetch('data/btc_daily.csv');
@@ -401,7 +459,7 @@ async function load() {
   const a = $('asof'); a.min = M.dayOf('2016-01-01'); a.max = LAST;
   if (!st.asOf || st.asOf > LAST) st.asOf = LAST; a.value = st.asOf;
   st.h = $('h').value; st.m = $('m').value; st.z = $('z').value; st.damp = +$('damp').value;
-  headline(); render(); drawCycles(); cycleTable(); eventsTable(); backtestTable();
+  presets(); headline(); render(); drawCycles(); cycleTable(); eventsTable(); backtestTable();
   $('status').textContent = `Data to ${fmtDate(M.isoOf(LAST))}.`;
   new ResizeObserver(() => { drawMain(); }).observe($('main'));
   new ResizeObserver(() => { drawCycles(); }).observe($('cyc'));
@@ -414,6 +472,8 @@ $('asof').addEventListener('input', (e) => { st.asOf = +e.target.value; render()
 $('damp').addEventListener('input', (e) => { st.damp = +e.target.value; render(); });
 $('today').addEventListener('click', () => { st.asOf = LAST; $('asof').value = LAST; render(); });
 $('cat').addEventListener('change', eventsTable);
+$('target').addEventListener('input', drawOdds);
+$('tdate').addEventListener('input', drawOdds);
 addEventListener('claude:export', (e) => e.detail.setRows('#evtab', EVENTS.slice().reverse().map((v) => ({ Date: v.date, Event: v.title, Kind: v.cat, Note: v.note, 'Price that day': money(v.p0), '30 days later': v.m30 == null ? 'not yet' : pct(v.m30), '90 days later': v.m90 == null ? 'not yet' : pct(v.m90), Source: v.src }))));
 load().catch((err) => { $('lead').textContent = 'The price data could not be loaded. Try reloading the page.'; console.error(err); });
 }

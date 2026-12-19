@@ -15,6 +15,12 @@
     { date: '2028-04-10', label: '5th halving (estimate)', reward: 1.5625, estimate: true },
   ].map((h) => ({ ...h, day: dayOf(h.date) }));
 
+  function normCdf(z) { // Abramowitz-Stegun 7.1.26
+    const t = 1 / (1 + 0.3275911 * Math.abs(z) / Math.SQRT2);
+    const e = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-z * z / 2);
+    return z >= 0 ? (1 + e) / 2 : (1 - e) / 2;
+  }
+
   function quantile(sorted, q) {
     if (!sorted.length) return NaN;
     const pos = (sorted.length - 1) * q, lo = Math.floor(pos), hi = Math.ceil(pos);
@@ -53,7 +59,9 @@
       return { mid: m, lo: m - 1.2816 * sd, hi: m + 1.2816 * sd, sd };
     };
     const sortedRes = Array.from(res).sort((p, q) => p - q);
-    return { name: 'Power-law trend', a, b, phi, sig, e0, trend, path, at: path(h),
+    const at = path(h);
+    return { name: 'Power-law trend', a, b, phi, sig, e0, trend, path, at,
+      probAbove: (x) => 1 - normCdf((x - at.mid) / at.sd),
       resQ: { q05: quantile(sortedRes, 0.05), q50: quantile(sortedRes, 0.5), q95: quantile(sortedRes, 0.95) },
       resPct: sortedRes.filter((v) => v <= e0).length / sortedRes.length };
   }
@@ -74,8 +82,13 @@
     const rs = analogs.map((a) => a.r).sort((p, q) => p - q);
     const y0 = S.at(asOf);
     const mid = y0 + quantile(rs, 0.5);
+    // The analogs set the middle. Two or three paths are too few for a range,
+    // so the range is the spread of recent moves of the same length, centred on that middle.
+    const rh = recentHistory(S, asOf, h);
+    const shift = mid - rh.at.mid;
     return { name: 'Halving-cycle analog', t, analogs, damp,
-      at: { mid, lo: y0 + rs[0], hi: y0 + rs[rs.length - 1] },
+      at: { mid, lo: rh.at.lo + shift, hi: rh.at.hi + shift, analogLo: y0 + rs[0], analogHi: y0 + rs[rs.length - 1] },
+      probAbove: (x) => rh.probAbove(x - shift),
       pathOf: (a, kk) => { const d0 = HALVINGS[a.cycle].day + t; const v = S.at(d0 + kk); return isNaN(v) ? NaN : y0 + (v - S.at(d0)) * a.w; } };
   }
 
@@ -86,10 +99,24 @@
     for (let d = start; d + h <= asOf; d++) { const a = S.at(d), b = S.at(d + h); if (!isNaN(a) && !isNaN(b)) rs.push(b - a); }
     rs.sort((p, q) => p - q);
     const y0 = S.at(asOf);
+    const above = (x) => { // share of past moves that would end at or above log price x
+      let lo = 0, hi = rs.length; while (lo < hi) { const m = (lo + hi) >> 1; if (y0 + rs[m] < x) lo = m + 1; else hi = m; }
+      return (rs.length - lo) / rs.length;
+    };
+    // share of past windows whose path went at or below / at or above x at any point
+    const touch = (x) => {
+      let dn = 0, up = 0, n = 0;
+      for (let d = start; d + h <= asOf; d++) {
+        const a = S.at(d); if (isNaN(a)) continue; let mn = Infinity, mx = -Infinity;
+        for (let k = 1; k <= h; k++) { const v = S.at(d + k) - a; if (v < mn) mn = v; if (v > mx) mx = v; }
+        n++; if (y0 + mn <= x) dn++; if (y0 + mx >= x) up++;
+      }
+      return { below: dn / n, above: up / n };
+    };
     return { name: 'Last 4 years of moves', n: rs.length,
       at: { mid: y0 + quantile(rs, 0.5), lo: y0 + quantile(rs, 0.1), hi: y0 + quantile(rs, 0.9) },
       pUp: rs.filter((r) => r > 0).length / rs.length,
-      q: (qq) => y0 + quantile(rs, qq) };
+      q: (qq) => y0 + quantile(rs, qq), probAbove: above, touch };
   }
 
   // Blend: middle = average of the models' middles; range = average of the two probabilistic models' ranges around it.
@@ -106,6 +133,17 @@
     return { asOf, h, y0: S.at(asOf), pl, ca, rh, bl: blend(pl, ca, rh) };
   }
 
-  const api = { DAY, GENESIS, HALVINGS, dayOf, isoOf, quantile, makeSeries, cycleOf, powerLaw, cycleAnalog, recentHistory, blend, forecast };
+  // Chance the price is at or above `price` (USD) on asOf + h days, by model.
+  function odds(S, asOf, h, price, damp = 0.6) {
+    const x = Math.log10(price);
+    const pl = powerLaw(S, asOf, h), ca = cycleAnalog(S, asOf, h, damp), rh = recentHistory(S, asOf, h);
+    const r = { pl: pl.probAbove(x), rh: rh.probAbove(x), ca: ca.at ? ca.probAbove(x) : null };
+    const vals = [r.pl, r.rh].concat(r.ca == null ? [] : [r.ca]);
+    r.bl = vals.reduce((a, v) => a + v, 0) / vals.length;
+    r.touch = rh.touch(x);
+    return r;
+  }
+
+  const api = { DAY, GENESIS, HALVINGS, dayOf, isoOf, quantile, makeSeries, cycleOf, powerLaw, cycleAnalog, recentHistory, blend, forecast, odds, normCdf };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.BTCM = api;
 })(typeof self !== 'undefined' ? self : this);
