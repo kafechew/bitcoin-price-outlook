@@ -1371,7 +1371,7 @@ function trNode(n) {
 async function setLang(l, fromLoad) {
   if (l === LANG) return;
   if (LANG !== 'en' || l === 'en') { try { localStorage.setItem('btc-lang', l); } catch (e) {} const u = new URL(location.href); u.hash = '#' + viewHash().replace(/-(ms|zh)\b/, '') + (l === 'en' ? '' : '-' + l); location.replace(u.href); location.reload(); return; }
-  try { DICT = await (await fetch('lang/' + l + '.json')).json(); } catch (e) { return; }
+  try { DICT = await (await fetch('lang/' + l + '.json', { cache: 'no-cache' })).json(); } catch (e) { return; }
   LANG = l; document.documentElement.lang = l === 'zh' ? 'zh-Hans' : 'ms';
   for (const b of document.querySelectorAll('#langseg button')) b.setAttribute('aria-pressed', b.dataset.lang === l ? 'true' : 'false');
   $('langnote').textContent = LNOTE[l]; $('langnote').hidden = false;
@@ -1484,13 +1484,13 @@ function applyLive(live, fx) {
 }
 async function load() {
   const liveP = Promise.all([livePrice(), liveFX()]);
-  const res = await fetch('data/btc_daily.csv');
+  const res = await fetch('data/btc_daily.csv', { cache: 'no-cache' });
   let text = '';
   if (res.body && res.body.getReader) { const rd = res.body.getReader(), dec = new TextDecoder(); let got = 0; for (;;) { const { done, value } = await rd.read(); if (done) break; got += value.length; text += dec.decode(value, { stream: true }); $('answer').textContent = `Loading daily prices… ${Math.round(got / 1024)} KB`; } text += dec.decode(); } else text = await res.text();
   let rows = text.trim().split('\n').slice(1).map((l) => { const p = l.split(','); return [p[0], +p[1]]; });
   CLOSE = M.dayOf(rows[rows.length - 1][0]); ROWS = rows;
   S = M.makeSeries(rows); LAST = S.day0 + S.n - 1;
-  const [evR, btR, diR, rmR] = await Promise.all(['data/events.json', 'data/backtest.json', 'data/diary.csv', 'data/rm_index.json'].map((u) => fetch(u).catch(() => null)));
+  const [evR, btR, diR, rmR] = await Promise.all(['data/events.json', 'data/backtest.json', 'data/diary.csv', 'data/rm_index.json'].map((u) => fetch(u, { cache: 'no-cache' }).catch(() => null)));
   try { RMI = await rmR.json(); } catch (e) { RMI = null; }
   try { EVENTS = await evR.json(); } catch (e) { EVENTS = []; }
   try { BT = await btR.json(); } catch (e) { BT = null; }
