@@ -1,0 +1,42 @@
+# Bitcoin price outlook
+
+A one-page app that forecasts Bitcoin's price from its daily history since 2010, the four halving cycles and 50 dated market events, and shows how well each forecast method would have done in the past.
+
+Open `index.html` through any web server (for example GitHub Pages, or `python3 -m http.server`). Everything runs in the browser; there is no backend.
+
+## What it shows
+
+- Price history on a log scale with halvings, events, the long-run power-law trend band and a forecast fan.
+- Low / middle / high forecasts for 3 months to 2 years from three models and their blend:
+  - **Power-law trend:** log price against log days since the genesis block, with today's distance from the trend fading at its historical rate.
+  - **Halving-cycle analog:** the move earlier cycles made from the same day after their halving; older cycles shrunk to 60% per cycle back (adjustable).
+  - **Last 4 years of moves:** the 10th to 90th percentile of every move of the same length in the last four years.
+- A time machine to rerun the models as of any day since 2016 and compare with what happened.
+- All four halving cycles lined up from day 0.
+- Events with the price move 30 and 90 days after.
+- The backtest: a forecast from the 1st of every month since January 2016.
+
+## Honest limits
+
+For 1 to 3 months ahead no model beat "the price stays the same". At one year the best model still typically missed by about half the price. Every cycle pattern rests on three or four examples. This is a learning tool, not financial advice.
+
+## Data
+
+| File | Contents | Source |
+| --- | --- | --- |
+| `data/btc_daily.csv` | Daily close in USD, 2010-07-18 onward | 2010-07-18 to 2026-05-23: [Coin Metrics free data archive](https://github.com/coinmetrics/data) `csv/btc.csv` PriceUSD, licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). After that: Bitstamp daily close from [ff137/bitstamp-btcusd-minute-data](https://github.com/ff137/bitstamp-btcusd-minute-data) (MIT, see `data/LICENSE-bitstamp-btcusd-minute-data.txt`). |
+| `data/events.csv`, `data/events.json` | Dated events, each with the page it came from | Wikipedia's History of bitcoin and news reports |
+| `data/backtest.json` | Backtest results | `build/backtest.js` |
+
+On the 502 overlapping days the two price sources differ by 0.07% at the median. Because of the Coin Metrics licence, the data here is for non-commercial use.
+
+## Refresh the data
+
+```
+curl -L -o /tmp/cm.csv https://raw.githubusercontent.com/coinmetrics/data/master/csv/btc.csv
+curl -L -o /tmp/bs.csv https://raw.githubusercontent.com/ff137/bitstamp-btcusd-minute-data/main/data/updates/btcusd_bitstamp_1min_latest.csv
+python3 build/daily.py /tmp/cm.csv /tmp/bs.csv data/btc_daily.csv
+node build/backtest.js "$PWD/models.js" data/btc_daily.csv > data/backtest.json
+```
+
+To add an event, add a line to `data/events.csv` and regenerate `data/events.json` (fields: date, title, note, cat, dir, src).

@@ -1,0 +1,402 @@
+[
+{
+"date": "2011-02-09",
+"title": "Bitcoin reaches $1",
+"note": "Bitcoin trades at parity with the US dollar for the first time.",
+"cat": "adoption",
+"dir": "up",
+"src": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+},
+{
+"date": "2011-06-19",
+"title": "Mt. Gox breach",
+"note": "A breach at the biggest exchange briefly drops its price to one cent; the 2011 bubble deflates over the next five months.",
+"cat": "hack/failure",
+"dir": "down",
+"src": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+},
+{
+"date": "2013-03-12",
+"title": "Chain split from v0.8.0 bug",
+"note": "A software incompatibility splits the blockchain; price falls 23% before recovering.",
+"cat": "hack/failure",
+"dir": "down",
+"src": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+},
+{
+"date": "2013-03-18",
+"title": "US FinCEN guidance",
+"note": "US regulators publish rules for virtual currency businesses, during the Cyprus bank crisis rally.",
+"cat": "regulation",
+"dir": "up",
+"src": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+},
+{
+"date": "2013-10-02",
+"title": "FBI shuts Silk Road",
+"note": "The FBI seizes the Silk Road marketplace; a flash crash to $110 is quickly bought.",
+"cat": "regulation",
+"dir": "down",
+"src": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+},
+{
+"date": "2013-11-28",
+"title": "Passes $1,000",
+"note": "Bitcoin passes $1,000 on Mt. Gox during the first big Chinese buying wave.",
+"cat": "adoption",
+"dir": "up",
+"src": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+},
+{
+"date": "2013-12-05",
+"title": "China bars banks from bitcoin",
+"note": "The People's Bank of China bars financial institutions from bitcoin; the 2013 peak is in.",
+"cat": "regulation",
+"dir": "down",
+"src": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+},
+{
+"date": "2014-02-07",
+"title": "Mt. Gox halts withdrawals",
+"note": "Mt. Gox suspends withdrawals and files for bankruptcy at the end of February with 744,000 BTC missing.",
+"cat": "hack/failure",
+"dir": "down",
+"src": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+},
+{
+"date": "2015-01-05",
+"title": "Bitstamp hack",
+"note": "Bitstamp loses about 19,000 BTC; this is close to the 2015 cycle bottom.",
+"cat": "hack/failure",
+"dir": "down",
+"src": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+},
+{
+"date": "2016-08-02",
+"title": "Bitfinex hack",
+"note": "Nearly 120,000 BTC stolen from Bitfinex.",
+"cat": "hack/failure",
+"dir": "down",
+"src": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+},
+{
+"date": "2017-04-01",
+"title": "Japan recognizes bitcoin as payment",
+"note": "Japan's law treating bitcoin as a legal payment method takes effect (April 2017).",
+"cat": "regulation",
+"dir": "up",
+"src": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+},
+{
+"date": "2017-08-01",
+"title": "Bitcoin Cash fork, SegWit",
+"note": "Bitcoin Cash splits off; SegWit activates later in August. The scaling fight ends and the rally speeds up.",
+"cat": "market structure",
+"dir": "up",
+"src": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+},
+{
+"date": "2017-12-17",
+"title": "2017 peak as futures launch",
+"note": "Bitcoin futures start trading in December and the price peaks at $19,783 on 17 December.",
+"cat": "market structure",
+"dir": "down",
+"src": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+},
+{
+"date": "2018-01-22",
+"title": "South Korea ID rules",
+"note": "South Korea requires traders to reveal their identities; price halves in 16 days.",
+"cat": "regulation",
+"dir": "down",
+"src": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+},
+{
+"date": "2018-12-07",
+"title": "2018 bear market low",
+"note": "Price dips below $3,300, about 84% below the 2017 peak.",
+"cat": "market structure",
+"dir": "down",
+"src": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+},
+{
+"date": "2020-03-12",
+"title": "COVID crash",
+"note": "Global markets crash as COVID-19 spreads; bitcoin falls about 50% in days, then starts its biggest rally.",
+"cat": "macro",
+"dir": "down",
+"src": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+},
+{
+"date": "2020-10-21",
+"title": "PayPal adds bitcoin",
+"note": "PayPal lets users buy and sell bitcoin (October 2020).",
+"cat": "adoption",
+"dir": "up",
+"src": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+},
+{
+"date": "2021-02-08",
+"title": "Tesla buys $1.5B",
+"note": "Tesla announces a $1.5 billion bitcoin purchase.",
+"cat": "adoption",
+"dir": "up",
+"src": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+},
+{
+"date": "2021-04-14",
+"title": "Coinbase listing, spring peak",
+"note": "Coinbase goes public and bitcoin hits $64,800, the spring 2021 high.",
+"cat": "market structure",
+"dir": "down",
+"src": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+},
+{
+"date": "2021-05-12",
+"title": "Tesla stops taking bitcoin",
+"note": "Tesla drops bitcoin payments; with China's mining crackdown the price falls to $30,000 by 19 May.",
+"cat": "regulation",
+"dir": "down",
+"src": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+},
+{
+"date": "2021-06-08",
+"title": "El Salvador's Bitcoin Law",
+"note": "El Salvador passes a law making bitcoin legal tender.",
+"cat": "adoption",
+"dir": "up",
+"src": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+},
+{
+"date": "2021-11-08",
+"title": "2021 cycle peak",
+"note": "Bitcoin closes at its 2021 record near $67,500 after the US futures ETF launch in October.",
+"cat": "market structure",
+"dir": "down",
+"src": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+},
+{
+"date": "2022-05-09",
+"title": "Terra/LUNA collapse",
+"note": "The UST stablecoin breaks its peg and LUNA collapses; bitcoin falls to about $25,400 by 12 May.",
+"cat": "hack/failure",
+"dir": "down",
+"src": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+},
+{
+"date": "2022-06-13",
+"title": "Celsius freezes withdrawals",
+"note": "Crypto lender Celsius freezes withdrawals; Three Arrows Capital defaults later in June.",
+"cat": "hack/failure",
+"dir": "down",
+"src": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+},
+{
+"date": "2022-11-08",
+"title": "FTX collapse",
+"note": "FTX halts withdrawals and files for bankruptcy on 11 November with about $8 billion missing; this marks the cycle low.",
+"cat": "hack/failure",
+"dir": "down",
+"src": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+},
+{
+"date": "2023-03-10",
+"title": "US bank failures",
+"note": "Silicon Valley Bank fails and price dips below $20,000, then rallies to $26,868 within a week.",
+"cat": "macro",
+"dir": "up",
+"src": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+},
+{
+"date": "2024-01-10",
+"title": "US spot bitcoin ETFs approved",
+"note": "The SEC approves 11 spot bitcoin ETFs; inflows drive a new record in March.",
+"cat": "market structure",
+"dir": "up",
+"src": "https://www.axios.com/2024/01/10/sec-approves-spot-bitcoin-etfs-after-much-hype"
+},
+{
+"date": "2024-12-05",
+"title": "Passes $100,000",
+"note": "Bitcoin reaches $100,000 for the first time after the US election.",
+"cat": "adoption",
+"dir": "up",
+"src": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+},
+{
+"date": "2025-02-21",
+"title": "Bybit hack",
+"note": "About $1.4-1.5 billion in ether stolen from Bybit, the largest theft at the time.",
+"cat": "hack/failure",
+"dir": "down",
+"src": "https://fortune.com/crypto/2025/02/21/bybit-largest-hack-crypto-history-1-4-billion-losses/"
+},
+{
+"date": "2025-03-06",
+"title": "US Strategic Bitcoin Reserve",
+"note": "An executive order sets up a reserve from bitcoin the US government already holds.",
+"cat": "policy",
+"dir": "up",
+"src": "https://www.whitehouse.gov/presidential-actions/2025/03/establishment-of-the-strategic-bitcoin-reserve-and-united-states-digital-asset-stockpile/"
+},
+{
+"date": "2025-04-07",
+"title": "Tariff shock",
+"note": "After the 2 April tariff announcement, bitcoin falls about 12% to about $74,700.",
+"cat": "macro",
+"dir": "down",
+"src": "https://fortune.com/crypto/2025/04/07/bitcoin-plunges-trump-tariff-announcement-stock-market-downturn/"
+},
+{
+"date": "2025-07-18",
+"title": "GENIUS Act signed",
+"note": "The first US federal crypto law sets rules for stablecoin issuers.",
+"cat": "regulation",
+"dir": "up",
+"src": "https://www.axios.com/2025/07/18/trump-signs-stablecoin-bill-into-law-genius"
+},
+{
+"date": "2025-10-06",
+"title": "Record high near $126,000",
+"note": "Bitcoin hits its record on 6-7 October on ETF inflows and a weaker dollar.",
+"cat": "market structure",
+"dir": "down",
+"src": "https://www.business-standard.com/amp/markets/cryptocurrency/historic-high-bitcoin-tops-126k-on-institutional-inflows-debasement-bets-125100700286_1.html"
+},
+{
+"date": "2025-10-10",
+"title": "Record $19B liquidation",
+"note": "A 100% China tariff threat wipes out more than $19 billion of leveraged crypto positions in a day.",
+"cat": "leverage/liquidation",
+"dir": "down",
+"src": "https://www.pymnts.com/cryptocurrency/2025/tariffs-trigger-record-19-billion-in-crypto-liquidations/"
+},
+{
+"date": "2025-11-17",
+"title": "Below $90,000 on ETF outflows",
+"note": "More than $3 billion leaves spot ETFs in three weeks as hopes of a December rate cut fade.",
+"cat": "macro",
+"dir": "down",
+"src": "https://www.theblock.co/news/markets/2025-11-18-bitcoin-dips-under-90000-379190"
+},
+{
+"date": "2026-01-30",
+"title": "Warsh named Fed chair pick",
+"note": "Markets read Kevin Warsh as hawkish; hopes for quick rate cuts fade and bitcoin falls below $83,000.",
+"cat": "macro",
+"dir": "down",
+"src": "https://finance.yahoo.com/news/trump-announces-kevin-warsh-fed-153214039.html"
+},
+{
+"date": "2026-02-05",
+"title": "Plunge below $64,000",
+"note": "A 13% one-day fall with over $1 billion liquidated as US ETFs turn net sellers.",
+"cat": "leverage/liquidation",
+"dir": "down",
+"src": "https://www.axios.com/2026/02/05/btc-price-bitcoin-crypto"
+},
+{
+"date": "2026-02-28",
+"title": "Strikes on Iran",
+"note": "Bitcoin falls as much as 3.8% to about $63,000 over the weekend of US-Israel strikes on Iran.",
+"cat": "macro",
+"dir": "down",
+"src": "https://nairametrics.com/2026/02/28/bitcoin-falls-below-64k-as-us-israel-strikes-on-iran-rattle-markets/"
+},
+{
+"date": "2026-05-04",
+"title": "Back above $80,000 after ceasefire",
+"note": "ETF inflows return after the US-Iran ceasefire; spring high of $82,200 on 10 May.",
+"cat": "macro",
+"dir": "up",
+"src": "https://cointelegraph.com/news/spot-bitcoin-etfs-pull-in-520m-as-btc-reclaims-80000-amid-post-ceasefire-recovery"
+},
+{
+"date": "2026-06-01",
+"title": "Strategy sells bitcoin for the first time",
+"note": "Strategy (MicroStrategy) sells 32 BTC to fund dividends, breaking its never-sell stance.",
+"cat": "market structure",
+"dir": "down",
+"src": "https://www.theblock.co/news/business/2026-06-01-michael-saylors-strategy-sells-bitcoin-403160"
+},
+{
+"date": "2026-06-26",
+"title": "Slide to $58,000",
+"note": "An Asian stock crash, $696 million of ETF outflows and 4.1% PCE inflation push bitcoin to its summer low.",
+"cat": "macro",
+"dir": "down",
+"src": "https://www.theblock.co/news/markets/2026-06-26-bitcoin-slides-below-59000-406284"
+},
+{
+"date": "2026-09-16",
+"title": "Fed raises rates",
+"note": "The Fed hikes 25bp to 3.75-4%, its first hike since 2023, with CPI at 3.4% and oil above $100.",
+"cat": "macro",
+"dir": "down",
+"src": "https://crypto.news/fed-raises-rates-by-25-bps-in-first-hike-since-2023/"
+},
+{
+"date": "2026-09-21",
+"title": "Rally to $86,000",
+"note": "Falling oil, a US-China trade deal extension and short liquidations lift bitcoin to a 33-week high.",
+"cat": "macro",
+"dir": "up",
+"src": "https://cointelegraph.com/news/bitcoin-price-86k-analysis-sees-crypto-new-bull-market"
+},
+{
+"date": "2026-10-29",
+"title": "Binance hack, $6.3B",
+"note": "Binance suspends deposits and withdrawals after about $6.3 billion is stolen; bitcoin falls about 5% to below $77,000.",
+"cat": "hack/failure",
+"dir": "down",
+"src": "https://aljazeera.com/economy/2026/10/30/binance-says-2-54bn-in-crypto-funds-frozen-amid-potential-security-issue"
+},
+{
+"date": "2026-11-13",
+"title": "Below $70,000",
+"note": "Nvidia's CEO resigns and MSCI confirms it will drop Strategy from its indexes; $1.3 billion liquidated.",
+"cat": "market structure",
+"dir": "down",
+"src": "https://coincentral.com/bitcoin-btc-price-slips-to-67500-as-nvidia-ceo-exit-and-msci-strategy-removal-weigh-on-markets/"
+},
+{
+"date": "2026-11-30",
+"title": "Worst month since June 2022",
+"note": "Bitcoin falls about 23% in November as spot ETFs record about $6.2 billion of outflows.",
+"cat": "market structure",
+"dir": "down",
+"src": "https://unchainedcrypto.com/spot-bitcoin-etfs-bleed-a-record-sum-as-btc-posts-steepest-monthly-drop-since-june-2022/"
+},
+{
+"date": "2026-12-03",
+"title": "NSA quantum warning",
+"note": "An NSA advisory urging a move to quantum-resistant encryption is followed by a 10% fall to under $51,000.",
+"cat": "regulation",
+"dir": "down",
+"src": "https://futurism.com/future-society/bitcoin-crashes-nsa-sparks-fears-crypto"
+},
+{
+"date": "2026-12-04",
+"title": "Flash crash to about $42,000",
+"note": "Bitcoin falls as much as 22% intraday, its lowest since January 2024, with $3.9 billion liquidated.",
+"cat": "leverage/liquidation",
+"dir": "down",
+"src": "https://coincentral.com/bitcoin-btc-price-falls-to-41600-as-3-92-billion-in-positions-get-liquidated/"
+},
+{
+"date": "2026-12-09",
+"title": "Fed raises rates again",
+"note": "The Fed hikes to 4-4.25% and bitcoin gives back its move above $50,000.",
+"cat": "macro",
+"dir": "down",
+"src": "https://www.theblock.co/news/markets/2026-12-09-bitcoin-ether-walk-back-gains-fed-raises-rates-despite-trump-demands-for-cuts-452807"
+},
+{
+"date": "2026-12-14",
+"title": "Below realized price",
+"note": "Glassnode says bitcoin fell below its realized price (about $51,000), which happened at every earlier bear-market bottom.",
+"cat": "market structure",
+"dir": "down",
+"src": "https://forklog.com/en/bitcoin-falls-below-44000-amid-dollar-strength"
+}
+]
