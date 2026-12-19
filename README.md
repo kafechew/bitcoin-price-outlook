@@ -45,6 +45,11 @@ Open `index.html` through any web server (for example GitHub Pages, or `python3 
 - Malaysian prices in bitcoin (Tools tab): median monthly pay (DOSM Salaries & Wages Survey), the cheapest new Perodua Myvi (The Star, paultan.org), teh tarik (DOSM average prices) and an average KL terrace house (NAPIC), in bitcoin at each year's average price. Only years with a published price are shown. These prices are typed into `index.html` (`PLIST`); add a new year by hand when DOSM, NAPIC or Perodua publishes one.
 - Bitcoin on your day (History tab): the price on any date since July 2010, what RM100 then is worth now, where it fell in the halving cycle and the events nearby, with a share picture. The date and label stay in the browser.
 - Put it on your site: `embed.html` is a small card (price, distance from the record, one-year range) for an iframe on other sites, with `?lang=ms`, `?lang=zh` and `?cur=rm`. `feed.xml` is an RSS feed with one entry per weekly forecast, built by `build/snapshot.js` from the forecast diary.
+- Five screens on every device (Outlook, Live, Odds, History, Tools), each opening with a short list of its sections. The track record now sits on the Outlook screen.
+- Sats converter (Live): RM, US$, sats and BTC at the live price, or the last close when there is none.
+- Who mines bitcoin (Live): the mining pools behind the last seven days of blocks, live from mempool.space.
+- Bitcoin history quiz (History): ten random questions built from the app's prices and events, with the best score kept in the browser and a share picture.
+- Weekly recaps: `build/snapshot.js` writes `week/<date>.html` for each forecast-diary row and `week/index.html`, lists the latest four on the Tools screen, links them from the feed and adds them to the sitemap.
 - Easy to find and share: the weekly refresh writes the forecast, the headline figures, eight questions and answers and the whole story into the HTML, so search engines and AI answer tools can read them without running the page. Bahasa Melayu and Chinese have their own pages at `/ms/` and `/zh/`, there is a `robots.txt` and `sitemap.xml`, the link-preview picture `og.png` is redrawn each week, and the nasi lemak index and the guessing game have their own share pictures.
 - Regular-buy calculator: a fixed amount every week or month from a start date, compared with putting the same total in on day one (daily closes, no fees).
 - The backtest: a forecast from the 1st of every month since January 2016.
@@ -83,7 +88,7 @@ python3 -I build/og.py
 
 `snapshot.js` fills the forecast, figures, questions and story in `index.html` and `story.html`, rebuilds `ms/index.html`, `zh/index.html`, `sitemap.xml`, `feed.xml` and `data/snapshot.json`, and lists any English sentence that has no Malay or Chinese yet. `og.py` redraws the preview picture and needs Pillow (`pip install pillow`); without it the old picture stays.
 
-The diary line saves that week's forecast to the forecast diary; running it twice for the same date adds nothing. Commit the data files, `index.html`, `story.html`, `ms/`, `zh/`, `sitemap.xml`, `feed.xml` and `og.png`.
+The diary line saves that week's forecast to the forecast diary; running it twice for the same date adds nothing. Commit the data files, `index.html`, `story.html`, `ms/`, `zh/`, `sitemap.xml`, `feed.xml`, `week/` and `og.png`.
 
 Optional, for the nasi lemak index and the comparison with gold and US shares (if it is skipped, both keep using the last saved figures):
 

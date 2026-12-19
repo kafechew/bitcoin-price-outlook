@@ -50,6 +50,80 @@ const faq = `<h2>Questions people ask</h2>\n    <p class="sub">Answers use the d
 function put(html, name, content) { const re = new RegExp(`(<!--snap:${name}-->)[\\s\\S]*?(<!--/snap:${name}-->)`); if (!re.test(html)) throw new Error('marker missing: ' + name); return html.replace(re, (m, a, b) => a + content + b); }
 let idx = rd('index.html');
 idx = put(idx, 'answer', answer); idx = put(idx, 'lead', esc(lead)); idx = put(idx, 'figs', figs); idx = put(idx, 'faq', '\n    ' + faq + '    ');
+// weekly recap pages, one per diary row (each Sunday refresh adds a row)
+const allDiary = rd('data/diary.csv').trim().split('\n').slice(1).map((l) => l.split(',')).filter((r) => r.length >= 8);
+const wk = (r) => ({ made: r[0], close: +r[1], l3: +r[2], m3: +r[3], h3: +r[4], l1: +r[5], m1: +r[6], h1: +r[7] });
+const weeks = allDiary.map(wk).filter((w) => M.dayOf(w.made) <= LAST);
+const page = (title, desc, canon, body) => `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${canon}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${canon}">
+<meta property="og:image" content="${SITE}og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Bitcoin price outlook, weekly" href="${SITE}feed.xml">
+<link rel="icon" href="${SITE}icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f1f1f1);--mute:light-dark(#5f5f5f,#a3a3a3);--line:light-dark(#e2e2e2,#2b2b2b);--acc:#f7931a;--acc2:light-dark(#b85f00,#ffb257)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#111;color:#f4f4f4;border-top:6px solid var(--acc)}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header .wrap{padding:22px 20px}
+header a{color:#ffb257}
+h1{font-size:clamp(26px,4.5vw,38px);line-height:1.15;margin:8px 0}
+h2{font-size:22px;margin:28px 0 8px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin:16px 0}
+.figs div{background:var(--bg);padding:10px 12px}.figs b{display:block;font-size:24px;line-height:1.2}.figs span{font-size:14px;color:var(--mute)}
+a{color:var(--acc2)}
+li{margin:6px 0}
+footer{color:var(--mute);font-size:14px;padding:28px 0 40px}
+</style>
+</head>
+<body>
+${body}
+</body>
+</html>
+`;
+const recapOf = (w, i) => {
+  const d = M.dayOf(w.made), prevD = d - 7, p0 = P(prevD), chg = w.close / p0 - 1, prev = weeks[i - 1];
+  let hiD = prevD + 1, loD = prevD + 1; for (let x = prevD + 1; x <= d; x++) { if (S.at(x) > S.at(hiD)) hiD = x; if (S.at(x) < S.at(loD)) loD = x; }
+  let rec = S.day0; for (let x = S.day0; x <= d; x++) if (S.at(x) > S.at(rec)) rec = x;
+  const evs = EV.filter((e) => { const x = M.dayOf(e.date); return x > prevD && x <= d; });
+  const fxw = RMI.fx[w.made.slice(0, 7)] || RMI.fx[RMI.fxLast];
+  const title = `Bitcoin week to ${fmt(d)}: ${usd(w.close)}, ${chg >= 0 ? 'up' : 'down'} ${pc(Math.abs(chg))} on the week`;
+  const desc = `Bitcoin closed the week at ${usd(w.close)} on ${fmt(d)}. The blend of three models put it most likely between ${usd(w.l1)} and ${usd(w.h1)} a year later.`;
+  const fc = prev ? `Last week the one-year range was ${usd(prev.l1)} to ${usd(prev.h1)} (middle ${usd(prev.m1)}); this week it is ${usd(w.l1)} to ${usd(w.h1)} (middle ${usd(w.m1)}).` : `The one-year range is ${usd(w.l1)} to ${usd(w.h1)}, with a middle of ${usd(w.m1)}. This is the first saved week, so there is no earlier week to compare.`;
+  const nav = [prev ? `<a href="${SITE}week/${prev.made}.html">\u2190 Week to ${fmt(M.dayOf(prev.made))}</a>` : '', weeks[i + 1] ? `<a href="${SITE}week/${weeks[i + 1].made}.html">Week to ${fmt(M.dayOf(weeks[i + 1].made))} \u2192</a>` : ''].filter(Boolean).join(' \u00b7 ');
+  const body = `<header><div class="wrap"><a href="${SITE}">\u2190 Bitcoin price outlook</a> \u00b7 <a href="${SITE}week/">All weeks</a><h1>${esc(title)}</h1><p>${esc(desc)}</p></div></header>
+<main class="wrap">
+<div class="figs"><div><b>${esc(usd(w.close))}</b><span>close on ${esc(fmt(d))}, about ${esc(rm(w.close * fxw))}</span></div><div><b>${esc((chg >= 0 ? '+' : '\u2212') + pc(Math.abs(chg)))}</b><span>from ${esc(usd(p0))} a week earlier</span></div><div><b>${esc(usd(P(hiD)))} / ${esc(usd(P(loD)))}</b><span>highest and lowest close of the week</span></div><div><b>\u2212${esc(pc(1 - w.close / P(rec)))}</b><span>below the ${esc(usd(P(rec)))} record of ${esc(fmt(rec))}</span></div></div>
+<h2>The forecast</h2>
+<p>${esc(fc)} For three months ahead it is ${esc(usd(w.l3))} to ${esc(usd(w.h3))}. Each range should hold the real price about four times in five.</p>
+<h2>The cycle</h2>
+<p>Day ${d - M.HALVINGS[4].day} after the April 2024 halving, and about ${M.HALVINGS[5].day - d} days before the next one, expected around April 2028.</p>
+<h2>In the news</h2>
+${evs.length ? '<ul>' + evs.map((e) => `<li><b>${esc(fmt(M.dayOf(e.date)))}: ${esc(e.title)}.</b> ${esc(e.note || '')} <a href="${esc(e.src)}" rel="noopener">Source</a></li>`).join('') + '</ul>' : '<p>No event from the app\u2019s list fell in this week.</p>'}
+<p>${nav}</p>
+<p><a href="${SITE}">Open the full forecast, odds and charts</a></p>
+</main>
+<footer class="wrap">Prices are daily closes in US dollars from Coin Metrics and Bitstamp. Past patterns are not promises, and nothing here is financial advice.</footer>`;
+  return { file: `week/${w.made}.html`, title, desc, html: page(title, desc, `${SITE}week/${w.made}.html`, body) };
+};
+fs.mkdirSync(path.join(R, 'week'), { recursive: true });
+const recaps = weeks.map(recapOf);
+for (const r of recaps) fs.writeFileSync(path.join(R, r.file), r.html);
+fs.writeFileSync(path.join(R, 'week/index.html'), page('Bitcoin weekly recaps | Bitcoin price outlook', 'A short page each Sunday on bitcoin\u2019s price, the one-year forecast and the week\u2019s news.', `${SITE}week/`, `<header><div class="wrap"><a href="${SITE}">\u2190 Bitcoin price outlook</a><h1>Bitcoin weekly recaps</h1><p>A short page each Sunday on bitcoin\u2019s price, the one-year forecast and the week\u2019s news.</p></div></header>
+<main class="wrap"><ul>${recaps.slice().reverse().map((r) => `<li><a href="${SITE}${r.file}">${esc(r.title)}</a></li>`).join('')}</ul></main>
+<footer class="wrap">Past patterns are not promises, and nothing here is financial advice.</footer>`));
+// the latest four in the app's Tools tab
+idx = put(idx, 'recaps', recaps.slice(-4).reverse().map((r) => `<li><a href="${SITE}${r.file}" data-noi18n>${esc(r.title)}</a></li>`).join(''));
 const stamp = M.isoOf(LAST).replace(/-/g, '');
 idx = idx.replace(/og\.png(\?v=\d+)?"/g, `og.png?v=${stamp}"`);
 fs.writeFileSync(path.join(R, 'index.html'), idx);
@@ -82,7 +156,7 @@ for (const [l, cfg] of Object.entries(LANGS)) {
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(R, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
   ['', 'ms/', 'zh/'].map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod>${['', 'ms/', 'zh/'].map((h, i) => `<xhtml:link rel="alternate" hreflang="${['en', 'ms', 'zh-Hans'][i]}" href="${SITE}${h}"/>`).join('')}</url>\n`).join('') +
-  `  <url><loc>${SITE}story.html</loc><lastmod>${today}</lastmod></url>\n</urlset>\n`);
+  `  <url><loc>${SITE}story.html</loc><lastmod>${today}</lastmod></url>\n  <url><loc>${SITE}week/</loc><lastmod>${today}</lastmod></url>\n` + allDiary.map((r) => `  <url><loc>${SITE}week/${r[0]}.html</loc></url>\n`).join('') + '</urlset>\n');
 const fan = []; for (let k = 10; k <= 365; k += 10) { const a = M.forecast(S, LAST, k, 0.6).bl.at; fan.push([LAST + k, a.lo, a.mid, a.hi]); }
 const hist = []; for (let d = M.dayOf('2020-01-01'); d <= LAST; d += 3) hist.push([d, S.at(d)]);
 fs.writeFileSync(path.join(R, 'data/snapshot.json'), JSON.stringify({ asof: M.isoOf(LAST), asofText: asof, price: Math.round(p), ath: Math.round(P(ath)), fall: Math.round((1 - p / P(ath)) * 100), lo: Math.round(Math.pow(10, f1.lo)), mid: Math.round(Math.pow(10, f1.mid)), hi: Math.round(Math.pow(10, f1.hi)), day: now, toNext, sats: Math.round(sats), fx: +fxNow.toFixed(4), hist, fan }));
@@ -101,7 +175,7 @@ fs.writeFileSync(path.join(R, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"
 <lastBuildDate>${rfc(M.isoOf(LAST))}</lastBuildDate>
 ` + diary.map(([made, close, l3, m3, h3, l1, m1, h1]) => { const d = fmt(M.dayOf(made)); return `<item>
 <title>${x(`Bitcoin outlook from ${d}: most likely ${usd(+l1)} to ${usd(+h1)} in a year`)}</title>
-<link>${SITE}#outlook-${made}</link>
+<link>${SITE}week/${made}.html</link>
 <guid isPermaLink="false">bitcoin-outlook-${made}</guid>
 <pubDate>${rfc(made)}</pubDate>
 <description>${x(`From the close of ${usd(+close)} on ${d}, the blend of three models puts bitcoin most likely between ${usd(+l1)} and ${usd(+h1)} a year later (middle ${usd(+m1)}), and between ${usd(+l3)} and ${usd(+h3)} in three months (middle ${usd(+m3)}). The real price lands outside these ranges about one time in five.`)}</description>

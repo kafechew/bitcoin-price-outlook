@@ -177,6 +177,28 @@ button.qm:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #gloss p{margin:6px 0 10px;font-size:15px;line-height:1.5}
 #gloss button{border-color:var(--bg);background:var(--ink);color:var(--bg);min-height:40px}
 #gloss button:hover{background:var(--bg);color:var(--ink)}
+main section[data-tab]{display:none}
+body[data-tab=o] section[data-tab=o],body[data-tab=l] section[data-tab=l],body[data-tab=d] section[data-tab=d],body[data-tab=y] section[data-tab=y],body[data-tab=t] section[data-tab=t]{display:block}
+body:not([data-tab=o]) header .answer,body:not([data-tab=o]) header .lead,body:not([data-tab=o]) header .figs{display:none}
+nav.jump button[aria-current=page]{box-shadow:inset 0 -3px 0 var(--acc)}
+.toc{display:flex;flex-wrap:wrap;gap:6px 8px;padding:14px 0 4px}
+.toc:empty{display:none}
+.toc small{flex-basis:100%;color:var(--mute);font-size:13px}
+.toc button{min-height:36px;padding:0 12px;font-size:14px;border:1.5px solid var(--line);font-weight:600}
+.toc button:hover{border-color:var(--ink)}
+.toc a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;font-size:14px;font-weight:600;color:var(--acc2)}
+.conv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 14px;margin-top:10px}
+.conv label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute)}
+.conv input{width:100%;box-sizing:border-box;font-size:18px;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.conv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pbars{margin:10px 0}.pbars div{display:grid;grid-template-columns:minmax(90px,9em) minmax(0,1fr) 7.5em;gap:10px;align-items:center;padding:4px 0;font-size:14px}
+.pbars i{display:block;height:16px;background:var(--ink);opacity:.55}.pbars div:first-child i{background:var(--acc);opacity:1}.pbars span{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.quizbox{border:2px solid var(--line);padding:14px 16px;margin-top:10px;max-width:720px}
+.quizbox .q{font-size:clamp(18px,2.4vw,22px);font-weight:700;margin:6px 0 12px}
+.quizbox .opts{display:flex;flex-wrap:wrap;gap:8px}.quizbox .opts button{text-align:left;max-width:100%}
+.quizbox .opts button.right{background:var(--up);border-color:var(--up);color:#fff}.quizbox .opts button.wrong{background:var(--dn,#c62828);border-color:var(--dn,#c62828);color:#fff}
+.quizbox .ex{margin:12px 0 6px;color:var(--mute)}.quizbox small{color:var(--mute)}
+.quizbox .big{font-size:clamp(34px,6vw,56px);font-weight:800;font-stretch:112%;color:var(--acc2);line-height:1}
 @media(max-width:700px){
   nav.jump{display:none}
   .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
@@ -186,9 +208,6 @@ button.qm:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
   .tabbar button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 3px 0 var(--acc)}
   body{padding-bottom:70px}
   #gloss{bottom:76px}
-  main section[data-tab]{display:none}
-  body[data-tab=o] section[data-tab=o],body[data-tab=l] section[data-tab=l],body[data-tab=d] section[data-tab=d],body[data-tab=y] section[data-tab=y],body[data-tab=t] section[data-tab=t]{display:block}
-  body:not([data-tab=o]) header .answer,body:not([data-tab=o]) header .lead,body:not([data-tab=o]) header .figs{display:none}
   body:not([data-tab=o]) header h1{font-size:24px;margin:0}
   body:not([data-tab=o]) header .wrap{padding-top:12px;padding-bottom:12px}
 }
@@ -231,27 +250,19 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     </div>
   </div>
 </header>
-<nav class="jump" aria-label="栏目">
+<nav class="jump" aria-label="页面">
   <div class="wrap">
-    <button type="button" data-go="forecast">预测</button>
-    <button type="button" data-go="live">实时</button>
-    <button type="button" data-go="supply">21百万</button>
-    <button type="button" data-go="odds">概率</button>
-    <button type="button" data-go="draw">画走势</button>
-    <button type="button" data-go="cycles">周期与信号</button>
-    <button type="button" data-go="events">事件</button>
-    <button type="button" data-go="days">每日涨跌</button>
-    <button type="button" data-go="myday">你的日子</button>
-    <button type="button" data-go="nasi">椰浆饭指数</button>
-    <button type="button" data-go="plist">以比特币计价</button>
-    <button type="button" data-go="vs">比特币与其他资产</button>
-    <button type="button" data-go="dcasec">购买计算器</button>
-    <button type="button" data-go="record">准确度如何？</button>
+    <button type="button" data-t="o" aria-current="page">展望</button>
+    <button type="button" data-t="l">实时</button>
+    <button type="button" data-t="d">概率</button>
+    <button type="button" data-t="y">历史</button>
+    <button type="button" data-t="t">工具</button>
     <a href="../story.html">故事</a>
   </div>
 </nav>
 
 <main class="wrap">
+  <nav class="toc" id="toc" aria-label="本页内容"></nav>
   <section id="today" data-tab="o" class="today">
     <h2>30秒看懂今天</h2>
     <div class="sumgrid" id="summary"></div>
@@ -316,6 +327,19 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     </details>
   </section>
 
+  <section id="record" data-tab="o">
+    <h2>准确度如何？</h2>
+    <h3 class="sm" style="margin-top:8px">自2016起的回测 <button type="button" class="qm" data-g="backtest" aria-label="解释：回测">?</button></h3>
+    <p class="sub">自2016，年1月起，每月1日只用当天已知的价格做一次预测。“误差”是中间预测与实际价格之间的典型差距；“区间内”是实际价格落在80%区间内的频率。</p>
+    <div class="scroll"><table id="bt"></table></div>
+    <p class="verdict" id="btv"></p>
+    <div id="diary" class="block">
+    <h3 class="sm">实时预测日志</h3>
+    <p class="sub">每周价格更新都会保存当周综合模型对3个月和1年后的预测。与回测不同，这些预测是在不知道后来发生什么的情况下做出的，因此随着时间推移能显示本应用的真实表现。</p>
+    <div class="scroll"><table id="diarytab" class="stack"></table></div>
+    <p class="note" id="diarynote"></p>
+    </div>
+  </section>
   <section id="live" data-tab="l">
     <h2>比特币此刻</h2>
     <p class="sub">网络实时运行，一个区块接一个区块。新区块一被找到就会出现。</p>
@@ -343,6 +367,17 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     </div>
   </section>
 
+  <section id="conv" data-tab="l">
+    <h2>聪换算器</h2>
+    <p class="sub">在任意一栏输入金额，即可按今天的价格看到其他单位的换算。</p>
+    <div class="conv">
+      <label>令吉（RM）<input type="number" id="cvRM" min="0" step="any" inputmode="decimal"></label>
+      <label>美元（US$）<input type="number" id="cvUSD" min="0" step="any" inputmode="decimal"></label>
+      <label>聪<input type="number" id="cvSAT" min="0" step="1" inputmode="numeric"></label>
+      <label>比特币（BTC）<input type="number" id="cvBTC" min="0" step="any" inputmode="decimal"></label>
+    </div>
+    <p class="note" id="cvnote"></p>
+  </section>
   <section id="supply" data-tab="l">
     <h2 id="supTitle">21百万：供应时钟</h2>
     <p class="sub">以2,100个方块（每个10,000 BTC）展示所有将会存在的比特币，以及下一次新币减产的倒计时。</p>
@@ -355,6 +390,12 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
       <div><div class="kpis" id="supk"></div></div>
     </div>
     <p class="note" id="supnote"></p>
+  </section>
+  <section id="pools" data-tab="l">
+    <h2 id="poolTitle">谁在挖比特币</h2>
+    <p class="sub">过去七天的区块由哪些矿池挖出。矿池是一群共享奖励的矿工，而不是一家公司的机器。</p>
+    <div id="poolbars" class="pbars"></div>
+    <p class="note" id="poolnote">正在载入上周的区块…</p>
   </section>
   <section id="odds" data-tab="d">
     <h2>目标价格概率</h2>
@@ -466,6 +507,11 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     <ul class="evl" id="mdev"></ul>
     <button type="button" id="sharemd" hidden>分享这一天</button>
   </section>
+  <section id="quiz" data-tab="y">
+    <h2>比特币历史测验</h2>
+    <p class="sub">十道快问快答，题目来自本应用的价格和事件，每次都不一样。</p>
+    <div id="quizbox" class="quizbox"></div>
+  </section>
   <section id="nasi" data-tab="t">
     <h2 id="nasiTitle">椰浆饭指数</h2>
     <p class="sub">一盘椰浆饭用比特币计价要多少，以及RM1,000以现金、黄金或比特币存放后变成了多少。一律以令吉计算。</p>
@@ -520,18 +566,11 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     </div>
   </section>
 
-  <section id="record" data-tab="t">
-    <h2>准确度如何？</h2>
-    <h3 class="sm" style="margin-top:8px">自2016起的回测 <button type="button" class="qm" data-g="backtest" aria-label="解释：回测">?</button></h3>
-    <p class="sub">自2016，年1月起，每月1日只用当天已知的价格做一次预测。“误差”是中间预测与实际价格之间的典型差距；“区间内”是实际价格落在80%区间内的频率。</p>
-    <div class="scroll"><table id="bt"></table></div>
-    <p class="verdict" id="btv"></p>
-    <div id="diary" class="block">
-    <h3 class="sm">实时预测日志</h3>
-    <p class="sub">每周价格更新都会保存当周综合模型对3个月和1年后的预测。与回测不同，这些预测是在不知道后来发生什么的情况下做出的，因此随着时间推移能显示本应用的真实表现。</p>
-    <div class="scroll"><table id="diarytab" class="stack"></table></div>
-    <p class="note" id="diarynote"></p>
-    </div>
+  <section id="recaps" data-tab="t">
+    <h2>每周回顾</h2>
+    <p class="sub">每周日一页简短回顾，介绍当周的变化：价格、预测和新闻。</p>
+    <ul class="evl" id="recaplist"><!--snap:recaps--><li><a href="https://bitcoin.kheai.com/week/2026-12-18.html" data-noi18n>Bitcoin week to 18 Dec 2026: $45,700, down 3% on the week</a></li><!--/snap:recaps--></ul>
+    <p class="note"><a href="https://bitcoin.kheai.com/week/" data-noi18n>All weekly recaps</a></p>
   </section>
   <section id="embedsec" data-tab="t">
     <h2>放到你的网站上</h2>
@@ -889,7 +928,7 @@ function setCurrency(code, convertInputs) {
   $('tlabel').textContent = code === 'MYR' ? 'Price in ringgit (RM)' : 'Price in US dollars';
   $('dlabel').textContent = `Amount each time (${code === 'MYR' ? 'RM' : 'US$'})`;
   fxNote();
-  if (S) { presets(); headline(); render(); cycleTable(); eventsTable(); drawDrawdown(); drawDCA(); drawSignals(); drawMonths(); drawDiary(); drawSummary(); drawGame(); drawNasi(); drawVS(); drawAlerts(); if (NET.ok) drawNet(); drawScore(); drawSupply(); drawPlist(); drawMyDay(); }
+  if (S) { presets(); headline(); render(); cycleTable(); eventsTable(); drawDrawdown(); drawDCA(); drawSignals(); drawMonths(); drawDiary(); drawSummary(); drawGame(); drawNasi(); drawVS(); drawAlerts(); if (NET.ok) drawNet(); drawScore(); drawSupply(); drawPlist(); drawMyDay(); drawConv(); }
 }
 
 // ----- Where are we: fall from each cycle's peak -----
@@ -1158,10 +1197,12 @@ function drawDiary() {
 }
 
 // ----- Phone screens: Outlook, Odds, History, Tools -----
-const TABOF = { today: 'o', forecast: 'o', live: 'l', game: 'l', alerts: 'l', nasi: 't', vs: 't', days: 'y', odds: 'd', cycles: 'y', signals: 'y', events: 'y', months: 'y', dcasec: 't', record: 't', diary: 't', faq: 't', draw: 'd', supply: 'l', plist: 't', myday: 'y', embedsec: 't' };
+const TABOF = { today: 'o', forecast: 'o', live: 'l', game: 'l', alerts: 'l', nasi: 't', vs: 't', days: 'y', odds: 'd', cycles: 'y', signals: 'y', events: 'y', months: 'y', dcasec: 't', record: 'o', diary: 'o', faq: 't', draw: 'd', supply: 'l', plist: 't', myday: 'y', embedsec: 't', conv: 'l', pools: 'l', quiz: 'y', recaps: 't' };
 function go(id) { setTab(TABOF[id] || 'o', false, true); $(id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
 let tab = 'o';
-function setTab(t, scroll, push) { if (!/^[oldyt]$/.test(t)) return; const moved = t !== tab; tab = t; document.body.dataset.tab = t; for (const b of document.querySelectorAll('#tabbar button')) { const on = b.dataset.t === t; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; } if (scroll) scrollTo(0, 0); if (push && moved && S && matchMedia('(max-width: 700px)').matches) { try { history.pushState(null, '', '#' + viewHash()); return; } catch (e) {} } saveHash(); }
+const TOC = { o: [['today', 'Today'], ['forecast', 'Forecast'], ['record', 'Track record']], l: [['live', 'Network'], ['alerts', 'Price alert'], ['game', 'Beat the model'], ['conv', 'Converter'], ['supply', '21 million'], ['pools', 'Who mines']], d: [['odds', 'Target odds'], ['draw', 'Draw a path']], y: [['cycles', 'Halving cycles'], ['signals', 'Bottom signals'], ['events', 'Events'], ['months', 'Month patterns'], ['days', 'Daily moves'], ['myday', 'Your day'], ['quiz', 'Quiz']], t: [['nasi', 'Nasi lemak'], ['plist', 'Prices in bitcoin'], ['vs', 'Against gold and shares'], ['dcasec', 'Buy calculator'], ['recaps', 'Weekly recaps'], ['embedsec', 'Put it on your site'], ['faq', 'Questions']] };
+function drawToc() { const items = (TOC[tab] || []).filter(([id]) => document.getElementById(id)); $('toc').innerHTML = items.length > 2 ? '<small>On this screen</small>' + items.map(([id, l]) => `<button type="button" data-go="${id}">${esc(l)}</button>`).join('') : ''; }
+function setTab(t, scroll, push) { if (!/^[oldyt]$/.test(t)) return; const moved = t !== tab; tab = t; document.body.dataset.tab = t; for (const b of document.querySelectorAll('nav.jump button[data-t]')) { if (b.dataset.t === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); } drawToc(); for (const b of document.querySelectorAll('#tabbar button')) { const on = b.dataset.t === t; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; } if (scroll) scrollTo(0, 0); if (push && moved && S) { try { history.pushState(null, '', '#' + viewHash()); return; } catch (e) {} } saveHash(); }
 
 // ----- Today in 30 seconds -----
 function drawSummary() {
@@ -1211,7 +1252,7 @@ async function netPoll() {
   drawNet();
 }
 function startNet() {
-  if (netStarted) return; netStarted = true; netPoll();
+  if (netStarted) return; netStarted = true; netPoll(); poolPoll(); setInterval(() => { if (!document.hidden) poolPoll(); }, 600000);
   setInterval(() => { if (!document.hidden) netPoll(); }, 60000);
   setInterval(() => { if (NET.ok && !document.hidden) netClock(); }, 1000);
   try { const ws = new WebSocket('wss://mempool.space/api/v1/ws'); ws.onopen = () => ws.send(JSON.stringify({ action: 'want', data: ['blocks'] })); ws.onmessage = (m) => { try { const j = JSON.parse(m.data); if (j.block && NET.tip != null && j.block.height > NET.tip) netPoll(); } catch (e) {} }; } catch (e) {}
@@ -1333,10 +1374,10 @@ function guessCard() {
   cardFoot(g, F, 1080); return c;
 }
 async function shareCard(kind) {
-  const btn = $({ nasi: 'sharenasi', guess: 'shareguess', draw: 'sharedraw', myday: 'sharemd' }[kind] || 'shareimg'); btn.disabled = true;
+  const btn = $({ nasi: 'sharenasi', guess: 'shareguess', draw: 'sharedraw', myday: 'sharemd', quiz: 'sharequiz' }[kind] || 'shareimg'); btn.disabled = true;
   try {
-    const name = { nasi: 'nasi-lemak-index.png', guess: 'my-bitcoin-guess.png', draw: 'my-bitcoin-path.png', myday: 'bitcoin-on-my-day.png' }[kind] || 'bitcoin-outlook.png', label = TT({ nasi: 'The nasi lemak index', guess: 'My bitcoin guess', draw: 'My bitcoin path', myday: 'Bitcoin on my day' }[kind] || 'Bitcoin price outlook');
-    const c = kind === 'nasi' ? nasiCard() : kind === 'guess' ? guessCard() : kind === 'draw' ? drawCard() : kind === 'myday' ? mdCard() : outlookCard();
+    const name = { nasi: 'nasi-lemak-index.png', guess: 'my-bitcoin-guess.png', draw: 'my-bitcoin-path.png', myday: 'bitcoin-on-my-day.png', quiz: 'my-bitcoin-quiz-score.png' }[kind] || 'bitcoin-outlook.png', label = TT({ nasi: 'The nasi lemak index', guess: 'My bitcoin guess', draw: 'My bitcoin path', myday: 'Bitcoin on my day', quiz: 'Bitcoin history quiz' }[kind] || 'Bitcoin price outlook');
+    const c = kind === 'nasi' ? nasiCard() : kind === 'guess' ? guessCard() : kind === 'draw' ? drawCard() : kind === 'myday' ? mdCard() : kind === 'quiz' ? quizCard() : outlookCard();
     const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
     const file = new File([blob], name, { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: label }); } catch (e) {} }
@@ -1794,7 +1835,75 @@ function drawEmbed() {
   if (CANPAGES && LANG !== 'en' && !$('embedprev').src.includes('lang=')) $('embedprev').src = ROOT + 'embed.html?lang=' + LANG;
 }
 
-function drawAll() { presets(); headline(); render(); drawCycles(); cycleTable(); eventsTable(); backtestTable(); drawDrawdown(); drawDCA(); drawSignals(); drawMonths(); drawDiary(); drawSummary(); staleNote(); statusNote(); drawGame(); drawNasi(); drawDays(); drawVS(); drawAlerts(); if (NET.ok) drawNet(); drawPath(); drawScore(); drawSupply(); drawPlist(); drawMyDay(); drawEmbed(); }
+// ----- Sats converter -----
+let CV = 'RM';
+function convPrice() { return Math.pow(10, S.at(LAST)); }
+function drawConv(from) {
+  if (from) CV = from;
+  const P = convPrice(), fx = FX.rate, ids = { RM: 'cvRM', USD: 'cvUSD', SAT: 'cvSAT', BTC: 'cvBTC' }, v = +$(ids[CV]).value;
+  if (!$(ids[CV]).value) { $('cvRM').value = '10'; CV = 'RM'; return drawConv(); }
+  const btc = !(v >= 0) ? NaN : CV === 'RM' ? v / fx / P : CV === 'USD' ? v / P : CV === 'SAT' ? v / 1e8 : v;
+  const out = { RM: +(btc * P * fx).toFixed(2), USD: +(btc * P).toFixed(2), SAT: Math.round(btc * 1e8), BTC: +btc.toFixed(8) };
+  for (const [k, id] of Object.entries(ids)) if (k !== CV && isFinite(btc)) $(id).value = out[k];
+  $('cvnote').textContent = `${LIVE ? `Live price ${money(P)}` : `Last daily close ${money(P)}`} and ${fx.toFixed(4)} ringgit per US dollar. One sat is a hundred-millionth of a bitcoin, about RM${(P * fx / 1e8).toFixed(5)} now.`;
+}
+
+// ----- Who mines bitcoin -----
+let POOLS = null, poolsAt = 0;
+async function poolPoll() { if (Date.now() - poolsAt < 600000 && POOLS) return; try { POOLS = await jget('/v1/mining/pools/1w'); poolsAt = Date.now(); } catch (e) { POOLS = POOLS || null; } drawPools(); }
+function drawPools() {
+  if (!POOLS || !POOLS.pools) { $('poolnote').textContent = netStarted ? 'The mining data couldn\u2019t be reached just now. It comes straight from mempool.space, and some networks and the Claude page block it.' : 'Loading the last week\u2019s blocks…'; return; }
+  const tot = POOLS.blockCount || POOLS.pools.reduce((a, p) => a + p.blockCount, 0), ps = POOLS.pools.slice().sort((a, b) => b.blockCount - a.blockCount);
+  const top = ps.slice(0, 8), rest = ps.slice(8).reduce((a, p) => a + p.blockCount, 0), max = top[0].blockCount, pc = (n) => Math.round(n / tot * 100);
+  $('poolTitle').innerHTML = `<span data-noi18n>${esc(top[0].name)}</span> <span>found ${pc(top[0].blockCount)}% of last week's blocks</span>`;
+  $('poolbars').innerHTML = top.concat(rest ? [{ name: 'Others', blockCount: rest }] : []).map((p) => `<div><b data-noi18n>${esc(p.name === 'Others' ? '' : p.name)}</b>${p.name === 'Others' ? '<b>Others</b>' : ''}<i style="width:${Math.max(2, p.blockCount / max * 100)}%"></i><span>${pc(p.blockCount)}% \u00b7 ${p.blockCount} blocks</span></div>`).join('').replace(/<b data-noi18n><\/b>/g, '');
+  const two = pc(top[0].blockCount + (top[1] ? top[1].blockCount : 0));
+  $('poolnote').textContent = `${tot.toLocaleString('en-US')} blocks in the last 7 days, live from mempool.space. The two biggest pools found ${two}% of them. Pools only coordinate the work; each miner can switch pools at any time.`;
+}
+
+// ----- Bitcoin history quiz -----
+const QKEY = 'btc-quiz-best';
+let QZ = null;
+const rnd = (n) => Math.floor(Math.random() * n), pickOne = (a) => a[rnd(a.length)], shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function quizMake() {
+  const qs = [], d0 = M.dayOf('2013-01-01'), evs = EVENTS.filter((e) => M.dayOf(e.date) <= CLOSE), meas = EVENTS.filter((e) => e.m30 != null && Math.abs(e.m30) > 0.05);
+  const priceQ = () => { const d = d0 + rnd(CLOSE - d0), p = Math.pow(10, S.at(d)), f = pickOne([3, 4, 5, 8]), opts = shuffle([p, p * f, p / f]), r = (v) => money(Number(v.toPrecision(2))); return { q: `About what did one bitcoin cost on ${fmtDate(M.isoOf(d))}?`, o: opts.map(r), a: opts.indexOf(p), ex: `It closed at ${money(p)} that day.` }; };
+  const hlQ = () => { let a, b; do { a = d0 + rnd(CLOSE - d0); b = d0 + rnd(CLOSE - d0); } while (Math.abs(a - b) < 180 || Math.abs(S.at(a) - S.at(b)) < 0.03); const o = [fmtDate(M.isoOf(a)), fmtDate(M.isoOf(b))]; return { q: 'On which day did bitcoin close higher?', o, a: S.at(a) > S.at(b) ? 0 : 1, ex: `${o[0]}: ${money(Math.pow(10, S.at(a)))}. ${o[1]}: ${money(Math.pow(10, S.at(b)))}.` }; };
+  const firstQ = () => { let a, b; do { a = pickOne(evs); b = pickOne(evs); } while (a === b || Math.abs(M.dayOf(a.date) - M.dayOf(b.date)) < 60); return { q: 'Which came first?', o: [a.title, b.title], ev: true, a: a.date < b.date ? 0 : 1, ex: `${a.title}: ${fmtDate(a.date)}. ${b.title}: ${fmtDate(b.date)}.`, exev: true }; };
+  const afterQ = () => { const e = pickOne(meas); return { q: `30 days after this event, was bitcoin higher or lower?`, sub: e.title, subd: fmtDate(e.date), o: ['Higher', 'Lower'], a: e.m30 > 0 ? 0 : 1, ex: `It was ${e.m30 > 0 ? 'up' : 'down'} ${Math.round(Math.abs(e.m30) * 100)}% 30 days later.` }; };
+  const kinds = shuffle([hlQ, hlQ, hlQ, firstQ, firstQ, afterQ, afterQ, afterQ, priceQ, priceQ]);
+  for (const k of kinds) qs.push(k());
+  QZ = { qs, i: 0, score: 0, answered: null };
+}
+function drawQuiz() {
+  const box = $('quizbox'); if (!QZ) { const best = +localStorage.getItem(QKEY) || 0; box.innerHTML = `<p class="q">Ten questions, about two minutes.</p>${best ? `<p><small>Your best so far: ${best} of 10.</small></p>` : ''}<button type="button" id="qstart">Start the quiz</button>`; return; }
+  if (QZ.i >= QZ.qs.length) {
+    let best = 0; try { best = Math.max(+localStorage.getItem(QKEY) || 0, QZ.score); localStorage.setItem(QKEY, best); } catch (e) {}
+    const msg = QZ.score >= 9 ? 'You know your bitcoin history.' : QZ.score >= 6 ? 'A solid score.' : 'Bitcoin history is full of surprises.';
+    box.innerHTML = `<p class="big">${QZ.score} of 10</p><p class="q">${esc(msg)}</p><p><small>Your best so far: ${best} of 10.</small></p><div class="opts"><button type="button" id="qagain">New questions</button><button type="button" id="sharequiz">Share my score</button></div>`; return;
+  }
+  const q = QZ.qs[QZ.i], ans = QZ.answered;
+  box.innerHTML = `<small>Question ${QZ.i + 1} of 10 \u00b7 Score ${QZ.score}</small><p class="q">${esc(q.q)}</p>${q.sub ? `<p><b data-noi18n>${esc(q.sub)}</b> <small>${esc(q.subd)}</small></p>` : ''}<div class="opts">${q.o.map((o, k) => `<button type="button" data-k="${k}"${q.ev ? ' data-noi18n' : ''}${ans != null ? ` disabled class="${k === q.a ? 'right' : k === ans ? 'wrong' : ''}"` : ''}>${esc(o)}</button>`).join('')}</div>${ans != null ? `<p class="ex"${q.exev ? ' data-noi18n' : ''}><b>${ans === q.a ? 'Right.' : 'Not quite.'}</b> ${esc(q.ex)}</p><button type="button" id="qnext">${QZ.i === 9 ? 'See my score' : 'Next question'}</button>` : ''}`;
+  const nb = $('qnext'); if (nb) nb.focus();
+}
+function quizClick(e) {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'qstart' || b.id === 'qagain') { quizMake(); drawQuiz(); const f = $('quizbox').querySelector('.opts button'); if (f) f.focus(); return; }
+  if (b.id === 'qnext') { QZ.i++; QZ.answered = null; drawQuiz(); const f = $('quizbox').querySelector('.opts button, #qagain'); if (f) f.focus(); return; }
+  if (b.id === 'sharequiz') { shareCard('quiz').catch(() => {}); return; }
+  if (b.dataset.k != null && QZ && QZ.answered == null) { QZ.answered = +b.dataset.k; if (QZ.answered === QZ.qs[QZ.i].a) QZ.score++; drawQuiz(); }
+}
+function quizCard() {
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1080; const g = c.getContext('2d'), F = 'Archivo, system-ui, sans-serif';
+  g.fillStyle = '#111'; g.fillRect(0, 0, 1080, 1080); g.fillStyle = '#f7931a'; g.fillRect(0, 0, 1080, 14);
+  g.fillStyle = '#f4f4f4'; g.font = `800 60px ${F}`; g.fillText(TT('Bitcoin history quiz'), 64, 120);
+  g.fillStyle = '#d6d6d6'; g.font = `400 40px ${F}`; g.fillText(TT('I scored'), 64, 300);
+  g.fillStyle = '#f7931a'; g.font = `800 220px ${F}`; g.fillText(`${QZ.score}/10`, 64, 520);
+  g.fillStyle = '#d6d6d6'; g.font = `400 40px ${F}`; cardText(g, TT('Ten questions on 16 years of bitcoin prices and news. Can you beat me?'), 64, 650, 950, 50);
+  cardFoot(g, F, 1080); return c;
+}
+
+function drawAll() { drawToc(); presets(); headline(); render(); drawCycles(); cycleTable(); eventsTable(); backtestTable(); drawDrawdown(); drawDCA(); drawSignals(); drawMonths(); drawDiary(); drawSummary(); staleNote(); statusNote(); drawGame(); drawNasi(); drawDays(); drawVS(); drawAlerts(); if (NET.ok) drawNet(); drawPath(); drawScore(); drawSupply(); drawPlist(); drawMyDay(); drawEmbed(); drawConv(); drawQuiz(); drawPools(); }
 function statusNote() { $('status').textContent = LIVE ? `Daily closes to ${fmtDate(M.isoOf(CLOSE))}; today's price is live from ${LIVE.src}${LAST - CLOSE > 1 ? `, with the ${LAST - CLOSE - 1} days in between drawn as a straight line` : ''}.` : `Daily closes to ${fmtDate(M.isoOf(CLOSE))}.`; }
 function staleNote() {
   const today = M.dayOf(new Date().toISOString().slice(0, 10)), age = today - CLOSE, el2 = $('stale');
@@ -1876,8 +1985,9 @@ $('evmore').addEventListener('click', () => { evAll = !evAll; eventsTable(); });
 $('cat').addEventListener('change', () => { evAll = false; });
 $('tabbar').addEventListener('click', (e) => { const b = e.target.closest('button[data-t]'); if (b) setTab(b.dataset.t, true, true); });
 $('tabbar').addEventListener('keydown', (e) => { const order = ['o', 'l', 'd', 'y', 't']; let i = order.indexOf(tab); if (e.key === 'ArrowRight') i = (i + 1) % 5; else if (e.key === 'ArrowLeft') i = (i + 4) % 5; else if (e.key === 'Home') i = 0; else if (e.key === 'End') i = 4; else return; e.preventDefault(); setTab(order[i], true, true); document.querySelector(`#tabbar button[data-t="${order[i]}"]`).focus(); });
+$('toc').addEventListener('click', (e) => { const b = e.target.closest('button[data-go]'); if (b) $(b.dataset.go).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
 $('summary').addEventListener('click', (e) => { const b = e.target.closest('button[data-go]'); if (b) go(b.dataset.go); });
-document.querySelector('nav.jump').addEventListener('click', (e) => { const b = e.target.closest('button[data-go]'); if (b) { setTab(TABOF[b.dataset.go] || 'o', false, true); } if (b) $(b.dataset.go).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+document.querySelector('nav.jump').addEventListener('click', (e) => { const t = e.target.closest('button[data-t]'); if (t) { setTab(t.dataset.t, false, true); return; } const b = e.target.closest('button[data-go]'); if (b) { setTab(TABOF[b.dataset.go] || 'o', false, true); } if (b) $(b.dataset.go).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
 $('replay').addEventListener('click', () => replayStart());
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && RP) replayStop(); });
 $('daysmore').addEventListener('click', () => { DAYS_ALL = !DAYS_ALL; drawDays(); });
@@ -1892,6 +2002,8 @@ $('sharenasi').addEventListener('click', () => { if (NASI) shareCard('nasi').cat
 $('shareguess').addEventListener('click', () => { shareCard('guess').catch(() => {}); });
 $('plate').addEventListener('input', () => drawNasi());
 drawEvents();
+for (const [id, k] of [['cvRM', 'RM'], ['cvUSD', 'USD'], ['cvSAT', 'SAT'], ['cvBTC', 'BTC']]) $(id).addEventListener('input', () => { if ($(id).value !== '') drawConv(k); });
+$('quizbox').addEventListener('click', quizClick);
 $('plsel').addEventListener('change', () => drawPlist());
 $('mdate').addEventListener('change', () => drawMyDay()); $('mwhat').addEventListener('input', () => drawMyDay());
 $('sharedraw').addEventListener('click', () => { shareCard('draw').catch(() => {}); });
