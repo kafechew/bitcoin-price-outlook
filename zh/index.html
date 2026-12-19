@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-root="../" data-pagelang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>基于减半周期的比特币价格预测 | 比特币价格展望</title>
+<meta name="claude:search" content="An interactive Bitcoin price forecast built from daily prices since 2010, the four halving cycles and 50 dated market events. It opens with a plain one-line forecast and a chart, then lets you pick a horizon and model, check the odds of reaching a target price by a date, and move a time machine back to test the models against what really happened. Includes a cycle overlay chart, an event list, the models' track record and a link to share any view. Also shows prices in US dollars or Malaysian ringgit, a where-are-we gauge comparing this fall with past bear markets, the average path after each kind of event, and a regular-buy calculator, bottom signals such as the 200-week average, odds of a further fall, month-of-year patterns, a weekly forecast diary, phone tabs, a 30-second summary at the top and tap-to-explain notes for terms. Also a live bitcoin network screen (blocks, fees, mining power, halving countdown from mempool.space), a weekly guess-the-price game against the model, a nasi lemak index, bitcoin against gold, US shares and cash in ringgit, a daily-moves calendar, a history replay, in-page price alerts, English, Malay and Chinese text, a share picture of today's outlook, and a scrolling story of bitcoin since 2010.">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="根据16年的每日价格、四个减半周期和50个市场事件，推算比特币一年后可能的价位，附带概率、实时网络数据和真实的预测记录。支持美元和令吉。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bitcoin price outlook">
+<meta property="og:title" content="比特币价格展望">
+<meta property="og:description" content="根据16年的价格、减半周期和50个市场事件，推算比特币一年后可能的价位，并附真实的预测记录。">
+<meta property="og:url" content="https://bitcoin.kheai.com/zh/">
+<link rel="canonical" href="https://bitcoin.kheai.com/zh/">
+<link rel="alternate" hreflang="en" href="https://bitcoin.kheai.com/">
+<link rel="alternate" hreflang="ms" href="https://bitcoin.kheai.com/ms/">
+<link rel="alternate" hreflang="zh-Hans" href="https://bitcoin.kheai.com/zh/">
+<link rel="alternate" hreflang="x-default" href="https://bitcoin.kheai.com/">
+<meta property="og:image" content="https://bitcoin.kheai.com/og.png?v=20261218">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bitcoin price outlook: a log chart of bitcoin's price since 2013">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f1f1f1);--mute:light-dark(#5f5f5f,#a3a3a3);--line:light-dark(#e2e2e2,#2b2b2b);--soft:light-dark(#f4f4f2,#171717);--acc:#f7931a;--acc2:light-dark(#b85f00,#ffb257);--band:light-dark(rgba(247,147,26,.14),rgba(247,147,26,.2));--trend:light-dark(rgba(17,17,17,.10),rgba(255,255,255,.10));--up:light-dark(#17804a,#47c587);--dn:light-dark(#c62828,#ff6b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:64px}
+a{color:var(--acc2)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:#111;color:#f4f4f4;border-top:6px solid var(--acc)}
+header .wrap{padding-top:22px;padding-bottom:20px}
+h1{font-family:Archivo;font-stretch:112%;font-weight:800;font-size:clamp(28px,5vw,48px);line-height:1.05;margin:0 0 12px}
+.answer{font-stretch:105%;font-weight:700;font-size:clamp(20px,3vw,30px);line-height:1.25;margin:0 0 8px;max-width:34ch}
+.answer b{color:var(--acc)}
+.lead{font-size:clamp(15px,1.8vw,18px);max-width:70ch;margin:0 0 16px;color:#d6d6d6}
+.figs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:#333;border:2px solid #333}
+.fig{background:#111;padding:10px 12px}
+.fig b{display:block;font-stretch:112%;font-weight:800;font-size:clamp(20px,2.6vw,30px);line-height:1.1;font-variant-numeric:tabular-nums}
+.fig span{font-size:13px;color:#b9b9b9;line-height:1.35;display:block}
+.fig b.acc{color:var(--acc)}
+.fig .live{display:inline-block;color:#111;line-height:1.4;font-size:12px;font-weight:700;color:#111;background:var(--acc);padding:1px 6px;margin-left:6px;vertical-align:middle}
+@media(max-width:860px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fig:first-child{grid-column:1/-1}}
+nav.jump{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.jump .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;align-items:center}
+nav.jump button{flex:none;border:0;min-height:44px;padding:0 10px;font-weight:600;font-size:15px;background:none;color:var(--ink)}
+nav.jump button:hover{background:var(--soft);color:var(--ink)}
+nav.jump .share{margin-left:auto;border:2px solid var(--ink)}
+@media(max-width:900px){nav.jump{position:static}}
+section{padding:28px 0 10px;border-bottom:1px solid var(--line)}
+h2{font-stretch:112%;font-weight:800;font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 14px;max-width:75ch}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;margin:12px 0}
+.ctl label{display:flex;flex-direction:column;font-size:14px;color:var(--mute);gap:4px}
+select,button,input[type=range],input[type=number],input[type=date]{font:inherit;font-size:16px}
+input[type=number],input[type=date]{min-height:44px;padding:0 10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;width:11em}
+.ctl button.pre{font-weight:500;border-width:1px;text-align:left}
+select,button{min-height:44px;padding:0 12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0}
+button{cursor:pointer;font-weight:600}
+button:hover{background:var(--ink);color:var(--bg)}
+input[type=range]{width:min(360px,100%);accent-color:var(--acc);min-height:44px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tm{flex:1 1 300px}
+.tm output{font-weight:700;color:var(--ink)}
+.chartbox{position:relative}
+svg{display:block;width:100%;font-family:Archivo,system-ui,sans-serif}
+#main{height:clamp(300px,52vw,560px)}
+#cyc{height:clamp(280px,40vw,440px)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:6px 9px;white-space:nowrap;display:none;z-index:2}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute);margin:8px 0 0}
+.legend i{display:inline-block;width:16px;height:10px;margin-right:6px;vertical-align:middle}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.l,th.l{text-align:left}
+tr.hl td{background:var(--soft);font-weight:700}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.note{font-size:14px;color:var(--mute);margin:10px 0 18px}
+.verdict{border-left:6px solid var(--acc);padding:4px 0 4px 14px;margin:14px 0 18px;max-width:80ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+details.more{margin:6px 0 14px}
+details.more summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.evlist{list-style:none;margin:0;padding:0}
+.evlist li{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto auto;gap:4px 14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.evlist .d{color:var(--mute);font-size:14px}
+.evlist .n{font-size:14px;color:var(--mute);margin-top:2px}
+.evlist .mv{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
+.evlist .mv small{display:block;color:var(--mute);font-size:12px}
+.tag{font-size:12px;color:var(--mute);white-space:nowrap;margin-left:6px}
+#evmore{margin-top:12px}
+footer{padding:28px 0 48px;color:var(--mute);font-size:14px}
+footer p{max-width:80ch}
+#status{color:var(--mute)}
+#copied{color:var(--up);font-size:14px;margin-left:8px}
+.tools{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:12px}
+.tools button{background:#111;color:#f4f4f4;border:2px solid #f4f4f4;min-height:40px}
+.tools button:hover{background:#f4f4f4;color:#111}
+.tools .seg{display:inline-flex}.tools .seg button{border-width:2px;margin-left:-2px}.tools .seg button[aria-pressed=true]{background:var(--acc);color:#111;border-color:var(--acc)}
+.tools small{color:#b9b9b9;font-size:13px}
+#copied{color:#7fe0a8}
+.gauge{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;margin-top:26px}
+@media(max-width:860px){.gauge{grid-template-columns:minmax(0,1fr)}}
+#dd,#evpath,#dca{height:clamp(240px,32vw,340px)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin:12px 0}
+.kpis div{background:var(--bg);padding:10px 12px}.kpis b{display:block;font-size:clamp(20px,2.4vw,26px);font-stretch:112%;font-weight:800;line-height:1.15}.kpis span{font-size:13px;color:var(--mute)}
+.sigs{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--line)}
+.sigs li{display:grid;grid-template-columns:2em minmax(0,1fr);gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sigs .ic{font-size:20px;line-height:1.2;text-align:center;font-weight:800}
+.sigs .ic.on{color:var(--up)}.sigs .ic.off{color:var(--mute)}
+.sigs b{font-weight:700}.sigs small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+#wma,#mon{height:clamp(240px,32vw,340px)}
+h3.sm{margin:22px 0 6px;font-size:20px}
+.tabbar{display:none}
+.picov{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}.picov>div{background:var(--bg);padding:12px;max-width:440px;width:100%;max-height:100%;overflow:auto}.picov img{width:100%;display:block}.picov p{margin:8px 0;font-size:14px}.picov .btnlink{display:inline-block;background:var(--acc);color:#111;font-weight:700;text-decoration:none;padding:8px 14px;margin-right:6px}.picov button{padding:8px 14px}
+.replaybtn{margin-top:10px}
+.replay{position:absolute;inset:0;background:var(--bg);z-index:3}
+.replay svg{width:100%;height:100%;display:block}
+.rcap{position:absolute;left:60px;top:8px;right:14px;pointer-events:none}
+.rcap b{font-size:clamp(28px,5vw,44px);font-weight:800;font-stretch:112%;color:var(--acc2);line-height:1}
+.rcap span{font-size:clamp(18px,3vw,26px);font-weight:700}
+.rcap small{color:var(--mute);font-size:13px;margin-left:4px}
+.rcap p{margin:4px 0 0;font-size:14px;max-width:520px;background:var(--bg);display:inline-block}
+.pop{animation:pop .45s ease-out}
+@keyframes pop{0%{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(2.4)}100%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}}
+#dayschart{width:100%;display:block;height:260px}
+#vschart{width:100%;height:340px;display:block}
+:root{--gold:light-dark(#9a7300,#e2bb4d);--blue:light-dark(#2563b0,#6ea8ff)}
+i.sw{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:baseline}
+.alist{list-style:none;padding:0;margin:8px 0}.alist li{padding:6px 0;border-bottom:1px solid var(--line)}.alist button{margin-left:8px;font-size:13px;padding:2px 8px}
+#langnote{display:block;margin-top:6px;color:#bdbdbd}
+nav.jump a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 10px;font-weight:600;font-size:15px;color:var(--acc2);text-decoration:none}
+.storylink{color:#ffb257;font-weight:600;padding:0 4px;min-height:40px;display:inline-flex;align-items:center}
+.blocks{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 12px;scrollbar-width:thin}
+.blk{flex:none;width:118px;min-height:118px;padding:10px;color:#fff;background:linear-gradient(160deg,#5b3fd1,#2e2a8c);font-size:13px;line-height:1.35;position:relative}
+.blk b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.blk small{display:block;opacity:.85;font-size:12px}
+.blk.next{background:repeating-linear-gradient(135deg,#3a3a3a,#3a3a3a 8px,#2b2b2b 8px,#2b2b2b 16px);color:#eee}
+.blk.new{animation:drop .9s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes drop{from{transform:translateY(-40px) scale(.7);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.blk.new{animation:none}}
+.ntiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin:6px 0}
+.ntiles div{background:var(--bg);padding:10px 12px}.ntiles b{display:block;font-size:clamp(19px,2.2vw,24px);font-stretch:110%;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}.ntiles span{font-size:13px;color:var(--mute)}.ntiles small{display:block;font-size:12px;color:var(--mute);font-weight:600}
+@media(max-width:860px){.ntiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.guess{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin:8px 0}
+.guess p{margin:0;flex-basis:100%}
+#nasiy{min-height:36px;font-size:inherit;font-weight:800;padding:0 6px}
+.stale{background:#4a3200;color:#ffd9a0;border-left:6px solid var(--acc);padding:8px 12px;margin:0 0 14px;max-width:70ch;font-size:15px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.chartbox svg:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.block{margin-top:26px;padding-top:6px;border-top:1px dashed var(--line)}
+.today{padding-top:22px}
+.today h2{font-size:clamp(20px,2.4vw,24px)}
+.sumgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0 6px}
+.sumgrid button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:96px;font-weight:400}
+.sumgrid button:hover{border-color:var(--ink);background:var(--soft);color:var(--ink)}
+.sumgrid small{font-size:13px;color:var(--mute);font-weight:600}
+.sumgrid b{font-size:clamp(20px,2.4vw,26px);font-stretch:110%;font-weight:800;line-height:1.15}
+.sumgrid span{font-size:13px;color:var(--mute);line-height:1.35}
+.sumgrid span.go{color:var(--acc2);font-weight:600;margin-top:auto;padding-top:4px}
+@media(max-width:860px){.sumgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+button.qm{display:inline-flex;align-items:center;justify-content:center;min-height:0;width:22px;height:22px;padding:0;border:1.5px solid var(--mute);border-radius:50%;background:none;color:var(--mute);font-size:13px;font-weight:700;line-height:1;vertical-align:middle;margin-left:4px;position:relative}
+button.qm::after{content:'';position:absolute;inset:-11px}
+button.qm:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#gloss{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:24px;width:min(440px,calc(100% - 24px));background:var(--ink);color:var(--bg);padding:14px 16px 12px;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+#gloss p{margin:6px 0 10px;font-size:15px;line-height:1.5}
+#gloss button{border-color:var(--bg);background:var(--ink);color:var(--bg);min-height:40px}
+#gloss button:hover{background:var(--bg);color:var(--ink)}
+@media(max-width:700px){
+  nav.jump{display:none}
+  .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .tabbar button{border:0;min-height:58px;padding:4px 1px;font-size:12.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:none;color:var(--mute);font-weight:600}
+  .tabbar button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .tabbar button:hover{background:none;color:var(--ink)}
+  .tabbar button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 3px 0 var(--acc)}
+  body{padding-bottom:70px}
+  #gloss{bottom:76px}
+  main section[data-tab]{display:none}
+  body[data-tab=o] section[data-tab=o],body[data-tab=l] section[data-tab=l],body[data-tab=d] section[data-tab=d],body[data-tab=y] section[data-tab=y],body[data-tab=t] section[data-tab=t]{display:block}
+  body:not([data-tab=o]) header .answer,body:not([data-tab=o]) header .lead,body:not([data-tab=o]) header .figs{display:none}
+  body:not([data-tab=o]) header h1{font-size:24px;margin:0}
+  body:not([data-tab=o]) header .wrap{padding-top:12px;padding-bottom:12px}
+}
+@media(max-width:600px){
+  .wrap{padding:0 16px}
+  table{font-size:13px}
+  th,td{padding:7px 5px}
+  .wide{display:none}
+  .ctl{gap:10px 12px}
+  .ctl label{flex:1 1 170px}
+  .ctl label select{width:100%}
+  .evlist li{grid-template-columns:minmax(0,1fr) auto auto}.evlist li>div:nth-child(2){grid-column:1/-1}
+  .evlist .d{grid-column:1/-1}
+  .stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body data-tab="o">
+<header>
+  <div class="wrap">
+    <h1>比特币价格展望</h1>
+    <p class="answer" id="answer"><!--snap:answer-->一年后最有可能在： <b>$33,350至$151,891</b>，中间值$77,111。<!--/snap:answer--></p>
+    <p class="lead" id="lead"><!--snap:lead-->比特币现价$45,700比历史纪录低63%，目前是2024年4月减半后的第972天。到了这一天，以往每个周期都已触底，但三个周期作为依据实在太少，下方的历史表现也显示预测可能偏差多大。<!--/snap:lead--></p>
+    <p class="stale" id="stale" role="status" hidden></p>
+    <div class="figs" id="figs"><!--snap:figs--><div class="fig"><b class="acc">$45,700</b><span>2026年12月18日收盘价</span></div><div class="fig"><b>−63%</b><span>低于2025年10月6日创下的纪录$124,824</span></div><div class="fig"><b>第972天</b><span>自2024年4月20日减半以来</span></div><div class="fig"><b>479天</b><span>距下次减半约2028年4月</span></div><div class="fig"><b>$148,056</b><span>长期趋势；目前价格低于趋势的幅度超过过去99%的日子</span></div><!--/snap:figs--></div>
+    <div class="tools">
+      <span class="seg" role="group" aria-label="货币"><button type="button" id="cUSD" aria-pressed="true">US$</button><button type="button" id="cMYR" aria-pressed="false">RM</button></span>
+      <button type="button" id="share">复制链接</button><button type="button" id="shareimg">分享图片</button><a class="storylink" href="../story.html">至今的故事</a><span class="seg" role="group" aria-label="Language" id="langseg" data-noi18n><button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" data-lang="ms" aria-pressed="false" lang="ms">BM</button><button type="button" data-lang="zh" aria-pressed="false" lang="zh">中文</button></span><span id="copied" role="status"></span>
+      <small id="langnote" data-noi18n>此翻译由AI完成，尚待母语人士审阅。部分较长的说明仍为英文。</small>
+      <small id="fxnote"></small>
+    </div>
+  </div>
+</header>
+<nav class="jump" aria-label="栏目">
+  <div class="wrap">
+    <button type="button" data-go="forecast">预测</button>
+    <button type="button" data-go="live">实时</button>
+    <button type="button" data-go="odds">概率</button>
+    <button type="button" data-go="cycles">周期与信号</button>
+    <button type="button" data-go="events">事件</button>
+    <button type="button" data-go="days">每日涨跌</button>
+    <button type="button" data-go="nasi">椰浆饭指数</button>
+    <button type="button" data-go="vs">比特币与其他资产</button>
+    <button type="button" data-go="dcasec">购买计算器</button>
+    <button type="button" data-go="record">准确度如何？</button>
+    <a href="../story.html">故事</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="today" data-tab="o" class="today">
+    <h2>30秒看懂今天</h2>
+    <div class="sumgrid" id="summary"></div>
+  </section>
+  <section id="forecast" data-tab="o">
+    <h2>预测</h2>
+    <div class="ctl">
+      <label>预测多远
+        <select id="h">
+          <option value="90">3个月</option>
+          <option value="180">6个月</option>
+          <option value="365" selected>1年</option>
+          <option value="next">到下次减半</option>
+          <option value="730">2年</option>
+        </select>
+      </label>
+      <label>模型
+        <select id="m">
+          <option value="bl" selected>三者综合</option>
+          <option value="pl">幂律趋势</option>
+          <option value="ca">减半周期类比</option>
+          <option value="rh">过去4年的走势</option>
+        </select>
+      </label>
+      <label>显示
+        <select id="z">
+          <option value="all">全部历史</option>
+          <option value="2016">自2016起</option>
+          <option value="2020" selected>自2020起</option>
+          <option value="3y">过去3年</option>
+        </select>
+      </label>
+    </div>
+    <div class="chartbox"><svg id="main" role="img" aria-label="比特币价格历史与预测"></svg><div class="tip" id="tip"></div>
+      <div class="replay" id="replaybox" hidden><svg id="rsvg" aria-hidden="true"></svg><div class="rcap" aria-live="polite"><b id="ryear"></b> <span id="rprice"></span> <small id="rath"></small><p id="rev"></p></div></div></div>
+    <button type="button" id="replay" class="replaybtn" aria-pressed="false">▶ 回放历史</button>
+    <div class="legend">
+      <span><i style="background:var(--ink);height:3px"></i>价格</span>
+      <span><i style="background:var(--acc);height:3px"></i>预测中间值</span>
+      <span><i style="background:var(--band)"></i>80%区间 <button type="button" class="qm" data-g="range80" aria-label="解释：80%区间">?</button></span>
+      <span><i style="background:var(--trend)"></i>常见趋势带 <button type="button" class="qm" data-g="trend" aria-label="解释：长期趋势">?</button></span>
+      <span><i style="background:var(--mute);height:3px"></i>实际结果</span>
+      <span><i style="background:var(--up);border-radius:50%;width:10px"></i><i style="background:var(--dn);border-radius:50%;width:10px"></i>事件，按之后30天的走势着色</span>
+    </div>
+    <p class="note" style="margin:12px 0 0">三个模型及其综合 <button type="button" class="qm" data-g="models" aria-label="解释：三个模型">?</button></p>
+    <div class="scroll" style="margin-top:6px"><table id="fc"></table></div>
+    <p class="verdict" id="verdict"></p>
+    <details class="more">
+      <summary>时光机与模型设置</summary>
+      <p class="sub">橙色扇形是所选模型的80%区间：在回测中，每10次里实际价格约有8或9次落在其中。灰色带是长期趋势通常所在的位置。</p>
+      <div class="ctl">
+        <label class="tm">时光机：假设今天是 <output id="asofOut"></output>
+          <input type="range" id="asof" min="0" max="1" value="1" step="1">
+        </label>
+        <button id="backtoday" type="button">回到今天</button>
+      </div>
+      <div class="ctl">
+        <label class="tm">周期类比：每往前一个周期，幅度按 <output id="dampOut"></output> 计算
+          <input type="range" id="damp" min="0.3" max="1" value="0.6" step="0.05">
+        </label>
+      </div>
+    </details>
+  </section>
+
+  <section id="live" data-tab="l">
+    <h2>比特币此刻</h2>
+    <p class="sub">网络实时运行，一个区块接一个区块。新区块一被找到就会出现。</p>
+    <div class="blocks" id="blocks" aria-live="polite"></div>
+    <div class="ntiles" id="ntiles"></div>
+    <p class="note" id="netnote">正在连接比特币网络…</p>
+    <div id="alerts" class="block">
+      <h3 class="sm">价格提醒</h3>
+      <p class="sub">比特币越过某个价格时通知你。只有在本页面或已安装的应用开着时才有效，因为本网站没有服务器替你盯盘。提醒只保存在这台设备上。</p>
+      <div class="ctl">
+        <label>比特币价格 <select id="adir"><option value="above">高于</option><option value="below">低于</option></select></label>
+        <label><span id="alabel">价格（US$）</span><input type="number" id="aprice" min="1" step="100" inputmode="numeric"></label>
+        <button type="button" id="aset">设置提醒</button>
+      </div>
+      <ul class="alist" id="alist"></ul>
+      <p class="note" id="anote" role="status"></p>
+    </div>
+    <div id="game" class="block">
+      <h3 class="sm">赢过模型</h3>
+      <p class="sub">猜猜下一个每周收盘价，看看你是否比综合模型更接近。纯属好玩：没有奖品，无需注册，你的猜测只保存在这台设备上。</p>
+      <div id="gamebox"></div>
+      <div class="scroll"><table id="gametab" class="stack"></table></div>
+      <p class="note" id="gamenote"></p>
+      <button type="button" id="shareguess" hidden>分享我的猜测</button>
+    </div>
+  </section>
+
+  <section id="odds" data-tab="d">
+    <h2>目标价格概率</h2>
+    <p class="sub">每个模型估计比特币在某日收盘价达到或高于某价格的概率，最远两年。</p>
+    <div class="ctl" id="presets"></div>
+    <div class="ctl">
+      <label><span id="tlabel">以美元计的价格</span>
+        <input type="number" id="target" min="1" step="1000" value="100000" inputmode="numeric">
+      </label>
+      <label>在这一天
+        <input type="date" id="tdate" value="2027-12-31">
+      </label>
+    </div>
+    <div class="scroll"><table id="oddstab"></table></div>
+    <p class="verdict" id="oddsv"></p>
+    <p class="note" id="oddsnote"></p>
+    <h3 class="sm"><span id="fallTitle">进一步下跌的概率</span> <button type="button" class="qm" data-g="dip" aria-label="解释：最大跌幅">?</button></h3>
+    <p class="sub" id="fallsub"></p>
+    <div class="scroll"><table id="falltab"></table></div>
+    <p class="note" id="fallnote"></p>
+  </section>
+
+  <section id="cycles" data-tab="y">
+    <h2 id="cycTitle">各减半周期并排对比</h2>
+    <p class="sub">什么是减半？ <button type="button" class="qm" data-g="halving" aria-label="解释：减半">?</button> 每条线从其减半当天的1x开始。当前周期为橙色；以往周期为灰色，越近期颜色越深。</p>
+    <div class="grid2">
+      <div class="chartbox"><svg id="cyc" role="img" aria-label="每次减半以来的价格"></svg><div class="tip" id="tip2"></div></div>
+      <div class="scroll"><table id="cyctab"></table></div>
+    </div>
+    <div class="gauge">
+      <div>
+        <h3 id="ddTitle" style="margin:0 0 6px;font-size:20px">这次下跌与以往相比</h3>
+        <div class="chartbox"><svg id="dd" role="img" aria-label="各周期从高峰下跌的幅度（按高峰后天数）"></svg><div class="tip" id="tip3"></div></div>
+      </div>
+      <div>
+        <div class="kpis" id="ddk"></div>
+        <p class="note" id="ddnote"></p>
+      </div>
+    </div>
+    <div id="signals" class="block">
+    <h3 class="sm" id="sigTitle">底部信号</h3>
+    <p class="sub">在最近三次周期低点（2015 2018和2022年）都出现过的五个读数。它们显示比特币相对自身历史何时看起来便宜，而不是低点的具体日子。</p>
+    <div class="gauge" style="margin-top:6px">
+      <div>
+        <div class="chartbox"><svg id="wma" role="img" aria-label="自2014以来的价格及其200周均线"></svg><div class="tip" id="tip6"></div></div>
+        <div class="legend"><span><i style="background:var(--ink);height:3px"></i>价格</span><span><i style="background:var(--acc);height:3px"></i>200周均线</span><span><i style="background:var(--band)"></i>价格低于均线</span><span><i style="background:var(--up);border-radius:50%;width:10px"></i>以往周期低点</span></div>
+      </div>
+      <div><ul class="sigs" id="sigs"></ul><p class="note" id="signote"></p></div>
+    </div>
+    </div>
+  </section>
+
+  <section id="events" data-tab="y">
+    <h2>影响价格的事件</h2>
+    <p class="sub" id="evsub"></p>
+    <div class="ctl">
+      <label>事件类型
+        <select id="cat"><option value="">所有类型</option></select>
+      </label>
+    </div>
+    <div class="gauge" style="margin-top:6px">
+      <div>
+        <h3 id="epTitle" style="margin:0 0 6px;font-size:20px">这些事件前后的价格</h3>
+        <div class="chartbox"><svg id="evpath" role="img" aria-label="每个事件前90天至后90天的价格走势"></svg><div class="tip" id="tip4"></div></div>
+      </div>
+      <p class="note" id="epnote" style="align-self:center"></p>
+    </div>
+    <ul class="evlist" id="evtab"></ul>
+    <button type="button" id="evmore" hidden></button>
+    <div id="months" class="block">
+    <h3 class="sm" id="monTitle">月份规律</h3>
+    <p class="sub">自2011以来比特币在每个日历月份的表现。柱形是中间结果，圆点是个别年份。请把这看作弱信号：每个月份背后只有约15年的数据。</p>
+    <div class="gauge" style="margin-top:6px">
+      <div class="chartbox"><svg id="mon" role="img" aria-label="每个日历月份的月度变化中间值"></svg><div class="tip" id="tip7"></div></div>
+      <div><p class="verdict" id="monv"></p><p class="note" id="monnote"></p></div>
+    </div>
+    </div>
+  </section>
+
+
+
+  <section id="days" data-tab="y">
+    <h2>自2013年以来的每一天：涨还是跌</h2>
+    <p class="sub">每个方格代表一天：绿色表示收盘上涨，红色表示收盘下跌，颜色越深波动越大。点按方格可查看日期和涨跌幅。</p>
+    <div class="kpis" id="daysk"></div>
+    <div class="chartbox"><svg id="dayschart" role="img" aria-label="以日历显示的每日价格涨跌，每天一个方格"></svg><div class="tip" id="tip9"></div></div>
+    <button type="button" id="daysmore">显示自2013以来的每一年</button>
+    <p class="note">涨跌按相邻两天的收盘价计算，以美元计。</p>
+  </section>
+  <section id="nasi" data-tab="t">
+    <h2 id="nasiTitle">椰浆饭指数</h2>
+    <p class="sub">一盘椰浆饭用比特币计价要多少，以及RM1,000以现金、黄金或比特币存放后变成了多少。一律以令吉计算。</p>
+    <div class="gauge" style="margin-top:6px">
+      <div>
+        <h3 class="sm" style="margin-top:0">一盘所需的聪，按年份</h3>
+        <div class="chartbox"><svg id="nasichart" role="img" aria-label="按年份计，一盘椰浆饭所需的聪数"></svg><div class="tip" id="tip8"></div></div>
+      </div>
+      <div>
+        <div class="kpis" id="nasik"></div>
+        <div class="ctl"><label>你那盘的价格（RM）<input type="number" id="plate" min="0.5" max="50" step="0.1" value="3.70" inputmode="decimal"></label></div>
+      </div>
+    </div>
+    <button type="button" id="sharenasi">分享</button>
+    <h3 class="sm">RM1,000，存于以下年份的1月1日： <select id="nasiy" aria-label="年份"></select></h3>
+    <div class="scroll"><table id="nasitab"></table></div>
+    <p class="note" id="nasinote"></p>
+  </section>
+
+  <section id="vs" data-tab="t">
+    <h2 id="vsTitle">以令吉计：比特币对比黄金、美股和现金</h2>
+    <p class="sub">1月1日分别投入RM1,000，年份： <select id="vsy" aria-label="起始年份"></select>，以及现在的价值。一律以令吉计。</p>
+    <div class="chartbox"><svg id="vschart" role="img" aria-label="RM1,000投入比特币、黄金、美股和现金的价值变化"></svg><div class="tip" id="tip10"></div></div>
+    <div class="scroll"><table id="vstab"></table></div>
+    <p class="note" id="vsnote"></p>
+  </section>
+  <section id="dcasec" data-tab="t">
+    <h2>定期购买计算器</h2>
+    <p class="sub">每周或每月买入固定金额，到今天值多少，并与第一天一次性投入同样总额作比较。只回顾过去，不作任何预测。</p>
+    <div class="ctl">
+      <label><span id="dlabel">每次金额（US$）</span>
+        <input type="number" id="damt" min="1" step="10" value="100" inputmode="numeric">
+      </label>
+      <label>频率
+        <select id="dfreq"><option value="7" selected>每周</option><option value="30">每月</option></select>
+      </label>
+      <label>开始日期
+        <input type="date" id="dstart" value="2022-01-01">
+      </label>
+    </div>
+    <div class="gauge" style="margin-top:6px">
+      <div class="chartbox"><svg id="dca" role="img" aria-label="定期购买的价值与投入金额对比"></svg><div class="tip" id="tip5"></div></div>
+      <div><div class="kpis" id="dcak"></div><p class="note" id="dcanote"></p></div>
+    </div>
+  </section>
+
+  <section id="record" data-tab="t">
+    <h2>准确度如何？</h2>
+    <h3 class="sm" style="margin-top:8px">自2016起的回测 <button type="button" class="qm" data-g="backtest" aria-label="解释：回测">?</button></h3>
+    <p class="sub">自2016年1月起，每月1日只用当天已知的价格做一次预测。“误差”是中间预测与实际价格之间的典型差距；“区间内”是实际价格落在80%区间内的频率。</p>
+    <div class="scroll"><table id="bt"></table></div>
+    <p class="verdict" id="btv"></p>
+    <div id="diary" class="block">
+    <h3 class="sm">实时预测日志</h3>
+    <p class="sub">每周价格更新都会保存当周综合模型对3个月和1年后的预测。与回测不同，这些预测是在不知道后来发生什么的情况下做出的，因此随着时间推移能显示本应用的真实表现。</p>
+    <div class="scroll"><table id="diarytab" class="stack"></table></div>
+    <p class="note" id="diarynote"></p>
+    </div>
+  </section>
+  <section id="faq" data-tab="t">
+    <!--snap:faq-->
+    <h2>常见问题</h2>
+    <p class="sub">答案采用2026年12月18日的每日收盘价，每周日更新。过去的规律不是承诺，本页内容均不构成理财建议。</p>
+    <h3>比特币未来一年的价格预测是多少？</h3>
+    <p>以2026年12月18日的收盘价$45,700为起点，三种模型的综合预测认为一年后比特币最可能在$33,350至$151,891之间，中间值为$77,111。</p>
+    <p>未来三个月的区间为$37,102至$86,513。</p>
+    <p>自2016年以来的回测中，综合模型的一年区间有93%涵盖了实际价格，但中间值的典型偏差为57%。</p>
+    <h3>下一次比特币减半是什么时候？</h3>
+    <p>第五次减半预计在2028年4月左右、第1,050,000个区块发生，届时每个区块的奖励将从3.125降至1.5625 BTC。</p>
+    <p>即2026年12月18日之后约479天，这是按通常每10分钟一个区块的速度估算的。上一次减半发生在2024年4月20日。</p>
+    <h3>以往减半之后比特币发生了什么？</h3>
+    <p>2012年减半后，比特币在371天后见顶于$1,135，是减半当天价格的92.0x，随后下跌85%至$176。</p>
+    <p>2016年减半后，比特币在525天后见顶于$19,641，是减半当天价格的30.1x，随后下跌84%至$3,185。</p>
+    <p>2020年减半后，比特币在546天后见顶于$67,542，是减半当天价格的7.9x，随后下跌77%至$15,758。</p>
+    <p>2024年减半后，比特币在534天后见顶于$124,824（1.9x），2026年12月18日收盘时比该高点低63%。</p>
+    <h3>比特币见底了吗？</h3>
+    <p>没有人能提前知道。</p>
+    <p>前三次熊市在见顶后364至406天见底，比高点低77%至85%。</p>
+    <p>截至2026年12月18日，这次下跌已持续438天，迄今最低收盘价为2026年12月5日的$43,025，比高点低66%。它比以往熊市更长但没那么深，仅凭三个先例无法判断走向。</p>
+    <h3>一枚比特币值多少令吉？</h3>
+    <p>按2026年12月18日的收盘价，一枚比特币约为RM189,856，汇率为每美元4.15令吉（2026年12月的平均值）。</p>
+    <p>在实时页面点击RM按钮，即可查看今天的令吉价格。</p>
+    <h3>比特币价格预测有多准？</h3>
+    <p>对于一到三个月的预测，本应用的模型都不如简单假设“价格不变”：三个月的典型偏差，“不变”为23%，综合模型为26%。</p>
+    <p>在一年期上模型有帮助：最好的典型偏差为48%，而“不变”为89%。即便如此，偏差达到价格的一半也很常见。</p>
+    <h3>一盘椰浆饭值多少聪？</h3>
+    <p>按2026年12月18日的收盘价，一盘RM3.70的椰浆饭约为1,949聪（一亿分之一枚比特币）。</p>
+    <p>2011年，按当年平均价格，同样一盘约需13,855,707聪。</p>
+    <h3>哪些事件对比特币价格影响最大？</h3>
+    <ul><li><b data-noi18n>FBI shuts Silk Road</b> （2013年10月2日）：30天后价格上涨95%。</li><li><b data-noi18n>Chain split from v0.8.0 bug</b> （2013年3月12日）：30天后价格上涨87%。</li><li><b data-noi18n>US FinCEN guidance</b> （2013年3月18日）：30天后价格上涨81%。</li><li><b data-noi18n>Bitcoin Cash fork, SegWit</b> （2017年8月1日）：30天后价格上涨74%。</li><li><b data-noi18n>PayPal adds bitcoin</b> （2020年10月21日）：30天后价格上涨45%。</li><li><b data-noi18n>2017 peak as futures launch</b> （2017年12月17日）：30天后价格下跌41%。</li></ul>
+    <!--/snap:faq-->
+  </section>
+</main>
+<div class="sr" id="srlive" aria-live="polite"></div>
+<p class="sr" id="kbhint">使用左右方向键在图表中移动，按住Shift可移动更大步，按Escape隐藏读数。</p>
+<div id="gloss" role="dialog" aria-modal="false" aria-labelledby="glossT" hidden><b id="glossT"></b><p id="glossX"></p><button type="button" id="glossC">关闭</button></div>
+<nav class="tabbar" id="tabbar" aria-label="页面" role="tablist">
+  <button type="button" role="tab" data-t="o" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/></svg>展望</button>
+  <button type="button" role="tab" data-t="l" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>实时</button>
+  <button type="button" role="tab" data-t="d" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>概率</button>
+  <button type="button" role="tab" data-t="y" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>历史</button>
+  <button type="button" role="tab" data-t="t" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/></svg>工具</button>
+</nav>
+
+<footer class="wrap">
+  <p><b>这不是财务建议。</b> 这些模型描述的是过去的规律。比特币只经历过四次减半，因此每个周期规律都只基于三四个例子，而新闻可能使价格远远超出这里的任何区间。不要拿你承受不起损失的钱去冒险。</p>
+  <p>价格：以美元计的每日收盘价，2010年7月18日至2026年5月23日来自 <a href="https://github.com/coinmetrics/data">Coin Metrics免费数据档案</a> （CC BY-NC 4.0），之后来自 <a href="https://github.com/ff137/bitstamp-btcusd-minute-data">Bitstamp分钟数据</a>，每周更新。在可行时，本页会加入来自 <a href="https://www.coingecko.com/">CoinGecko</a> 或 <a href="https://www.coinbase.com/">Coinbase</a>的今日实时价格。事件：每个都附有来源链接。下次减半日期是根据区块高度估算的。 <span id="status"></span></p>
+</footer>
+
+<script src="../models.js"></script>
+<script src="../i18n.js"></script>
+<script>
+{
+const $ = (i) => document.getElementById(i);
+const NS = 'http://www.w3.org/2000/svg';
+const M = window.BTCM;
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// Currency: prices are stored in US dollars; RM shows them at today's exchange rate.
+const CUR = { code: 'USD', rate: 1, sym: '$' };
+let FX = { rate: 4.1825, date: '2026-12-17', src: 'stored rate (ECB via Frankfurter)' };
+const money = (u) => { const v = u * CUR.rate; return CUR.sym + (v >= 100 ? Math.round(v).toLocaleString('en-US') : v >= 1 ? v.toFixed(2) : v.toPrecision(2)); };
+const pct = (v) => { const r = Math.round(v * 100); return r === 0 ? '0%' : (r > 0 ? '+' : '−') + Math.abs(r) + '%'; };
+const fmtDate = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const MODELS = { bl: 'Blend of all three', pl: 'Power-law trend', ca: 'Halving-cycle analog', rh: 'Last 4 years of moves' };
+const SHORT = { bl: 'Blend', pl: 'Power-law', ca: 'Cycle analog', rh: 'Last 4 years' };
+const ROOT = document.documentElement.dataset.root || '', PAGELANG = document.documentElement.dataset.pagelang || 'en', SNAP = /\d/.test(document.getElementById('answer').textContent);
+const CANPAGES = !/claude\.(ai|site)|claudeusercontent/.test(location.hostname) && location.protocol !== 'file:';
+// Malay and Chinese have their own pages; an old link with -ms or -zh, or a saved choice, goes there.
+(() => { if (PAGELANG !== 'en' || !CANPAGES) return; const m = /-(ms|zh)(?=-|$)/.exec(location.hash || ''); let l = m ? m[1] : null; if (!l && !/^#v-/.test(location.hash || '')) { try { const v = localStorage.getItem('btc-lang'); if (v === 'ms' || v === 'zh') l = v; } catch (e) {} } if (l) location.replace((ROOT || './') + l + '/' + (location.hash || '').replace(/-(ms|zh)(?=-|$)/, '')); })();
+let S, LAST, CLOSE, LIVE = null, EVENTS = [], BT = null, evAll = false;
+const st = { h: '365', m: 'bl', z: '2020', asOf: 0, damp: 0.6 };
+
+function el(name, attrs, parent, text) {
+  const e = document.createElementNS(NS, name);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function horizon() { return st.h === 'next' ? Math.max(30, M.HALVINGS[5].day - st.asOf) : +st.h; }
+function niceTicks(lo, hi) { // log10 values -> ticks at 1,2,5 x 10^n
+  const out = [];
+  for (let e = Math.floor(lo) - 1; e <= Math.ceil(hi); e++) for (const m of [1, 2, 5]) { const v = e + Math.log10(m); if (v >= lo && v <= hi) out.push(v); }
+  return out.length > 9 ? out.filter((v) => Math.abs(v - Math.round(v)) < 1e-9) : out;
+}
+function tickLabel(v) { const c = CUR.sym, p = Number(Math.pow(10, v).toPrecision(3)); return p >= 1e6 ? c + +(p / 1e6).toPrecision(3) + 'M' : p >= 1e3 ? c + +(p / 1e3).toPrecision(3) + 'k' : p >= 1 ? c + Math.round(p) : c + +p.toPrecision(1); }
+
+// model output at k days ahead, as {mid, lo, hi} in log10
+function modelAt(k) {
+  const pl = M.powerLaw(S, st.asOf, k).at;
+  const rh = M.recentHistory(S, st.asOf, k).at;
+  const caR = M.cycleAnalog(S, st.asOf, k, st.damp);
+  const ca = caR.at;
+  if (st.m === 'pl') return pl;
+  if (st.m === 'rh') return rh;
+  if (st.m === 'ca') return ca;
+  return M.blend({ at: pl }, { at: ca }, { at: rh }).at;
+}
+
+function drawMain() {
+  const svg = $('main'); svg.replaceChildren();
+  const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const h = horizon(), end = st.asOf + h;
+  const startIso = { all: '2010-07-18', 2016: '2016-01-01', 2020: '2020-01-01' }[st.z];
+  const d0 = startIso ? M.dayOf(startIso) : LAST - 3 * 365;
+  const d1 = Math.max(LAST, end) + Math.round((Math.max(LAST, end) - d0) * 0.02);
+  const pl = M.powerLaw(S, st.asOf, h);
+  const steps = 48, fan = [];
+  for (let i = 0; i <= steps; i++) { const k = Math.max(1, Math.round(h * i / steps)); const a = modelAt(k); if (a) fan.push([st.asOf + k, a]); }
+  let lo = Infinity, hi = -Infinity;
+  for (let d = d0; d <= LAST; d++) { const y = S.at(d); if (!isNaN(y)) { lo = Math.min(lo, y); hi = Math.max(hi, y); } }
+  fan.forEach(([, a]) => { lo = Math.min(lo, a.lo); hi = Math.max(hi, a.hi); });
+  lo -= 0.08; hi += 0.08;
+  const L = 52, R = 14, T = 26, B = 28;
+  const x = (d) => L + (d - d0) / (d1 - d0) * (W - L - R);
+  const y = (v) => T + (hi - v) / (hi - lo) * (H - T - B);
+  // grid
+  const g = el('g', {}, svg);
+  const off = Math.log10(CUR.rate);
+  niceTicks(lo + off, hi + off).forEach((v) => { const yy = y(v - off); el('line', { x1: L, x2: W - R, y1: yy, y2: yy, stroke: 'var(--line)' }, g); el('text', { x: L - 6, y: yy + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mute)' }, g, tickLabel(v)); });
+  const y0Year = new Date(M.GENESIS + d0 * M.DAY).getUTCFullYear(), y1Year = new Date(M.GENESIS + d1 * M.DAY).getUTCFullYear();
+  const every = Math.max(1, Math.ceil((y1Year - y0Year) / (W / 70)));
+  for (let yr = y0Year + 1; yr <= y1Year; yr++) { if ((yr - y0Year) % every) continue; const d = M.dayOf(yr + '-01-01'); if (d < d0 || d > d1) continue; el('text', { x: x(d), y: H - 8, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--mute)' }, g, yr); el('line', { x1: x(d), x2: x(d), y1: H - B, y2: H - B + 4, stroke: 'var(--mute)' }, g); }
+  // power-law usual band and trend line
+  let top = '', bot = '', tl = '';
+  for (let d = Math.max(d0, 600); d <= d1; d += Math.max(1, Math.round((d1 - d0) / 300))) {
+    const t = pl.trend(d);
+    top += `${x(d)},${y(t + pl.resQ.q95)} `; bot = `${x(d)},${y(t + pl.resQ.q05)} ` + bot; tl += `${x(d)},${y(t)} `;
+  }
+  el('polygon', { points: top + bot, fill: 'var(--trend)' }, svg);
+  el('polyline', { points: tl, fill: 'none', stroke: 'var(--mute)', 'stroke-dasharray': '4 4', 'stroke-width': 1 }, svg);
+  // halvings
+  M.HALVINGS.slice(1).forEach((hv) => { if (hv.day < d0 || hv.day > d1) return; const hx = x(hv.day); el('line', { x1: hx, x2: hx, y1: T - 6, y2: H - B, stroke: 'var(--acc2)', 'stroke-width': 1, 'stroke-dasharray': hv.estimate ? '2 4' : '' }, svg); el('text', { x: hx + 4, y: T - 10, 'font-size': 12, fill: 'var(--acc2)', 'font-weight': 600 }, svg, hv.label.replace(' (estimate)', ' (est.)')); });
+  // price before asOf, and what happened after
+  const line = (a, b) => { let p = ''; const stp = Math.max(1, Math.floor((b - a) / (W * 1.5))); for (let d = a; d <= b; d += stp) { const v = S.at(d); if (!isNaN(v)) p += `${x(d)},${y(v)} `; } const v = S.at(b); if (!isNaN(v)) p += `${x(b)},${y(v)}`; return p; };
+  // fan
+  if (fan.length) {
+    const startY = S.at(st.asOf);
+    const up = [`${x(st.asOf)},${y(startY)}`].concat(fan.map(([d, a]) => `${x(d)},${y(a.hi)}`));
+    const dn = fan.map(([d, a]) => `${x(d)},${y(a.lo)}`).reverse();
+    el('polygon', { points: up.concat(dn).join(' '), fill: 'var(--band)' }, svg);
+    if (st.m === 'ca') {
+      const ca = M.cycleAnalog(S, st.asOf, h, st.damp);
+      ca.analogs.forEach((a) => { let p = ''; for (let i = 0; i <= steps; i++) { const k = Math.round(h * i / steps); const v = ca.pathOf(a, k); if (!isNaN(v)) p += `${x(st.asOf + k)},${y(v)} `; } el('polyline', { points: p, fill: 'none', stroke: 'var(--acc)', 'stroke-width': 1, opacity: 0.55 }, svg); });
+    }
+  }
+  if (st.asOf < LAST) el('polyline', { points: line(st.asOf, LAST), fill: 'none', stroke: 'var(--mute)', 'stroke-width': 1.5 }, svg);
+  el('polyline', { points: line(Math.max(d0, S.day0), st.asOf), fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.6 }, svg);
+  if (fan.length) el('polyline', { points: [`${x(st.asOf)},${y(S.at(st.asOf))}`].concat(fan.map(([d, a]) => `${x(d)},${y(a.mid)}`)).join(' '), fill: 'none', stroke: 'var(--acc)', 'stroke-width': 2.5 }, svg);
+  // events
+  const eg = el('g', {}, svg);
+  EVENTS.forEach((e) => { const d = M.dayOf(e.date); if (d < d0 || d > LAST) return; const v = S.at(d); const big = W < 600; el('circle', { cx: x(d), cy: y(v), r: big ? 6 : 4.5, fill: e.m30 == null ? 'var(--mute)' : e.m30 >= 0 ? 'var(--up)' : 'var(--dn)', stroke: 'var(--bg)', 'stroke-width': 1.5, 'pointer-events': 'none' }, eg); const hit = el('circle', { cx: x(d), cy: y(v), r: big ? 14 : 9, fill: 'transparent' }, eg); hit.dataset.ev = e.i; });
+  // start marker and end label
+  el('circle', { cx: x(st.asOf), cy: y(S.at(st.asOf)), r: 5, fill: 'var(--acc)', stroke: 'var(--bg)', 'stroke-width': 2 }, svg);
+  if (fan.length) { const [d, a] = fan[fan.length - 1]; const tx = Math.min(x(d), W - R - 4); el('text', { x: tx, y: y(a.mid) - 8, 'text-anchor': 'end', 'font-size': 13, 'font-weight': 700, fill: 'var(--acc2)' }, svg, money(Math.pow(10, a.mid))); }
+  // hover
+  const cross = el('line', { y1: T, y2: H - B, stroke: 'var(--mute)', 'stroke-width': 1, visibility: 'hidden' }, svg);
+  const tip = $('tip');
+  svg.onpointermove = (ev) => {
+    const r = svg.getBoundingClientRect(), px = ev.clientX - r.left;
+    const tgt = ev.target.dataset && ev.target.dataset.ev;
+    let html;
+    if (tgt != null) { const e = EVENTS[+tgt]; html = `<b>${esc(fmtDate(e.date))}: ${esc(e.title)}</b><br>${money(e.p0)}${e.m30 != null ? ` · 30 days later ${pct(e.m30)}` : ''}`; }
+    else {
+      const d = Math.round(d0 + (px - L) / (W - L - R) * (d1 - d0));
+      if (d < Math.max(d0, S.day0) || d > d1) { tip.style.display = 'none'; cross.setAttribute('visibility', 'hidden'); return; }
+      cross.setAttribute('x1', x(d)); cross.setAttribute('x2', x(d)); cross.setAttribute('visibility', 'visible');
+      const v = S.at(d);
+      html = `<b>${esc(fmtDate(M.isoOf(d)))}</b>`;
+      if (!isNaN(v)) html += `<br>Price ${money(Math.pow(10, v))}${d > CLOSE ? (d === LAST && LIVE ? ' (live)' : ' (estimated)') : ''}`;
+      if (d > st.asOf && d <= end) { const a = modelAt(d - st.asOf); if (a) html += `<br>Forecast ${money(Math.pow(10, a.lo))} – ${money(Math.pow(10, a.hi))}<br>Middle ${money(Math.pow(10, a.mid))}`; }
+      html += `<br>Trend ${money(Math.pow(10, pl.trend(d)))}`;
+    }
+    tip.innerHTML = html; tip.style.display = 'block';
+    const tw = tip.offsetWidth; tip.style.left = Math.min(Math.max(0, px + 12), r.width - tw) + 'px'; tip.style.top = Math.max(0, ev.clientY - r.top - 60) + 'px';
+  };
+  svg.onpointerleave = () => { tip.style.display = 'none'; cross.setAttribute('visibility', 'hidden'); };
+  svg.onpointerdown = svg.onpointermove;
+}
+
+function drawTable() {
+  const h = horizon(), f = M.forecast(S, st.asOf, h, st.damp), end = st.asOf + h, past = end <= CLOSE;
+  const act = past ? S.at(end) : NaN, P = (v) => Math.pow(10, v), y0 = f.y0;
+  const rows = [['bl', f.bl.at], ['pl', f.pl.at], ['ca', f.ca.at], ['rh', f.rh.at]];
+  let html = `<thead><tr><th>Model</th><th>Low</th><th>Middle</th><th>High</th><th class="wide">vs start</th>${past ? '<th>Real</th>' : ''}</tr></thead><tbody>`;
+  rows.forEach(([k, a]) => {
+    if (!a) { html += `<tr${k === st.m ? ' class="hl"' : ''}><td>${SHORT[k]}</td><td colspan="${past ? 5 : 4}" class="l">No earlier cycle reaches this far yet</td></tr>`; return; }
+    const ch = P(a.mid - y0) - 1, inside = act >= a.lo && act <= a.hi;
+    html += `<tr${k === st.m ? ' class="hl"' : ''}><td>${SHORT[k]}</td><td>${money(P(a.lo))}</td><td>${money(P(a.mid))}</td><td>${money(P(a.hi))}</td><td class="wide ${ch >= 0 ? 'up' : 'dn'}">${pct(ch)}</td>${past ? `<td class="${inside ? 'up' : 'dn'}">${money(P(act))}<br><small>${inside ? 'in range' : act > a.hi ? 'above' : 'below'}</small></td>` : ''}</tr>`;
+  });
+  $('fc').innerHTML = html + '</tbody>';
+  const endIso = M.isoOf(end), start = fmtDate(M.isoOf(st.asOf));
+  let v = `From ${money(P(y0))} on ${start}, the blend's middle for ${fmtDate(endIso)} is ${money(P(f.bl.at.mid))}, with an 80% range of ${money(P(f.bl.at.lo))} to ${money(P(f.bl.at.hi))}. In the four years before ${start}, bitcoin was higher ${h} days later ${Math.round(f.rh.pUp * 100)}% of the time.`;
+  if (past) v += ` It was really ${money(P(act))}.`;
+  if (f.ca.analogs.length) v += ` Cycle analogs used: ${f.ca.analogs.map((a) => `${a.label} cycle ${pct(Math.pow(10, a.raw) - 1)} (shrunk to ${pct(Math.pow(10, a.r) - 1)})`).join(', ')}. They set the analog's middle; its range is the spread of the last four years of moves around that middle.`;
+  $('verdict').textContent = v;
+}
+
+function drawCycles() {
+  const svg = $('cyc'); svg.replaceChildren();
+  const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const maxT = 1460, L = 46, R = 70, T = 14, B = 30;
+  const cyc = [1, 2, 3, 4].map((k) => { const hd = M.HALVINGS[k].day, base = S.at(hd), pts = []; for (let t = 0; t <= maxT; t += 3) { const v = S.at(hd + t); if (!isNaN(v) && hd + t <= LAST) pts.push([t, v - base]); } return { k, pts }; });
+  let lo = 0, hi = 0; cyc.forEach((c) => c.pts.forEach(([, v]) => { lo = Math.min(lo, v); hi = Math.max(hi, v); }));
+  lo -= 0.1; hi += 0.1;
+  const x = (t) => L + t / maxT * (W - L - R), y = (v) => T + (hi - v) / (hi - lo) * (H - T - B);
+  for (let e = Math.ceil(lo); e <= Math.floor(hi); e++) { el('line', { x1: L, x2: W - R, y1: y(e), y2: y(e), stroke: e === 0 ? 'var(--mute)' : 'var(--line)' }, svg); el('text', { x: L - 6, y: y(e) + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mute)' }, svg, e >= 0 ? Math.pow(10, e) + 'x' : Math.pow(10, e) + 'x'); }
+  for (let t = 0; t <= maxT; t += 365) { el('text', { x: x(t), y: H - 10, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--mute)' }, svg, t === 0 ? 'Halving' : `Year ${t / 365}`); }
+  const shades = { 1: 0.3, 2: 0.5, 3: 0.75 };
+  cyc.forEach((c) => {
+    const cur = c.k === 4;
+    el('polyline', { points: c.pts.map(([t, v]) => `${x(t)},${y(v)}`).join(' '), fill: 'none', stroke: cur ? 'var(--acc)' : 'var(--ink)', 'stroke-opacity': cur ? 1 : shades[c.k], 'stroke-width': cur ? 3 : 1.6 }, svg);
+    const [lt, lv] = c.pts[c.pts.length - 1];
+    el('text', { x: x(lt) + 6, y: y(lv) + 4, 'font-size': 12, 'font-weight': cur ? 700 : 500, fill: cur ? 'var(--acc2)' : 'var(--mute)' }, svg, M.HALVINGS[c.k].date.slice(0, 4));
+  });
+  const now = LAST - M.HALVINGS[4].day;
+  el('line', { x1: x(now), x2: x(now), y1: T, y2: H - B, stroke: 'var(--acc2)', 'stroke-dasharray': '3 3' }, svg);
+  el('text', { x: x(now) - 4, y: T + 12, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--acc2)', 'font-weight': 600 }, svg, `Today, day ${now}`);
+  const tip = $('tip2');
+  svg.onpointermove = (ev) => {
+    const r = svg.getBoundingClientRect(), px = ev.clientX - r.left, t = Math.round((px - L) / (W - L - R) * maxT);
+    if (t < 0 || t > maxT) { tip.style.display = 'none'; return; }
+    let html = `<b>Day ${t} after halving</b>`;
+    [4, 3, 2, 1].forEach((k) => { const hd = M.HALVINGS[k].day, v = S.at(hd + t); if (!isNaN(v) && hd + t <= LAST) html += `<br>${M.HALVINGS[k].date.slice(0, 4)} cycle: ${money(Math.pow(10, v))} (${(Math.pow(10, v - S.at(hd))).toFixed(2)}x)`; });
+    tip.innerHTML = html; tip.style.display = 'block';
+    tip.style.left = Math.min(Math.max(0, px + 12), r.width - tip.offsetWidth) + 'px'; tip.style.top = Math.max(0, ev.clientY - r.top - 70) + 'px';
+  };
+  svg.onpointerleave = () => { tip.style.display = 'none'; };
+  svg.onpointerdown = svg.onpointermove;
+}
+
+function cycleTable() {
+  const P = (d) => Math.pow(10, S.at(d)); let html = '<thead><tr><th>Halving</th><th class="wide">Price then</th><th>Peak</th><th>Low after peak</th><th>Fall</th></tr></thead><tbody>';
+  const rows = [];
+  for (let k = 4; k >= 1; k--) {
+    const hd = M.HALVINGS[k].day, endD = Math.min(M.HALVINGS[k + 1].day - 1, LAST);
+    let pk = hd; for (let d = hd; d <= Math.min(endD, hd + 800); d++) if (S.at(d) > S.at(pk)) pk = d;
+    let tr = pk; for (let d = pk; d <= endD; d++) if (S.at(d) < S.at(tr)) tr = d;
+    const cur = k === 4;
+    rows.push({ k, hd, pk, tr });
+    html += `<tr${cur ? ' class="hl"' : ''}><td>${M.HALVINGS[k].date.slice(0, 4)}</td><td class="wide">${money(P(hd))}</td><td>${money(P(pk))}, ${(P(pk) / P(hd)).toFixed(1)}x<br><small>day ${pk - hd}</small></td><td>${money(P(tr))}<br><small>day ${tr - hd}${cur ? ', so far' : ''}</small></td><td class="dn">${Math.round((1 - P(tr) / P(pk)) * 100)}%</td></tr>`;
+  }
+  $('cyctab').innerHTML = html + '</tbody>';
+  const now = LAST - M.HALVINGS[4].day, lows = rows.filter((r) => r.k < 4).map((r) => r.tr - r.hd);
+  $('cycTitle').textContent = `Day ${now} after the 2024 halving: earlier cycles had bottomed by day ${Math.max(...lows)}`;
+}
+
+function eventsTable() {
+  const cat = $('cat').value;
+  const list = EVENTS.filter((e) => !cat || e.cat === cat).slice().reverse();
+  const shown = evAll ? list : list.slice(0, 5);
+  const mv = (m, lbl) => `<span class="${m == null ? '' : m >= 0 ? 'up' : 'dn'}">${m == null ? 'not yet' : pct(m)}</span><small>${lbl}</small>`;
+  $('evtab').innerHTML = shown.map((e) => `<li><div class="d">${esc(fmtDate(e.date))} · ${money(e.p0)}</div><div><a href="${esc(e.src)}" target="_blank" rel="noopener">${esc(e.title)}</a><span class="tag">${esc(e.cat)}</span><div class="n">${esc(e.note)}</div></div><div class="mv">${mv(e.m30, '30 days')}</div><div class="mv">${mv(e.m90, '90 days')}</div></li>`).join('');
+  drawEventPaths();
+  const b = $('evmore'); b.hidden = list.length <= 5; b.textContent = evAll ? 'Show the latest 5' : `Show all ${list.length} events`;
+}
+
+function backtestTable() {
+  if (!BT) return;
+  const keys = ['naive', 'pl', 'ca', 'rh', 'bl'], names = { naive: 'No change', pl: 'Power-law', ca: 'Cycle analog', rh: 'Last 4 years', bl: 'Blend' };
+  const hn = { 30: '1 month', 90: '3 months', 180: '6 months', 365: '1 year', 730: '2 years' };
+  let html = `<thead><tr><th>Ahead</th>${keys.map((k) => `<th>${names[k]}</th>`).join('')}</tr></thead><tbody>`;
+  for (const h of Object.keys(BT.horizons)) {
+    const r = BT.horizons[h]; const best = Math.min(...keys.map((k) => r[k].medianMissPct));
+    html += `<tr><td>${hn[h]}</td>${keys.map((k) => { const c = r[k]; return `<td${c.medianMissPct === best ? ' style="font-weight:700"' : ''}>${Math.round(c.medianMissPct)}% miss${c.coverage != null ? `<br><small>${Math.round(c.coverage * 100)}% in range</small>` : ''}</td>`; }).join('')}</tr>`;
+  }
+  $('bt').innerHTML = html + '</tbody>';
+  const y1 = BT.horizons[365];
+  const cov = []; for (const h of Object.keys(BT.horizons)) for (const k of ['pl', 'ca', 'rh', 'bl']) cov.push(BT.horizons[h][k].coverage);
+  $('btv').textContent = `For one month to three months ahead, no model beat simply assuming the price stays where it is. From six months out the models help: at one year the power-law trend's typical miss was ${Math.round(y1.pl.medianMissPct)}% against ${Math.round(y1.naive.medianMissPct)}% for "no change". Even then a miss of half the price is normal. The 80% ranges held the real price ${Math.round(Math.min(...cov) * 100)}-${Math.round(Math.max(...cov) * 100)}% of the time; at one and two years the cycle analog's range is wider than it needs to be. Based on ${y1.bl.n} one-year forecasts, data to ${fmtDate(BT.generated)}.`;
+}
+
+function headline() {
+  const P = (d) => Math.pow(10, S.at(d)); let ath = S.day0; for (let d = S.day0; d <= CLOSE; d++) if (S.at(d) > S.at(ath)) ath = d;
+  const now = LAST - M.HALVINGS[4].day, toNext = M.HALVINGS[5].day - LAST, pl = M.powerLaw(S, LAST, 1);
+  const f = M.forecast(S, LAST, 365, st.damp), Q = (v) => money(Math.pow(10, v)), p = P(LAST);
+  $('answer').innerHTML = `Most likely in a year: <b>${esc(Q(f.bl.at.lo))} to ${esc(Q(f.bl.at.hi))}</b>, middle ${esc(Q(f.bl.at.mid))}.`;
+  $('lead').textContent = `Bitcoin is ${money(p)}, ${Math.round((1 - p / P(ath)) * 100)}% below its record, on day ${now} after the April 2024 halving. By this day each earlier cycle had already made its low, but three cycles are a thin basis, and the track record below shows how wide the misses can be.`;
+  const priceLabel = LIVE ? `Live, ${LIVE.when} · ${LIVE.src}` : `Close on ${fmtDate(M.isoOf(CLOSE))}`;
+  const figs = [[money(p), priceLabel, true, !!LIVE], [`−${Math.round((1 - p / P(ath)) * 100)}%`, `Below the ${money(P(ath))} record of ${fmtDate(M.isoOf(ath))}`], [`Day ${now}`, 'Since the 20 Apr 2024 halving'], [`${toNext} days`, 'To the next halving, about Apr 2028'], [money(Math.pow(10, pl.trend(LAST))), `Long-run trend; the price is further below it than on ${Math.round((1 - pl.resPct) * 100)}% of past days`]];
+  $('figs').innerHTML = figs.map(([b, t, a, live]) => `<div class="fig"><b${a ? ' class="acc"' : ''}>${esc(b)}${live ? '<span class="live">LIVE</span>' : ''}</b><span>${esc(t)}</span></div>`).join('');
+}
+
+function drawOdds() {
+  const tgt = +$('target').value / CUR.rate, td = $('tdate').value;
+  const tab = $('oddstab'), v = $('oddsv'), note = $('oddsnote');
+  if (!(tgt > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(td)) { tab.innerHTML = ''; v.textContent = 'Enter a price and a date.'; note.textContent = ''; return; }
+  let h = M.dayOf(td) - st.asOf, clipped = false;
+  if (h < 7) { tab.innerHTML = ''; v.textContent = `Pick a date at least a week after ${fmtDate(M.isoOf(st.asOf))}.`; note.textContent = ''; return; }
+  if (h > 730) { h = 730; clipped = true; }
+  const endIso = M.isoOf(st.asOf + h), o = M.odds(S, st.asOf, h, tgt, st.damp), p0 = Math.pow(10, S.at(st.asOf));
+  const P = (x) => x == null ? 'n/a' : (x < 0.01 ? 'under 1%' : x > 0.99 ? 'over 99%' : Math.round(x * 100) + '%');
+  const rows = [['bl', o.bl], ['pl', o.pl], ['ca', o.ca], ['rh', o.rh]];
+  tab.innerHTML = `<thead><tr><th>Model</th><th>At or above</th><th>Below</th></tr></thead><tbody>` +
+    rows.map(([k, x]) => `<tr${k === 'bl' ? ' class="hl"' : ''}><td>${SHORT[k]}</td><td>${P(x)}</td><td>${x == null ? 'n/a' : P(1 - x)}</td></tr>`).join('') + '</tbody>';
+  const t = o.touch, dir = tgt < p0 ? 'below' : 'above';
+  let txt = `From ${money(p0)} on ${fmtDate(M.isoOf(st.asOf))}, the blend gives ${tgt < p0 ? P(1 - o.bl) + ' for a close below' : P(o.bl) + ' for a close at or above'} ${money(tgt)} on ${fmtDate(endIso)}${clipped ? ' (two years ahead, the furthest the odds go)' : ''}. `;
+  txt += tgt < p0 ? `In the last four years of moves, the price went down to ${money(tgt)} or lower at some point within ${h} days ${P(t.below)} of the time.` : `In the last four years of moves, the price reached ${money(tgt)} or higher at some point within ${h} days ${P(t.above)} of the time.`;
+  const end = st.asOf + h;
+  if (end <= CLOSE) { const a = Math.pow(10, S.at(end)); txt += ` It really closed at ${money(a)}, ${a >= tgt ? 'at or above' : 'below'} the target.`; }
+  v.textContent = txt;
+  if (BT && BT.calibration) {
+    const c = BT.calibration[h < 200 ? 90 : 365], b = c.find((x) => o.bl >= x.from && o.bl < (x.to === 1 ? 1.01 : x.to));
+    note.textContent = b ? `How reliable: in the backtest, when the blend gave ${Math.round(b.from * 100)}-${Math.round(b.to * 100)}% for a target ${h < 200 ? '3 months' : '1 year'} ahead (${b.n} cases, average ${Math.round(b.said * 100)}%), the price ended at or above it ${Math.round(b.got * 100)}% of the time.` : '';
+  } else note.textContent = '';
+}
+
+function presets() {
+  let ath = S.day0, lowD = M.HALVINGS[4].day; for (let d = S.day0; d <= LAST; d++) if (S.at(d) > S.at(ath)) ath = d;
+  for (let d = ath; d <= LAST; d++) if (S.at(d) < S.at(lowD)) lowD = d;
+  const r0 = (x) => Math.round(Math.pow(10, x));
+  const list = [
+    [`${money(100000)} by the end of 2027`, 100000, '2027-12-31'],
+    [`New low under ${money(Math.pow(10, S.at(lowD)))} within 3 months`, r0(S.at(lowD)), M.isoOf(LAST + 91)],
+    [`Back to the ${money(Math.pow(10, S.at(ath)))} record by the next halving`, r0(S.at(ath)), M.HALVINGS[5].date],
+  ];
+  $('presets').innerHTML = list.map(([l], i) => `<button type="button" class="pre" data-i="${i}">${esc(l)}</button>`).join('');
+  $('presets').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const [, p, d] = list[+b.dataset.i]; st.asOf = LAST; $('asof').value = LAST; $('target').value = Math.round(p * CUR.rate); $('tdate').value = d; render(); };
+}
+
+
+// ----- Currency switch -----
+async function liveFX() {
+  const get = async (url, pick) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 6000); try { const r = await fetch(url, { signal: c.signal, cache: 'no-store' }); if (!r.ok) return null; const j = await r.json(); const v = pick(j); return v > 1 && v < 20 ? { rate: v, date: j.date || (j.time_last_update_utc || '').slice(5, 16) } : null; } catch (e) { return null; } finally { clearTimeout(t); } };
+  let v = await get('https://api.frankfurter.dev/v1/latest?from=USD&to=MYR', (j) => +j.rates.MYR);
+  if (v) return { ...v, src: 'ECB via Frankfurter' };
+  v = await get('https://open.er-api.com/v6/latest/USD', (j) => +j.rates.MYR);
+  return v ? { ...v, src: 'ExchangeRate-API' } : null;
+}
+function fxNote() {
+  $('fxnote').textContent = CUR.code === 'MYR' ? `RM at ${FX.rate.toFixed(4)} per US$ (${FX.src}, ${FX.date}). Past prices use today's rate.` : '';
+}
+function setCurrency(code, convertInputs) {
+  if (code === CUR.code) return;
+  const old = CUR.rate;
+  CUR.code = code; CUR.rate = code === 'MYR' ? FX.rate : 1; CUR.sym = code === 'MYR' ? 'RM' : '$';
+  if (convertInputs) for (const id of ['target', 'damt']) { const v = +$(id).value; if (v > 0) $(id).value = id === 'target' ? Math.round(v / old * CUR.rate / 100) * 100 || Math.round(v / old * CUR.rate) : Math.round(v / old * CUR.rate); }
+  $('cUSD').setAttribute('aria-pressed', code === 'USD'); $('cMYR').setAttribute('aria-pressed', code === 'MYR');
+  $('tlabel').textContent = code === 'MYR' ? 'Price in ringgit (RM)' : 'Price in US dollars';
+  $('dlabel').textContent = `Amount each time (${code === 'MYR' ? 'RM' : 'US$'})`;
+  fxNote();
+  if (S) { presets(); headline(); render(); cycleTable(); eventsTable(); drawDrawdown(); drawDCA(); drawSignals(); drawMonths(); drawDiary(); drawSummary(); drawGame(); drawNasi(); drawVS(); drawAlerts(); if (NET.ok) drawNet(); }
+}
+
+// ----- Where are we: fall from each cycle's peak -----
+function cyclePeaks() {
+  const out = [];
+  for (let k = 1; k <= 4; k++) {
+    const hd = M.HALVINGS[k].day, endD = Math.min(M.HALVINGS[k + 1].day - 1, LAST);
+    let pk = hd; for (let d = hd; d <= Math.min(endD, hd + 800); d++) if (S.at(d) > S.at(pk)) pk = d;
+    let tr = pk; for (let d = pk; d <= endD; d++) if (S.at(d) < S.at(tr)) tr = d;
+    out.push({ k, pk, tr, cur: k === 4 });
+  }
+  return out;
+}
+function drawDrawdown() {
+  const svg = $('dd'); svg.replaceChildren();
+  const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const cs = cyclePeaks(), maxT = 650, L = 44, R = 14, T = 12, B = 28;
+  const x = (t) => L + t / maxT * (W - L - R), y = (f) => T + (-f) / 0.9 * (H - T - B); // f = 0 .. -0.9
+  for (const f of [0, -0.2, -0.4, -0.6, -0.8]) { el('line', { x1: L, x2: W - R, y1: y(f), y2: y(f), stroke: f === 0 ? 'var(--mute)' : 'var(--line)' }, svg); el('text', { x: L - 6, y: y(f) + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mute)' }, svg, f === 0 ? 'Peak' : pct(f)); }
+  for (let t = 0; t <= maxT; t += 100) el('text', { x: x(t), y: H - 8, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--mute)' }, svg, t === 0 ? 'Day 0' : t);
+  const shade = { 1: 0.3, 2: 0.5, 3: 0.75 };
+  const labs = [], HALO = { stroke: 'var(--bg)', 'stroke-width': 4, 'paint-order': 'stroke', 'stroke-linejoin': 'round' };
+  cs.forEach((c) => {
+    let p = ''; const top = S.at(c.pk), endT = Math.min(maxT, LAST - c.pk);
+    for (let t = 0; t <= endT; t += 2) p += `${x(t)},${y(Math.pow(10, S.at(c.pk + t) - top) - 1)} `;
+    el('polyline', { points: p, fill: 'none', stroke: c.cur ? 'var(--acc)' : 'var(--ink)', 'stroke-opacity': c.cur ? 1 : shade[c.k], 'stroke-width': c.cur ? 3 : 1.6 }, svg);
+    const lt = c.tr - c.pk, lf = Math.pow(10, S.at(c.tr) - top) - 1;
+    if (!c.cur && lt <= maxT) { el('circle', { cx: x(lt), cy: y(lf), r: 4, fill: 'var(--ink)', 'fill-opacity': shade[c.k] }, svg); labs.push({ x: x(lt) - 8, y: y(lf) + 4, t: `low after ${M.isoOf(c.pk).slice(0, 4)} peak` }); }
+    if (c.cur) { const nt = LAST - c.pk, nf = Math.pow(10, S.at(LAST) - top) - 1; el('circle', { cx: x(nt), cy: y(nf), r: 6, fill: 'var(--acc)', stroke: 'var(--bg)', 'stroke-width': 2 }, svg); el('text', { x: x(nt) + (x(nt) > W * 0.7 ? -8 : 8), y: y(nf) - 10, 'text-anchor': x(nt) > W * 0.7 ? 'end' : 'start', 'font-size': 13, 'font-weight': 700, fill: 'var(--acc2)', ...HALO }, svg, `Now: ${pct(nf)}, day ${nt}`); }
+  });
+  labs.sort((a, b) => a.y - b.y); let lastY = -1e9;
+  for (const l of labs) { l.y = Math.max(l.y, lastY + 15); lastY = l.y; el('text', { x: l.x, y: l.y, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mute)', ...HALO }, svg, l.t); }
+  const past = cs.filter((c) => !c.cur), cur = cs.find((c) => c.cur);
+  const days = past.map((c) => c.tr - c.pk), falls = past.map((c) => 1 - Math.pow(10, S.at(c.tr) - S.at(c.pk)));
+  const nowDays = LAST - cur.pk, nowFall = 1 - Math.pow(10, S.at(LAST) - S.at(cur.pk)), deep = 1 - Math.pow(10, S.at(cur.tr) - S.at(cur.pk));
+  const lo = (a) => Math.round(Math.min(...a)), hi = (a) => Math.round(Math.max(...a));
+  $('ddTitle').textContent = `This fall has ${nowDays > Math.max(...days) ? 'lasted longer than' : 'not yet lasted as long as'} past bear markets, ${deep < Math.min(...falls) ? 'but it has been shallower' : 'and it has been as deep'}`;
+  $('ddk').innerHTML = [[`${nowDays} days`, `since the ${fmtDate(M.isoOf(cur.pk))} peak; past lows came after ${lo(days)} to ${hi(days)}`], [`−${Math.round(deep * 100)}%`, `deepest so far (${money(Math.pow(10, S.at(cur.tr)))}, ${fmtDate(M.isoOf(cur.tr))}); past lows were −${lo(falls.map((f) => f * 100))}% to −${hi(falls.map((f) => f * 100))}%`], [`−${Math.round(nowFall * 100)}%`, 'below the peak today'], [`${money(Math.pow(10, S.at(cur.pk)) * (1 - Math.min(...falls)))}`, `price if this fall matched the mildest past one (−${lo(falls.map((f) => f * 100))}%)`]].map(([b, t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
+  $('ddnote').textContent = `Each earlier bear market bottomed ${lo(days)} to ${hi(days)} days after its peak, ${lo(falls.map((f) => f * 100))}% to ${hi(falls.map((f) => f * 100))}% down, and each fall was milder than the one before. This one has run longer but not as deep, which fits a low already made at ${money(Math.pow(10, S.at(cur.tr)))} or a further leg down; three examples can't tell which.`;
+}
+
+// ----- Event patterns: price from 90 days before to 90 days after -----
+function drawEventPaths() {
+  const svg = $('evpath'); svg.replaceChildren();
+  const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const cat = $('cat').value, list = EVENTS.filter((e) => !cat || e.cat === cat), K = 90, step = 3;
+  const paths = list.map((e) => { const d = M.dayOf(e.date), base = S.at(d), pts = []; for (let k = -K; k <= K; k += step) { const v = S.at(d + k); if (!isNaN(v) && d + k <= CLOSE) pts.push([k, v - base]); } return { e, pts }; }).filter((p) => p.pts.length > 5);
+  const med = []; for (let k = -K; k <= K; k += step) { const vs = paths.map((p) => p.pts.find((q) => q[0] === k)).filter(Boolean).map((q) => q[1]).sort((a, b) => a - b); if (vs.length) med.push([k, M.quantile(vs, 0.5), vs.length]); }
+  const lim = Math.log10(3), L = 46, R = 14, T = 12, B = 28;
+  const cl = (v) => Math.max(-lim, Math.min(lim, v));
+  const x = (k) => L + (k + K) / (2 * K) * (W - L - R), y = (v) => T + (lim - cl(v)) / (2 * lim) * (H - T - B);
+  for (const m of [1 / 3, 1 / 2, 1, 2, 3]) { const v = Math.log10(m); el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: m === 1 ? 'var(--mute)' : 'var(--line)' }, svg); el('text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mute)' }, svg, m === 1 ? '0%' : pct(m - 1)); }
+  for (const k of [-90, -60, -30, 0, 30, 60, 90]) el('text', { x: x(k), y: H - 8, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--mute)' }, svg, k === 0 ? 'Event' : (k > 0 ? '+' : '') + k + 'd');
+  el('line', { x1: x(0), x2: x(0), y1: T, y2: H - B, stroke: 'var(--acc2)', 'stroke-dasharray': '3 3' }, svg);
+  paths.forEach((p) => el('polyline', { points: p.pts.map(([k, v]) => `${x(k)},${y(v)}`).join(' '), fill: 'none', stroke: 'var(--ink)', 'stroke-opacity': 0.18, 'stroke-width': 1 }, svg));
+  el('polyline', { points: med.map(([k, v]) => `${x(k)},${y(v)}`).join(' '), fill: 'none', stroke: 'var(--acc)', 'stroke-width': 3 }, svg);
+  const after = paths.map((p) => p.pts.find((q) => q[0] === K)).filter(Boolean).map((q) => q[1]);
+  const before = paths.map((p) => p.pts.find((q) => q[0] === -K)).filter(Boolean).map((q) => -q[1]);
+  const m90 = after.length ? Math.pow(10, M.quantile(after.slice().sort((a, b) => a - b), 0.5)) - 1 : null, b90 = before.length ? Math.pow(10, M.quantile(before.slice().sort((a, b) => a - b), 0.5)) - 1 : null;
+  const name = cat ? cat : 'all kinds of events';
+  $('epTitle').textContent = m90 == null ? 'Price around these events' : `After ${name}: median ${pct(m90)} 90 days later`;
+  $('epnote').textContent = `${paths.length} event${paths.length === 1 ? '' : 's'}. The orange line is the middle path; grey lines are each event, clipped at 3x and a third. ${after.length ? `90 days later the price was higher after ${after.filter((v) => v > 0).length} of ${after.length}.` : ''} ${b90 != null ? `In the 90 days before, it had moved ${pct(b90)} (median).` : ''} With so few events in some kinds, one big cycle move can decide the line.`;
+  const tip = $('tip4');
+  svg.onpointermove = svg.onpointerdown = (ev) => { const r = svg.getBoundingClientRect(), px = ev.clientX - r.left, k = Math.round(((px - L) / (W - L - R) * 2 * K - K) / step) * step; const m = med.find((q) => q[0] === k); if (!m) { tip.style.display = 'none'; return; } tip.innerHTML = `<b>${k === 0 ? 'Event day' : (k > 0 ? k + ' days after' : -k + ' days before')}</b><br>Middle path ${pct(Math.pow(10, m[1]) - 1)} (${m[2]} events)`; tip.style.display = 'block'; tip.style.left = Math.min(Math.max(0, px + 12), r.width - tip.offsetWidth) + 'px'; tip.style.top = '8px'; };
+  svg.onpointerleave = () => { tip.style.display = 'none'; };
+}
+
+// ----- Regular-buy calculator (looks back only) -----
+function drawDCA() {
+  const amt = +$('damt').value, start = $('dstart').value, freq = +$('dfreq').value, svg = $('dca');
+  svg.replaceChildren();
+  if (!(amt > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(start)) { $('dcak').innerHTML = ''; $('dcanote').textContent = 'Enter an amount and a start date.'; return; }
+  let d0 = Math.max(M.dayOf(start), S.day0); if (d0 > LAST - 7) { $('dcak').innerHTML = ''; $('dcanote').textContent = `Pick a start date before ${fmtDate(M.isoOf(LAST - 7))}.`; return; }
+  const usd = amt / CUR.rate, buys = [];
+  if (freq === 30) { const dt = new Date(M.isoOf(d0) + 'T00:00:00Z'); for (let i = 0; ; i++) { const t = new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth() + i, Math.min(dt.getUTCDate(), 28))); const d = M.dayOf(t.toISOString().slice(0, 10)); if (d > LAST) break; buys.push(d); } }
+  else for (let d = d0; d <= LAST; d += 7) buys.push(d);
+  let btc = 0, put = 0; const pts = [];
+  const P = (d) => Math.pow(10, S.at(d));
+  let bi = 0;
+  for (let d = buys[0]; d <= LAST; d += Math.max(1, Math.floor((LAST - buys[0]) / 400))) { while (bi < buys.length && buys[bi] <= d) { btc += usd / P(buys[bi]); put += usd; bi++; } pts.push([d, put, btc * P(d)]); }
+  while (bi < buys.length) { btc += usd / P(buys[bi]); put += usd; bi++; }
+  pts.push([LAST, put, btc * P(LAST)]);
+  const worth = btc * P(LAST), lump = put / P(buys[0]) * P(LAST), avg = put / btc;
+  $('dcak').innerHTML = [[money(put), `put in over ${buys.length} buys`], [money(worth), `worth on ${fmtDate(M.isoOf(LAST))}`], [pct(worth / put - 1), `gain or loss; average buy price ${money(avg)}`], [money(lump), `if the same ${money(put)} went in on ${fmtDate(M.isoOf(buys[0]))}`]].map(([b, t], i) => `<div><b class="${i === 2 ? (worth >= put ? 'up' : 'dn') : ''}">${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
+  $('dcanote').textContent = `Uses daily closes and ignores fees and spreads.${CUR.code === 'MYR' ? ' Ringgit amounts are turned into US dollars at today\u2019s rate for every buy, not the rate on the day.' : ''} Past results don't show what comes next.`;
+  const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const top = Math.max(...pts.map((p) => Math.max(p[1], p[2]))) * 1.08, L = 58, R = 14, T = 12, B = 28;
+  const x = (d) => L + (d - pts[0][0]) / Math.max(1, LAST - pts[0][0]) * (W - L - R), y = (v) => T + (1 - v / top) * (H - T - B);
+  const stepv = (() => { const raw = top * CUR.rate / 4, e = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 5, 10].map((m) => m * e).find((m) => m >= raw) / CUR.rate; })();
+  for (let v = 0; v <= top; v += stepv) { el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: 'var(--line)' }, svg); el('text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mute)' }, svg, (v === 0 ? CUR.sym + '0' : tickLabel(Math.log10(v * CUR.rate)))); }
+  const y0 = new Date(M.GENESIS + pts[0][0] * M.DAY).getUTCFullYear(), y1 = new Date(M.GENESIS + LAST * M.DAY).getUTCFullYear(), ev = Math.max(1, Math.ceil((y1 - y0) / (W / 70)));
+  for (let yr = y0 + 1; yr <= y1; yr += ev) { const d = M.dayOf(yr + '-01-01'); el('text', { x: x(d), y: H - 8, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--mute)' }, svg, yr); }
+  el('polyline', { points: pts.map((p) => `${x(p[0])},${y(p[1])}`).join(' '), fill: 'none', stroke: 'var(--mute)', 'stroke-width': 2, 'stroke-dasharray': '5 4' }, svg);
+  el('polyline', { points: pts.map((p) => `${x(p[0])},${y(p[2])}`).join(' '), fill: 'none', stroke: 'var(--acc)', 'stroke-width': 2.5 }, svg);
+  el('text', { x: W - R, y: y(pts[pts.length - 1][2]) - 8, 'text-anchor': 'end', 'font-size': 13, 'font-weight': 700, fill: 'var(--acc2)' }, svg, 'Worth');
+  el('text', { x: W - R, y: y(pts[pts.length - 1][1]) + 16, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mute)' }, svg, 'Put in');
+  const tip = $('tip5');
+  svg.onpointermove = svg.onpointerdown = (e) => { const r = svg.getBoundingClientRect(), px = e.clientX - r.left, d = pts[0][0] + (px - L) / (W - L - R) * (LAST - pts[0][0]); let best = pts[0]; for (const p of pts) if (Math.abs(p[0] - d) < Math.abs(best[0] - d)) best = p; tip.innerHTML = `<b>${esc(fmtDate(M.isoOf(best[0])))}</b><br>Put in ${money(best[1])}<br>Worth ${money(best[2])}`; tip.style.display = 'block'; tip.style.left = Math.min(Math.max(0, px + 12), r.width - tip.offsetWidth) + 'px'; tip.style.top = '8px'; };
+  svg.onpointerleave = () => { tip.style.display = 'none'; };
+}
+
+// ----- Bottom signals: readings that showed at each past cycle low -----
+let SIG = null;
+function sigData() {
+  if (SIG && SIG.last === LAST && SIG.close === CLOSE && SIG.d0 === S.day0) return SIG;
+  const n = S.n, pr = new Float64Array(n + 1);
+  for (let i = 0; i < n; i++) pr[i + 1] = pr[i] + Math.pow(10, S.y[i]);
+  const avg = (d, len) => { const i = d - S.day0; return i + 1 >= len ? (pr[i + 1] - pr[i + 1 - len]) / len : NaN; };
+  const P = (d) => Math.pow(10, S.at(d));
+  const cs = cyclePeaks(), past = cs.filter((c) => !c.cur), cur0 = cs.find((c) => c.cur);
+  let ctr = cur0.pk; for (let d = cur0.pk; d <= CLOSE; d++) if (S.at(d) < S.at(ctr)) ctr = d;
+  const cur = { ...cur0, tr: ctr };
+  const defs = [
+    { g: 'wma', name: 'Price below its 200-week average', val: (d) => P(d) / avg(d, 1400), fmt: (v) => v.toFixed(2) + 'x the average', low: true, step: 1 },
+    { g: 'dma', name: 'Price far below its 200-day average', val: (d) => P(d) / avg(d, 200), fmt: (v) => v.toFixed(2) + 'x the average', low: true, step: 1 },
+    { g: 'trend', name: 'Price far below the long-run trend', val: (d) => M.powerLaw(S, d, 1).resPct, fmt: (v) => `further below the trend than on ${Math.round((1 - v) * 100)}% of earlier days`, short: (v) => Math.round((1 - v) * 100) + '%', low: true, step: 7 },
+    { name: 'Fall has lasted a year or more', val: (d, c) => d - c.pk, fmt: (v) => `${v} days since the peak`, low: false, step: 1 },
+    { name: 'Fall as deep as past bear markets', val: (d, c) => 1 - P(d) / P(c.pk), fmt: (v) => `${Math.round(v * 100)}% down`, low: false, step: 1, deepest: true },
+  ];
+  const sigs = defs.map((s) => {
+    const pastVals = past.map((c) => s.val(c.tr, c));
+    const thr = s.low ? Math.max(...pastVals) : Math.min(...pastVals);
+    const met = (v) => s.low ? v <= thr + 1e-9 : v >= thr - 1e-9;
+    const firstMet = (c, end) => { for (let d = c.pk; d <= end; d += s.step) if (met(s.val(d, c))) return d; return null; };
+    const leads = past.map((c) => { const f = firstMet(c, c.tr); return f == null ? 0 : c.tr - f; });
+    const nowV = s.deepest ? s.val(cur.tr, cur) : s.val(CLOSE, cur);
+    const on = met(nowV), since = on ? firstMet(cur, CLOSE) : null;
+    return { ...s, pastVals, thr, nowV, on, since, leads, today: s.val(CLOSE, cur) };
+  });
+  SIG = { last: LAST, close: CLOSE, d0: S.day0, sigs, past, cur, avg };
+  return SIG;
+}
+function drawSignals() {
+  const D = sigData(), on = D.sigs.filter((s) => s.on).length, yr = (c) => M.isoOf(c.tr).slice(0, 4);
+  $('sigTitle').textContent = `${on} of 5 bottom signals are showing`;
+  $('sigs').innerHTML = D.sigs.map((s) => {
+    const nowTxt = s.deepest ? `${s.fmt(s.today)} at the last close, ${Math.round(s.nowV * 100)}% at worst so far` : s.g ? `Last close ${s.fmt(s.nowV)}` : `${s.fmt(s.nowV)} at the last close`;
+    const pastTxt = `at the ${D.past.map(yr).join(', ')} lows: ${s.pastVals.map((v) => s.short ? s.short(v) : s.fmt(v).replace(/ (the average|since the peak|down)$/, '')).join(', ')}`;
+    const mx = Math.max(...s.leads);
+    const lead = mx > 0 ? ` It first showed ${Math.min(...s.leads)} to ${mx} days before those lows.` : ' It showed only at the lows themselves.';
+    const since = s.on && s.since != null ? ` Showing since ${fmtDate(M.isoOf(s.since))}.` : '';
+    return `<li><span class="ic ${s.on ? 'on' : 'off'}" aria-label="${s.on ? 'Showing' : 'Not yet'}">${s.on ? '✓' : '○'}</span><div><b>${esc(s.name)}</b>${s.g ? ` <button type="button" class="qm" data-g="${s.g}" aria-label="Explain: ${esc(s.name)}">?</button>` : ''}<small>${esc(nowTxt)}; ${esc(pastTxt)}.${esc(lead + since)}</small></div></li>`;
+  }).join('');
+  const maxLead = Math.max(...D.sigs.flatMap((s) => s.leads));
+  $('signote').textContent = `Readings use the last daily close (${fmtDate(M.isoOf(CLOSE))}), so the count changes with the weekly refresh, not with the live price. A signal counts as showing when that reading is at least as extreme as the mildest of the three past lows. The lows came while most of these were showing, but they also showed for months before, up to ${maxLead} days ahead of a low. Three lows are few to go on.`;
+  const svg = $('wma'); svg.replaceChildren();
+  const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const d0 = Math.max(M.dayOf('2014-06-01'), S.day0 + 1400), L = 52, R = 14, T = 12, B = 28, step = Math.max(1, Math.ceil((LAST - d0) / W));
+  const pts = []; for (let d = d0; d <= LAST; d += step) pts.push(d); if (pts[pts.length - 1] !== LAST) pts.push(LAST);
+  const av = (d) => Math.log10(D.avg(d, 1400));
+  let lo = Infinity, hi = -Infinity; for (const d of pts) { lo = Math.min(lo, S.at(d), av(d)); hi = Math.max(hi, S.at(d), av(d)); }
+  lo -= 0.05; hi += 0.05;
+  const x = (d) => L + (d - d0) / (LAST - d0) * (W - L - R), y = (v) => T + (hi - v) / (hi - lo) * (H - T - B), off = Math.log10(CUR.rate);
+  let runStart = null;
+  for (let d = d0; d <= LAST + 1; d++) { const below = d <= LAST && S.at(d) < av(d); if (below && runStart == null) runStart = d; if (!below && runStart != null) { el('rect', { x: x(runStart), y: T, width: Math.max(1, x(d - 1) - x(runStart)), height: H - T - B, fill: 'var(--band)' }, svg); runStart = null; } }
+  niceTicks(lo + off, hi + off).forEach((v) => { const yy = y(v - off); el('line', { x1: L, x2: W - R, y1: yy, y2: yy, stroke: 'var(--line)' }, svg); el('text', { x: L - 6, y: yy + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mute)' }, svg, tickLabel(v)); });
+  const y0 = +M.isoOf(d0).slice(0, 4), y1 = +M.isoOf(LAST).slice(0, 4), ev = Math.max(1, Math.ceil((y1 - y0) / (W / 60)));
+  for (let k = y0 + 1; k <= y1; k += ev) el('text', { x: x(M.dayOf(k + '-01-01')), y: H - 8, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--mute)' }, svg, W < 520 ? "'" + String(k).slice(2) : k);
+  el('polyline', { points: pts.map((d) => `${x(d)},${y(S.at(d))}`).join(' '), fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.4 }, svg);
+  el('polyline', { points: pts.map((d) => `${x(d)},${y(av(d))}`).join(' '), fill: 'none', stroke: 'var(--acc)', 'stroke-width': 2.5 }, svg);
+  const HALO = { stroke: 'var(--bg)', 'stroke-width': 4, 'paint-order': 'stroke', 'stroke-linejoin': 'round' };
+  for (const c of D.past) if (c.tr >= d0) { el('circle', { cx: x(c.tr), cy: y(S.at(c.tr)), r: 5, fill: 'var(--up)', stroke: 'var(--bg)', 'stroke-width': 2 }, svg); el('text', { x: x(c.tr), y: y(S.at(c.tr)) + 18, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--mute)', ...HALO }, svg, M.isoOf(c.tr).slice(0, 4) + ' low'); }
+  el('circle', { cx: x(CLOSE), cy: y(S.at(CLOSE)), r: 6, fill: 'var(--acc)', stroke: 'var(--bg)', 'stroke-width': 2 }, svg);
+  el('text', { x: x(CLOSE) - 8, y: y(S.at(CLOSE)) + 20, 'text-anchor': 'end', 'font-size': 13, 'font-weight': 700, fill: 'var(--acc2)', ...HALO }, svg, `Last close ${(Math.pow(10, S.at(CLOSE)) / D.avg(CLOSE, 1400)).toFixed(2)}x`);
+  const tip = $('tip6');
+  svg.onpointermove = svg.onpointerdown = (e) => { const r = svg.getBoundingClientRect(), px = e.clientX - r.left; const d = Math.min(LAST, Math.max(d0, Math.round(d0 + (px - L) / (W - L - R) * (LAST - d0)))); const p = Math.pow(10, S.at(d)), a = D.avg(d, 1400); tip.innerHTML = `<b>${esc(fmtDate(M.isoOf(d)))}</b><br>Price ${money(p)}<br>200-week average ${money(a)}<br>${(p / a).toFixed(2)}x the average`; tip.style.display = 'block'; tip.style.left = Math.min(Math.max(0, px + 12), r.width - tip.offsetWidth) + 'px'; tip.style.top = '8px'; };
+  svg.onpointerleave = () => { tip.style.display = 'none'; };
+}
+
+// ----- Odds of a further fall, from every starting day in the four years before -----
+let FALLC = {};
+function fallStats(d0, from, h) {
+  const key = `${d0}-${from}-${h}`; if (FALLC[key]) return FALLC[key];
+  const dips = [], L80 = Math.log10(0.8), L120 = Math.log10(1.2); let fb = 0, nb = 0;
+  for (let s = Math.max(S.day0, from); s + h <= d0; s++) {
+    const ys = S.at(s); let m = 0, first = 0;
+    for (let t = s + 1; t <= s + h; t++) { const r = S.at(t) - ys; if (r < m) m = r; if (!first) { if (r <= L80) first = -1; else if (r >= L120) first = 1; } }
+    dips.push(m); nb++; if (first === -1) fb++;
+  }
+  dips.sort((a, b) => a - b);
+  const share = (x) => { const lim = Math.log10(1 - x); let k = 0; for (const v of dips) { if (v <= lim) k++; else break; } return k / dips.length; };
+  const out = { n: dips.length, p: [0.1, 0.2, 0.3].map(share), med: M.quantile(dips, 0.5), p10: M.quantile(dips, 0.1), fb: nb ? fb / nb : null };
+  FALLC[key] = out; return out;
+}
+function fallOdds() {
+  const d0 = st.asOf, p0 = Math.pow(10, S.at(d0)), HS = [90, 180, 365], from = d0 - 1461;
+  const st4 = HS.map((h) => fallStats(d0, from, h));
+  const P = (x) => x < 0.01 ? 'under 1%' : x > 0.99 ? 'over 99%' : Math.round(x * 100) + '%';
+  const rows = [0.1, 0.2, 0.3].map((x, i) => [`Falls another ${x * 100}% (to ${money(p0 * (1 - x))})`, st4.map((s) => P(s.p[i]))]);
+  rows.push(['Usual worst dip', st4.map((s) => pct(Math.pow(10, s.med) - 1))]);
+  rows.push(['Worst dip, 1 time in 10', st4.map((s) => pct(Math.pow(10, s.p10) - 1))]);
+  $('falltab').innerHTML = `<thead><tr><th>At some point within</th><th>3 months</th><th>6 months</th><th>1 year</th></tr></thead><tbody>` + rows.map(([a, v], i) => `<tr${i === 1 ? ' class="hl"' : ''}><td>${esc(a)}</td>${v.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('') + '</tbody>';
+  $('fallsub').textContent = `From ${money(p0)} on ${fmtDate(M.isoOf(d0))}: how often the price dipped this far at some point, even if it came back, counting every starting day in the four years before.`;
+  const all = fallStats(d0, M.dayOf('2013-01-01'), 365);
+  let txt = `In those four years, a 20% fall came before a 20% rise ${P(st4[2].fb)} of the time within a year. Across all history since 2013, a further 20% fall within a year happened ${P(all.p[1])} of the time.`;
+  if (d0 + 365 <= CLOSE) { let m = 0; for (let t = d0 + 1; t <= d0 + 365; t++) m = Math.min(m, S.at(t) - S.at(d0)); txt += ` From this date it really fell ${pct(Math.pow(10, m) - 1)} at worst within a year.`; }
+  $('fallnote').textContent = txt;
+}
+
+// ----- Month patterns -----
+let MON = null;
+const MNAME = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function monthData() {
+  if (MON && MON.last === LAST) return MON;
+  const iso = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  const endOf = (y, m) => M.dayOf(new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10)); // m is 1-based
+  const by = Array.from({ length: 12 }, () => []); let cur = null;
+  for (let y = 2011; ; y++) { let stop = false; for (let m = 1; m <= 12; m++) {
+    const prev = m === 1 ? endOf(y - 1, 12) : endOf(y, m - 1), end = endOf(y, m);
+    if (prev >= CLOSE) { stop = true; break; }
+    if (end > CLOSE) { cur = { m: m - 1, y, r: Math.pow(10, S.at(LAST) - S.at(prev)) - 1, to: LAST }; stop = true; break; }
+    by[m - 1].push({ y, r: Math.pow(10, S.at(end) - S.at(prev)) - 1 });
+  } if (stop) break; }
+  const med = (a) => M.quantile(a.map((o) => o.r).sort((p, q) => p - q), 0.5);
+  const stats = by.map((a) => ({ n: a.length, up: a.filter((o) => o.r > 0).length, med: med(a), list: a }));
+  // How often random shuffles give a spread this wide between the best and worst month
+  let seed = 7; const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  const pool = by.flat().map((o) => o.r), sizes = by.map((a) => a.length), obs = Math.max(...stats.map((s) => s.med)) - Math.min(...stats.map((s) => s.med));
+  let ge = 0; const R = 1000;
+  for (let it = 0; it < R; it++) { const a = pool.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } let k = 0, mx = -Infinity, mn = Infinity; for (const n of sizes) { const g = a.slice(k, k + n).sort((p, q) => p - q); k += n; const md = M.quantile(g, 0.5); mx = Math.max(mx, md); mn = Math.min(mn, md); } if (mx - mn >= obs) ge++; }
+  MON = { last: LAST, stats, cur, pval: ge / R, iso };
+  return MON;
+}
+function drawMonths() {
+  const D = monthData(), st2 = D.stats;
+  const best = st2.reduce((a, b, i) => b.med > st2[a].med ? i : a, 0), worst = st2.reduce((a, b, i) => b.med < st2[a].med ? i : a, 0);
+  $('monTitle').textContent = `${MNAME[best]} has been the strongest month, ${MNAME[worst]} the weakest`;
+  const cm = D.cur ? D.cur.m : (new Date().getUTCMonth()), nm = (cm + 1) % 12, line = (i) => `${MNAME[i]} has been up in ${st2[i].up} of ${st2[i].n} years, with a middle change of ${pct(st2[i].med)}.`;
+  $('monv').textContent = `${line(cm)} ${line(nm)}${D.cur ? ` ${MNAME[D.cur.m]} ${D.cur.y} so far: ${pct(D.cur.r)}.` : ''}`;
+  $('monnote').textContent = `A gap this wide between the best and worst months turned up in ${Math.round(D.pval * 100)}% of random shuffles of the same monthly moves, so it ${D.pval >= 0.1 ? 'may well be chance' : 'is unlikely to be pure chance, though where each year sat in the halving cycle may explain much of it'}. Where the cycle stands has mattered far more than the calendar.`;
+  const svg = $('mon'); svg.replaceChildren();
+  const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const L = 44, R = 8, T = 12, B = 28, top = 0.6, bot = -0.4, bw = (W - L - R) / 12;
+  const y = (v) => T + (top - Math.max(bot, Math.min(top, v))) / (top - bot) * (H - T - B);
+  for (const v of [-0.4, -0.2, 0, 0.2, 0.4, 0.6]) { el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: v === 0 ? 'var(--mute)' : 'var(--line)' }, svg); el('text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mute)' }, svg, pct(v)); }
+  st2.forEach((s, i) => {
+    const cx = L + bw * (i + 0.5);
+    if (i === cm) el('rect', { x: L + bw * i + 1, y: T, width: bw - 2, height: H - T - B, fill: 'var(--soft)' }, svg);
+    el('rect', { x: cx - bw * 0.3, y: Math.min(y(0), y(s.med)), width: bw * 0.6, height: Math.abs(y(s.med) - y(0)) || 1, fill: s.med >= 0 ? 'var(--up)' : 'var(--dn)', 'fill-opacity': 0.85 }, svg);
+    for (const o of s.list) el('circle', { cx: cx + ((o.y * 37) % 9 - 4) * bw / 30, cy: y(o.r), r: 2.4, fill: 'var(--ink)', 'fill-opacity': 0.35 }, svg);
+    el('text', { x: cx, y: H - 8, 'text-anchor': 'middle', 'font-size': 12, fill: i === cm ? 'var(--ink)' : 'var(--mute)', 'font-weight': i === cm ? 700 : 400 }, svg, W < 520 ? MNAME[i][0] : MNAME[i].slice(0, 3));
+  });
+  if (D.cur) el('circle', { cx: L + bw * (D.cur.m + 0.5), cy: y(D.cur.r), r: 5, fill: 'var(--acc)', stroke: 'var(--bg)', 'stroke-width': 2 }, svg);
+  const tip = $('tip7');
+  svg.onpointermove = svg.onpointerdown = (e) => { const r = svg.getBoundingClientRect(), px = e.clientX - r.left, i = Math.max(0, Math.min(11, Math.floor((px - L) / bw))), s = st2[i]; const srt = s.list.slice().sort((a, b) => b.r - a.r); tip.innerHTML = `<b>${MNAME[i]}</b><br>Up in ${s.up} of ${s.n} years<br>Middle ${pct(s.med)}<br>Best ${pct(srt[0].r)} (${srt[0].y}), worst ${pct(srt[srt.length - 1].r)} (${srt[srt.length - 1].y})`; tip.style.display = 'block'; tip.style.left = Math.min(Math.max(0, px + 12), r.width - tip.offsetWidth) + 'px'; tip.style.top = '8px'; };
+  svg.onpointerleave = () => { tip.style.display = 'none'; };
+}
+
+// ----- Forecast diary: forecasts saved by each weekly refresh -----
+let DIARY = [];
+function drawDiary() {
+  const tab = $('diarytab'), note = $('diarynote');
+  if (!DIARY.length) { tab.innerHTML = ''; note.textContent = 'No forecasts saved yet. The weekly refresh adds one each week.'; return; }
+  const P = (d) => Math.pow(10, S.at(d));
+  let due = 0, hit = 0, nextDue = null;
+  const res = (made, h, r) => { const dd = M.dayOf(made) + h; if (dd > CLOSE) { if (nextDue == null || dd < nextDue) nextDue = dd; return `<span>due ${esc(fmtDate(M.isoOf(dd)))}</span>`; } const a = P(dd), ok = a >= r[0] && a <= r[2]; due++; if (ok) hit++; return `<span class="${ok ? 'up' : 'dn'}">${esc(money(a))}, ${ok ? 'in range' : a > r[2] ? 'above' : 'below'}</span>`; };
+  const rng = (r) => `${money(r[0])} to ${money(r[2])} (middle ${money(r[1])})`;
+  tab.innerHTML = '<thead><tr><th class="l">Made on</th><th>Price then</th><th>3 months ahead</th><th>Result</th><th>1 year ahead</th><th>Result</th></tr></thead><tbody>' +
+    DIARY.slice().reverse().map((r) => `<tr><td class="l">${esc(fmtDate(r.made))}</td><td>${esc(money(r.close))}</td><td>${esc(rng(r.r90))}</td><td>${res(r.made, 90, r.r90)}</td><td>${esc(rng(r.r365))}</td><td>${res(r.made, 365, r.r365)}</td></tr>`).join('') + '</tbody>';
+  note.textContent = `${DIARY.length} forecast${DIARY.length === 1 ? '' : 's'} saved since ${fmtDate(DIARY[0].made)}. ` + (due ? `${hit} of ${due} results so far landed inside the 80% range.` : `The first result is due on ${fmtDate(M.isoOf(nextDue))}.`);
+}
+
+// ----- Phone screens: Outlook, Odds, History, Tools -----
+const TABOF = { today: 'o', forecast: 'o', live: 'l', game: 'l', alerts: 'l', nasi: 't', vs: 't', days: 'y', odds: 'd', cycles: 'y', signals: 'y', events: 'y', months: 'y', dcasec: 't', record: 't', diary: 't', faq: 't' };
+function go(id) { setTab(TABOF[id] || 'o', false, true); $(id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+let tab = 'o';
+function setTab(t, scroll, push) { if (!/^[oldyt]$/.test(t)) return; const moved = t !== tab; tab = t; document.body.dataset.tab = t; for (const b of document.querySelectorAll('#tabbar button')) { const on = b.dataset.t === t; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; } if (scroll) scrollTo(0, 0); if (push && moved && S && matchMedia('(max-width: 700px)').matches) { try { history.pushState(null, '', '#' + viewHash()); return; } catch (e) {} } saveHash(); }
+
+// ----- Today in 30 seconds -----
+function drawSummary() {
+  const D = sigData(), on = D.sigs.filter((x) => x.on).length;
+  const fs = fallStats(LAST, LAST - 1461, 365), P = Math.pow(10, S.at(LAST)), day = LAST - M.HALVINGS[4].day;
+  const cs = cyclePeaks().filter((c) => !c.cur), lastLow = Math.max(...cs.map((c) => c.tr - M.HALVINGS[c.k].day));
+  let good = '';
+  if (DIARY.length) { const due = DIARY.filter((r) => M.dayOf(r.made) + 90 <= CLOSE); good = due.length ? `${due.length} live 3-month forecasts checked so far` : `First live check of a saved forecast on ${fmtDate(M.isoOf(M.dayOf(DIARY[0].made) + 90))}`; }
+  const cov = BT && BT.horizons && BT.horizons[365] ? Math.round(BT.horizons[365].bl.coverage * 100) : null;
+  const tiles = [
+    ['signals', 'Bottom signals', `${on} of 5 showing`, 'Readings that showed at the 2015, 2018 and 2022 lows, at the last daily close'],
+    ['odds', 'Another 20% fall', `${Math.round(fs.p[1] * 100)}% within a year`, `To ${money(P * 0.8)} at some point, from the last four years of moves`],
+    ['cycles', 'Halving cycle', `Day ${day}`, `Earlier cycles had made their low by day ${lastLow}`],
+    ['record', 'How good is this?', cov != null ? `${cov}% in range` : 'See the record', `of 1-year forecasts since 2016 landed in the 80% range. ${good}`],
+  ];
+  $('summary').innerHTML = tiles.map(([id, k, b, t]) => `<button type="button" data-go="${id}"><small>${esc(k)}</small><b>${esc(b)}</b><span>${esc(t)}</span><span class="go">See details</span></button>`).join('');
+}
+
+// ----- Plain-word help -----
+const GLOSS = {
+  range80: ['80% range', 'The band the model expects the price to land in 8 times out of 10. In the backtest the real price landed inside it about 8 or 9 times in 10. The other times it fell outside, sometimes far outside.'],
+  trend: ['Long-run trend', "A single curve fitted through all of bitcoin's history on a log chart, called a power law. The price swings far above and below it, but so far it has always come back towards it. The grey band is where the price has usually sat."],
+  models: ['The three models', 'Power-law trend: the price drifts back towards its long-run curve. Halving-cycle analog: copies what earlier cycles did from the same day after their halving, shrunk for each cycle back. Last 4 years of moves: how far the price moved over the same length of time in the last four years. The blend averages all three.'],
+  halving: ['Halving', 'About every four years the reward for mining bitcoin is cut in half, so new coins arrive half as fast. The last one was on 20 Apr 2024 and the next is expected around April 2028. Past bull markets came in the year or so after each halving.'],
+  wma: ['200-week average', 'The average daily price over the last 200 weeks, about four years, so it smooths out a whole cycle. Past cycle lows came near it or below it.'],
+  dma: ['200-day average', 'The average daily price over the last 200 days. A price far below it means a sharp recent fall.'],
+  dip: ['Worst dip', 'The lowest the price closed at any point in the period, compared with the starting price, even if it came back later.'],
+  backtest: ['Backtest', "The models were run as if it were the 1st of each month since 2016, using only prices known then, and each forecast was checked against what really happened. 'Miss' is the typical gap between the middle forecast and the real price."],
+};
+let glossFrom = null;
+function showGloss(key, from) { const g = GLOSS[key]; if (!g) return; $('glossT').textContent = g[0]; $('glossX').textContent = g[1]; $('gloss').hidden = false; glossFrom = from; $('glossC').focus(); }
+function hideGloss() { if ($('gloss').hidden) return; $('gloss').hidden = true; if (glossFrom) try { glossFrom.focus(); } catch (e) {} glossFrom = null; }
+document.addEventListener('click', (e) => { const q = e.target.closest('button.qm'); if (q) { e.stopPropagation(); showGloss(q.dataset.g, q); return; } if (!$('gloss').hidden && !e.target.closest('#gloss')) hideGloss(); });
+$('glossC').addEventListener('click', hideGloss);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideGloss(); });
+
+// ----- Bitcoin right now: live network data from mempool.space -----
+const MP = 'https://mempool.space/api';
+let NET = { blocks: [], tip: null, ok: false }, netStarted = false, netNew = 0;
+async function jget(path) { const c = new AbortController(), t = setTimeout(() => c.abort(), 9000); try { const r = await fetch(MP + path, { signal: c.signal, cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); } finally { clearTimeout(t); } }
+async function netPoll() {
+  try {
+    const [blocks, fees, diff, hr, mp] = await Promise.all([jget('/v1/blocks'), jget('/v1/fees/recommended'), jget('/v1/difficulty-adjustment'), jget('/v1/mining/hashrate/3d').catch(() => null), jget('/mempool').catch(() => null)]);
+    if (NET.tip != null && blocks[0].height > NET.tip) netNew = Date.now();
+    NET = { blocks: blocks.slice(0, 8), tip: blocks[0].height, fees, diff, hr, mp, ok: true, at: Date.now() };
+  } catch (e) { NET.err = String(e && e.message || e); }
+  drawNet();
+}
+function startNet() {
+  if (netStarted) return; netStarted = true; netPoll();
+  setInterval(() => { if (!document.hidden) netPoll(); }, 60000);
+  setInterval(() => { if (NET.ok && !document.hidden) netClock(); }, 1000);
+  try { const ws = new WebSocket('wss://mempool.space/api/v1/ws'); ws.onopen = () => ws.send(JSON.stringify({ action: 'want', data: ['blocks'] })); ws.onmessage = (m) => { try { const j = JSON.parse(m.data); if (j.block && NET.tip != null && j.block.height > NET.tip) netPoll(); } catch (e) {} }; } catch (e) {}
+}
+const ago = (sec) => sec < 90 ? `${Math.max(0, Math.round(sec))} sec ago` : sec < 5400 ? `${Math.round(sec / 60)} min ago` : `${Math.round(sec / 3600)} h ago`;
+const mmss = (sec) => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
+function supplyAt(h) { let s = 0; for (let i = 0; i < 34; i++) { const n = Math.min(210000, Math.max(0, h + 1 - i * 210000)); s += n * 50 / Math.pow(2, i); } return s; }
+function netClock() { const el2 = $('nextclock'); if (el2 && NET.blocks[0]) el2.textContent = mmss(Date.now() / 1000 - NET.blocks[0].timestamp); for (const b of document.querySelectorAll('.blk[data-ts]')) b.querySelector('.ago').textContent = ago(Date.now() / 1000 - +b.dataset.ts); }
+function drawNet() {
+  if (!NET.ok) { $('netnote').textContent = netStarted ? 'The live network data couldn\u2019t be reached just now. It comes straight from mempool.space, and some networks and the Claude page block it.' : 'Connecting to the bitcoin network…'; return; }
+  const P = Math.pow(10, S.at(LAST)), sats = (n) => n * P / 1e8, fresh = Date.now() - netNew < 4000;
+  $('blocks').innerHTML = `<div class="blk next"><small>Next block</small><b id="nextclock">0:00</b><small>since the last one; the average is about 10 minutes</small></div>` + NET.blocks.map((b, i) => {
+    const pool = b.extras && b.extras.pool ? b.extras.pool.name : '', med = b.extras && b.extras.medianFee != null ? Math.round(b.extras.medianFee * 10) / 10 : null;
+    return `<div class="blk${i === 0 && fresh ? ' new' : ''}" data-ts="${b.timestamp}"><b>${b.height.toLocaleString('en-US')}</b><small class="ago">${ago(Date.now() / 1000 - b.timestamp)}</small><small>${b.tx_count.toLocaleString('en-US')} payments</small>${med != null ? `<small>~${med} sat/vB</small>` : ''}${pool ? `<small>${esc(pool)}</small>` : ''}</div>`;
+  }).join('');
+  const f = NET.fees, d = NET.diff, tip = NET.tip, left = 1050000 - tip, per = d && d.timeAvg ? d.timeAvg : 600000, hDate = new Date(Date.now() + left * per);
+  const pay = (r) => money(sats(r * 140)), sup = supplyAt(tip);
+  const tiles = [
+    ['Fee to get in fast', `${f.fastestFee} sat/vB`, `A simple payment costs about ${pay(f.fastestFee)}; within an hour about ${pay(f.hourFee)}`],
+    ['Next halving', `${left.toLocaleString('en-US')} blocks`, `About ${hDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}, when the reward drops to 1.5625 BTC`],
+    ['Mining power', NET.hr ? `${Math.round(NET.hr.currentHashrate / 1e18).toLocaleString('en-US')} EH/s` : 'n/a', 'Guesses per second, in billions of billions, over the last 3 days'],
+    ['Next difficulty change', d ? `${d.difficultyChange > 0 ? '+' : ''}${d.difficultyChange.toFixed(1)}%` : 'n/a', d ? `In ${d.remainingBlocks.toLocaleString('en-US')} blocks, about ${new Date(d.estimatedRetargetDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}` : ''],
+    ['Bitcoin mined', `${(sup / 1e6).toFixed(3)}M`, `${(sup / 21e4).toFixed(2)}% of the 21 million that will ever exist`],
+    ['Waiting to be mined', NET.mp ? `${NET.mp.count.toLocaleString('en-US')}` : 'n/a', NET.mp ? `payments, about ${(NET.mp.vsize / 1e6).toFixed(1)} MB` : ''],
+    ['Block height', tip.toLocaleString('en-US'), 'Blocks found since 3 Jan 2009'],
+    ['One block\u2019s new coins', '3.125 BTC', `Worth ${money(3.125 * P)} at today\u2019s price`],
+  ];
+  $('ntiles').innerHTML = tiles.map(([k, b, t]) => `<div><small>${esc(k)}</small><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
+  $('netnote').textContent = `Live from mempool.space, last checked ${new Date(NET.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}. It checks again every minute while the page is open.`;
+  netClock();
+}
+
+// ----- Beat the model: a weekly guessing game kept on this device -----
+const GKEY = 'btc-guess-v1';
+const gLoad = () => { try { return JSON.parse(localStorage.getItem(GKEY)) || []; } catch (e) { return []; } };
+const gSave = (a) => { try { localStorage.setItem(GKEY, JSON.stringify(a)); } catch (e) {} };
+function gTarget() { const today = M.dayOf(new Date().toISOString().slice(0, 10)); let d = today + 2; while (new Date(M.GENESIS + d * M.DAY).getUTCDay() !== 6) d++; return d; }
+function drawGame() {
+  const all = gLoad(), tgt = gTarget(), open = all.find((g) => g.t === tgt), mid = Math.pow(10, M.forecast(S, LAST, Math.max(2, tgt - LAST)).bl.at.mid);
+  const when = fmtDate(M.isoOf(tgt));
+  $('gamebox').innerHTML = `<div class="guess"><p>Your guess for the close on Saturday ${esc(when)} (UTC). The model's middle is <b>${esc(money(open ? open.m : mid))}</b>.${open ? ` Your guess is in: <b>${esc(money(open.g))}</b>. You can change it until Thursday.` : ''}</p><label>My guess (${CUR.code === 'MYR' ? 'RM' : 'US$'})<input type="number" id="gin" min="1" step="100" inputmode="numeric" value="${open ? Math.round(open.g * CUR.rate) : ''}"></label><button type="button" id="gbtn">${open ? 'Change my guess' : 'Lock in my guess'}</button></div>`;
+  $('gbtn').onclick = () => { const v = +$('gin').value / CUR.rate; if (!(v > 0)) { $('gamenote').textContent = 'Type a price first.'; return; } const a = gLoad().filter((g) => g.t !== tgt); a.push({ t: tgt, g: Math.round(v), m: Math.round(open ? open.m : mid), at: new Date().toISOString().slice(0, 10) }); gSave(a); drawGame(); };
+  const done = all.filter((g) => g.t <= CLOSE).sort((a, b) => b.t - a.t);
+  let wins = 0, streak = 0, run = true;
+  const rows = done.map((g) => { const a = Math.pow(10, S.at(g.t)), me = Math.abs(g.g - a) / a, mo = Math.abs(g.m - a) / a, win = me < mo; if (win) wins++; if (run && win) streak++; else run = false; return `<tr><td class="l">${esc(fmtDate(M.isoOf(g.t)))}</td><td>${esc(money(a))}</td><td>${esc(money(g.g))}, off ${Math.round(me * 100)}%</td><td>${esc(money(g.m))}, off ${Math.round(mo * 100)}%</td><td class="${win ? 'up' : 'dn'}">${win ? 'You' : 'Model'}</td></tr>`; });
+  $('gametab').innerHTML = done.length ? '<thead><tr><th class="l">Week</th><th>Close</th><th>You</th><th>Model</th><th>Closer</th></tr></thead><tbody>' + rows.slice(0, 8).join('') + '</tbody>' : '';
+  $('shareguess').hidden = !open;
+  $('gamenote').textContent = done.length ? `You beat the model in ${wins} of ${done.length} week${done.length === 1 ? '' : 's'}${streak > 1 ? `, and ${streak} in a row right now` : ''}. Results arrive with each Sunday price refresh.` : 'Results arrive with the Sunday price refresh after each Saturday close.';
+}
+
+// ----- Nasi lemak index -----
+let RMI = null, NASI = null;
+function drawNasi() {
+  if (!RMI) { $('nasinote').textContent = 'The ringgit price data couldn\u2019t be loaded.'; return; }
+  const fx = (ym) => RMI.fx[ym] || RMI.fx[RMI.fxLast], gold = (ym) => RMI.gold[ym] || RMI.gold[RMI.goldLast];
+  const yr = Object.keys(RMI.plate).map(Number), thisYear = +M.isoOf(LAST).slice(0, 4);
+  const Pnow = Math.pow(10, S.at(LAST)), fxNow = FX.rate, plateNow = +$('plate').value > 0 ? +$('plate').value : RMI.plate[String(thisYear)] || 3.7;
+  const btcYear = (y) => { let s = 0, n = 0; for (let d = Math.max(S.day0, M.dayOf(y + '-01-01')); d <= Math.min(LAST, M.dayOf(y + '-12-31')); d++) { s += Math.pow(10, S.at(d)); n++; } return n ? s / n : NaN; };
+  const fxYear = (y) => { const v = Object.entries(RMI.fx).filter(([k]) => k.startsWith(y + '-')).map(([, v]) => v); return v.length ? v.reduce((a, b) => a + b) / v.length : fxNow; };
+  const pts = yr.filter((y) => y < thisYear).map((y) => [y, RMI.plate[String(y)] / (btcYear(y) * fxYear(y)) * 1e8]);
+  pts.push([thisYear, plateNow / (Pnow * fxNow) * 1e8]);
+  const satsNow = pts[pts.length - 1][1], first = pts[0];
+  NASI = { now: satsNow, then: first[1], year: first[0], plate: plateNow };
+  $('nasiTitle').textContent = `A plate of nasi lemak costs about ${Math.round(satsNow).toLocaleString('en-US')} sats today`;
+  $('nasik').innerHTML = [[`${Math.round(satsNow).toLocaleString('en-US')} sats`, `for a RM${plateNow.toFixed(2)} plate at today\u2019s price`], [`${Math.round(first[1]).toLocaleString('en-US')} sats`, `for the same plate in ${first[0]} at that year\u2019s average price`], [`${Math.round(1e8 / satsNow).toLocaleString('en-US')} plates`, 'for one whole bitcoin today'], [`RM${RMI.plate[String(thisYear - 1)].toFixed(2)}`, `average plate price in ${thisYear - 1} (DOSM)`]].map(([b, t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
+  // chart: sats per plate, log scale bars
+  const svg = $('nasichart'); svg.replaceChildren(); const W = svg.clientWidth, H = svg.clientHeight;
+  if (W) {
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const L = 54, R = 8, T = 14, B = 26, lo = Math.floor(Math.log10(Math.min(...pts.map((p) => p[1])))), hi = Math.ceil(Math.log10(Math.max(...pts.map((p) => p[1]))));
+    const y = (v) => T + (hi - Math.log10(v)) / (hi - lo) * (H - T - B), bw = (W - L - R) / pts.length;
+    for (let e = lo; e <= hi; e++) { el('line', { x1: L, x2: W - R, y1: y(Math.pow(10, e)), y2: y(Math.pow(10, e)), stroke: 'var(--line)' }, svg); el('text', { x: L - 6, y: y(Math.pow(10, e)) + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mute)' }, svg, e >= 6 ? Math.pow(10, e - 6) + 'M' : e >= 3 ? Math.pow(10, e - 3) + 'k' : String(Math.pow(10, e))); }
+    pts.forEach(([yy, v], i) => { const x0 = L + bw * i; el('rect', { x: x0 + bw * 0.15, y: y(v), width: bw * 0.7, height: H - B - y(v), fill: i === pts.length - 1 ? 'var(--acc)' : 'var(--ink)', 'fill-opacity': i === pts.length - 1 ? 1 : 0.55 }, svg); if (W > 520 || i % 2 === 0 || i === pts.length - 1) el('text', { x: x0 + bw / 2, y: H - 8, 'text-anchor': 'middle', 'font-size': 11, fill: 'var(--mute)' }, svg, W < 520 ? "'" + String(yy).slice(2) : yy); });
+    const tip = $('tip8');
+    svg.onpointermove = svg.onpointerdown = (e) => { const r = svg.getBoundingClientRect(), px = e.clientX - r.left, i = Math.max(0, Math.min(pts.length - 1, Math.floor((px - L) / bw))), [yy, v] = pts[i]; tip.innerHTML = `<b>${yy === thisYear ? 'Today' : yy}</b><br>${Math.round(v).toLocaleString('en-US')} sats<br>Plate RM${(yy === thisYear ? plateNow : RMI.plate[String(yy)]).toFixed(2)}`; tip.style.display = 'block'; tip.style.left = Math.min(Math.max(0, px + 12), r.width - tip.offsetWidth) + 'px'; tip.style.top = '8px'; };
+    svg.onpointerleave = () => { tip.style.display = 'none'; };
+  }
+  // RM1,000 table
+  const sel = $('nasiy'); if (!sel.options.length) { for (let y2 = 2013; y2 < thisYear; y2++) sel.add(new Option(y2, y2)); sel.value = '2016'; }
+  const y0 = +sel.value, ym = y0 + '-01', d0 = M.dayOf(y0 + '-01-01'), plate0 = RMI.plate[String(y0)];
+  const btcRM0 = Math.pow(10, S.at(d0)) * fx(ym), goldRM0 = gold(ym) * fx(ym), goldNow = gold(RMI.goldLast) * fxNow;
+  const rows = [['Kept as cash', 1000], ['Gold', 1000 / goldRM0 * goldNow], ['Bitcoin', 1000 / btcRM0 * Pnow * fxNow]];
+  const RM = (v) => 'RM' + Math.round(v).toLocaleString('en-US');
+  $('nasitab').innerHTML = `<thead><tr><th>Kept as</th><th>Worth today</th><th>Plates then</th><th>Plates today</th></tr></thead><tbody>` + rows.map(([k, v]) => `<tr${k === 'Bitcoin' ? ' class="hl"' : ''}><td>${k}</td><td>${RM(v)}</td><td>${Math.round(1000 / plate0).toLocaleString('en-US')}</td><td>${Math.round(v / plateNow).toLocaleString('en-US')}</td></tr>`).join('') + '</tbody>';
+  $('nasinote').textContent = `Plate prices: RM${RMI.anchors[0][1].toFixed(2)} in ${RMI.anchors[0][0]} and RM${RMI.anchors[1][1].toFixed(2)} in ${RMI.anchors[1][0]} are DOSM averages as reported by The Star; other years are estimated from Malaysia's consumer prices (World Bank, to ${RMI.cpiLast}), so earlier years are rough. Ringgit rates are US Federal Reserve monthly averages and gold prices are monthly averages to ${fmtDate(RMI.goldLast + '-01').replace(/^1 /, '')}. Cash in a bank would also have earned some interest, which is left out. Past results don't show what comes next.`;
+}
+
+// ----- Share picture: today's outlook as an image -----
+const TT = (t) => (LANG !== 'en' && typeof tr === 'function' && tr(t)) || t;
+function cardText(g, t, x, y, w, lh) { const words = t.split(LANG === 'zh' ? '' : ' '), sep = LANG === 'zh' ? '' : ' '; let line = ''; for (const wd of words) { if (line && g.measureText(line + wd).width > w) { g.fillText(line, x, y); line = ''; y += lh; } line += wd + sep; } g.fillText(line, x, y); return y; }
+function cardFoot(g, F, H) { g.fillStyle = '#f7931a'; g.font = `700 30px ${F}`; g.fillText('bitcoin.kheai.com', 64, H - 60); g.fillStyle = '#8a8a8a'; g.font = `400 24px ${F}`; g.fillText(TT('Past patterns, not promises. Not financial advice.'), 64, H - 24); }
+function nasiCard() {
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1080; const g = c.getContext('2d'), F = 'Archivo, system-ui, sans-serif', N = NASI;
+  g.fillStyle = '#111'; g.fillRect(0, 0, 1080, 1080); g.fillStyle = '#f7931a'; g.fillRect(0, 0, 1080, 14);
+  g.fillStyle = '#f4f4f4'; g.font = `800 60px ${F}`; g.fillText(TT('The nasi lemak index'), 64, 120);
+  g.fillStyle = '#b9b9b9'; g.font = `400 32px ${F}`; g.fillText(fmtDate(M.isoOf(LAST)), 64, 170);
+  g.fillStyle = '#f7931a'; g.font = `800 120px ${F}`; g.fillText(Math.round(N.now).toLocaleString('en-US') + ' sats', 64, 320);
+  g.fillStyle = '#d6d6d6'; g.font = `400 38px ${F}`; cardText(g, TT(`for a RM${N.plate.toFixed(2)} plate of nasi lemak today`), 64, 380, 950, 46);
+  g.fillStyle = '#f4f4f4'; g.font = `800 84px ${F}`; g.fillText(Math.round(N.then).toLocaleString('en-US') + ' sats', 64, 560);
+  g.fillStyle = '#d6d6d6'; g.font = `400 38px ${F}`; cardText(g, TT(`for the same plate in ${N.year} at that year\u2019s average price`), 64, 620, 950, 46);
+  g.fillStyle = '#f4f4f4'; g.font = `800 84px ${F}`; g.fillText(Math.round(1e8 / N.now).toLocaleString('en-US'), 64, 790);
+  g.fillStyle = '#d6d6d6'; g.font = `400 38px ${F}`; cardText(g, TT('plates for one whole bitcoin today'), 64, 850, 950, 46);
+  cardFoot(g, F, 1080); return c;
+}
+function guessCard() {
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1080; const g = c.getContext('2d'), F = 'Archivo, system-ui, sans-serif';
+  const all = gLoad(), tgt = gTarget(), open = all.find((x) => x.t === tgt);
+  g.fillStyle = '#111'; g.fillRect(0, 0, 1080, 1080); g.fillStyle = '#f7931a'; g.fillRect(0, 0, 1080, 14);
+  g.fillStyle = '#f4f4f4'; g.font = `800 60px ${F}`; g.fillText(TT('Beat the model'), 64, 120);
+  g.fillStyle = '#b9b9b9'; g.font = `400 32px ${F}`; cardText(g, TT(`Bitcoin\u2019s close on Saturday ${fmtDate(M.isoOf(tgt))} (UTC)`), 64, 172, 950, 40);
+  g.fillStyle = '#d6d6d6'; g.font = `400 40px ${F}`; g.fillText(TT('My guess'), 64, 300);
+  g.fillStyle = '#f7931a'; g.font = `800 120px ${F}`; g.fillText(money(open.g), 64, 420);
+  g.fillStyle = '#d6d6d6'; g.font = `400 40px ${F}`; g.fillText(TT('The model says'), 64, 540);
+  g.fillStyle = '#f4f4f4'; g.font = `800 96px ${F}`; g.fillText(money(open.m), 64, 645);
+  const done = all.filter((x) => x.t <= CLOSE); let wins = 0; for (const x of done) { const a = Math.pow(10, S.at(x.t)); if (Math.abs(x.g - a) < Math.abs(x.m - a)) wins++; }
+  g.fillStyle = '#d6d6d6'; g.font = `400 38px ${F}`; cardText(g, done.length ? TT(`I beat the model in ${wins} of ${done.length} weeks so far.`) : TT('Can you get closer than the model?'), 64, 780, 950, 46);
+  cardFoot(g, F, 1080); return c;
+}
+async function shareCard(kind) {
+  const btn = $(kind === 'nasi' ? 'sharenasi' : kind === 'guess' ? 'shareguess' : 'shareimg'); btn.disabled = true;
+  try {
+    const name = kind === 'nasi' ? 'nasi-lemak-index.png' : kind === 'guess' ? 'my-bitcoin-guess.png' : 'bitcoin-outlook.png', label = TT(kind === 'nasi' ? 'The nasi lemak index' : kind === 'guess' ? 'My bitcoin guess' : 'Bitcoin price outlook');
+    const c = kind === 'nasi' ? nasiCard() : kind === 'guess' ? guessCard() : outlookCard();
+    const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
+    const file = new File([blob], name, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: label }); } catch (e) {} }
+    else { const u = URL.createObjectURL(blob), framed = window.top !== window, ov = document.createElement('div'); ov.className = 'picov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Share picture');
+      ov.innerHTML = `<div><img alt="${esc(label)}" src="${u}"><p>${framed ? 'Press and hold, or right-click, to save the picture.' : 'Save it, then share it anywhere.'}</p>${framed ? '' : `<a class="btnlink" href="${u}" download="${name}">Save picture</a> `}<button type="button">Close</button></div>`;
+      const close = () => { ov.remove(); URL.revokeObjectURL(u); btn.focus(); }; ov.querySelector('button').onclick = close; ov.addEventListener('click', (e) => { if (e.target === ov) close(); }); ov.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+      document.body.appendChild(ov); (ov.querySelector('a') || ov.querySelector('button')).focus(); }
+  } finally { btn.disabled = false; }
+}
+function outlookCard() {
+  {
+    const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const g = c.getContext('2d'), F = 'Archivo, system-ui, sans-serif';
+    const P = Math.pow(10, S.at(LAST)), f = M.forecast(S, LAST, 365, st.damp).bl.at, Q = (v) => money(Math.pow(10, v));
+    let ath = S.day0; for (let d = S.day0; d <= CLOSE; d++) if (S.at(d) > S.at(ath)) ath = d;
+    g.fillStyle = '#111'; g.fillRect(0, 0, 1080, 1350); g.fillStyle = '#f7931a'; g.fillRect(0, 0, 1080, 14);
+    g.fillStyle = '#f4f4f4'; g.font = `800 64px ${F}`; g.fillText(TT('Bitcoin price outlook'), 64, 120);
+    g.fillStyle = '#b9b9b9'; g.font = `400 34px ${F}`; g.fillText(fmtDate(M.isoOf(LAST)) + (LIVE ? ' · ' + TT('live price') : ''), 64, 172);
+    g.fillStyle = '#f7931a'; g.font = `800 112px ${F}`; g.fillText(money(P), 64, 300);
+    g.fillStyle = '#d6d6d6'; g.font = `400 36px ${F}`; g.fillText(TT(`${Math.round((1 - P / Math.pow(10, S.at(ath))) * 100)}% below the record of ${money(Math.pow(10, S.at(ath)))}`), 64, 356);
+    g.fillStyle = '#f4f4f4'; g.font = `700 40px ${F}`; g.fillText(TT('Most likely in a year'), 64, 440);
+    g.fillStyle = '#f7931a'; g.font = `800 56px ${F}`; g.fillText(TT(`${Q(f.lo)} to ${Q(f.hi)}`), 64, 506);
+    g.fillStyle = '#d6d6d6'; g.font = `400 36px ${F}`; g.fillText(TT(`middle ${Q(f.mid)}`), 64, 556);
+    // chart since 2020 with the forecast fan
+    const x0 = 64, x1 = 1016, yTop = 600, yBot = 1000, d0 = M.dayOf('2020-01-01'), d1 = LAST + 365;
+    const fan = []; for (let k = 15; k <= 365; k += 10) { const a = M.forecast(S, LAST, k, st.damp).bl.at; fan.push([LAST + k, a]); }
+    let lo = Infinity, hi = -Infinity; for (let d = d0; d <= LAST; d += 3) { lo = Math.min(lo, S.at(d)); hi = Math.max(hi, S.at(d)); } for (const [, a] of fan) { lo = Math.min(lo, a.lo); hi = Math.max(hi, a.hi); }
+    const X = (d) => x0 + (d - d0) / (d1 - d0) * (x1 - x0), Y = (v) => yBot - (v - lo) / (hi - lo) * (yBot - yTop);
+    g.fillStyle = 'rgba(247,147,26,.22)'; g.beginPath(); g.moveTo(X(LAST), Y(S.at(LAST))); for (const [d, a] of fan) g.lineTo(X(d), Y(a.hi)); for (let i = fan.length - 1; i >= 0; i--) g.lineTo(X(fan[i][0]), Y(fan[i][1].lo)); g.closePath(); g.fill();
+    g.strokeStyle = '#f4f4f4'; g.lineWidth = 3; g.beginPath(); for (let d = d0; d <= LAST; d += 2) { d === d0 ? g.moveTo(X(d), Y(S.at(d))) : g.lineTo(X(d), Y(S.at(d))); } g.stroke();
+    g.strokeStyle = '#f7931a'; g.lineWidth = 4; g.beginPath(); g.moveTo(X(LAST), Y(S.at(LAST))); for (const [d, a] of fan) g.lineTo(X(d), Y(a.mid)); g.stroke();
+    g.fillStyle = '#8a8a8a'; g.font = `400 26px ${F}`; for (let yy = 2020; yy <= +M.isoOf(d1).slice(0, 4); yy += 2) g.fillText(String(yy), X(M.dayOf(yy + '-01-01')) - 30, 1040);
+    // three facts
+    const D = sigData(), on = D.sigs.filter((x) => x.on).length, fs = fallStats(LAST, LAST - 1461, 365);
+    const facts = [[`${on} of ${D.sigs.length}`, 'bottom signals showing'], [`${Math.round(fs.p[1] * 100)}%`, 'odds of another 20% fall within a year'], [`Day ${LAST - M.HALVINGS[4].day}`, 'since the April 2024 halving']];
+    facts.forEach(([b, t], i) => { const x = 64 + i * 330; g.fillStyle = '#f4f4f4'; g.font = `800 48px ${F}`; g.fillText(TT(b), x, 1130); g.fillStyle = '#b9b9b9'; g.font = `400 26px ${F}`; cardText(g, TT(t), x, 1172, 300, 32); });
+    cardFoot(g, F, 1350); return c;
+  }
+}
+
+// ----- History replay: 2010 to today on the main chart -----
+let RP = null;
+function replayStop() { if (!RP) return; cancelAnimationFrame(RP.raf); RP = null; $('replaybox').hidden = true; $('replay').setAttribute('aria-pressed', 'false'); $('replay').textContent = '\u25b6 Replay history'; }
+function replayStart() {
+  if (RP) { replayStop(); return; }
+  const box = $('replaybox'); box.hidden = false; $('replay').setAttribute('aria-pressed', 'true'); $('replay').textContent = '\u25a0 Stop replay';
+  const svg = $('rsvg'); svg.replaceChildren(); const W = svg.clientWidth, H = svg.clientHeight; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const d0 = S.day0, d1 = LAST, L = 52, R = 14, T = W < 600 ? 70 : 60, B = 28; let lo = Infinity, hi = -Infinity;
+  for (let d = d0; d <= d1; d++) { lo = Math.min(lo, S.at(d)); hi = Math.max(hi, S.at(d)); } lo -= 0.1; hi += 0.15;
+  const x = (d) => L + (d - d0) / (d1 - d0) * (W - L - R), y = (v) => T + (hi - v) / (hi - lo) * (H - T - B), off = Math.log10(CUR.rate);
+  niceTicks(lo + off, hi + off).filter((v, i, a) => a.length < 9 || Math.abs(v - Math.round(v)) < 1e-9).forEach((v) => { el('line', { x1: L, x2: W - R, y1: y(v - off), y2: y(v - off), stroke: 'var(--line)' }, svg); el('text', { x: L - 6, y: y(v - off) + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mute)' }, svg, tickLabel(v)); });
+  const ys = Math.max(1, Math.ceil(17 / (W / 60)));
+  for (let yr = 2011; yr <= +M.isoOf(d1).slice(0, 4); yr += ys) el('text', { x: x(M.dayOf(yr + '-01-01')), y: H - 8, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--mute)' }, svg, W < 520 ? "'" + String(yr).slice(2) : yr);
+  const lineEl = el('polyline', { fill: 'none', stroke: 'var(--acc)', 'stroke-width': 2.2 }, svg), dots = el('g', {}, svg), head = el('circle', { r: 5, fill: 'var(--acc)', stroke: 'var(--bg)', 'stroke-width': 2 }, svg);
+  const step = Math.max(1, Math.floor((d1 - d0) / (W * 1.5))), pts = []; for (let d = d0; d <= d1; d += step) pts.push([d, x(d).toFixed(1) + ',' + y(S.at(d)).toFixed(1)]); pts.push([d1, x(d1).toFixed(1) + ',' + y(S.at(d1)).toFixed(1)]);
+  const marks = EVENTS.map((e) => ({ d: M.dayOf(e.date), t: e.title, kind: 'ev', up: e.m30 == null ? null : e.m30 >= 0 })).concat(M.HALVINGS.slice(1).filter((h) => !h.estimate).map((h, i) => ({ d: h.day, t: `${['First', 'Second', 'Third', 'Fourth'][i]} halving: the reward falls to ${h.reward} BTC`, kind: 'hv' }))).filter((m) => m.d >= d0 && m.d <= d1).sort((a, b) => a.d - b.d);
+  let ath = d0, scanned = d0; const dur = 22000, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  RP = { raf: 0, t0: performance.now(), mi: 0, pi: 0, s: '' };
+  const frame = (now) => {
+    if (!RP) return; const t = reduce ? 1 : Math.max(0, Math.min(1, (now - RP.t0) / dur)), dc = Math.round(d0 + (d1 - d0) * t);
+    while (RP.pi < pts.length && pts[RP.pi][0] <= dc) { RP.s += pts[RP.pi][1] + ' '; RP.pi++; } lineEl.setAttribute('points', RP.s);
+    for (; scanned <= dc; scanned++) if (S.at(scanned) > S.at(ath)) ath = scanned;
+    head.setAttribute('cx', x(dc)); head.setAttribute('cy', y(S.at(dc)));
+    while (RP.mi < marks.length && marks[RP.mi].d <= dc) { const m = marks[RP.mi++];
+      if (m.kind === 'hv') { el('line', { x1: x(m.d), x2: x(m.d), y1: T, y2: H - B, stroke: 'var(--acc2)', 'stroke-dasharray': '3 4', class: 'pop' }, dots); }
+      else el('circle', { cx: x(m.d), cy: y(S.at(m.d)), r: 4.5, fill: m.up == null ? 'var(--mute)' : m.up ? 'var(--up)' : 'var(--dn)', stroke: 'var(--bg)', 'stroke-width': 1.5, class: 'pop' }, dots);
+      if (!reduce) $('rev').textContent = `${fmtDate(M.isoOf(m.d))}: ${m.t}`; }
+    $('ryear').textContent = M.isoOf(dc).slice(0, 4); $('rprice').textContent = money(Math.pow(10, S.at(dc)));
+    $('rath').textContent = dc === ath ? 'New record' : `${Math.round((1 - Math.pow(10, S.at(dc) - S.at(ath))) * 100)}% below the record`;
+    if (t < 1) RP.raf = requestAnimationFrame(frame);
+    else { $('rev').textContent = `${fmtDate(M.isoOf(d1))}: ${money(Math.pow(10, S.at(d1)))}, after ${marks.filter((m) => m.kind === 'hv').length} halvings and ${marks.filter((m) => m.kind === 'ev').length} of the app's events.`; $('replay').textContent = '\u25b6 Replay again'; $('replay').setAttribute('aria-pressed', 'false'); RP.done = true; }
+  };
+  RP.raf = requestAnimationFrame(frame);
+}
+
+// ----- Daily moves heatmap -----
+let DAYS_ALL = false;
+function dayMoves() { const out = new Map(); for (let d = Math.max(S.day0 + 1, M.dayOf('2013-01-01')); d <= CLOSE; d++) out.set(d, Math.pow(10, S.at(d) - S.at(d - 1)) - 1); return out; }
+function drawDays() {
+  const svg = $('dayschart'); svg.replaceChildren(); const W = svg.clientWidth; if (!W) return;
+  const mv = dayMoves(), lastY = +M.isoOf(CLOSE).slice(0, 4), years = []; for (let y = lastY; y >= (DAYS_ALL ? 2013 : lastY - 2); y--) years.push(y);
+  const LBL = 40, cs = Math.max(4, Math.min(16, Math.floor((W - LBL) / 53))), gap = cs > 6 ? 1.5 : 1, blockH = 7 * cs + 22, H = years.length * blockH;
+  svg.style.height = H + 'px'; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const cells = [];
+  years.forEach((yr, bi) => {
+    const top = bi * blockH + 16, jan1 = M.dayOf(yr + '-01-01'), wd0 = new Date(M.GENESIS + jan1 * M.DAY).getUTCDay();
+    el('text', { x: 0, y: top + 3.5 * cs + 4, 'font-size': 13, 'font-weight': 700, fill: 'var(--ink)' }, svg, yr);
+    const g = el('g', {}, svg);
+    for (let d = jan1; d <= Math.min(CLOSE, M.dayOf(yr + '-12-31')); d++) {
+      const v = mv.get(d); if (v == null) continue; const i = d - jan1 + wd0, c = Math.floor(i / 7), r = i % 7, a = Math.min(1, 0.18 + Math.abs(v) / 0.08 * 0.82);
+      const cx = LBL + c * cs, cy = top + r * cs; cells.push([cx, cy, d, v]);
+      el('rect', { x: cx, y: cy, width: cs - gap, height: cs - gap, fill: Math.abs(v) < 0.0005 ? 'var(--line)' : v > 0 ? 'var(--up)' : 'var(--dn)', 'fill-opacity': Math.abs(v) < 0.0005 ? 1 : a.toFixed(2) }, g);
+    }
+    for (let m = 0; m < 12; m += (cs < 8 ? 3 : 1)) { const dm = M.dayOf(`${yr}-${String(m + 1).padStart(2, '0')}-01`), c = Math.floor((dm - jan1 + wd0) / 7); el('text', { x: LBL + c * cs, y: top - 4, 'font-size': 11, fill: 'var(--mute)' }, svg, new Date(Date.UTC(2000, m, 1)).toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' })); }
+  });
+  const tip = $('tip9');
+  svg.onpointermove = svg.onpointerdown = (e) => { const r = svg.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top; const hit = cells.find(([cx, cy]) => px >= cx && px < cx + cs && py >= cy && py < cy + cs); if (!hit) { tip.style.display = 'none'; return; } tip.innerHTML = `<b>${esc(fmtDate(M.isoOf(hit[2])))}</b><br>${pct(hit[3])} · ${money(Math.pow(10, S.at(hit[2])))}`; tip.style.display = 'block'; tip.style.left = Math.min(Math.max(0, px + 12), r.width - tip.offsetWidth) + 'px'; tip.style.top = Math.max(0, py - 50) + 'px'; };
+  svg.onpointerleave = () => { tip.style.display = 'none'; };
+  const all = [...mv.entries()], up = all.filter(([, v]) => v > 0).length, best = all.reduce((a, b) => b[1] > a[1] ? b : a), worst = all.reduce((a, b) => b[1] < a[1] ? b : a), big = all.filter(([, v]) => Math.abs(v) >= 0.1).length;
+  const bigLast = all.filter(([d, v]) => Math.abs(v) >= 0.1 && d > CLOSE - 1461).length;
+  $('daysk').innerHTML = [[`${Math.round(up / all.length * 100)}%`, `of days since 2013 closed higher`], [pct(best[1]), `best day, ${fmtDate(M.isoOf(best[0]))}`], [pct(worst[1]), `worst day, ${fmtDate(M.isoOf(worst[0]))}`], [`${big} days`, `moved 10% or more, ${bigLast} of them in the last four years`]].map(([b, t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
+  $('daysmore').textContent = DAYS_ALL ? 'Show the last 3 years' : 'Show every year since 2013';
+}
+
+// ----- RM1,000 in bitcoin, gold, US shares or cash -----
+const VSC = { btc: 'var(--acc)', gold: 'var(--gold)', sp: 'var(--blue)', cash: 'var(--mute)', real: 'var(--mute)' };
+function vsData(y0) {
+  const fx = (ym) => RMI.fx[ym] || RMI.fx[RMI.fxLast], cpiY = (y) => RMI.cpi[String(Math.min(y, +RMI.cpiLast))];
+  const months = []; for (let y = y0; y <= +M.isoOf(LAST).slice(0, 4); y++) for (let m = 1; m <= 12; m++) { const ym = `${y}-${String(m).padStart(2, '0')}`; if (M.dayOf(ym + '-01') > CLOSE) break; months.push(ym); }
+  const val = { btc: (ym) => Math.pow(10, S.at(M.dayOf(ym + '-01'))) * fx(ym), gold: (ym) => RMI.gold[ym] && RMI.gold[ym] * fx(ym), sp: (ym) => RMI.sp[ym] && RMI.sp[ym] * fx(ym), cash: () => 1, real: (ym) => cpiY(y0) / cpiY(+ym.slice(0, 4)) };
+  const now = { btc: Math.pow(10, S.at(LAST)) * FX.rate, gold: RMI.gold[RMI.goldLast] * FX.rate, sp: RMI.sp[RMI.spLast] * FX.rate, cash: 1, real: cpiY(y0) / cpiY(9999) };
+  const base = {}; for (const k in val) base[k] = val[k](months[0]);
+  const series = {}; for (const k in val) { series[k] = months.map((ym) => { const v = val[k](ym); return v ? [M.dayOf(ym + '-01'), 1000 * (k === 'real' ? v : v / base[k])] : null; }).filter(Boolean); series[k].push([LAST, 1000 * (k === 'real' ? now.real : now[k] / base[k])]); }
+  return series;
+}
+function drawVS() {
+  if (!RMI || !RMI.sp) { $('vsnote').textContent = 'The comparison data couldn\u2019t be loaded.'; return; }
+  const sel = $('vsy'), thisYear = +M.isoOf(LAST).slice(0, 4); if (!sel.options.length) { for (let y = 2013; y < thisYear; y++) sel.add(new Option(y, y)); sel.value = '2018'; }
+  const y0 = +sel.value, ser = vsData(y0), NAMES = { btc: 'Bitcoin', gold: 'Gold', sp: 'US shares (S&P 500)', cash: 'Cash', real: 'Cash, after price rises' };
+  const endv = (k) => 'RM' + Math.round(ser[k][ser[k].length - 1][1]).toLocaleString('en-US');
+  $('vsTitle').textContent = `RM1,000 in bitcoin from 1 January ${y0} is worth ${endv('btc')} today, against ${endv('sp')} in US shares and ${endv('gold')} in gold`;
+  const svg = $('vschart'); svg.replaceChildren(); const W = svg.clientWidth, H = svg.clientHeight;
+  if (W) {
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); const L = 58, R = W < 520 ? 62 : 150, T = 14, B = 26, d0 = ser.btc[0][0], d1 = LAST;
+    let lo = Infinity, hi = -Infinity; for (const k in ser) for (const [, v] of ser[k]) { lo = Math.min(lo, Math.log10(v)); hi = Math.max(hi, Math.log10(v)); } lo -= 0.05; hi += 0.05;
+    const x = (d) => L + (d - d0) / (d1 - d0) * (W - L - R), y = (v) => T + (hi - Math.log10(v)) / (hi - lo) * (H - T - B);
+    niceTicks(lo, hi).forEach((v) => { el('line', { x1: L, x2: W - R, y1: y(Math.pow(10, v)), y2: y(Math.pow(10, v)), stroke: 'var(--line)' }, svg); const p = Number(Math.pow(10, v).toPrecision(2)); el('text', { x: L - 6, y: y(Math.pow(10, v)) + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mute)' }, svg, 'RM' + (p >= 1e6 ? p / 1e6 + 'M' : p >= 1000 ? p / 1000 + 'k' : p)); });
+    for (let yr = y0 + 1; yr <= thisYear; yr += Math.max(1, Math.ceil((thisYear - y0) / (W / 70)))) el('text', { x: x(M.dayOf(yr + '-01-01')), y: H - 8, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--mute)' }, svg, yr);
+    const ends = [];
+    for (const k of ['real', 'cash', 'gold', 'sp', 'btc']) { el('polyline', { points: ser[k].map(([d, v]) => `${x(d).toFixed(1)},${y(v).toFixed(1)}`).join(' '), fill: 'none', stroke: VSC[k], 'stroke-width': k === 'btc' ? 2.6 : 2, 'stroke-dasharray': k === 'real' ? '5 4' : null }, svg); const v = ser[k][ser[k].length - 1][1]; ends.push([k, y(v), v]); }
+    ends.sort((a, b) => a[1] - b[1]); for (let i = 1; i < ends.length; i++) if (ends[i][1] - ends[i - 1][1] < 15) ends[i][1] = ends[i - 1][1] + 15;
+    for (const [k, yy, v] of ends) el('text', { x: W - R + 6, y: yy + 4, 'font-size': 12, 'font-weight': k === 'btc' ? 700 : 400, fill: VSC[k] === 'var(--mute)' ? 'var(--mute)' : VSC[k] }, svg, W < 520 ? { btc: 'BTC', gold: 'Gold', sp: 'S&P', cash: 'Cash', real: 'Real' }[k] : `${NAMES[k].replace(' (S&P 500)', '').replace(', after price rises', ' (real)')} RM${Math.round(v).toLocaleString('en-US')}`);
+    const tip = $('tip10');
+    svg.onpointermove = svg.onpointerdown = (e) => { const r = svg.getBoundingClientRect(), px = e.clientX - r.left, d = d0 + (px - L) / (W - L - R) * (d1 - d0); if (d < d0 || d > d1) { tip.style.display = 'none'; return; } const at = (k) => { const s = ser[k]; let best = s[0]; for (const p of s) if (Math.abs(p[0] - d) < Math.abs(best[0] - d)) best = p; return best; }; const b = at('btc'); tip.innerHTML = `<b>${esc(fmtDate(M.isoOf(b[0])))}</b>` + ['btc', 'sp', 'gold', 'real'].map((k) => `<br>${esc(NAMES[k])}: RM${Math.round(at(k)[1]).toLocaleString('en-US')}`).join(''); tip.style.display = 'block'; tip.style.left = Math.min(Math.max(0, px + 12), r.width - tip.offsetWidth) + 'px'; tip.style.top = '8px'; };
+    svg.onpointerleave = () => { tip.style.display = 'none'; };
+  }
+  const dd = (s) => { let pk = 0, worst = 0; for (const [, v] of s) { pk = Math.max(pk, v); worst = Math.min(worst, v / pk - 1); } return worst; };
+  $('vstab').innerHTML = '<thead><tr><th>Kept as</th><th>Worth today</th><th>Change</th><th>Worst fall along the way</th></tr></thead><tbody>' + ['btc', 'sp', 'gold', 'cash', 'real'].map((k) => { const v = ser[k][ser[k].length - 1][1]; return `<tr${k === 'btc' ? ' class="hl"' : ''}><td><i class="sw" style="background:${VSC[k]}"></i>${esc(NAMES[k])}</td><td>RM${Math.round(v).toLocaleString('en-US')}</td><td>${pct(v / 1000 - 1)}</td><td>${k === 'cash' || k === 'real' ? '\u2013' : pct(dd(ser[k]))}</td></tr>`; }).join('') + '</tbody>';
+  $('vsnote').textContent = `Everything is in ringgit at the monthly average rate, so a weaker ringgit lifts all three. Bitcoin uses the close on the 1st of each month; gold and the S&P 500 use monthly averages (gold to ${fmtDate(RMI.goldLast + '-01').replace(/^1 /, '')}), and the last point uses today's prices where known. The S&P 500 line leaves out dividends, which would add about 1 to 2% a year. "Cash, after price rises" is what RM1,000 still buys, from Malaysia's consumer prices (World Bank, to ${RMI.cpiLast}). The KLCI and fixed deposits are left out because no free data with a clear licence could be found. Worst falls are measured month to month, so daily dips were deeper. Past results don't show what comes next.`;
+}
+
+// ----- Price alerts while the page is open -----
+const AKEY = 'btc-alerts-v1';
+let ALERTS = (() => { try { return JSON.parse(localStorage.getItem(AKEY)) || []; } catch (e) { return []; } })(), aTimer = 0;
+const aSave = () => { try { localStorage.setItem(AKEY, JSON.stringify(ALERTS)); } catch (e) {} };
+function drawAlerts() {
+  $('alabel').textContent = `Price (${CUR.code === 'MYR' ? 'RM' : 'US$'})`;
+  $('alist').innerHTML = ALERTS.map((a, i) => `<li>${a.dir === 'above' ? 'Above' : 'Below'} <b>${esc(money(a.usd))}</b>${a.hit ? ` <span class="${a.dir === 'above' ? 'up' : 'dn'}">reached ${esc(fmtDate(a.hit))}</span>` : ''} <button type="button" data-ai="${i}">Remove</button></li>`).join('');
+  const on = ALERTS.filter((a) => !a.hit).length;
+  if (!$('anote').dataset.msg) $('anote').textContent = on ? `Watching ${on} alert${on > 1 ? 's' : ''}: the price is checked every minute while this page is open.` : 'No alerts set.';
+  clearInterval(aTimer); if (on) aTimer = setInterval(() => { if (!document.hidden) checkAlerts(); }, 60000);
+}
+async function notify(text) {
+  if (LANG !== 'en') text = tr(text) || text; $('anote').dataset.msg = '1'; $('anote').textContent = text; if (!/^\u{1F514}/u.test(document.title)) document.title = '\u{1F514} ' + document.title;
+  try { if ('Notification' in window && Notification.permission === 'granted') { const r = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if (r) r.showNotification(LANG !== 'en' ? tr('Bitcoin price alert') : 'Bitcoin price alert', { body: text, icon: 'icon-192.png', tag: 'btc-alert' }); else new Notification(LANG !== 'en' ? tr('Bitcoin price alert') : 'Bitcoin price alert', { body: text, icon: 'icon-192.png' }); } } catch (e) {}
+  try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {}
+}
+async function checkAlerts(p) {
+  if (p == null) { const live = await livePrice(); if (!live) return; p = live.price; }
+  let fired = false;
+  for (const a of ALERTS) if (!a.hit && ((a.dir === 'above' && p >= a.usd) || (a.dir === 'below' && p <= a.usd))) { a.hit = new Date().toISOString().slice(0, 10); fired = true; notify(`Bitcoin is ${money(p)}, ${a.dir} your ${money(a.usd)} alert.`); }
+  if (fired) { aSave(); drawAlerts(); }
+}
+function addAlert() {
+  const v = +$('aprice').value / CUR.rate, dir = $('adir').value; $('anote').dataset.msg = '';
+  if (!(v > 0)) { $('anote').textContent = 'Type a price first.'; return; }
+  const now = LIVE ? LIVE.price : Math.pow(10, S.at(LAST));
+  if ((dir === 'above' && now >= v) || (dir === 'below' && now <= v)) { $('anote').dataset.msg = '1'; $('anote').textContent = `Bitcoin is already ${dir} ${money(v)} (${money(now)} now), so that alert would go off at once.`; return; }
+  ALERTS.push({ dir, usd: Math.round(v), set: new Date().toISOString().slice(0, 10) }); aSave(); $('aprice').value = ''; drawAlerts();
+  if ('Notification' in window && Notification.permission === 'default') try { Notification.requestPermission().then(() => {}); } catch (e) {}
+}
+
+// ----- Language switch -----
+const I18 = window.BTCI18N; let LANG = 'en', DICT = null, MO = null;
+const LNOTE = { ms: 'Terjemahan ini dibuat dengan AI dan belum disemak oleh penutur asli. Sesetengah nota panjang masih dalam bahasa Inggeris.', zh: '此翻译由AI完成，尚待母语人士审阅。部分较长的说明仍为英文。' };
+function tr(s) { const { key, vals } = I18.template(s); const t = DICT && DICT[key]; return t == null ? null : I18.tidy(t.replace(/\{(\d+)\}/g, (_, i) => vals[+i] == null ? '' : I18.loc(vals[+i], LANG)), LANG); }
+function trNode(n) {
+  if (n.nodeType === 3) { const p = n.parentNode, raw = n.textContent; if (!p || p.nodeName === 'SCRIPT' || p.nodeName === 'STYLE' || !/[A-Za-z]{2}/.test(raw)) return; const out = tr(raw); if (out != null && out !== raw.trim()) n.textContent = raw.match(/^\s*/)[0] + out + raw.match(/\s*$/)[0]; return; }
+  if (n.nodeType !== 1 || n.hasAttribute('data-noi18n')) return;
+  for (const a of ['aria-label', 'title', 'placeholder', 'alt']) { const v = n.getAttribute(a); if (v) { const o = tr(v); if (o != null) n.setAttribute(a, o); } }
+  n.childNodes.forEach(trNode);
+}
+async function setLang(l, fromLoad) {
+  if (!fromLoad) {
+    try { localStorage.setItem('btc-lang', l); } catch (e) {}
+    if (CANPAGES) { if (l !== PAGELANG) location.href = (ROOT || './') + (l === 'en' ? '' : l + '/') + '#' + viewHash(); return; }
+    if (l !== LANG) location.reload(); return;
+  }
+  if (l === 'en' || l === LANG) return;
+  try { DICT = await (await fetch(ROOT + 'lang/' + l + '.json', { cache: 'no-cache' })).json(); } catch (e) { return; }
+  LANG = l; document.documentElement.lang = l === 'zh' ? 'zh-Hans' : 'ms';
+  for (const b of document.querySelectorAll('#langseg button')) b.setAttribute('aria-pressed', b.dataset.lang === l ? 'true' : 'false');
+  $('langnote').textContent = LNOTE[l]; $('langnote').hidden = false;
+  trNode(document.body); document.title = tr(document.title) || document.title;
+  MO = new MutationObserver((ms) => { MO.disconnect(); for (const m of ms) { if (m.type === 'characterData') trNode(m.target); else m.addedNodes.forEach(trNode); } MO.observe(document.body, { childList: true, subtree: true, characterData: true }); });
+  MO.observe(document.body, { childList: true, subtree: true, characterData: true });
+}
+
+// Charts by keyboard: arrow keys move a cursor across the chart and read the values aloud.
+function chartKeys() {
+  for (const svg of document.querySelectorAll('.chartbox svg')) {
+    if (svg.dataset.kb) continue; svg.dataset.kb = '1'; svg.tabIndex = 0;
+    svg.setAttribute('aria-roledescription', 'chart'); svg.setAttribute('aria-describedby', 'kbhint');
+    let kx = null;
+    const show = () => { const r = svg.getBoundingClientRect(); if (!svg.onpointermove) return; svg.onpointermove({ clientX: r.left + kx, clientY: r.top + r.height / 2, target: svg }); const tip = svg.parentElement.querySelector('.tip'); if (tip && tip.style.display !== 'none') $('srlive').textContent = tip.innerText || tip.textContent; };
+    svg.addEventListener('keydown', (e) => {
+      const W = svg.getBoundingClientRect().width || svg.clientWidth, step = W / 60;
+      if (kx == null) kx = W - 20;
+      if (e.key === 'ArrowLeft') kx = Math.max(50, kx - (e.shiftKey ? step * 5 : step));
+      else if (e.key === 'ArrowRight') kx = Math.min(W - 10, kx + (e.shiftKey ? step * 5 : step));
+      else if (e.key === 'Home') kx = 50; else if (e.key === 'End') kx = W - 10;
+      else if (e.key === 'Escape') { if (svg.onpointerleave) svg.onpointerleave(); return; } else return;
+      e.preventDefault(); show();
+    });
+    svg.addEventListener('blur', () => { if (svg.onpointerleave) svg.onpointerleave(); });
+  }
+}
+
+function render() { $('asofOut').textContent = fmtDate(M.isoOf(st.asOf)); $('dampOut').textContent = Math.round(st.damp * 100) + '%'; drawMain(); drawTable(); drawOdds(); fallOdds(); saveHash(); }
+
+// Sharable links: the view lives in the address as #v-h365-bl-z2020[-a20250117][-c60][-t100000-d20271231]
+const HKEYS = { h: ['90', '180', '365', 'next', '730'], m: ['bl', 'pl', 'ca', 'rh'], z: ['all', '2016', '2020', '3y'] };
+function viewHash() {
+  let s = `v-h${st.h}-${st.m}-z${st.z}`;
+  if (st.asOf !== LAST) s += '-a' + M.isoOf(st.asOf).replace(/-/g, '');
+  if (Math.round(st.damp * 100) !== 60) s += '-c' + Math.round(st.damp * 100);
+  const t = Math.round(+$('target').value), d = $('tdate').value;
+  if (t > 0 && /^\d{4}-\d{2}-\d{2}$/.test(d) && (t !== Math.round(100000 * CUR.rate / 100) * 100 || d !== '2027-12-31')) s += `-t${t}-d${d.replace(/-/g, '')}`;
+  const pa = Math.round(+$('damt').value), pf = $('dfreq').value === '30' ? 'm' : 'w', ps = $('dstart').value;
+  if (pa > 0 && /^\d{4}-\d{2}-\d{2}$/.test(ps) && (pa !== Math.round(100 * CUR.rate) || pf !== 'w' || ps !== '2022-01-01')) s += `-p${pa}${pf}${ps.replace(/-/g, '')}`;
+  if (CUR.code === 'MYR') s += '-myr';
+  if (tab !== 'o') s += '-g' + tab;
+  return s;
+}
+function saveHash() { if (!S) return; const hh = '#' + viewHash(); if (location.hash === hh) return; try { history.replaceState(null, '', hh); } catch (e) { try { location.hash = hh; } catch (e2) {} } }
+let wantMYR = false, gotT = false, gotP = false, wantLang = (() => { try { const l = localStorage.getItem('btc-lang'); return l === 'ms' || l === 'zh' ? l : null; } catch (e) { return null; } })();
+function readHash() {
+  const m = /^#v-(.+)$/.exec(location.hash || ''); if (!m) return; let gotG = 'o';
+  const iso = (x) => x.slice(0, 4) + '-' + x.slice(4, 6) + '-' + x.slice(6, 8);
+  for (const p of m[1].split('-')) {
+    if (p[0] === 'h' && HKEYS.h.includes(p.slice(1))) st.h = p.slice(1);
+    else if (HKEYS.m.includes(p)) st.m = p;
+    else if (p[0] === 'z' && HKEYS.z.includes(p.slice(1))) st.z = p.slice(1);
+    else if (/^a\d{8}$/.test(p)) { const d = M.dayOf(iso(p.slice(1))); if (d >= M.dayOf('2016-01-01') && d <= LAST) st.asOf = d; }
+    else if (/^c\d{2,3}$/.test(p)) { const c = +p.slice(1); if (c >= 30 && c <= 100) st.damp = c / 100; }
+    else if (/^t\d{1,9}$/.test(p)) { $('target').value = p.slice(1); gotT = true; }
+    else if (/^d\d{8}$/.test(p)) $('tdate').value = iso(p.slice(1));
+    else if (/^p\d{1,9}[wm]\d{8}$/.test(p)) { const mm = /^p(\d+)([wm])(\d{8})$/.exec(p); $('damt').value = mm[1]; $('dfreq').value = mm[2] === 'm' ? '30' : '7'; $('dstart').value = iso(mm[3]); gotP = true; }
+    else if (p === 'myr') wantMYR = true;
+    else if (p === 'ms' || p === 'zh') wantLang = p;
+    else if (/^g[ldyt]$/.test(p)) gotG = p[1];
+  }
+  $('h').value = st.h; $('m').value = st.m; $('z').value = st.z; $('asof').value = st.asOf; $('damp').value = st.damp;
+  if (gotG !== tab) { tab = gotG; document.body.dataset.tab = gotG; for (const b of document.querySelectorAll('#tabbar button')) { const on = b.dataset.t === gotG; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; } }
+}
+
+// Live price: on the GitHub copy, today's price from a public service extends the daily closes.
+async function livePrice() {
+  const get = async (url, pick) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 6000); try { const r = await fetch(url, { signal: c.signal, cache: 'no-store' }); if (!r.ok) return null; const v = pick(await r.json()); return v > 0 && isFinite(v) ? v : null; } catch (e) { return null; } finally { clearTimeout(t); } };
+  let v = await get('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd', (j) => +j.bitcoin.usd), src = 'CoinGecko';
+  if (!v) { v = await get('https://api.coinbase.com/v2/prices/BTC-USD/spot', (j) => +j.data.amount); src = 'Coinbase'; }
+  return v ? { price: v, src } : null;
+}
+function extendWithLive(rows, live) {
+  const today = M.dayOf(new Date().toISOString().slice(0, 10)), last = M.dayOf(rows[rows.length - 1][0]);
+  if (!live || today <= last || today - last > 45) return rows;
+  const y0 = Math.log10(rows[rows.length - 1][1]), y1 = Math.log10(live.price), n = today - last, out = rows.slice();
+  for (let k = 1; k <= n; k++) out.push([M.isoOf(last + k), Math.pow(10, y0 + (y1 - y0) * k / n)]); // days in between: a straight line on the log scale
+  return out;
+}
+
+function measureEvents() {
+  EVENTS.forEach((e) => { const d = M.dayOf(e.date), v = S.at(d); e.p0 = Math.pow(10, v); const a = S.at(d + 30), b = S.at(d + 90); e.m30 = isNaN(a) || d + 30 > CLOSE ? null : Math.pow(10, a - v) - 1; e.m90 = isNaN(b) || d + 90 > CLOSE ? null : Math.pow(10, b - v) - 1; });
+}
+function drawAll() { presets(); headline(); render(); drawCycles(); cycleTable(); eventsTable(); backtestTable(); drawDrawdown(); drawDCA(); drawSignals(); drawMonths(); drawDiary(); drawSummary(); staleNote(); statusNote(); drawGame(); drawNasi(); drawDays(); drawVS(); drawAlerts(); if (NET.ok) drawNet(); }
+function statusNote() { $('status').textContent = LIVE ? `Daily closes to ${fmtDate(M.isoOf(CLOSE))}; today's price is live from ${LIVE.src}${LAST - CLOSE > 1 ? `, with the ${LAST - CLOSE - 1} days in between drawn as a straight line` : ''}.` : `Daily closes to ${fmtDate(M.isoOf(CLOSE))}.`; }
+function staleNote() {
+  const today = M.dayOf(new Date().toISOString().slice(0, 10)), age = today - CLOSE, el2 = $('stale');
+  if (age > 9) { el2.hidden = false; el2.textContent = `Daily prices were last updated on ${fmtDate(M.isoOf(CLOSE))}, ${age} days ago. The weekly refresh may have missed a run, so the forecasts use older prices${LIVE ? ', with today\u2019s live price joined on by a straight line' : ''}.`; }
+  else el2.hidden = true;
+}
+let ROWS = null;
+function applyLive(live, fx) {
+  let changed = false;
+  if (fx) { const old = FX.rate; FX = fx; if (CUR.code === 'MYR' && CUR.rate !== FX.rate) {
+    if (+$('target').value === Math.round(100000 * old / 100) * 100) $('target').value = Math.round(100000 * FX.rate / 100) * 100;
+    if (+$('damt').value === Math.round(100 * old)) $('damt').value = Math.round(100 * FX.rate);
+    CUR.rate = FX.rate; changed = true; } fxNote(); }
+  const rows = extendWithLive(ROWS, live);
+  if (rows.length !== ROWS.length) {
+    const wasToday = st.asOf === LAST;
+    S = M.makeSeries(rows); LAST = S.day0 + S.n - 1;
+    LIVE = { ...live, when: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) };
+    if (wasToday) st.asOf = LAST; $('asof').max = LAST; $('asof').value = st.asOf;
+    measureEvents(); changed = true;
+  }
+  if (changed) drawAll();
+}
+async function load() {
+  const liveP = Promise.all([livePrice(), liveFX()]);
+  const res = await fetch(ROOT + 'data/btc_daily.csv', { cache: 'no-cache' });
+  let text = '';
+  if (res.body && res.body.getReader) { const rd = res.body.getReader(), dec = new TextDecoder(); let got = 0; for (;;) { const { done, value } = await rd.read(); if (done) break; got += value.length; text += dec.decode(value, { stream: true }); if (!SNAP) $('answer').textContent = `Loading daily prices… ${Math.round(got / 1024)} KB`; } text += dec.decode(); } else text = await res.text();
+  let rows = text.trim().split('\n').slice(1).map((l) => { const p = l.split(','); return [p[0], +p[1]]; });
+  CLOSE = M.dayOf(rows[rows.length - 1][0]); ROWS = rows;
+  S = M.makeSeries(rows); LAST = S.day0 + S.n - 1;
+  const [evR, btR, diR, rmR] = await Promise.all(['data/events.json', 'data/backtest.json', 'data/diary.csv', 'data/rm_index.json'].map((u) => fetch(ROOT + u, { cache: 'no-cache' }).catch(() => null)));
+  try { RMI = await rmR.json(); } catch (e) { RMI = null; }
+  try { EVENTS = await evR.json(); } catch (e) { EVENTS = []; }
+  try { BT = await btR.json(); } catch (e) { BT = null; }
+  try { const r = diR; if (r.ok) DIARY = (await r.text()).trim().split('\n').slice(1).map((l) => { const c = l.split(','); return { made: c[0], close: +c[1], r90: [+c[2], +c[3], +c[4]], r365: [+c[5], +c[6], +c[7]] }; }).filter((r) => /^\d{4}-\d{2}-\d{2}$/.test(r.made) && r.close > 0); } catch (e) { DIARY = []; }
+  measureEvents();
+  EVENTS.sort((a, b) => a.date < b.date ? -1 : 1).forEach((e, i) => { e.i = i; });
+  const cats = [...new Set(EVENTS.map((e) => e.cat))].sort();
+  $('cat').insertAdjacentHTML('beforeend', cats.map((c) => `<option value="${esc(c)}">${esc(c[0].toUpperCase() + c.slice(1))}</option>`).join(''));
+  const measured = EVENTS.filter((e) => e.m30 != null);
+  $('evsub').textContent = `${EVENTS.length} dated events since 2011. Of the ${measured.length} old enough to measure, ${measured.filter((e) => e.m30 < 0).length} were followed by a lower price 30 days later, but where the cycle stood mattered more than the news itself. Each event links to its source.`;
+  const a = $('asof'); a.min = M.dayOf('2016-01-01'); a.max = LAST;
+  st.h = $('h').value; st.m = $('m').value; st.z = $('z').value; st.damp = +$('damp').value;
+  st.asOf = LAST; readHash(); if (wantMYR) { setCurrency('MYR', false); if (!gotT) $('target').value = Math.round(100000 * CUR.rate / 100) * 100; if (!gotP) $('damt').value = Math.round(100 * CUR.rate); } if (st.asOf < M.dayOf('2016-01-01') || st.asOf > LAST) st.asOf = LAST; a.value = st.asOf;
+  if (location.hash.startsWith('#v-') && (st.asOf !== LAST || Math.round(st.damp * 100) !== 60)) document.querySelector('details.more').open = true;
+  drawAll(); chartKeys();
+  if ('IntersectionObserver' in window) new IntersectionObserver((en) => { if (en.some((x) => x.isIntersecting)) startNet(); }).observe($('live')); else startNet();
+  new ResizeObserver(() => { drawNasi(); }).observe($('nasichart'));
+  new ResizeObserver(() => { drawVS(); }).observe($('vschart'));
+  let dW = 0; new ResizeObserver(() => { const w = $('dayschart').clientWidth; if (w !== dW) { dW = w; drawDays(); } }).observe($('dayschart'));
+  if (PAGELANG !== 'en') setLang(PAGELANG, true); else if (!CANPAGES && wantLang) setLang(wantLang, true);
+  liveP.then(([live, fx]) => applyLive(live, fx)).catch(() => {});
+  new ResizeObserver(() => { drawMain(); }).observe($('main'));
+  new ResizeObserver(() => { drawCycles(); }).observe($('cyc'));
+  new ResizeObserver(() => { drawDrawdown(); }).observe($('dd'));
+  new ResizeObserver(() => { drawEventPaths(); }).observe($('evpath'));
+  new ResizeObserver(() => { drawDCA(); }).observe($('dca'));
+  new ResizeObserver(() => { drawSignals(); }).observe($('wma'));
+  new ResizeObserver(() => { drawMonths(); }).observe($('mon'));
+}
+
+$('h').addEventListener('change', (e) => { st.h = e.target.value; render(); });
+$('m').addEventListener('change', (e) => { st.m = e.target.value; render(); });
+$('z').addEventListener('change', (e) => { st.z = e.target.value; drawMain(); });
+let rafA = 0; $('asof').addEventListener('input', (e) => { st.asOf = +e.target.value; if (!rafA) rafA = requestAnimationFrame(() => { rafA = 0; render(); }); });
+$('damp').addEventListener('input', (e) => { st.damp = +e.target.value; render(); });
+$('backtoday').addEventListener('click', () => { st.asOf = LAST; $('asof').value = LAST; render(); });
+$('cat').addEventListener('change', eventsTable);
+$('target').addEventListener('input', drawOdds);
+$('tdate').addEventListener('input', drawOdds);
+addEventListener('claude:export', (e) => e.detail.setRows('#evtab', EVENTS.slice().reverse().map((v) => ({ Date: v.date, Event: v.title, Kind: v.cat, Note: v.note, 'Price that day': money(v.p0), '30 days later': v.m30 == null ? 'not yet' : pct(v.m30), '90 days later': v.m90 == null ? 'not yet' : pct(v.m90), Source: v.src }))));
+$('cUSD').addEventListener('click', () => { setCurrency('USD', true); saveHash(); });
+$('cMYR').addEventListener('click', () => { setCurrency('MYR', true); saveHash(); });
+for (const id of ['damt', 'dstart', 'dfreq']) { $(id).addEventListener('input', drawDCA); $(id).addEventListener('change', () => { drawDCA(); saveHash(); }); }
+$('evmore').addEventListener('click', () => { evAll = !evAll; eventsTable(); });
+$('cat').addEventListener('change', () => { evAll = false; });
+$('tabbar').addEventListener('click', (e) => { const b = e.target.closest('button[data-t]'); if (b) setTab(b.dataset.t, true, true); });
+$('tabbar').addEventListener('keydown', (e) => { const order = ['o', 'l', 'd', 'y', 't']; let i = order.indexOf(tab); if (e.key === 'ArrowRight') i = (i + 1) % 5; else if (e.key === 'ArrowLeft') i = (i + 4) % 5; else if (e.key === 'Home') i = 0; else if (e.key === 'End') i = 4; else return; e.preventDefault(); setTab(order[i], true, true); document.querySelector(`#tabbar button[data-t="${order[i]}"]`).focus(); });
+$('summary').addEventListener('click', (e) => { const b = e.target.closest('button[data-go]'); if (b) go(b.dataset.go); });
+document.querySelector('nav.jump').addEventListener('click', (e) => { const b = e.target.closest('button[data-go]'); if (b) { setTab(TABOF[b.dataset.go] || 'o', false, true); } if (b) $(b.dataset.go).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+$('replay').addEventListener('click', () => replayStart());
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && RP) replayStop(); });
+$('daysmore').addEventListener('click', () => { DAYS_ALL = !DAYS_ALL; drawDays(); });
+$('vsy').addEventListener('change', () => drawVS());
+$('aset').addEventListener('click', addAlert);
+$('aprice').addEventListener('keydown', (e) => { if (e.key === 'Enter') addAlert(); });
+$('alist').addEventListener('click', (e) => { const i = e.target.dataset && e.target.dataset.ai; if (i == null) return; ALERTS.splice(+i, 1); aSave(); $('anote').dataset.msg = ''; drawAlerts(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && ALERTS.some((a) => !a.hit)) checkAlerts(); });
+for (const b of document.querySelectorAll('#langseg button')) b.addEventListener('click', () => setLang(b.dataset.lang));
+$('shareimg').addEventListener('click', () => { shareCard('outlook').catch(() => {}); });
+$('sharenasi').addEventListener('click', () => { if (NASI) shareCard('nasi').catch(() => {}); });
+$('shareguess').addEventListener('click', () => { shareCard('guess').catch(() => {}); });
+$('plate').addEventListener('input', () => drawNasi());
+$('nasiy').addEventListener('change', () => drawNasi());
+$('share').addEventListener('click', () => {
+  saveHash(); const url = location.href.split('#')[0] + '#' + viewHash();
+  const done = (msg) => { $('copied').textContent = msg; setTimeout(() => { $('copied').textContent = ''; }, 2500); };
+  try { navigator.clipboard.writeText(url).then(() => done('Link copied'), () => done(url)); } catch (e) { done(url); }
+});
+$('target').addEventListener('change', saveHash);
+$('tdate').addEventListener('change', saveHash);
+$('z').addEventListener('change', saveHash);
+const onNav = () => { if (S && location.hash.startsWith('#v-') && location.hash !== '#' + viewHash()) { readHash(); render(); } };
+addEventListener('hashchange', onNav); addEventListener('popstate', onNav);
+if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude\.(ai|site)|claudeusercontent/.test(location.hostname)) { try { navigator.serviceWorker.register(ROOT + 'sw.js', { scope: ROOT || './' }).catch(() => {}); } catch (e) {} }
+load().catch((err) => { $('answer').textContent = 'The price data could not be loaded. Try reloading the page.'; console.error(err); });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -40,6 +40,7 @@ Open `index.html` through any web server (for example GitHub Pages, or `python3 
 - Bitcoin against gold, US shares (S&P 500, price only) and cash, from RM1,000 on 1 January of a chosen year, with the worst fall along the way. The KLCI and fixed deposits are left out: no free data with a clear licence was found.
 - Price alerts: above or below a price, checked every minute while the page or installed app is open (no server, so not when it is closed). Alerts stay in the browser.
 - Language switch: English, Bahasa Melayu and Chinese (`i18n.js`, `lang/ms.json`, `lang/zh.json`). Translations were made with AI and have not been checked by a native speaker; some long notes stay in English. A new English sentence shows in English until its translation is added to both files (numbers in a sentence become {0}, {1} ...; `i18n.js` shows how).
+- Easy to find and share: the weekly refresh writes the forecast, the headline figures, eight questions and answers and the whole story into the HTML, so search engines and AI answer tools can read them without running the page. Bahasa Melayu and Chinese have their own pages at `/ms/` and `/zh/`, there is a `robots.txt` and `sitemap.xml`, the link-preview picture `og.png` is redrawn each week, and the nasi lemak index and the guessing game have their own share pictures.
 - Regular-buy calculator: a fixed amount every week or month from a start date, compared with putting the same total in on day one (daily closes, no fees).
 - The backtest: a forecast from the 1st of every month since January 2016.
 
@@ -68,7 +69,16 @@ node build/backtest.js "$PWD/models.js" data/btc_daily.csv > data/backtest.json
 node build/diary.js "$PWD/models.js" data/btc_daily.csv data/diary.csv
 ```
 
-The last line saves that week's forecast to the forecast diary; running it twice for the same date adds nothing. Commit all three data files.
+Then put that week's figures into the pages:
+
+```
+node build/snapshot.js
+python3 -I build/og.py
+```
+
+`snapshot.js` fills the forecast, figures, questions and story in `index.html` and `story.html`, rebuilds `ms/index.html`, `zh/index.html`, `sitemap.xml` and `data/snapshot.json`, and lists any English sentence that has no Malay or Chinese yet. `og.py` redraws the preview picture and needs Pillow (`pip install pillow`); without it the old picture stays.
+
+The diary line saves that week's forecast to the forecast diary; running it twice for the same date adds nothing. Commit the data files, `index.html`, `story.html`, `ms/`, `zh/`, `sitemap.xml` and `og.png`.
 
 Optional, for the nasi lemak index and the comparison with gold and US shares (if it is skipped, both keep using the last saved figures):
 

@@ -3,16 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bitcoin price outlook</title>
+<title>Bitcoin price prediction from halving cycles | Bitcoin price outlook</title>
 <meta name="claude:search" content="An interactive Bitcoin price forecast built from daily prices since 2010, the four halving cycles and 50 dated market events. It opens with a plain one-line forecast and a chart, then lets you pick a horizon and model, check the odds of reaching a target price by a date, and move a time machine back to test the models against what really happened. Includes a cycle overlay chart, an event list, the models' track record and a link to share any view. Also shows prices in US dollars or Malaysian ringgit, a where-are-we gauge comparing this fall with past bear markets, the average path after each kind of event, and a regular-buy calculator, bottom signals such as the 200-week average, odds of a further fall, month-of-year patterns, a weekly forecast diary, phone tabs, a 30-second summary at the top and tap-to-explain notes for terms. Also a live bitcoin network screen (blocks, fees, mining power, halving countdown from mempool.space), a weekly guess-the-price game against the model, a nasi lemak index, bitcoin against gold, US shares and cash in ringgit, a daily-moves calendar, a history replay, in-page price alerts, English, Malay and Chinese text, a share picture of today's outlook, and a scrolling story of bitcoin since 2010.">
 <meta name="theme-color" content="#111111">
-<meta name="description" content="A Bitcoin price forecast from 16 years of daily prices, the four halving cycles and 50 market events, with the odds of a target price, bottom signals and an honest track record.">
+<meta name="description" content="Where bitcoin may be in a year, from 16 years of daily prices, the four halving cycles and 50 market events, with odds, a live network view and an honest track record. In US dollars and ringgit.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bitcoin price outlook">
 <meta property="og:title" content="Bitcoin price outlook">
 <meta property="og:description" content="Where bitcoin may be in a year, from 16 years of prices, halving cycles and 50 market events, with an honest track record.">
 <meta property="og:url" content="https://bitcoin.kheai.com/">
-<meta property="og:image" content="https://bitcoin.kheai.com/og.png">
+<link rel="canonical" href="https://bitcoin.kheai.com/">
+<link rel="alternate" hreflang="en" href="https://bitcoin.kheai.com/">
+<link rel="alternate" hreflang="ms" href="https://bitcoin.kheai.com/ms/">
+<link rel="alternate" hreflang="zh-Hans" href="https://bitcoin.kheai.com/zh/">
+<link rel="alternate" hreflang="x-default" href="https://bitcoin.kheai.com/">
+<meta property="og:image" content="https://bitcoin.kheai.com/og.png?v=20261218">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Bitcoin price outlook: a log chart of bitcoin's price since 2013">
@@ -206,10 +211,10 @@ button.qm:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 <header>
   <div class="wrap">
     <h1>Bitcoin price outlook</h1>
-    <p class="answer" id="answer">Loading 16 years of daily prices…</p>
-    <p class="lead" id="lead"></p>
+    <p class="answer" id="answer"><!--snap:answer-->Most likely in a year: <b>$33,350 to $151,891</b>, middle $77,111.<!--/snap:answer--></p>
+    <p class="lead" id="lead"><!--snap:lead-->Bitcoin is $45,700, 63% below its record, on day 972 after the April 2024 halving. By this day each earlier cycle had already made its low, but three cycles are a thin basis, and the track record below shows how wide the misses can be.<!--/snap:lead--></p>
     <p class="stale" id="stale" role="status" hidden></p>
-    <div class="figs" id="figs"></div>
+    <div class="figs" id="figs"><!--snap:figs--><div class="fig"><b class="acc">$45,700</b><span>Close on 18 Dec 2026</span></div><div class="fig"><b>−63%</b><span>Below the $124,824 record of 6 Oct 2025</span></div><div class="fig"><b>Day 972</b><span>Since the 20 Apr 2024 halving</span></div><div class="fig"><b>479 days</b><span>To the next halving, about Apr 2028</span></div><div class="fig"><b>$148,056</b><span>Long-run trend; the price is further below it than on 99% of past days</span></div><!--/snap:figs--></div>
     <div class="tools">
       <span class="seg" role="group" aria-label="Currency"><button type="button" id="cUSD" aria-pressed="true">US$</button><button type="button" id="cMYR" aria-pressed="false">RM</button></span>
       <button type="button" id="share">Copy link</button><button type="button" id="shareimg">Share picture</button><a class="storylink" href="story.html">The story so far</a><span class="seg" role="group" aria-label="Language" id="langseg" data-noi18n><button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" data-lang="ms" aria-pressed="false" lang="ms">BM</button><button type="button" data-lang="zh" aria-pressed="false" lang="zh">中文</button></span><span id="copied" role="status"></span>
@@ -322,6 +327,7 @@ button.qm:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
       <div id="gamebox"></div>
       <div class="scroll"><table id="gametab" class="stack"></table></div>
       <p class="note" id="gamenote"></p>
+      <button type="button" id="shareguess" hidden>Share my guess</button>
     </div>
   </section>
 
@@ -426,6 +432,7 @@ button.qm:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
         <div class="ctl"><label>Your plate's price (RM)<input type="number" id="plate" min="0.5" max="50" step="0.1" value="3.70" inputmode="decimal"></label></div>
       </div>
     </div>
+    <button type="button" id="sharenasi">Share this</button>
     <h3 class="sm">RM1,000 put away on 1 January of <select id="nasiy" aria-label="Year"></select></h3>
     <div class="scroll"><table id="nasitab"></table></div>
     <p class="note" id="nasinote"></p>
@@ -471,6 +478,39 @@ button.qm:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
     <p class="note" id="diarynote"></p>
     </div>
   </section>
+  <section id="faq" data-tab="t">
+    <!--snap:faq-->
+    <h2>Questions people ask</h2>
+    <p class="sub">Answers use the daily close of 18 Dec 2026 and update every Sunday. Past patterns are not promises, and nothing here is financial advice.</p>
+    <h3>What is the bitcoin price forecast for the next year?</h3>
+    <p>From the close of $45,700 on 18 Dec 2026, the blend of three models puts bitcoin most likely between $33,350 and $151,891 a year later, with a middle of $77,111.</p>
+    <p>For three months ahead the range is $37,102 to $86,513.</p>
+    <p>In the backtest since 2016, 93% of the blend&#39;s one-year ranges held the real price, but its typical miss on the middle was 57%.</p>
+    <h3>When is the next bitcoin halving?</h3>
+    <p>The fifth halving is expected around April 2028, at block 1,050,000, when the reward for each block falls from 3.125 to 1.5625 BTC.</p>
+    <p>That is about 479 days after 18 Dec 2026, an estimate from the usual pace of one block every 10 minutes. The last halving was on 20 Apr 2024.</p>
+    <h3>What happened to bitcoin after past halvings?</h3>
+    <p>After the 2012 halving, bitcoin peaked 371 days later at $1,135, 92.0x its price on halving day, then fell 85% to $176.</p>
+    <p>After the 2016 halving, bitcoin peaked 525 days later at $19,641, 30.1x its price on halving day, then fell 84% to $3,185.</p>
+    <p>After the 2020 halving, bitcoin peaked 546 days later at $67,542, 7.9x its price on halving day, then fell 77% to $15,758.</p>
+    <p>After the 2024 halving, it peaked 534 days later at $124,824, 1.9x, and closed 63% below that on 18 Dec 2026.</p>
+    <h3>Has bitcoin hit bottom yet?</h3>
+    <p>No one can know that in advance.</p>
+    <p>The last three bear markets bottomed 364 to 406 days after the peak, 77% to 85% below it.</p>
+    <p>This fall had lasted 438 days on 18 Dec 2026, and its worst close so far was $43,025 on 5 Dec 2026, 66% below the peak. It has run longer than past bear markets but not as deep, and three examples can&#39;t settle which way it goes.</p>
+    <h3>How much is one bitcoin in ringgit?</h3>
+    <p>At the close on 18 Dec 2026, one bitcoin was about RM189,856, at 4.15 ringgit per US dollar (the average for Dec 2026).</p>
+    <p>The live page shows today’s price in ringgit with the RM button.</p>
+    <h3>How accurate are bitcoin price predictions?</h3>
+    <p>For one to three months ahead, none of this app&#39;s models beat simply assuming the price stays the same: the typical three-month miss was 23% for &quot;no change&quot; and 26% for the blend.</p>
+    <p>At one year the models help: the best typical miss was 48%, against 89% for &quot;no change&quot;. Even then, missing by half the price is normal.</p>
+    <h3>How many sats is a plate of nasi lemak?</h3>
+    <p>About 1,949 sats (hundred-millionths of a bitcoin) for a RM3.70 plate at the close on 18 Dec 2026.</p>
+    <p>In 2011 the same plate took about 13,855,707 sats at that year&#39;s average price.</p>
+    <h3>Which events moved the bitcoin price most?</h3>
+    <ul><li><b data-noi18n>FBI shuts Silk Road</b> (2 Oct 2013): the price was up 95% after 30 days.</li><li><b data-noi18n>Chain split from v0.8.0 bug</b> (12 Mar 2013): the price was up 87% after 30 days.</li><li><b data-noi18n>US FinCEN guidance</b> (18 Mar 2013): the price was up 81% after 30 days.</li><li><b data-noi18n>Bitcoin Cash fork, SegWit</b> (1 Aug 2017): the price was up 74% after 30 days.</li><li><b data-noi18n>PayPal adds bitcoin</b> (21 Oct 2020): the price was up 45% after 30 days.</li><li><b data-noi18n>2017 peak as futures launch</b> (17 Dec 2017): the price was down 41% after 30 days.</li></ul>
+    <!--/snap:faq-->
+  </section>
 </main>
 <div class="sr" id="srlive" aria-live="polite"></div>
 <p class="sr" id="kbhint">Use the left and right arrow keys to move through the chart, with Shift for bigger steps, and Escape to hide the readout.</p>
@@ -504,6 +544,10 @@ const pct = (v) => { const r = Math.round(v * 100); return r === 0 ? '0%' : (r >
 const fmtDate = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const MODELS = { bl: 'Blend of all three', pl: 'Power-law trend', ca: 'Halving-cycle analog', rh: 'Last 4 years of moves' };
 const SHORT = { bl: 'Blend', pl: 'Power-law', ca: 'Cycle analog', rh: 'Last 4 years' };
+const ROOT = document.documentElement.dataset.root || '', PAGELANG = document.documentElement.dataset.pagelang || 'en', SNAP = /\d/.test(document.getElementById('answer').textContent);
+const CANPAGES = !/claude\.(ai|site)|claudeusercontent/.test(location.hostname) && location.protocol !== 'file:';
+// Malay and Chinese have their own pages; an old link with -ms or -zh, or a saved choice, goes there.
+(() => { if (PAGELANG !== 'en' || !CANPAGES) return; const m = /-(ms|zh)(?=-|$)/.exec(location.hash || ''); let l = m ? m[1] : null; if (!l && !/^#v-/.test(location.hash || '')) { try { const v = localStorage.getItem('btc-lang'); if (v === 'ms' || v === 'zh') l = v; } catch (e) {} } if (l) location.replace((ROOT || './') + l + '/' + (location.hash || '').replace(/-(ms|zh)(?=-|$)/, '')); })();
 let S, LAST, CLOSE, LIVE = null, EVENTS = [], BT = null, evAll = false;
 const st = { h: '365', m: 'bl', z: '2020', asOf: 0, damp: 0.6 };
 
@@ -1047,7 +1091,7 @@ function drawDiary() {
 }
 
 // ----- Phone screens: Outlook, Odds, History, Tools -----
-const TABOF = { today: 'o', forecast: 'o', live: 'l', game: 'l', alerts: 'l', nasi: 't', vs: 't', days: 'y', odds: 'd', cycles: 'y', signals: 'y', events: 'y', months: 'y', dcasec: 't', record: 't', diary: 't' };
+const TABOF = { today: 'o', forecast: 'o', live: 'l', game: 'l', alerts: 'l', nasi: 't', vs: 't', days: 'y', odds: 'd', cycles: 'y', signals: 'y', events: 'y', months: 'y', dcasec: 't', record: 't', diary: 't', faq: 't' };
 function go(id) { setTab(TABOF[id] || 'o', false, true); $(id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
 let tab = 'o';
 function setTab(t, scroll, push) { if (!/^[oldyt]$/.test(t)) return; const moved = t !== tab; tab = t; document.body.dataset.tab = t; for (const b of document.querySelectorAll('#tabbar button')) { const on = b.dataset.t === t; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; } if (scroll) scrollTo(0, 0); if (push && moved && S && matchMedia('(max-width: 700px)').matches) { try { history.pushState(null, '', '#' + viewHash()); return; } catch (e) {} } saveHash(); }
@@ -1147,11 +1191,12 @@ function drawGame() {
   let wins = 0, streak = 0, run = true;
   const rows = done.map((g) => { const a = Math.pow(10, S.at(g.t)), me = Math.abs(g.g - a) / a, mo = Math.abs(g.m - a) / a, win = me < mo; if (win) wins++; if (run && win) streak++; else run = false; return `<tr><td class="l">${esc(fmtDate(M.isoOf(g.t)))}</td><td>${esc(money(a))}</td><td>${esc(money(g.g))}, off ${Math.round(me * 100)}%</td><td>${esc(money(g.m))}, off ${Math.round(mo * 100)}%</td><td class="${win ? 'up' : 'dn'}">${win ? 'You' : 'Model'}</td></tr>`; });
   $('gametab').innerHTML = done.length ? '<thead><tr><th class="l">Week</th><th>Close</th><th>You</th><th>Model</th><th>Closer</th></tr></thead><tbody>' + rows.slice(0, 8).join('') + '</tbody>' : '';
+  $('shareguess').hidden = !open;
   $('gamenote').textContent = done.length ? `You beat the model in ${wins} of ${done.length} week${done.length === 1 ? '' : 's'}${streak > 1 ? `, and ${streak} in a row right now` : ''}. Results arrive with each Sunday price refresh.` : 'Results arrive with the Sunday price refresh after each Saturday close.';
 }
 
 // ----- Nasi lemak index -----
-let RMI = null;
+let RMI = null, NASI = null;
 function drawNasi() {
   if (!RMI) { $('nasinote').textContent = 'The ringgit price data couldn\u2019t be loaded.'; return; }
   const fx = (ym) => RMI.fx[ym] || RMI.fx[RMI.fxLast], gold = (ym) => RMI.gold[ym] || RMI.gold[RMI.goldLast];
@@ -1162,6 +1207,7 @@ function drawNasi() {
   const pts = yr.filter((y) => y < thisYear).map((y) => [y, RMI.plate[String(y)] / (btcYear(y) * fxYear(y)) * 1e8]);
   pts.push([thisYear, plateNow / (Pnow * fxNow) * 1e8]);
   const satsNow = pts[pts.length - 1][1], first = pts[0];
+  NASI = { now: satsNow, then: first[1], year: first[0], plate: plateNow };
   $('nasiTitle').textContent = `A plate of nasi lemak costs about ${Math.round(satsNow).toLocaleString('en-US')} sats today`;
   $('nasik').innerHTML = [[`${Math.round(satsNow).toLocaleString('en-US')} sats`, `for a RM${plateNow.toFixed(2)} plate at today\u2019s price`], [`${Math.round(first[1]).toLocaleString('en-US')} sats`, `for the same plate in ${first[0]} at that year\u2019s average price`], [`${Math.round(1e8 / satsNow).toLocaleString('en-US')} plates`, 'for one whole bitcoin today'], [`RM${RMI.plate[String(thisYear - 1)].toFixed(2)}`, `average plate price in ${thisYear - 1} (DOSM)`]].map(([b, t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
   // chart: sats per plate, log scale bars
@@ -1187,20 +1233,63 @@ function drawNasi() {
 }
 
 // ----- Share picture: today's outlook as an image -----
-async function shareCard() {
-  const btn = $('shareimg'); btn.disabled = true;
+const TT = (t) => (LANG !== 'en' && typeof tr === 'function' && tr(t)) || t;
+function cardText(g, t, x, y, w, lh) { const words = t.split(LANG === 'zh' ? '' : ' '), sep = LANG === 'zh' ? '' : ' '; let line = ''; for (const wd of words) { if (line && g.measureText(line + wd).width > w) { g.fillText(line, x, y); line = ''; y += lh; } line += wd + sep; } g.fillText(line, x, y); return y; }
+function cardFoot(g, F, H) { g.fillStyle = '#f7931a'; g.font = `700 30px ${F}`; g.fillText('bitcoin.kheai.com', 64, H - 60); g.fillStyle = '#8a8a8a'; g.font = `400 24px ${F}`; g.fillText(TT('Past patterns, not promises. Not financial advice.'), 64, H - 24); }
+function nasiCard() {
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1080; const g = c.getContext('2d'), F = 'Archivo, system-ui, sans-serif', N = NASI;
+  g.fillStyle = '#111'; g.fillRect(0, 0, 1080, 1080); g.fillStyle = '#f7931a'; g.fillRect(0, 0, 1080, 14);
+  g.fillStyle = '#f4f4f4'; g.font = `800 60px ${F}`; g.fillText(TT('The nasi lemak index'), 64, 120);
+  g.fillStyle = '#b9b9b9'; g.font = `400 32px ${F}`; g.fillText(fmtDate(M.isoOf(LAST)), 64, 170);
+  g.fillStyle = '#f7931a'; g.font = `800 120px ${F}`; g.fillText(Math.round(N.now).toLocaleString('en-US') + ' sats', 64, 320);
+  g.fillStyle = '#d6d6d6'; g.font = `400 38px ${F}`; cardText(g, TT(`for a RM${N.plate.toFixed(2)} plate of nasi lemak today`), 64, 380, 950, 46);
+  g.fillStyle = '#f4f4f4'; g.font = `800 84px ${F}`; g.fillText(Math.round(N.then).toLocaleString('en-US') + ' sats', 64, 560);
+  g.fillStyle = '#d6d6d6'; g.font = `400 38px ${F}`; cardText(g, TT(`for the same plate in ${N.year} at that year\u2019s average price`), 64, 620, 950, 46);
+  g.fillStyle = '#f4f4f4'; g.font = `800 84px ${F}`; g.fillText(Math.round(1e8 / N.now).toLocaleString('en-US'), 64, 790);
+  g.fillStyle = '#d6d6d6'; g.font = `400 38px ${F}`; cardText(g, TT('plates for one whole bitcoin today'), 64, 850, 950, 46);
+  cardFoot(g, F, 1080); return c;
+}
+function guessCard() {
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1080; const g = c.getContext('2d'), F = 'Archivo, system-ui, sans-serif';
+  const all = gLoad(), tgt = gTarget(), open = all.find((x) => x.t === tgt);
+  g.fillStyle = '#111'; g.fillRect(0, 0, 1080, 1080); g.fillStyle = '#f7931a'; g.fillRect(0, 0, 1080, 14);
+  g.fillStyle = '#f4f4f4'; g.font = `800 60px ${F}`; g.fillText(TT('Beat the model'), 64, 120);
+  g.fillStyle = '#b9b9b9'; g.font = `400 32px ${F}`; cardText(g, TT(`Bitcoin\u2019s close on Saturday ${fmtDate(M.isoOf(tgt))} (UTC)`), 64, 172, 950, 40);
+  g.fillStyle = '#d6d6d6'; g.font = `400 40px ${F}`; g.fillText(TT('My guess'), 64, 300);
+  g.fillStyle = '#f7931a'; g.font = `800 120px ${F}`; g.fillText(money(open.g), 64, 420);
+  g.fillStyle = '#d6d6d6'; g.font = `400 40px ${F}`; g.fillText(TT('The model says'), 64, 540);
+  g.fillStyle = '#f4f4f4'; g.font = `800 96px ${F}`; g.fillText(money(open.m), 64, 645);
+  const done = all.filter((x) => x.t <= CLOSE); let wins = 0; for (const x of done) { const a = Math.pow(10, S.at(x.t)); if (Math.abs(x.g - a) < Math.abs(x.m - a)) wins++; }
+  g.fillStyle = '#d6d6d6'; g.font = `400 38px ${F}`; cardText(g, done.length ? TT(`I beat the model in ${wins} of ${done.length} weeks so far.`) : TT('Can you get closer than the model?'), 64, 780, 950, 46);
+  cardFoot(g, F, 1080); return c;
+}
+async function shareCard(kind) {
+  const btn = $(kind === 'nasi' ? 'sharenasi' : kind === 'guess' ? 'shareguess' : 'shareimg'); btn.disabled = true;
   try {
+    const name = kind === 'nasi' ? 'nasi-lemak-index.png' : kind === 'guess' ? 'my-bitcoin-guess.png' : 'bitcoin-outlook.png', label = TT(kind === 'nasi' ? 'The nasi lemak index' : kind === 'guess' ? 'My bitcoin guess' : 'Bitcoin price outlook');
+    const c = kind === 'nasi' ? nasiCard() : kind === 'guess' ? guessCard() : outlookCard();
+    const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
+    const file = new File([blob], name, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: label }); } catch (e) {} }
+    else { const u = URL.createObjectURL(blob), framed = window.top !== window, ov = document.createElement('div'); ov.className = 'picov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Share picture');
+      ov.innerHTML = `<div><img alt="${esc(label)}" src="${u}"><p>${framed ? 'Press and hold, or right-click, to save the picture.' : 'Save it, then share it anywhere.'}</p>${framed ? '' : `<a class="btnlink" href="${u}" download="${name}">Save picture</a> `}<button type="button">Close</button></div>`;
+      const close = () => { ov.remove(); URL.revokeObjectURL(u); btn.focus(); }; ov.querySelector('button').onclick = close; ov.addEventListener('click', (e) => { if (e.target === ov) close(); }); ov.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+      document.body.appendChild(ov); (ov.querySelector('a') || ov.querySelector('button')).focus(); }
+  } finally { btn.disabled = false; }
+}
+function outlookCard() {
+  {
     const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const g = c.getContext('2d'), F = 'Archivo, system-ui, sans-serif';
     const P = Math.pow(10, S.at(LAST)), f = M.forecast(S, LAST, 365, st.damp).bl.at, Q = (v) => money(Math.pow(10, v));
     let ath = S.day0; for (let d = S.day0; d <= CLOSE; d++) if (S.at(d) > S.at(ath)) ath = d;
     g.fillStyle = '#111'; g.fillRect(0, 0, 1080, 1350); g.fillStyle = '#f7931a'; g.fillRect(0, 0, 1080, 14);
-    g.fillStyle = '#f4f4f4'; g.font = `800 64px ${F}`; g.fillText('Bitcoin price outlook', 64, 120);
-    g.fillStyle = '#b9b9b9'; g.font = `400 34px ${F}`; g.fillText(fmtDate(M.isoOf(LAST)) + (LIVE ? ' · live price' : ''), 64, 172);
+    g.fillStyle = '#f4f4f4'; g.font = `800 64px ${F}`; g.fillText(TT('Bitcoin price outlook'), 64, 120);
+    g.fillStyle = '#b9b9b9'; g.font = `400 34px ${F}`; g.fillText(fmtDate(M.isoOf(LAST)) + (LIVE ? ' · ' + TT('live price') : ''), 64, 172);
     g.fillStyle = '#f7931a'; g.font = `800 112px ${F}`; g.fillText(money(P), 64, 300);
-    g.fillStyle = '#d6d6d6'; g.font = `400 36px ${F}`; g.fillText(`${Math.round((1 - P / Math.pow(10, S.at(ath))) * 100)}% below the record of ${money(Math.pow(10, S.at(ath)))}`, 64, 356);
-    g.fillStyle = '#f4f4f4'; g.font = `700 40px ${F}`; g.fillText('Most likely in a year', 64, 440);
-    g.fillStyle = '#f7931a'; g.font = `800 56px ${F}`; g.fillText(`${Q(f.lo)} to ${Q(f.hi)}`, 64, 506);
-    g.fillStyle = '#d6d6d6'; g.font = `400 36px ${F}`; g.fillText(`middle ${Q(f.mid)}`, 64, 556);
+    g.fillStyle = '#d6d6d6'; g.font = `400 36px ${F}`; g.fillText(TT(`${Math.round((1 - P / Math.pow(10, S.at(ath))) * 100)}% below the record of ${money(Math.pow(10, S.at(ath)))}`), 64, 356);
+    g.fillStyle = '#f4f4f4'; g.font = `700 40px ${F}`; g.fillText(TT('Most likely in a year'), 64, 440);
+    g.fillStyle = '#f7931a'; g.font = `800 56px ${F}`; g.fillText(TT(`${Q(f.lo)} to ${Q(f.hi)}`), 64, 506);
+    g.fillStyle = '#d6d6d6'; g.font = `400 36px ${F}`; g.fillText(TT(`middle ${Q(f.mid)}`), 64, 556);
     // chart since 2020 with the forecast fan
     const x0 = 64, x1 = 1016, yTop = 600, yBot = 1000, d0 = M.dayOf('2020-01-01'), d1 = LAST + 365;
     const fan = []; for (let k = 15; k <= 365; k += 10) { const a = M.forecast(S, LAST, k, st.damp).bl.at; fan.push([LAST + k, a]); }
@@ -1213,17 +1302,9 @@ async function shareCard() {
     // three facts
     const D = sigData(), on = D.sigs.filter((x) => x.on).length, fs = fallStats(LAST, LAST - 1461, 365);
     const facts = [[`${on} of ${D.sigs.length}`, 'bottom signals showing'], [`${Math.round(fs.p[1] * 100)}%`, 'odds of another 20% fall within a year'], [`Day ${LAST - M.HALVINGS[4].day}`, 'since the April 2024 halving']];
-    facts.forEach(([b, t], i) => { const x = 64 + i * 330; g.fillStyle = '#f4f4f4'; g.font = `800 48px ${F}`; g.fillText(b, x, 1130); g.fillStyle = '#b9b9b9'; g.font = `400 26px ${F}`; const words = t.split(' '); let line = '', yy = 1172; for (const w of words) { if (g.measureText(line + w).width > 300) { g.fillText(line, x, yy); line = ''; yy += 32; } line += w + ' '; } g.fillText(line, x, yy); });
-    g.fillStyle = '#f7931a'; g.font = `700 30px ${F}`; g.fillText('bitcoin.kheai.com', 64, 1290);
-    g.fillStyle = '#8a8a8a'; g.font = `400 24px ${F}`; g.fillText('Past patterns, not promises. Not financial advice.', 64, 1326);
-    const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
-    const file = new File([blob], 'bitcoin-outlook.png', { type: 'image/png' });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'Bitcoin price outlook' }); } catch (e) {} }
-    else { const u = URL.createObjectURL(blob), framed = window.top !== window, ov = document.createElement('div'); ov.className = 'picov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Share picture');
-      ov.innerHTML = `<div><img alt="Today's bitcoin outlook as a picture" src="${u}"><p>${framed ? 'Press and hold, or right-click, to save the picture.' : 'Save it, then share it anywhere.'}</p>${framed ? '' : `<a class="btnlink" href="${u}" download="bitcoin-outlook.png">Save picture</a> `}<button type="button">Close</button></div>`;
-      const close = () => { ov.remove(); URL.revokeObjectURL(u); btn.focus(); }; ov.querySelector('button').onclick = close; ov.addEventListener('click', (e) => { if (e.target === ov) close(); }); ov.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-      document.body.appendChild(ov); (ov.querySelector('a') || ov.querySelector('button')).focus(); }
-  } finally { btn.disabled = false; }
+    facts.forEach(([b, t], i) => { const x = 64 + i * 330; g.fillStyle = '#f4f4f4'; g.font = `800 48px ${F}`; g.fillText(TT(b), x, 1130); g.fillStyle = '#b9b9b9'; g.font = `400 26px ${F}`; cardText(g, TT(t), x, 1172, 300, 32); });
+    cardFoot(g, F, 1350); return c;
+  }
 }
 
 // ----- History replay: 2010 to today on the main chart -----
@@ -1361,7 +1442,7 @@ function addAlert() {
 // ----- Language switch -----
 const I18 = window.BTCI18N; let LANG = 'en', DICT = null, MO = null;
 const LNOTE = { ms: 'Terjemahan ini dibuat dengan AI dan belum disemak oleh penutur asli. Sesetengah nota panjang masih dalam bahasa Inggeris.', zh: '此翻译由AI完成，尚待母语人士审阅。部分较长的说明仍为英文。' };
-function tr(s) { const { key, vals } = I18.template(s); const t = DICT && DICT[key]; return t == null ? null : t.replace(/\{(\d+)\}/g, (_, i) => vals[+i] == null ? '' : vals[+i]); }
+function tr(s) { const { key, vals } = I18.template(s); const t = DICT && DICT[key]; return t == null ? null : I18.tidy(t.replace(/\{(\d+)\}/g, (_, i) => vals[+i] == null ? '' : I18.loc(vals[+i], LANG)), LANG); }
 function trNode(n) {
   if (n.nodeType === 3) { const p = n.parentNode, raw = n.textContent; if (!p || p.nodeName === 'SCRIPT' || p.nodeName === 'STYLE' || !/[A-Za-z]{2}/.test(raw)) return; const out = tr(raw); if (out != null && out !== raw.trim()) n.textContent = raw.match(/^\s*/)[0] + out + raw.match(/\s*$/)[0]; return; }
   if (n.nodeType !== 1 || n.hasAttribute('data-noi18n')) return;
@@ -1369,17 +1450,19 @@ function trNode(n) {
   n.childNodes.forEach(trNode);
 }
 async function setLang(l, fromLoad) {
-  if (l === LANG) return;
-  if (LANG !== 'en' || l === 'en') { try { localStorage.setItem('btc-lang', l); } catch (e) {} LANG = l; try { history.replaceState(null, '', '#' + viewHash()); } catch (e) {} location.reload(); return; }
-  try { DICT = await (await fetch('lang/' + l + '.json', { cache: 'no-cache' })).json(); } catch (e) { return; }
+  if (!fromLoad) {
+    try { localStorage.setItem('btc-lang', l); } catch (e) {}
+    if (CANPAGES) { if (l !== PAGELANG) location.href = (ROOT || './') + (l === 'en' ? '' : l + '/') + '#' + viewHash(); return; }
+    if (l !== LANG) location.reload(); return;
+  }
+  if (l === 'en' || l === LANG) return;
+  try { DICT = await (await fetch(ROOT + 'lang/' + l + '.json', { cache: 'no-cache' })).json(); } catch (e) { return; }
   LANG = l; document.documentElement.lang = l === 'zh' ? 'zh-Hans' : 'ms';
   for (const b of document.querySelectorAll('#langseg button')) b.setAttribute('aria-pressed', b.dataset.lang === l ? 'true' : 'false');
   $('langnote').textContent = LNOTE[l]; $('langnote').hidden = false;
   trNode(document.body); document.title = tr(document.title) || document.title;
   MO = new MutationObserver((ms) => { MO.disconnect(); for (const m of ms) { if (m.type === 'characterData') trNode(m.target); else m.addedNodes.forEach(trNode); } MO.observe(document.body, { childList: true, subtree: true, characterData: true }); });
   MO.observe(document.body, { childList: true, subtree: true, characterData: true });
-  if (!fromLoad) { try { localStorage.setItem('btc-lang', l); } catch (e) {} }
-  saveHash();
 }
 
 // Charts by keyboard: arrow keys move a cursor across the chart and read the values aloud.
@@ -1416,7 +1499,6 @@ function viewHash() {
   if (pa > 0 && /^\d{4}-\d{2}-\d{2}$/.test(ps) && (pa !== Math.round(100 * CUR.rate) || pf !== 'w' || ps !== '2022-01-01')) s += `-p${pa}${pf}${ps.replace(/-/g, '')}`;
   if (CUR.code === 'MYR') s += '-myr';
   if (tab !== 'o') s += '-g' + tab;
-  if (LANG !== 'en') s += '-' + LANG;
   return s;
 }
 function saveHash() { if (!S) return; const hh = '#' + viewHash(); if (location.hash === hh) return; try { history.replaceState(null, '', hh); } catch (e) { try { location.hash = hh; } catch (e2) {} } }
@@ -1485,13 +1567,13 @@ function applyLive(live, fx) {
 }
 async function load() {
   const liveP = Promise.all([livePrice(), liveFX()]);
-  const res = await fetch('data/btc_daily.csv', { cache: 'no-cache' });
+  const res = await fetch(ROOT + 'data/btc_daily.csv', { cache: 'no-cache' });
   let text = '';
-  if (res.body && res.body.getReader) { const rd = res.body.getReader(), dec = new TextDecoder(); let got = 0; for (;;) { const { done, value } = await rd.read(); if (done) break; got += value.length; text += dec.decode(value, { stream: true }); $('answer').textContent = `Loading daily prices… ${Math.round(got / 1024)} KB`; } text += dec.decode(); } else text = await res.text();
+  if (res.body && res.body.getReader) { const rd = res.body.getReader(), dec = new TextDecoder(); let got = 0; for (;;) { const { done, value } = await rd.read(); if (done) break; got += value.length; text += dec.decode(value, { stream: true }); if (!SNAP) $('answer').textContent = `Loading daily prices… ${Math.round(got / 1024)} KB`; } text += dec.decode(); } else text = await res.text();
   let rows = text.trim().split('\n').slice(1).map((l) => { const p = l.split(','); return [p[0], +p[1]]; });
   CLOSE = M.dayOf(rows[rows.length - 1][0]); ROWS = rows;
   S = M.makeSeries(rows); LAST = S.day0 + S.n - 1;
-  const [evR, btR, diR, rmR] = await Promise.all(['data/events.json', 'data/backtest.json', 'data/diary.csv', 'data/rm_index.json'].map((u) => fetch(u, { cache: 'no-cache' }).catch(() => null)));
+  const [evR, btR, diR, rmR] = await Promise.all(['data/events.json', 'data/backtest.json', 'data/diary.csv', 'data/rm_index.json'].map((u) => fetch(ROOT + u, { cache: 'no-cache' }).catch(() => null)));
   try { RMI = await rmR.json(); } catch (e) { RMI = null; }
   try { EVENTS = await evR.json(); } catch (e) { EVENTS = []; }
   try { BT = await btR.json(); } catch (e) { BT = null; }
@@ -1511,7 +1593,7 @@ async function load() {
   new ResizeObserver(() => { drawNasi(); }).observe($('nasichart'));
   new ResizeObserver(() => { drawVS(); }).observe($('vschart'));
   let dW = 0; new ResizeObserver(() => { const w = $('dayschart').clientWidth; if (w !== dW) { dW = w; drawDays(); } }).observe($('dayschart'));
-  if (wantLang) setLang(wantLang, true);
+  if (PAGELANG !== 'en') setLang(PAGELANG, true); else if (!CANPAGES && wantLang) setLang(wantLang, true);
   liveP.then(([live, fx]) => applyLive(live, fx)).catch(() => {});
   new ResizeObserver(() => { drawMain(); }).observe($('main'));
   new ResizeObserver(() => { drawCycles(); }).observe($('cyc'));
@@ -1550,7 +1632,9 @@ $('aprice').addEventListener('keydown', (e) => { if (e.key === 'Enter') addAlert
 $('alist').addEventListener('click', (e) => { const i = e.target.dataset && e.target.dataset.ai; if (i == null) return; ALERTS.splice(+i, 1); aSave(); $('anote').dataset.msg = ''; drawAlerts(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && ALERTS.some((a) => !a.hit)) checkAlerts(); });
 for (const b of document.querySelectorAll('#langseg button')) b.addEventListener('click', () => setLang(b.dataset.lang));
-$('shareimg').addEventListener('click', () => { shareCard().catch(() => {}); });
+$('shareimg').addEventListener('click', () => { shareCard('outlook').catch(() => {}); });
+$('sharenasi').addEventListener('click', () => { if (NASI) shareCard('nasi').catch(() => {}); });
+$('shareguess').addEventListener('click', () => { shareCard('guess').catch(() => {}); });
 $('plate').addEventListener('input', () => drawNasi());
 $('nasiy').addEventListener('change', () => drawNasi());
 $('share').addEventListener('click', () => {
@@ -1563,7 +1647,7 @@ $('tdate').addEventListener('change', saveHash);
 $('z').addEventListener('change', saveHash);
 const onNav = () => { if (S && location.hash.startsWith('#v-') && location.hash !== '#' + viewHash()) { readHash(); render(); } };
 addEventListener('hashchange', onNav); addEventListener('popstate', onNav);
-if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude\.(ai|site)|claudeusercontent/.test(location.hostname)) { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {} }
+if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude\.(ai|site)|claudeusercontent/.test(location.hostname)) { try { navigator.serviceWorker.register(ROOT + 'sw.js', { scope: ROOT || './' }).catch(() => {}); } catch (e) {} }
 load().catch((err) => { $('answer').textContent = 'The price data could not be loaded. Try reloading the page.'; console.error(err); });
 }
 </script>
