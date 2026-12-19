@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitcoin, the story so far</title>
+<meta name="description" content="Sixteen years of bitcoin's price in fourteen short chapters, from a few cents in 2010 to today, with the halvings, crashes and records that shaped it.">
+<meta name="theme-color" content="#111111">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Bitcoin, the story so far">
+<meta property="og:description" content="Sixteen years of bitcoin's price in fourteen short chapters.">
+<meta property="og:image" content="https://kafechew.github.io/bitcoin-price-outlook/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f1f1f1);--mute:light-dark(#5f5f5f,#a3a3a3);--line:light-dark(#e2e2e2,#2b2b2b);--soft:light-dark(#f4f4f2,#171717);--acc:#f7931a;--acc2:light-dark(#b85f00,#ffb257);--up:light-dark(#17804a,#47c587);--dn:light-dark(#c62828,#ff6b6b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc2)}
+header{background:#111;color:#f4f4f4;border-top:6px solid var(--acc);padding:28px 20px 24px}
+header .in{max-width:1180px;margin:0 auto}
+header a{color:#ffb257}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(30px,5.5vw,54px);line-height:1.05;margin:6px 0 10px}
+header p{margin:0;max-width:640px;color:#d6d6d6}
+.wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px;padding:0 20px}
+.stage{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:16px 0}
+.stage .cap{font-weight:800;font-stretch:110%;font-size:22px;margin:0 0 2px}
+.stage .sub{color:var(--mute);font-size:14px;margin:0 0 8px;min-height:1.6em}
+#chart{width:100%;height:min(62vh,560px);display:block;touch-action:pan-y}
+.steps{padding:30vh 0 40vh}
+.step{margin:0 0 55vh;padding:18px 20px;border-left:4px solid var(--line);background:var(--soft);transition:border-color .3s,opacity .3s;opacity:.45}
+.step.on{border-color:var(--acc);opacity:1}
+.step .when{font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin:0}
+.step h2{font-stretch:108%;font-weight:800;font-size:26px;line-height:1.15;margin:4px 0 8px}
+.step p{margin:0 0 10px}
+.step .big{font-size:30px;font-weight:800;color:var(--acc2);font-stretch:110%;line-height:1.1;margin:6px 0 10px}
+.step ul{margin:0;padding-left:18px;font-size:15px;color:var(--mute)}
+.step li b{color:var(--ink);font-weight:600}
+.step:last-child{margin-bottom:0}
+.end{text-align:left}
+.end a.btn{display:inline-block;background:var(--acc);color:#111;font-weight:800;text-decoration:none;padding:10px 16px;margin-top:6px}
+footer{max-width:1180px;margin:0 auto;padding:20px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:820px){
+  .wrap{display:block;padding:0}
+  .stage{height:auto;top:0;z-index:2;background:var(--bg);padding:10px 14px 6px;border-bottom:1px solid var(--line)}
+  .stage .cap{font-size:17px}.stage .sub{font-size:13px;margin:0 0 4px}
+  #chart{height:34vh}
+  .steps{padding:8vh 14px 30vh}
+  .step{margin:0 0 45vh}
+  .step h2{font-size:22px}.step .big{font-size:25px}
+}
+@media (prefers-reduced-motion:reduce){.step{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a href="./">&larr; Back to the Bitcoin price outlook</a>
+  <h1>Bitcoin, the story so far</h1>
+  <p>Sixteen years of daily prices in fourteen short chapters. Scroll down, and the chart follows the story. Every price here comes from the same daily closes the forecast uses.</p>
+</div></header>
+<div class="wrap">
+  <div class="stage" aria-hidden="true"><p class="cap" id="cap">2010 to today</p><p class="sub" id="sub"></p><svg id="chart"></svg></div>
+  <div class="steps" id="steps"><p>Loading the price history…</p></div>
+</div>
+<footer>Prices are daily closes in US dollars from Coin Metrics and Bitstamp. Event dates come from the app's event list. Past patterns don't promise future ones, and nothing here is financial advice. <a href="./">Open the forecast</a>.</footer>
+<script src="models.js"></script>
+<script>
+{
+const M = window.BTCM, $ = (id) => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const el = (n, a, p, t) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; if (p) p.appendChild(e); return e; };
+const usd = (v) => v >= 100 ? '$' + Math.round(v).toLocaleString('en-US') : v >= 1 ? '$' + v.toFixed(2) : Math.round(v * 100) + '\u00a2';
+const fmt = (d) => new Date(M.GENESIS + d * M.DAY).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let S, LAST, EV = [];
+// Each chapter: dates in, a title, and text written for this page. Numbers in {} are filled from the data.
+const CH = [
+  { a: '2010-07-18', b: '2010-12-31', t: 'Pocket change', x: 'The first daily price on record is {p:a}. A whole bitcoin cost less than a cup of coffee, and the network was a hobby for a few hundred people.', ev: [] },
+  { a: '2011-01-01', b: '2011-12-31', t: 'The first bubble', x: 'Bitcoin reached one dollar in February, then ran to {max} in June. A breach at the biggest exchange started a slide to {minAfter} by November, a fall of {fallAfter}.', ev: ['2011-02-09', '2011-06-19'] },
+  { a: '2012-01-01', b: '2013-04-30', t: 'The first halving', x: 'On 28 Nov 2012 the reward for each new block fell from 50 to 25 bitcoin, cutting new supply in half. The price was {p:2012-11-28} that day and {p:b} five months later.', ev: ['2013-03-12', '2013-03-18'] },
+  { a: '2013-05-01', b: '2014-01-31', t: '$1,000 and China', x: 'A wave of buying from China lifted bitcoin past $1,000 for the first time, to a close of {max}. Then China told its banks to stay away.', ev: ['2013-10-02', '2013-11-28', '2013-12-05'] },
+  { a: '2014-02-01', b: '2015-12-31', t: 'Mt. Gox falls', x: 'The exchange that handled most trades froze withdrawals and collapsed. Bitcoin sank for almost two years, to a low of {min}, down {fromPeak:2013-05-01} from the 2013 peak.', ev: ['2014-02-07', '2015-01-05'] },
+  { a: '2016-01-01', b: '2017-03-31', t: 'The second halving', x: 'The reward fell again on 9 Jul 2016, to 12.5 bitcoin. A month later Bitfinex was hacked. The price still went from {p:a} to {p:b}.', ev: ['2016-08-02'] },
+  { a: '2017-04-01', b: '2017-12-31', t: 'The 2017 mania', x: 'Japan accepted bitcoin as payment, new coins were launched every week, and futures trading opened in Chicago. Bitcoin peaked at {max} on {maxDay}.', ev: ['2017-04-01', '2017-08-01', '2017-12-17'] },
+  { a: '2018-01-01', b: '2019-12-31', t: 'Winter', x: 'A year of selling took bitcoin to {min} in December 2018, {fromPeak:2017-01-01} below the peak. This is the pattern the forecast\u2019s cycle model looks for: a deep low about a year after the top.', ev: ['2018-01-22', '2018-12-07'] },
+  { a: '2020-01-01', b: '2020-12-31', t: 'COVID and the third halving', x: 'On 12 Mar 2020 markets panicked and bitcoin closed at {min}. Two months later the reward halved to 6.25 bitcoin, and by New Year it was {p:b}.', ev: ['2020-03-12', '2020-10-21'] },
+  { a: '2021-01-01', b: '2021-12-31', t: 'Tesla, El Salvador and a double top', x: 'Tesla bought bitcoin, Coinbase listed its shares, and El Salvador made bitcoin legal money. The year had two peaks, the higher at {max} in November.', ev: ['2021-02-08', '2021-04-14', '2021-05-12', '2021-06-08', '2021-11-08'] },
+  { a: '2022-01-01', b: '2023-12-31', t: 'Luna, Celsius, FTX', x: 'Three big failures in 2022 dragged bitcoin to {min}, {fromPeak:2021-01-01} below the 2021 top. In 2023 it climbed back to {p:b}.', ev: ['2022-05-09', '2022-06-13', '2022-11-08', '2023-03-10'] },
+  { a: '2024-01-01', b: '2024-12-31', t: 'ETFs, the fourth halving and $100,000', x: 'US funds holding real bitcoin opened in January. The reward halved to 3.125 bitcoin in April, and bitcoin passed $100,000 in December, closing the year at {p:b}.', ev: ['2024-01-10', '2024-12-05'] },
+  { a: '2025-01-01', b: '2025-12-31', t: 'A record, then the biggest wipeout', x: 'Bitcoin reached its record close of {max} on {maxDay}. Four days later a record wave of forced selling hit, and the year ended at {p:b}.', ev: ['2025-03-06', '2025-10-06', '2025-10-10', '2025-11-17'] },
+  { a: '2026-01-01', b: 'end', t: 'Where we are now', x: 'This year has been rough: a low of {min} on {minDay}, and the latest close is {p:b}, {fromPeak:2025-01-01} below the record. The fifth halving is due around April 2028.', ev: ['2026-02-05', '2026-06-26', '2026-12-04', '2026-12-14'], end: true },
+];
+const P = (d) => Math.pow(10, S.at(d));
+function fill(c) {
+  const a = Math.max(S.day0, M.dayOf(c.a)), b = c.b === 'end' ? LAST : Math.min(LAST, M.dayOf(c.b));
+  let mx = a, mn = a; for (let d = a; d <= b; d++) { if (S.at(d) > S.at(mx)) mx = d; if (S.at(d) < S.at(mn)) mn = d; }
+  let mnA = mx; for (let d = mx; d <= b; d++) if (S.at(d) < S.at(mnA)) mnA = d;
+  const peakFrom = (iso) => { let p = M.dayOf(iso); for (let d = M.dayOf(iso); d <= b; d++) if (S.at(d) > S.at(p)) p = d; let low = p; for (let d = p; d <= b; d++) if (S.at(d) < S.at(low)) low = d; return Math.round((1 - P(c.end ? b : low) / P(p)) * 100) + '%'; };
+  const txt = c.x.replace(/\{(\w+)(?::([\w-]+))?\}/g, (_, k, v) => {
+    if (k === 'p') return usd(P(v === 'a' ? a : v === 'b' ? b : M.dayOf(v)));
+    if (k === 'max') return usd(P(mx)); if (k === 'maxDay') return fmt(mx).replace(/ \d{4}$/, '');
+    if (k === 'min') return usd(P(mn)); if (k === 'minDay') return fmt(mn).replace(/ \d{4}$/, '');
+    if (k === 'minAfter') return usd(P(mnA)); if (k === 'fallAfter') return Math.round((1 - P(mnA) / P(mx)) * 100) + '%';
+    if (k === 'fromPeak') return peakFrom(v);
+    return '';
+  });
+  const chg = P(b) / P(a) - 1;
+  return { a, b, mx, mn, txt, chg };
+}
+let VIEW = null, anim = 0, CUR = -1, F = [];
+function draw(v, k) {
+  const svg = $('chart'), W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+  svg.replaceChildren(); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const L = 50, R = 10, T = 8, B = 24, x = (d) => L + (d - v.a) / (v.b - v.a) * (W - L - R), y = (l) => T + (v.hi - l) / (v.hi - v.lo) * (H - T - B);
+  const clip = el('clipPath', { id: 'cp' }, el('defs', {}, svg)); el('rect', { x: L, y: 0, width: W - L - R, height: H }, clip);
+  for (let e = Math.floor(v.lo); e <= Math.ceil(v.hi); e++) for (const m of [1, 2, 5]) { const l = e + Math.log10(m); if (l < v.lo || l > v.hi) continue; el('line', { x1: L, x2: W - R, y1: y(l), y2: y(l), stroke: 'var(--line)' }, svg); el('text', { x: L - 6, y: y(l) + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--mute)' }, svg, usd(Math.pow(10, l)).replace(',000,000', 'M').replace(',000', 'k')); }
+  const span = v.b - v.a, yStep = span > 2500 ? 2 : 1, y0 = +new Date(M.GENESIS + v.a * M.DAY).toISOString().slice(0, 4), y1 = +new Date(M.GENESIS + v.b * M.DAY).toISOString().slice(0, 4);
+  if (span < 420) { for (let d = v.a; d <= v.b; d++) { const dt = new Date(M.GENESIS + d * M.DAY); if (dt.getUTCDate() === 1 && dt.getUTCMonth() % (span < 200 ? 1 : 3) === 0) el('text', { x: x(d), y: H - 6, 'text-anchor': 'middle', 'font-size': 11, fill: 'var(--mute)' }, svg, dt.toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' }) + (dt.getUTCMonth() === 0 ? ' ' + String(dt.getUTCFullYear()).slice(2) : '')); } }
+  else for (let yy = y0 + 1; yy <= y1; yy += yStep) el('text', { x: x(M.dayOf(yy + '-01-01')), y: H - 6, 'text-anchor': 'middle', 'font-size': 11, fill: 'var(--mute)' }, svg, W < 500 && yStep === 1 ? "'" + String(yy).slice(2) : yy);
+  const g = el('g', { 'clip-path': 'url(#cp)' }, svg);
+  for (const h of M.HALVINGS.slice(1)) { const hd = M.dayOf(h.date); if (hd > v.a && hd < v.b) { el('line', { x1: x(hd), x2: x(hd), y1: T, y2: H - B, stroke: 'var(--acc)', 'stroke-dasharray': '3 4', 'stroke-opacity': 0.8 }, g); el('text', { x: x(hd) + 4, y: T + 12, 'font-size': 11, fill: 'var(--acc2)' }, g, h.estimate ? 'next halving' : 'halving'); } }
+  const step = Math.max(1, Math.floor(span / W / 1.5)), pts = (d0, d1) => { const o = []; for (let d = Math.max(S.day0, d0); d <= Math.min(LAST, d1); d += step) o.push(x(d).toFixed(1) + ',' + y(S.at(d)).toFixed(1)); return o.join(' '); };
+  el('polyline', { points: pts(v.a - span, v.b + span), fill: 'none', stroke: 'var(--mute)', 'stroke-opacity': 0.5, 'stroke-width': 1.2 }, g);
+  if (k >= 0) { const f = F[k]; el('polyline', { points: pts(f.a, f.b), fill: 'none', stroke: 'var(--acc)', 'stroke-width': 2.4 }, g);
+    for (const iso of CH[k].ev) { const d = M.dayOf(iso); if (d < S.day0 || d > LAST) continue; const ev = EV.find((e) => e.date === iso); el('circle', { cx: x(d), cy: y(S.at(d)), r: 4.5, fill: ev && ev.dir === 'down' ? 'var(--dn)' : 'var(--up)', stroke: 'var(--bg)', 'stroke-width': 1.5 }, g); }
+    el('circle', { cx: x(f.b), cy: y(S.at(f.b)), r: 4, fill: 'var(--acc)' }, g); }
+}
+function viewFor(k) {
+  if (k < 0) { let hi = -Infinity; for (let d = S.day0; d <= LAST; d++) hi = Math.max(hi, S.at(d)); return { a: S.day0, b: LAST, lo: S.at(S.day0) - 0.2, hi: hi + 0.2 }; }
+  const f = F[k], pad = Math.max(30, (f.b - f.a) * 0.18); let lo = Infinity, hi = -Infinity; const a = Math.max(S.day0, f.a - pad), b = Math.min(LAST, f.b + pad);
+  for (let d = a; d <= b; d++) { lo = Math.min(lo, S.at(d)); hi = Math.max(hi, S.at(d)); } const m = Math.max(0.12, (hi - lo) * 0.12);
+  return { a, b: Math.max(b, a + 60), lo: lo - m, hi: hi + m };
+}
+function go(k) {
+  if (k === CUR) return; CUR = k; const to = viewFor(k), from = VIEW || to; cancelAnimationFrame(anim);
+  $('cap').textContent = k < 0 ? '2010 to today' : CH[k].t; const f = F[k];
+  $('sub').textContent = k < 0 ? '' : `${fmt(f.a)} to ${fmt(f.b)}: ${usd(P(f.a))} to ${usd(P(f.b))} (${f.chg >= 0 ? '+' : ''}${Math.round(f.chg * 100).toLocaleString('en-US')}%)`;
+  document.querySelectorAll('.step').forEach((s, i) => s.classList.toggle('on', i === k));
+  if (reduce) { VIEW = to; draw(to, k); return; }
+  const t0 = performance.now(), dur = 650, ease = (t) => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  const tick = (now) => { const t = ease(Math.min(1, (now - t0) / dur)), mix = (p) => from[p] + (to[p] - from[p]) * t; VIEW = { a: mix('a'), b: mix('b'), lo: mix('lo'), hi: mix('hi') }; draw(VIEW, k); if (t < 1) anim = requestAnimationFrame(tick); };
+  anim = requestAnimationFrame(tick);
+}
+async function load() {
+  const [pr, er] = await Promise.all([fetch('data/btc_daily.csv'), fetch('data/events.json').catch(() => null)]);
+  const rows = (await pr.text()).trim().split('\n').slice(1).map((l) => { const [d, c] = l.split(','); return [d, +c]; }).filter((r) => r[1] > 0);
+  try { EV = await er.json(); } catch (e) { EV = []; }
+  S = M.makeSeries(rows); LAST = S.day0 + S.n - 1; F = CH.map(fill);
+  $('steps').innerHTML = CH.map((c, i) => { const f = F[i], evs = c.ev.map((d) => EV.find((e) => e.date === d)).filter(Boolean);
+    return `<section class="step" data-k="${i}"><p class="when">Chapter ${i + 1} · ${new Date(M.GENESIS + f.a * M.DAY).getUTCFullYear()}${f.b - f.a > 400 ? '\u2013' + new Date(M.GENESIS + f.b * M.DAY).getUTCFullYear() : ''}</p><h2>${esc(c.t)}</h2><p class="big">${usd(P(f.a))} \u2192 ${usd(P(f.b))}</p><p>${esc(f.txt)}</p>${evs.length ? '<ul>' + evs.map((e) => `<li><b>${esc(fmt(M.dayOf(e.date)))}: ${esc(e.title)}.</b> ${esc(e.note)}</li>`).join('') + '</ul>' : ''}${c.end ? '<p class="end"><a class="btn" href="./">See where it might go next</a></p>' : ''}</section>`; }).join('');
+  VIEW = viewFor(-1); draw(VIEW, -1);
+  const steps = [...document.querySelectorAll('.step')];
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver((en) => { for (const e of en) if (e.isIntersecting) go(+e.target.dataset.k); }, { rootMargin: '-45% 0px -45% 0px' }); steps.forEach((s) => io.observe(s)); }
+  else go(CH.length - 1);
+  new ResizeObserver(() => { if (VIEW) draw(VIEW, CUR); }).observe($('chart'));
+}
+load().catch((e) => { $('steps').innerHTML = '<p>The price history couldn\u2019t be loaded. Try reloading the page.</p>'; });
+}
+</script>
+</body>
+</html>

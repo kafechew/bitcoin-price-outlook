@@ -29,7 +29,12 @@ Open `index.html` through any web server (for example GitHub Pages, or `python3 
 - Odds of a further fall: how often the price dipped another 10%, 20% or 30% within 3, 6 and 12 months, from every starting day in the four years before, plus the usual worst dip.
 - Month patterns: each calendar month's middle change since 2011, with a shuffle test showing the spread may well be chance.
 - Forecast diary: each weekly refresh saves the blend forecast for 3 months and 1 year (`data/diary.csv`), shown later next to what happened.
-- On phones, a bottom tab bar splits the page into Outlook, Odds, History and Tools.
+- On phones, a bottom tab bar splits the page into Outlook, Live, Odds, History and Tools.
+- Bitcoin right now: the latest blocks, fees, mining power, the next difficulty change, the halving countdown and coins mined so far, live from the [mempool.space](https://mempool.space/docs/api/rest) public API (checked every minute while the page is open). Some networks block it, and then the page says so.
+- Beat the model: guess the next Saturday close and see later whether you or the model came closer. Guesses stay in the browser (localStorage); there is no account, leaderboard or prize.
+- Nasi lemak index: what a plate costs in sats each year, and RM1,000 kept as cash, gold or bitcoin from 1 January of a chosen year. Always in ringgit.
+- Share picture: today's outlook as a 1080×1350 image, shared from the phone or saved.
+- `story.html`: the story so far, fourteen chapters from 2010 to today, with a chart that follows the scroll.
 - Regular-buy calculator: a fixed amount every week or month from a start date, compared with putting the same total in on day one (daily closes, no fees).
 - The backtest: a forecast from the 1st of every month since January 2016.
 
@@ -44,6 +49,7 @@ For 1 to 3 months ahead no model beat "the price stays the same". At one year th
 | `data/btc_daily.csv` | Daily close in USD, 2010-07-18 onward | 2010-07-18 to 2026-05-23: [Coin Metrics free data archive](https://github.com/coinmetrics/data) `csv/btc.csv` PriceUSD, licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). After that: Bitstamp daily close from [ff137/bitstamp-btcusd-minute-data](https://github.com/ff137/bitstamp-btcusd-minute-data) (MIT, see `data/LICENSE-bitstamp-btcusd-minute-data.txt`). |
 | `data/events.csv`, `data/events.json` | Dated events, each with the page it came from | Wikipedia's History of bitcoin and news reports |
 | `data/backtest.json` | Backtest results | `build/backtest.js` |
+| `data/rm_index.json` | Monthly ringgit per US dollar, monthly gold in USD, Malaysia's yearly consumer prices and a plate price per year | `build/rmindex.py` from [datasets/exchange-rates](https://github.com/datasets/exchange-rates) (US Federal Reserve H.10), [datasets/gold-prices](https://github.com/datasets/gold-prices) and [datasets/cpi](https://github.com/datasets/cpi) (World Bank). Plate prices of RM2.81 (2019) and RM3.70 (2025) are DOSM averages reported by The Star; other years are scaled by consumer prices. |
 
 On the 502 overlapping days the two price sources differ by 0.07% at the median. Because of the Coin Metrics licence, the data here is for non-commercial use.
 
@@ -58,5 +64,16 @@ node build/diary.js "$PWD/models.js" data/btc_daily.csv data/diary.csv
 ```
 
 The last line saves that week's forecast to the forecast diary; running it twice for the same date adds nothing. Commit all three data files.
+
+Optional, for the nasi lemak index (if it is skipped, the index keeps using the last saved rates):
+
+```
+curl -L -o /tmp/fx.csv https://raw.githubusercontent.com/datasets/exchange-rates/main/data/daily.csv
+curl -L -o /tmp/gold.csv https://raw.githubusercontent.com/datasets/gold-prices/main/data/monthly.csv
+curl -L -o /tmp/cpi.csv https://raw.githubusercontent.com/datasets/cpi/main/data/cpi.csv
+python3 -I build/rmindex.py /tmp/fx.csv /tmp/gold.csv /tmp/cpi.csv data/rm_index.json
+```
+
+Once a year, when DOSM publishes a new average nasi lemak price, add it to `ANCHORS` in `build/rmindex.py`.
 
 To add an event, add a line to `data/events.csv` and regenerate `data/events.json` (fields: date, title, note, cat, dir, src).
