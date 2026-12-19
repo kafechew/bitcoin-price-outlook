@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bitcoin price outlook</title>
-<meta name="claude:search" content="An interactive Bitcoin price forecast built from daily prices since 2010, the four halving cycles and 50 dated market events. It opens with a plain one-line forecast and a chart, then lets you pick a horizon and model, check the odds of reaching a target price by a date, and move a time machine back to test the models against what really happened. Includes a cycle overlay chart, an event list, the models' track record and a link to share any view. Also shows prices in US dollars or Malaysian ringgit, a where-are-we gauge comparing this fall with past bear markets, the average path after each kind of event, and a regular-buy calculator, bottom signals such as the 200-week average, odds of a further fall, month-of-year patterns, a weekly forecast diary, and phone tabs.">
+<meta name="claude:search" content="An interactive Bitcoin price forecast built from daily prices since 2010, the four halving cycles and 50 dated market events. It opens with a plain one-line forecast and a chart, then lets you pick a horizon and model, check the odds of reaching a target price by a date, and move a time machine back to test the models against what really happened. Includes a cycle overlay chart, an event list, the models' track record and a link to share any view. Also shows prices in US dollars or Malaysian ringgit, a where-are-we gauge comparing this fall with past bear markets, the average path after each kind of event, and a regular-buy calculator, bottom signals such as the 200-week average, odds of a further fall, month-of-year patterns, a weekly forecast diary, phone tabs, a 30-second summary at the top and tap-to-explain notes for terms.">
 <meta name="theme-color" content="#111111">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -105,6 +105,24 @@ footer p{max-width:80ch}
 #wma,#mon{height:clamp(240px,32vw,340px)}
 h3.sm{margin:22px 0 6px;font-size:20px}
 .tabbar{display:none}
+.block{margin-top:26px;padding-top:6px;border-top:1px dashed var(--line)}
+.today{padding-top:22px}
+.today h2{font-size:clamp(20px,2.4vw,24px)}
+.sumgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0 6px}
+.sumgrid button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:96px;font-weight:400}
+.sumgrid button:hover{border-color:var(--ink);background:var(--soft);color:var(--ink)}
+.sumgrid small{font-size:13px;color:var(--mute);font-weight:600}
+.sumgrid b{font-size:clamp(20px,2.4vw,26px);font-stretch:110%;font-weight:800;line-height:1.15}
+.sumgrid span{font-size:13px;color:var(--mute);line-height:1.35}
+.sumgrid span.go{color:var(--acc2);font-weight:600;margin-top:auto;padding-top:4px}
+@media(max-width:860px){.sumgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+button.qm{display:inline-flex;align-items:center;justify-content:center;min-height:0;width:22px;height:22px;padding:0;border:1.5px solid var(--mute);border-radius:50%;background:none;color:var(--mute);font-size:13px;font-weight:700;line-height:1;vertical-align:middle;margin-left:4px;position:relative}
+button.qm::after{content:'';position:absolute;inset:-11px}
+button.qm:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#gloss{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:24px;width:min(440px,calc(100% - 24px));background:var(--ink);color:var(--bg);padding:14px 16px 12px;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+#gloss p{margin:6px 0 10px;font-size:15px;line-height:1.5}
+#gloss button{border-color:var(--bg);background:var(--ink);color:var(--bg);min-height:40px}
+#gloss button:hover{background:var(--bg);color:var(--ink)}
 @media(max-width:700px){
   nav.jump{display:none}
   .tabbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
@@ -113,6 +131,7 @@ h3.sm{margin:22px 0 6px;font-size:20px}
   .tabbar button:hover{background:none;color:var(--ink)}
   .tabbar button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 3px 0 var(--acc)}
   body{padding-bottom:70px}
+  #gloss{bottom:76px}
   main section[data-tab]{display:none}
   body[data-tab=o] section[data-tab=o],body[data-tab=d] section[data-tab=d],body[data-tab=y] section[data-tab=y],body[data-tab=t] section[data-tab=t]{display:block}
   body:not([data-tab=o]) header .answer,body:not([data-tab=o]) header .lead,body:not([data-tab=o]) header .figs{display:none}
@@ -152,18 +171,19 @@ h3.sm{margin:22px 0 6px;font-size:20px}
 <nav class="jump" aria-label="Sections">
   <div class="wrap">
     <button type="button" data-go="forecast">Forecast</button>
-    <button type="button" data-go="signals">Bottom signals</button>
     <button type="button" data-go="odds">Odds</button>
-    <button type="button" data-go="cycles">Halving cycles</button>
+    <button type="button" data-go="cycles">Cycle and signals</button>
     <button type="button" data-go="events">Events</button>
-    <button type="button" data-go="months">Months</button>
     <button type="button" data-go="dcasec">Buy calculator</button>
-    <button type="button" data-go="diary">Diary</button>
-    <button type="button" data-go="record">Track record</button>
+    <button type="button" data-go="record">How good is this?</button>
   </div>
 </nav>
 
 <main class="wrap">
+  <section id="today" data-tab="o" class="today">
+    <h2>Today in 30 seconds</h2>
+    <div class="sumgrid" id="summary"></div>
+  </section>
   <section id="forecast" data-tab="o">
     <h2>Forecast</h2>
     <div class="ctl">
@@ -197,12 +217,13 @@ h3.sm{margin:22px 0 6px;font-size:20px}
     <div class="legend">
       <span><i style="background:var(--ink);height:3px"></i>Price</span>
       <span><i style="background:var(--acc);height:3px"></i>Forecast middle</span>
-      <span><i style="background:var(--band)"></i>80% range</span>
-      <span><i style="background:var(--trend)"></i>Usual trend band</span>
+      <span><i style="background:var(--band)"></i>80% range <button type="button" class="qm" data-g="range80" aria-label="Explain: 80% range">?</button></span>
+      <span><i style="background:var(--trend)"></i>Usual trend band <button type="button" class="qm" data-g="trend" aria-label="Explain: long-run trend">?</button></span>
       <span><i style="background:var(--mute);height:3px"></i>What really happened</span>
       <span><i style="background:var(--up);border-radius:50%;width:10px"></i><i style="background:var(--dn);border-radius:50%;width:10px"></i>Event, colored by the next 30 days</span>
     </div>
-    <div class="scroll" style="margin-top:14px"><table id="fc"></table></div>
+    <p class="note" style="margin:12px 0 0">Three models, then their blend <button type="button" class="qm" data-g="models" aria-label="Explain: the three models">?</button></p>
+    <div class="scroll" style="margin-top:6px"><table id="fc"></table></div>
     <p class="verdict" id="verdict"></p>
     <details class="more">
       <summary>Time machine and model settings</summary>
@@ -221,18 +242,6 @@ h3.sm{margin:22px 0 6px;font-size:20px}
     </details>
   </section>
 
-  <section id="signals" data-tab="o">
-    <h2 id="sigTitle">Bottom signals</h2>
-    <p class="sub">Five readings that showed at each of the last three cycle lows, in 2015, 2018 and 2022. They say when bitcoin looked cheap against its own history, not the day of the low.</p>
-    <div class="gauge" style="margin-top:6px">
-      <div>
-        <div class="chartbox"><svg id="wma" role="img" aria-label="Price and its 200-week average since 2014"></svg><div class="tip" id="tip6"></div></div>
-        <div class="legend"><span><i style="background:var(--ink);height:3px"></i>Price</span><span><i style="background:var(--acc);height:3px"></i>200-week average</span><span><i style="background:var(--band)"></i>Price below the average</span><span><i style="background:var(--up);border-radius:50%;width:10px"></i>Past cycle low</span></div>
-      </div>
-      <div><ul class="sigs" id="sigs"></ul><p class="note" id="signote"></p></div>
-    </div>
-  </section>
-
   <section id="odds" data-tab="d">
     <h2>Price target odds</h2>
     <p class="sub">Each model's chance that bitcoin closes at or above a price on a date, up to two years ahead.</p>
@@ -248,7 +257,7 @@ h3.sm{margin:22px 0 6px;font-size:20px}
     <div class="scroll"><table id="oddstab"></table></div>
     <p class="verdict" id="oddsv"></p>
     <p class="note" id="oddsnote"></p>
-    <h3 class="sm" id="fallTitle">Odds of a further fall</h3>
+    <h3 class="sm"><span id="fallTitle">Odds of a further fall</span> <button type="button" class="qm" data-g="dip" aria-label="Explain: worst dip">?</button></h3>
     <p class="sub" id="fallsub"></p>
     <div class="scroll"><table id="falltab"></table></div>
     <p class="note" id="fallnote"></p>
@@ -256,7 +265,7 @@ h3.sm{margin:22px 0 6px;font-size:20px}
 
   <section id="cycles" data-tab="y">
     <h2 id="cycTitle">Halving cycles side by side</h2>
-    <p class="sub">Each line starts on its halving day at 1x. The current cycle is orange; earlier cycles are grey, darker for more recent ones.</p>
+    <p class="sub">What is a halving? <button type="button" class="qm" data-g="halving" aria-label="Explain: halving">?</button> Each line starts on its halving day at 1x. The current cycle is orange; earlier cycles are grey, darker for more recent ones.</p>
     <div class="grid2">
       <div class="chartbox"><svg id="cyc" role="img" aria-label="Price since each halving"></svg><div class="tip" id="tip2"></div></div>
       <div class="scroll"><table id="cyctab"></table></div>
@@ -270,6 +279,17 @@ h3.sm{margin:22px 0 6px;font-size:20px}
         <div class="kpis" id="ddk"></div>
         <p class="note" id="ddnote"></p>
       </div>
+    </div>
+    <div id="signals" class="block">
+    <h3 class="sm" id="sigTitle">Bottom signals</h3>
+    <p class="sub">Five readings that showed at each of the last three cycle lows, in 2015, 2018 and 2022. They say when bitcoin looked cheap against its own history, not the day of the low.</p>
+    <div class="gauge" style="margin-top:6px">
+      <div>
+        <div class="chartbox"><svg id="wma" role="img" aria-label="Price and its 200-week average since 2014"></svg><div class="tip" id="tip6"></div></div>
+        <div class="legend"><span><i style="background:var(--ink);height:3px"></i>Price</span><span><i style="background:var(--acc);height:3px"></i>200-week average</span><span><i style="background:var(--band)"></i>Price below the average</span><span><i style="background:var(--up);border-radius:50%;width:10px"></i>Past cycle low</span></div>
+      </div>
+      <div><ul class="sigs" id="sigs"></ul><p class="note" id="signote"></p></div>
+    </div>
     </div>
   </section>
 
@@ -290,16 +310,17 @@ h3.sm{margin:22px 0 6px;font-size:20px}
     </div>
     <ul class="evlist" id="evtab"></ul>
     <button type="button" id="evmore" hidden></button>
-  </section>
-
-  <section id="months" data-tab="y">
-    <h2 id="monTitle">Month patterns</h2>
+    <div id="months" class="block">
+    <h3 class="sm" id="monTitle">Month patterns</h3>
     <p class="sub">How bitcoin has done in each calendar month since 2011. Bars are the middle result, dots are single years. Treat this as a weak signal: each month has only about 15 years behind it.</p>
     <div class="gauge" style="margin-top:6px">
       <div class="chartbox"><svg id="mon" role="img" aria-label="Middle monthly change for each calendar month"></svg><div class="tip" id="tip7"></div></div>
       <div><p class="verdict" id="monv"></p><p class="note" id="monnote"></p></div>
     </div>
+    </div>
   </section>
+
+
 
   <section id="dcasec" data-tab="t">
     <h2>Regular-buy calculator</h2>
@@ -321,20 +342,21 @@ h3.sm{margin:22px 0 6px;font-size:20px}
     </div>
   </section>
 
-  <section id="diary" data-tab="t">
-    <h2>Forecast diary</h2>
-    <p class="sub">Each weekly price refresh saves that week's blend forecast for 3 months and 1 year ahead. Unlike the track record, these were made without knowing what came next, so over time they show how the app really does.</p>
-    <div class="scroll"><table id="diarytab" class="stack"></table></div>
-    <p class="note" id="diarynote"></p>
-  </section>
-
   <section id="record" data-tab="t">
-    <h2>Track record</h2>
+    <h2>How good is this?</h2>
+    <h3 class="sm" style="margin-top:8px">Backtest since 2016 <button type="button" class="qm" data-g="backtest" aria-label="Explain: backtest">?</button></h3>
     <p class="sub">A forecast was made from the 1st of every month since January 2016, using only prices known on that day. "Miss" is the typical gap between the middle forecast and the real price; "in range" is how often the real price landed inside the 80% range.</p>
     <div class="scroll"><table id="bt"></table></div>
     <p class="verdict" id="btv"></p>
+    <div id="diary" class="block">
+    <h3 class="sm">Live forecast diary</h3>
+    <p class="sub">Each weekly price refresh saves that week's blend forecast for 3 months and 1 year ahead. Unlike the backtest, these were made without knowing what came next, so over time they show how the app really does.</p>
+    <div class="scroll"><table id="diarytab" class="stack"></table></div>
+    <p class="note" id="diarynote"></p>
+    </div>
   </section>
 </main>
+<div id="gloss" role="dialog" aria-modal="false" aria-labelledby="glossT" hidden><b id="glossT"></b><p id="glossX"></p><button type="button" id="glossC">Close</button></div>
 <nav class="tabbar" id="tabbar" aria-label="Screens" role="tablist">
   <button type="button" role="tab" data-t="o" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/></svg>Outlook</button>
   <button type="button" role="tab" data-t="d" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Odds</button>
@@ -545,11 +567,11 @@ function cycleTable() {
 function eventsTable() {
   const cat = $('cat').value;
   const list = EVENTS.filter((e) => !cat || e.cat === cat).slice().reverse();
-  const shown = evAll ? list : list.slice(0, 10);
+  const shown = evAll ? list : list.slice(0, 5);
   const mv = (m, lbl) => `<span class="${m == null ? '' : m >= 0 ? 'up' : 'dn'}">${m == null ? 'not yet' : pct(m)}</span><small>${lbl}</small>`;
   $('evtab').innerHTML = shown.map((e) => `<li><div class="d">${esc(fmtDate(e.date))} · ${money(e.p0)}</div><div><a href="${esc(e.src)}" target="_blank" rel="noopener">${esc(e.title)}</a><span class="tag">${esc(e.cat)}</span><div class="n">${esc(e.note)}</div></div><div class="mv">${mv(e.m30, '30 days')}</div><div class="mv">${mv(e.m90, '90 days')}</div></li>`).join('');
   drawEventPaths();
-  const b = $('evmore'); b.hidden = list.length <= 10; b.textContent = evAll ? 'Show the latest 10' : `Show all ${list.length} events`;
+  const b = $('evmore'); b.hidden = list.length <= 5; b.textContent = evAll ? 'Show the latest 5' : `Show all ${list.length} events`;
 }
 
 function backtestTable() {
@@ -636,7 +658,7 @@ function setCurrency(code, convertInputs) {
   $('tlabel').textContent = code === 'MYR' ? 'Price in ringgit (RM)' : 'Price in US dollars';
   $('dlabel').textContent = `Amount each time (${code === 'MYR' ? 'RM' : 'US$'})`;
   fxNote();
-  if (S) { presets(); headline(); render(); cycleTable(); eventsTable(); drawDrawdown(); drawDCA(); drawSignals(); drawMonths(); drawDiary(); }
+  if (S) { presets(); headline(); render(); cycleTable(); eventsTable(); drawDrawdown(); drawDCA(); drawSignals(); drawMonths(); drawDiary(); drawSummary(); }
 }
 
 // ----- Where are we: fall from each cycle's peak -----
@@ -744,16 +766,18 @@ function drawDCA() {
 // ----- Bottom signals: readings that showed at each past cycle low -----
 let SIG = null;
 function sigData() {
-  if (SIG && SIG.last === LAST && SIG.d0 === S.day0) return SIG;
+  if (SIG && SIG.last === LAST && SIG.close === CLOSE && SIG.d0 === S.day0) return SIG;
   const n = S.n, pr = new Float64Array(n + 1);
   for (let i = 0; i < n; i++) pr[i + 1] = pr[i] + Math.pow(10, S.y[i]);
   const avg = (d, len) => { const i = d - S.day0; return i + 1 >= len ? (pr[i + 1] - pr[i + 1 - len]) / len : NaN; };
   const P = (d) => Math.pow(10, S.at(d));
-  const cs = cyclePeaks(), past = cs.filter((c) => !c.cur), cur = cs.find((c) => c.cur);
+  const cs = cyclePeaks(), past = cs.filter((c) => !c.cur), cur0 = cs.find((c) => c.cur);
+  let ctr = cur0.pk; for (let d = cur0.pk; d <= CLOSE; d++) if (S.at(d) < S.at(ctr)) ctr = d;
+  const cur = { ...cur0, tr: ctr };
   const defs = [
-    { name: 'Price below its 200-week average', val: (d) => P(d) / avg(d, 1400), fmt: (v) => v.toFixed(2) + 'x the average', low: true, step: 1 },
-    { name: 'Price far below its 200-day average', val: (d) => P(d) / avg(d, 200), fmt: (v) => v.toFixed(2) + 'x the average', low: true, step: 1 },
-    { name: 'Price far below the long-run trend', val: (d) => M.powerLaw(S, d, 1).resPct, fmt: (v) => `further below the trend than on ${Math.round((1 - v) * 100)}% of earlier days`, short: (v) => Math.round((1 - v) * 100) + '%', low: true, step: 7 },
+    { g: 'wma', name: 'Price below its 200-week average', val: (d) => P(d) / avg(d, 1400), fmt: (v) => v.toFixed(2) + 'x the average', low: true, step: 1 },
+    { g: 'dma', name: 'Price far below its 200-day average', val: (d) => P(d) / avg(d, 200), fmt: (v) => v.toFixed(2) + 'x the average', low: true, step: 1 },
+    { g: 'trend', name: 'Price far below the long-run trend', val: (d) => M.powerLaw(S, d, 1).resPct, fmt: (v) => `further below the trend than on ${Math.round((1 - v) * 100)}% of earlier days`, short: (v) => Math.round((1 - v) * 100) + '%', low: true, step: 7 },
     { name: 'Fall has lasted a year or more', val: (d, c) => d - c.pk, fmt: (v) => `${v} days since the peak`, low: false, step: 1 },
     { name: 'Fall as deep as past bear markets', val: (d, c) => 1 - P(d) / P(c.pk), fmt: (v) => `${Math.round(v * 100)}% down`, low: false, step: 1, deepest: true },
   ];
@@ -763,26 +787,26 @@ function sigData() {
     const met = (v) => s.low ? v <= thr + 1e-9 : v >= thr - 1e-9;
     const firstMet = (c, end) => { for (let d = c.pk; d <= end; d += s.step) if (met(s.val(d, c))) return d; return null; };
     const leads = past.map((c) => { const f = firstMet(c, c.tr); return f == null ? 0 : c.tr - f; });
-    const nowV = s.deepest ? s.val(cur.tr, cur) : s.val(LAST, cur);
-    const on = met(nowV), since = on ? firstMet(cur, LAST) : null;
-    return { ...s, pastVals, thr, nowV, on, since, leads, today: s.val(LAST, cur) };
+    const nowV = s.deepest ? s.val(cur.tr, cur) : s.val(CLOSE, cur);
+    const on = met(nowV), since = on ? firstMet(cur, CLOSE) : null;
+    return { ...s, pastVals, thr, nowV, on, since, leads, today: s.val(CLOSE, cur) };
   });
-  SIG = { last: LAST, d0: S.day0, sigs, past, cur, avg };
+  SIG = { last: LAST, close: CLOSE, d0: S.day0, sigs, past, cur, avg };
   return SIG;
 }
 function drawSignals() {
   const D = sigData(), on = D.sigs.filter((s) => s.on).length, yr = (c) => M.isoOf(c.tr).slice(0, 4);
   $('sigTitle').textContent = `${on} of 5 bottom signals are showing`;
   $('sigs').innerHTML = D.sigs.map((s) => {
-    const nowTxt = s.deepest ? `Now ${s.fmt(s.today)}, ${Math.round(s.nowV * 100)}% at worst so far` : `Now ${s.fmt(s.nowV)}`;
+    const nowTxt = s.deepest ? `Last close ${s.fmt(s.today)}, ${Math.round(s.nowV * 100)}% at worst so far` : `Last close ${s.fmt(s.nowV)}`;
     const pastTxt = `at the ${D.past.map(yr).join(', ')} lows: ${s.pastVals.map((v) => s.short ? s.short(v) : s.fmt(v).replace(/ (the average|since the peak|down)$/, '')).join(', ')}`;
     const mx = Math.max(...s.leads);
     const lead = mx > 0 ? ` It first showed ${Math.min(...s.leads)} to ${mx} days before those lows.` : ' It showed only at the lows themselves.';
     const since = s.on && s.since != null ? ` Showing since ${fmtDate(M.isoOf(s.since))}.` : '';
-    return `<li><span class="ic ${s.on ? 'on' : 'off'}" aria-label="${s.on ? 'Showing' : 'Not yet'}">${s.on ? '✓' : '○'}</span><div><b>${esc(s.name)}</b><small>${esc(nowTxt)}; ${esc(pastTxt)}.${esc(lead + since)}</small></div></li>`;
+    return `<li><span class="ic ${s.on ? 'on' : 'off'}" aria-label="${s.on ? 'Showing' : 'Not yet'}">${s.on ? '✓' : '○'}</span><div><b>${esc(s.name)}</b>${s.g ? ` <button type="button" class="qm" data-g="${s.g}" aria-label="Explain: ${esc(s.name)}">?</button>` : ''}<small>${esc(nowTxt)}; ${esc(pastTxt)}.${esc(lead + since)}</small></div></li>`;
   }).join('');
   const maxLead = Math.max(...D.sigs.flatMap((s) => s.leads));
-  $('signote').textContent = `A signal counts as showing when today's reading is at least as extreme as the mildest of the three past lows. The lows came while most of these were showing, but they also showed for months before, up to ${maxLead} days ahead of a low. Three lows are few to go on.`;
+  $('signote').textContent = `Readings use the last daily close (${fmtDate(M.isoOf(CLOSE))}), so the count changes with the weekly refresh, not with the live price. A signal counts as showing when that reading is at least as extreme as the mildest of the three past lows. The lows came while most of these were showing, but they also showed for months before, up to ${maxLead} days ahead of a low. Three lows are few to go on.`;
   const svg = $('wma'); svg.replaceChildren();
   const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
@@ -801,8 +825,8 @@ function drawSignals() {
   el('polyline', { points: pts.map((d) => `${x(d)},${y(av(d))}`).join(' '), fill: 'none', stroke: 'var(--acc)', 'stroke-width': 2.5 }, svg);
   const HALO = { stroke: 'var(--bg)', 'stroke-width': 4, 'paint-order': 'stroke', 'stroke-linejoin': 'round' };
   for (const c of D.past) if (c.tr >= d0) { el('circle', { cx: x(c.tr), cy: y(S.at(c.tr)), r: 5, fill: 'var(--up)', stroke: 'var(--bg)', 'stroke-width': 2 }, svg); el('text', { x: x(c.tr), y: y(S.at(c.tr)) + 18, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--mute)', ...HALO }, svg, M.isoOf(c.tr).slice(0, 4) + ' low'); }
-  el('circle', { cx: x(LAST), cy: y(S.at(LAST)), r: 6, fill: 'var(--acc)', stroke: 'var(--bg)', 'stroke-width': 2 }, svg);
-  el('text', { x: x(LAST) - 8, y: y(S.at(LAST)) + 20, 'text-anchor': 'end', 'font-size': 13, 'font-weight': 700, fill: 'var(--acc2)', ...HALO }, svg, `Now ${(Math.pow(10, S.at(LAST)) / D.avg(LAST, 1400)).toFixed(2)}x`);
+  el('circle', { cx: x(CLOSE), cy: y(S.at(CLOSE)), r: 6, fill: 'var(--acc)', stroke: 'var(--bg)', 'stroke-width': 2 }, svg);
+  el('text', { x: x(CLOSE) - 8, y: y(S.at(CLOSE)) + 20, 'text-anchor': 'end', 'font-size': 13, 'font-weight': 700, fill: 'var(--acc2)', ...HALO }, svg, `Last close ${(Math.pow(10, S.at(CLOSE)) / D.avg(CLOSE, 1400)).toFixed(2)}x`);
   const tip = $('tip6');
   svg.onpointermove = svg.onpointerdown = (e) => { const r = svg.getBoundingClientRect(), px = e.clientX - r.left; const d = Math.min(LAST, Math.max(d0, Math.round(d0 + (px - L) / (W - L - R) * (LAST - d0)))); const p = Math.pow(10, S.at(d)), a = D.avg(d, 1400); tip.innerHTML = `<b>${esc(fmtDate(M.isoOf(d)))}</b><br>Price ${money(p)}<br>200-week average ${money(a)}<br>${(p / a).toFixed(2)}x the average`; tip.style.display = 'block'; tip.style.left = Math.min(Math.max(0, px + 12), r.width - tip.offsetWidth) + 'px'; tip.style.top = '8px'; };
   svg.onpointerleave = () => { tip.style.display = 'none'; };
@@ -903,9 +927,45 @@ function drawDiary() {
 }
 
 // ----- Phone screens: Outlook, Odds, History, Tools -----
-const TABOF = { forecast: 'o', signals: 'o', odds: 'd', cycles: 'y', events: 'y', months: 'y', dcasec: 't', diary: 't', record: 't' };
+const TABOF = { today: 'o', forecast: 'o', odds: 'd', cycles: 'y', signals: 'y', events: 'y', months: 'y', dcasec: 't', record: 't', diary: 't' };
+function go(id) { setTab(TABOF[id] || 'o', false); $(id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
 let tab = 'o';
 function setTab(t, scroll) { if (!/^[odyt]$/.test(t)) return; tab = t; document.body.dataset.tab = t; for (const b of document.querySelectorAll('#tabbar button')) b.setAttribute('aria-selected', b.dataset.t === t ? 'true' : 'false'); if (scroll) scrollTo(0, 0); saveHash(); }
+
+// ----- Today in 30 seconds -----
+function drawSummary() {
+  const D = sigData(), on = D.sigs.filter((x) => x.on).length;
+  const fs = fallStats(LAST, LAST - 1461, 365), P = Math.pow(10, S.at(LAST)), day = LAST - M.HALVINGS[4].day;
+  const cs = cyclePeaks().filter((c) => !c.cur), lastLow = Math.max(...cs.map((c) => c.tr - M.HALVINGS[c.k].day));
+  let good = '';
+  if (DIARY.length) { const due = DIARY.filter((r) => M.dayOf(r.made) + 90 <= CLOSE); good = due.length ? `${due.length} live 3-month forecasts checked so far` : `First live check of a saved forecast on ${fmtDate(M.isoOf(M.dayOf(DIARY[0].made) + 90))}`; }
+  const cov = BT && BT.horizons && BT.horizons[365] ? Math.round(BT.horizons[365].bl.coverage * 100) : null;
+  const tiles = [
+    ['signals', 'Bottom signals', `${on} of 5 showing`, 'Readings that showed at the 2015, 2018 and 2022 lows, at the last daily close'],
+    ['odds', 'Another 20% fall', `${Math.round(fs.p[1] * 100)}% within a year`, `To ${money(P * 0.8)} at some point, from the last four years of moves`],
+    ['cycles', 'Halving cycle', `Day ${day}`, `Earlier cycles had made their low by day ${lastLow}`],
+    ['record', 'How good is this?', cov != null ? `${cov}% in range` : 'See the record', `of 1-year forecasts since 2016 landed in the 80% range. ${good}`],
+  ];
+  $('summary').innerHTML = tiles.map(([id, k, b, t]) => `<button type="button" data-go="${id}"><small>${esc(k)}</small><b>${esc(b)}</b><span>${esc(t)}</span><span class="go">See details</span></button>`).join('');
+}
+
+// ----- Plain-word help -----
+const GLOSS = {
+  range80: ['80% range', 'The band the model expects the price to land in 8 times out of 10. In the backtest the real price landed inside it about 8 or 9 times in 10. The other times it fell outside, sometimes far outside.'],
+  trend: ['Long-run trend', "A single curve fitted through all of bitcoin's history on a log chart, called a power law. The price swings far above and below it, but so far it has always come back towards it. The grey band is where the price has usually sat."],
+  models: ['The three models', 'Power-law trend: the price drifts back towards its long-run curve. Halving-cycle analog: copies what earlier cycles did from the same day after their halving, shrunk for each cycle back. Last 4 years of moves: how far the price moved over the same length of time in the last four years. The blend averages all three.'],
+  halving: ['Halving', 'About every four years the reward for mining bitcoin is cut in half, so new coins arrive half as fast. The last one was on 20 Apr 2024 and the next is expected around April 2028. Past bull markets came in the year or so after each halving.'],
+  wma: ['200-week average', 'The average daily price over the last 200 weeks, about four years, so it smooths out a whole cycle. Past cycle lows came near it or below it.'],
+  dma: ['200-day average', 'The average daily price over the last 200 days. A price far below it means a sharp recent fall.'],
+  dip: ['Worst dip', 'The lowest the price closed at any point in the period, compared with the starting price, even if it came back later.'],
+  backtest: ['Backtest', "The models were run as if it were the 1st of each month since 2016, using only prices known then, and each forecast was checked against what really happened. 'Miss' is the typical gap between the middle forecast and the real price."],
+};
+let glossFrom = null;
+function showGloss(key, from) { const g = GLOSS[key]; if (!g) return; $('glossT').textContent = g[0]; $('glossX').textContent = g[1]; $('gloss').hidden = false; glossFrom = from; $('glossC').focus(); }
+function hideGloss() { if ($('gloss').hidden) return; $('gloss').hidden = true; if (glossFrom) try { glossFrom.focus(); } catch (e) {} glossFrom = null; }
+document.addEventListener('click', (e) => { const q = e.target.closest('button.qm'); if (q) { e.stopPropagation(); showGloss(q.dataset.g, q); return; } if (!$('gloss').hidden && !e.target.closest('#gloss')) hideGloss(); });
+$('glossC').addEventListener('click', hideGloss);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideGloss(); });
 
 function render() { $('asofOut').textContent = fmtDate(M.isoOf(st.asOf)); $('dampOut').textContent = Math.round(st.damp * 100) + '%'; drawMain(); drawTable(); drawOdds(); fallOdds(); saveHash(); }
 
@@ -982,7 +1042,7 @@ async function load() {
   st.h = $('h').value; st.m = $('m').value; st.z = $('z').value; st.damp = +$('damp').value;
   st.asOf = LAST; readHash(); if (wantMYR) { setCurrency('MYR', false); if (!gotT) $('target').value = Math.round(100000 * CUR.rate / 100) * 100; if (!gotP) $('damt').value = Math.round(100 * CUR.rate); } if (st.asOf < M.dayOf('2016-01-01') || st.asOf > LAST) st.asOf = LAST; a.value = st.asOf;
   if (location.hash.startsWith('#v-') && (st.asOf !== LAST || Math.round(st.damp * 100) !== 60)) document.querySelector('details.more').open = true;
-  presets(); headline(); render(); drawCycles(); cycleTable(); eventsTable(); backtestTable(); drawDrawdown(); drawDCA(); drawSignals(); drawMonths(); drawDiary();
+  presets(); headline(); render(); drawCycles(); cycleTable(); eventsTable(); backtestTable(); drawDrawdown(); drawDCA(); drawSignals(); drawMonths(); drawDiary(); drawSummary();
   $('status').textContent = LIVE ? `Daily closes to ${fmtDate(M.isoOf(CLOSE))}; today's price is live from ${LIVE.src}${LAST - CLOSE > 1 ? `, with the ${LAST - CLOSE - 1} days in between drawn as a straight line` : ''}.` : `Daily closes to ${fmtDate(M.isoOf(CLOSE))}.`;
   new ResizeObserver(() => { drawMain(); }).observe($('main'));
   new ResizeObserver(() => { drawCycles(); }).observe($('cyc'));
@@ -1009,6 +1069,7 @@ for (const id of ['damt', 'dstart', 'dfreq']) { $(id).addEventListener('input', 
 $('evmore').addEventListener('click', () => { evAll = !evAll; eventsTable(); });
 $('cat').addEventListener('change', () => { evAll = false; });
 $('tabbar').addEventListener('click', (e) => { const b = e.target.closest('button[data-t]'); if (b) setTab(b.dataset.t, true); });
+$('summary').addEventListener('click', (e) => { const b = e.target.closest('button[data-go]'); if (b) go(b.dataset.go); });
 document.querySelector('nav.jump').addEventListener('click', (e) => { const b = e.target.closest('button[data-go]'); if (b) { setTab(TABOF[b.dataset.go] || 'o', false); } if (b) $(b.dataset.go).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
 $('share').addEventListener('click', () => {
   saveHash(); const url = location.href.split('#')[0] + '#' + viewHash();

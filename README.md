@@ -6,7 +6,8 @@ Open `index.html` through any web server (for example GitHub Pages, or `python3 
 
 ## What it shows
 
-- A plain one-line forecast for a year ahead at the top, with a phone-first layout and section links.
+- A plain one-line forecast for a year ahead at the top, then a 30-second summary (bottom signals, odds of another 20% fall, the halving day, and how good the forecasts have been), each tile linking to its section.
+- Six sections: Forecast, Odds, Cycle and signals, Events (with month patterns), Buy calculator, and How good is this? (backtest and forecast diary). Small ? buttons explain terms in plain words.
 - Today's live price from CoinGecko (or Coinbase if that fails) where the browser can reach them; the days since the last weekly close are filled in as a straight line on the log scale. If neither service answers, the page uses the last daily close.
 - Copy link: every view (horizon, model, time-machine date, target odds, buy calculator, currency) is kept in the address, for example `#v-h730-pl-z2020` or `#v-h365-bl-z2020-p500m20220101-myr`.
 - Prices in US dollars or Malaysian ringgit. The ringgit rate comes from Frankfurter (ECB) or open.er-api.com, with a stored rate as fallback; past prices are converted at today's rate.
@@ -22,7 +23,7 @@ Open `index.html` through any web server (for example GitHub Pages, or `python3 
 - All four halving cycles lined up from day 0.
 - Where are we: today's fall from the last peak against the earlier bear markets (days since the peak, depth so far, and the price if this fall matched the mildest past one).
 - Events with the price move 30 and 90 days after, plus the median path from 90 days before to 180 days after each kind of event.
-- Bottom signals: five readings that showed at the 2015, 2018 and 2022 lows (price against its 200-week and 200-day averages, against the long-run trend, how long and how deep the fall is), with how long before each low they first showed.
+- Bottom signals (worked out from the last daily close, so the count changes with the weekly refresh): five readings that showed at the 2015, 2018 and 2022 lows (price against its 200-week and 200-day averages, against the long-run trend, how long and how deep the fall is), with how long before each low they first showed.
 - Odds of a further fall: how often the price dipped another 10%, 20% or 30% within 3, 6 and 12 months, from every starting day in the four years before, plus the usual worst dip.
 - Month patterns: each calendar month's middle change since 2011, with a shuffle test showing the spread may well be chance.
 - Forecast diary: each weekly refresh saves the blend forecast for 3 months and 1 year (`data/diary.csv`), shown later next to what happened.
