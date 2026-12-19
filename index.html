@@ -6,12 +6,23 @@
 <title>Bitcoin price outlook</title>
 <meta name="claude:search" content="An interactive Bitcoin price forecast built from daily prices since 2010, the four halving cycles and 50 dated market events. It opens with a plain one-line forecast and a chart, then lets you pick a horizon and model, check the odds of reaching a target price by a date, and move a time machine back to test the models against what really happened. Includes a cycle overlay chart, an event list, the models' track record and a link to share any view. Also shows prices in US dollars or Malaysian ringgit, a where-are-we gauge comparing this fall with past bear markets, the average path after each kind of event, and a regular-buy calculator, bottom signals such as the 200-week average, odds of a further fall, month-of-year patterns, a weekly forecast diary, phone tabs, a 30-second summary at the top and tap-to-explain notes for terms.">
 <meta name="theme-color" content="#111111">
+<meta name="description" content="A Bitcoin price forecast from 16 years of daily prices, the four halving cycles and 50 market events, with the odds of a target price, bottom signals and an honest track record.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bitcoin price outlook">
+<meta property="og:title" content="Bitcoin price outlook">
+<meta property="og:description" content="Where bitcoin may be in a year, from 16 years of prices, halving cycles and 50 market events, with an honest track record.">
+<meta property="og:url" content="https://kafechew.github.io/bitcoin-price-outlook/">
+<meta property="og:image" content="https://kafechew.github.io/bitcoin-price-outlook/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bitcoin price outlook: a log chart of bitcoin's price since 2013">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f1f1f1);--mute:light-dark(#5f5f5f,#a3a3a3);--line:light-dark(#e2e2e2,#2b2b2b);--soft:light-dark(#f4f4f2,#171717);--acc:#f7931a;--acc2:light-dark(#b85f00,#ffb257);--band:light-dark(rgba(247,147,26,.14),rgba(247,147,26,.2));--trend:light-dark(rgba(17,17,17,.10),rgba(255,255,255,.10));--up:light-dark(#17804a,#47c587);--dn:light-dark(#c62828,#ff6b6b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -105,6 +116,9 @@ footer p{max-width:80ch}
 #wma,#mon{height:clamp(240px,32vw,340px)}
 h3.sm{margin:22px 0 6px;font-size:20px}
 .tabbar{display:none}
+.stale{background:#4a3200;color:#ffd9a0;border-left:6px solid var(--acc);padding:8px 12px;margin:0 0 14px;max-width:70ch;font-size:15px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.chartbox svg:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .block{margin-top:26px;padding-top:6px;border-top:1px dashed var(--line)}
 .today{padding-top:22px}
 .today h2{font-size:clamp(20px,2.4vw,24px)}
@@ -160,6 +174,7 @@ button.qm:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
     <h1>Bitcoin price outlook</h1>
     <p class="answer" id="answer">Loading 16 years of daily prices…</p>
     <p class="lead" id="lead"></p>
+    <p class="stale" id="stale" role="status" hidden></p>
     <div class="figs" id="figs"></div>
     <div class="tools">
       <span class="seg" role="group" aria-label="Currency"><button type="button" id="cUSD" aria-pressed="true">US$</button><button type="button" id="cMYR" aria-pressed="false">RM</button></span>
@@ -356,6 +371,8 @@ button.qm:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
     </div>
   </section>
 </main>
+<div class="sr" id="srlive" aria-live="polite"></div>
+<p class="sr" id="kbhint">Use the left and right arrow keys to move through the chart, with Shift for bigger steps, and Escape to hide the readout.</p>
 <div id="gloss" role="dialog" aria-modal="false" aria-labelledby="glossT" hidden><b id="glossT"></b><p id="glossX"></p><button type="button" id="glossC">Close</button></div>
 <nav class="tabbar" id="tabbar" aria-label="Screens" role="tablist">
   <button type="button" role="tab" data-t="o" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/></svg>Outlook</button>
@@ -928,9 +945,9 @@ function drawDiary() {
 
 // ----- Phone screens: Outlook, Odds, History, Tools -----
 const TABOF = { today: 'o', forecast: 'o', odds: 'd', cycles: 'y', signals: 'y', events: 'y', months: 'y', dcasec: 't', record: 't', diary: 't' };
-function go(id) { setTab(TABOF[id] || 'o', false); $(id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+function go(id) { setTab(TABOF[id] || 'o', false, true); $(id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
 let tab = 'o';
-function setTab(t, scroll) { if (!/^[odyt]$/.test(t)) return; tab = t; document.body.dataset.tab = t; for (const b of document.querySelectorAll('#tabbar button')) b.setAttribute('aria-selected', b.dataset.t === t ? 'true' : 'false'); if (scroll) scrollTo(0, 0); saveHash(); }
+function setTab(t, scroll, push) { if (!/^[odyt]$/.test(t)) return; const moved = t !== tab; tab = t; document.body.dataset.tab = t; for (const b of document.querySelectorAll('#tabbar button')) { const on = b.dataset.t === t; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; } if (scroll) scrollTo(0, 0); if (push && moved && S && matchMedia('(max-width: 700px)').matches) { try { history.pushState(null, '', '#' + viewHash()); return; } catch (e) {} } saveHash(); }
 
 // ----- Today in 30 seconds -----
 function drawSummary() {
@@ -967,6 +984,26 @@ document.addEventListener('click', (e) => { const q = e.target.closest('button.q
 $('glossC').addEventListener('click', hideGloss);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideGloss(); });
 
+// Charts by keyboard: arrow keys move a cursor across the chart and read the values aloud.
+function chartKeys() {
+  for (const svg of document.querySelectorAll('.chartbox svg')) {
+    if (svg.dataset.kb) continue; svg.dataset.kb = '1'; svg.tabIndex = 0;
+    svg.setAttribute('aria-roledescription', 'chart'); svg.setAttribute('aria-describedby', 'kbhint');
+    let kx = null;
+    const show = () => { const r = svg.getBoundingClientRect(); if (!svg.onpointermove) return; svg.onpointermove({ clientX: r.left + kx, clientY: r.top + r.height / 2, target: svg }); const tip = svg.parentElement.querySelector('.tip'); if (tip && tip.style.display !== 'none') $('srlive').textContent = tip.innerText || tip.textContent; };
+    svg.addEventListener('keydown', (e) => {
+      const W = svg.getBoundingClientRect().width || svg.clientWidth, step = W / 60;
+      if (kx == null) kx = W - 20;
+      if (e.key === 'ArrowLeft') kx = Math.max(50, kx - (e.shiftKey ? step * 5 : step));
+      else if (e.key === 'ArrowRight') kx = Math.min(W - 10, kx + (e.shiftKey ? step * 5 : step));
+      else if (e.key === 'Home') kx = 50; else if (e.key === 'End') kx = W - 10;
+      else if (e.key === 'Escape') { if (svg.onpointerleave) svg.onpointerleave(); return; } else return;
+      e.preventDefault(); show();
+    });
+    svg.addEventListener('blur', () => { if (svg.onpointerleave) svg.onpointerleave(); });
+  }
+}
+
 function render() { $('asofOut').textContent = fmtDate(M.isoOf(st.asOf)); $('dampOut').textContent = Math.round(st.damp * 100) + '%'; drawMain(); drawTable(); drawOdds(); fallOdds(); saveHash(); }
 
 // Sharable links: the view lives in the address as #v-h365-bl-z2020[-a20250117][-c60][-t100000-d20271231]
@@ -986,7 +1023,7 @@ function viewHash() {
 function saveHash() { if (!S) return; const hh = '#' + viewHash(); if (location.hash === hh) return; try { history.replaceState(null, '', hh); } catch (e) { try { location.hash = hh; } catch (e2) {} } }
 let wantMYR = false, gotT = false, gotP = false;
 function readHash() {
-  const m = /^#v-(.+)$/.exec(location.hash || ''); if (!m) return;
+  const m = /^#v-(.+)$/.exec(location.hash || ''); if (!m) return; let gotG = 'o';
   const iso = (x) => x.slice(0, 4) + '-' + x.slice(4, 6) + '-' + x.slice(6, 8);
   for (const p of m[1].split('-')) {
     if (p[0] === 'h' && HKEYS.h.includes(p.slice(1))) st.h = p.slice(1);
@@ -998,9 +1035,10 @@ function readHash() {
     else if (/^d\d{8}$/.test(p)) $('tdate').value = iso(p.slice(1));
     else if (/^p\d{1,9}[wm]\d{8}$/.test(p)) { const mm = /^p(\d+)([wm])(\d{8})$/.exec(p); $('damt').value = mm[1]; $('dfreq').value = mm[2] === 'm' ? '30' : '7'; $('dstart').value = iso(mm[3]); gotP = true; }
     else if (p === 'myr') wantMYR = true;
-    else if (/^g[dyt]$/.test(p)) setTab(p[1], false);
+    else if (/^g[dyt]$/.test(p)) gotG = p[1];
   }
   $('h').value = st.h; $('m').value = st.m; $('z').value = st.z; $('asof').value = st.asOf; $('damp').value = st.damp;
+  if (gotG !== tab) { tab = gotG; document.body.dataset.tab = gotG; for (const b of document.querySelectorAll('#tabbar button')) { const on = b.dataset.t === gotG; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; } }
 }
 
 // Live price: on the GitHub copy, today's price from a public service extends the daily closes.
@@ -1018,21 +1056,46 @@ function extendWithLive(rows, live) {
   return out;
 }
 
+function measureEvents() {
+  EVENTS.forEach((e) => { const d = M.dayOf(e.date), v = S.at(d); e.p0 = Math.pow(10, v); const a = S.at(d + 30), b = S.at(d + 90); e.m30 = isNaN(a) || d + 30 > CLOSE ? null : Math.pow(10, a - v) - 1; e.m90 = isNaN(b) || d + 90 > CLOSE ? null : Math.pow(10, b - v) - 1; });
+}
+function drawAll() { presets(); headline(); render(); drawCycles(); cycleTable(); eventsTable(); backtestTable(); drawDrawdown(); drawDCA(); drawSignals(); drawMonths(); drawDiary(); drawSummary(); staleNote(); statusNote(); }
+function statusNote() { $('status').textContent = LIVE ? `Daily closes to ${fmtDate(M.isoOf(CLOSE))}; today's price is live from ${LIVE.src}${LAST - CLOSE > 1 ? `, with the ${LAST - CLOSE - 1} days in between drawn as a straight line` : ''}.` : `Daily closes to ${fmtDate(M.isoOf(CLOSE))}.`; }
+function staleNote() {
+  const today = M.dayOf(new Date().toISOString().slice(0, 10)), age = today - CLOSE, el2 = $('stale');
+  if (age > 9) { el2.hidden = false; el2.textContent = `Daily prices were last updated on ${fmtDate(M.isoOf(CLOSE))}, ${age} days ago. The weekly refresh may have missed a run, so the forecasts use older prices${LIVE ? ', with today\u2019s live price joined on by a straight line' : ''}.`; }
+  else el2.hidden = true;
+}
+let ROWS = null;
+function applyLive(live, fx) {
+  let changed = false;
+  if (fx) { const old = FX.rate; FX = fx; if (CUR.code === 'MYR' && CUR.rate !== FX.rate) {
+    if (+$('target').value === Math.round(100000 * old / 100) * 100) $('target').value = Math.round(100000 * FX.rate / 100) * 100;
+    if (+$('damt').value === Math.round(100 * old)) $('damt').value = Math.round(100 * FX.rate);
+    CUR.rate = FX.rate; changed = true; } fxNote(); }
+  const rows = extendWithLive(ROWS, live);
+  if (rows.length !== ROWS.length) {
+    const wasToday = st.asOf === LAST;
+    S = M.makeSeries(rows); LAST = S.day0 + S.n - 1;
+    LIVE = { ...live, when: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) };
+    if (wasToday) st.asOf = LAST; $('asof').max = LAST; $('asof').value = st.asOf;
+    measureEvents(); changed = true;
+  }
+  if (changed) drawAll();
+}
 async function load() {
+  const liveP = Promise.all([livePrice(), liveFX()]);
   const res = await fetch('data/btc_daily.csv');
   let text = '';
   if (res.body && res.body.getReader) { const rd = res.body.getReader(), dec = new TextDecoder(); let got = 0; for (;;) { const { done, value } = await rd.read(); if (done) break; got += value.length; text += dec.decode(value, { stream: true }); $('answer').textContent = `Loading daily prices… ${Math.round(got / 1024)} KB`; } text += dec.decode(); } else text = await res.text();
   let rows = text.trim().split('\n').slice(1).map((l) => { const p = l.split(','); return [p[0], +p[1]]; });
-  CLOSE = M.dayOf(rows[rows.length - 1][0]);
-  const [live, fx] = await Promise.all([livePrice(), liveFX()]);
-  if (fx) FX = fx;
-  rows = extendWithLive(rows, live);
+  CLOSE = M.dayOf(rows[rows.length - 1][0]); ROWS = rows;
   S = M.makeSeries(rows); LAST = S.day0 + S.n - 1;
-  if (live && LAST > CLOSE) LIVE = { ...live, when: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) };
-  try { EVENTS = await (await fetch('data/events.json')).json(); } catch (e) { EVENTS = []; }
-  try { BT = await (await fetch('data/backtest.json')).json(); } catch (e) { BT = null; }
-  try { const r = await fetch('data/diary.csv'); if (r.ok) DIARY = (await r.text()).trim().split('\n').slice(1).map((l) => { const c = l.split(','); return { made: c[0], close: +c[1], r90: [+c[2], +c[3], +c[4]], r365: [+c[5], +c[6], +c[7]] }; }).filter((r) => /^\d{4}-\d{2}-\d{2}$/.test(r.made) && r.close > 0); } catch (e) { DIARY = []; }
-  EVENTS.forEach((e, i) => { const d = M.dayOf(e.date), v = S.at(d); e.i = i; e.p0 = Math.pow(10, v); const a = S.at(d + 30), b = S.at(d + 90); e.m30 = isNaN(a) ? null : Math.pow(10, a - v) - 1; e.m90 = isNaN(b) ? null : Math.pow(10, b - v) - 1; });
+  const [evR, btR, diR] = await Promise.all(['data/events.json', 'data/backtest.json', 'data/diary.csv'].map((u) => fetch(u).catch(() => null)));
+  try { EVENTS = await evR.json(); } catch (e) { EVENTS = []; }
+  try { BT = await btR.json(); } catch (e) { BT = null; }
+  try { const r = diR; if (r.ok) DIARY = (await r.text()).trim().split('\n').slice(1).map((l) => { const c = l.split(','); return { made: c[0], close: +c[1], r90: [+c[2], +c[3], +c[4]], r365: [+c[5], +c[6], +c[7]] }; }).filter((r) => /^\d{4}-\d{2}-\d{2}$/.test(r.made) && r.close > 0); } catch (e) { DIARY = []; }
+  measureEvents();
   EVENTS.sort((a, b) => a.date < b.date ? -1 : 1).forEach((e, i) => { e.i = i; });
   const cats = [...new Set(EVENTS.map((e) => e.cat))].sort();
   $('cat').insertAdjacentHTML('beforeend', cats.map((c) => `<option value="${esc(c)}">${esc(c[0].toUpperCase() + c.slice(1))}</option>`).join(''));
@@ -1042,8 +1105,8 @@ async function load() {
   st.h = $('h').value; st.m = $('m').value; st.z = $('z').value; st.damp = +$('damp').value;
   st.asOf = LAST; readHash(); if (wantMYR) { setCurrency('MYR', false); if (!gotT) $('target').value = Math.round(100000 * CUR.rate / 100) * 100; if (!gotP) $('damt').value = Math.round(100 * CUR.rate); } if (st.asOf < M.dayOf('2016-01-01') || st.asOf > LAST) st.asOf = LAST; a.value = st.asOf;
   if (location.hash.startsWith('#v-') && (st.asOf !== LAST || Math.round(st.damp * 100) !== 60)) document.querySelector('details.more').open = true;
-  presets(); headline(); render(); drawCycles(); cycleTable(); eventsTable(); backtestTable(); drawDrawdown(); drawDCA(); drawSignals(); drawMonths(); drawDiary(); drawSummary();
-  $('status').textContent = LIVE ? `Daily closes to ${fmtDate(M.isoOf(CLOSE))}; today's price is live from ${LIVE.src}${LAST - CLOSE > 1 ? `, with the ${LAST - CLOSE - 1} days in between drawn as a straight line` : ''}.` : `Daily closes to ${fmtDate(M.isoOf(CLOSE))}.`;
+  drawAll(); chartKeys();
+  liveP.then(([live, fx]) => applyLive(live, fx)).catch(() => {});
   new ResizeObserver(() => { drawMain(); }).observe($('main'));
   new ResizeObserver(() => { drawCycles(); }).observe($('cyc'));
   new ResizeObserver(() => { drawDrawdown(); }).observe($('dd'));
@@ -1056,7 +1119,7 @@ async function load() {
 $('h').addEventListener('change', (e) => { st.h = e.target.value; render(); });
 $('m').addEventListener('change', (e) => { st.m = e.target.value; render(); });
 $('z').addEventListener('change', (e) => { st.z = e.target.value; drawMain(); });
-$('asof').addEventListener('input', (e) => { st.asOf = +e.target.value; render(); });
+let rafA = 0; $('asof').addEventListener('input', (e) => { st.asOf = +e.target.value; if (!rafA) rafA = requestAnimationFrame(() => { rafA = 0; render(); }); });
 $('damp').addEventListener('input', (e) => { st.damp = +e.target.value; render(); });
 $('today').addEventListener('click', () => { st.asOf = LAST; $('asof').value = LAST; render(); });
 $('cat').addEventListener('change', eventsTable);
@@ -1068,9 +1131,10 @@ $('cMYR').addEventListener('click', () => { setCurrency('MYR', true); saveHash()
 for (const id of ['damt', 'dstart', 'dfreq']) { $(id).addEventListener('input', drawDCA); $(id).addEventListener('change', () => { drawDCA(); saveHash(); }); }
 $('evmore').addEventListener('click', () => { evAll = !evAll; eventsTable(); });
 $('cat').addEventListener('change', () => { evAll = false; });
-$('tabbar').addEventListener('click', (e) => { const b = e.target.closest('button[data-t]'); if (b) setTab(b.dataset.t, true); });
+$('tabbar').addEventListener('click', (e) => { const b = e.target.closest('button[data-t]'); if (b) setTab(b.dataset.t, true, true); });
+$('tabbar').addEventListener('keydown', (e) => { const order = ['o', 'd', 'y', 't']; let i = order.indexOf(tab); if (e.key === 'ArrowRight') i = (i + 1) % 4; else if (e.key === 'ArrowLeft') i = (i + 3) % 4; else if (e.key === 'Home') i = 0; else if (e.key === 'End') i = 3; else return; e.preventDefault(); setTab(order[i], true, true); document.querySelector(`#tabbar button[data-t="${order[i]}"]`).focus(); });
 $('summary').addEventListener('click', (e) => { const b = e.target.closest('button[data-go]'); if (b) go(b.dataset.go); });
-document.querySelector('nav.jump').addEventListener('click', (e) => { const b = e.target.closest('button[data-go]'); if (b) { setTab(TABOF[b.dataset.go] || 'o', false); } if (b) $(b.dataset.go).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+document.querySelector('nav.jump').addEventListener('click', (e) => { const b = e.target.closest('button[data-go]'); if (b) { setTab(TABOF[b.dataset.go] || 'o', false, true); } if (b) $(b.dataset.go).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
 $('share').addEventListener('click', () => {
   saveHash(); const url = location.href.split('#')[0] + '#' + viewHash();
   const done = (msg) => { $('copied').textContent = msg; setTimeout(() => { $('copied').textContent = ''; }, 2500); };
@@ -1079,7 +1143,8 @@ $('share').addEventListener('click', () => {
 $('target').addEventListener('change', saveHash);
 $('tdate').addEventListener('change', saveHash);
 $('z').addEventListener('change', saveHash);
-addEventListener('hashchange', () => { if (S && location.hash.startsWith('#v-') && location.hash !== '#' + viewHash()) { readHash(); render(); } });
+const onNav = () => { if (S && location.hash.startsWith('#v-') && location.hash !== '#' + viewHash()) { readHash(); render(); } };
+addEventListener('hashchange', onNav); addEventListener('popstate', onNav);
 if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude\.(ai|site)|claudeusercontent/.test(location.hostname)) { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {} }
 load().catch((err) => { $('answer').textContent = 'The price data could not be loaded. Try reloading the page.'; console.error(err); });
 }
