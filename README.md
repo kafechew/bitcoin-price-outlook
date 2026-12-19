@@ -6,6 +6,11 @@ Open `index.html` through any web server (for example GitHub Pages, or `python3 
 
 ## What it shows
 
+- A plain one-line forecast for a year ahead at the top, with a phone-first layout and section links.
+- Today's live price from CoinGecko (or Coinbase if that fails) where the browser can reach them; the days since the last weekly close are filled in as a straight line on the log scale. If neither service answers, the page uses the last daily close.
+- Copy link: every view (horizon, model, time-machine date, target odds) is kept in the address, for example `#v-h730-pl-z2020`.
+- Installable: on Android, open the page in Chrome and choose Add to home screen; it opens full screen and works offline (`manifest.webmanifest`, `sw.js`).
+
 - Price history on a log scale with halvings, events, the long-run power-law trend band and a forecast fan.
 - Low / middle / high forecasts for 3 months to 2 years from three models and their blend:
   - **Power-law trend:** log price against log days since the genesis block, with today's distance from the trend fading at its historical rate.
