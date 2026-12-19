@@ -35,6 +35,11 @@ Open `index.html` through any web server (for example GitHub Pages, or `python3 
 - Nasi lemak index: what a plate costs in sats each year, and RM1,000 kept as cash, gold or bitcoin from 1 January of a chosen year. Always in ringgit.
 - Share picture: today's outlook as a 1080×1350 image, shared from the phone or saved.
 - `story.html`: the story so far, fourteen chapters from 2010 to today, with a chart that follows the scroll.
+- History replay: a button under the main chart animates 2010 to today in about 22 seconds, with halvings and events appearing as it passes them.
+- Daily moves: every day since 2013 as a green or red square, with the share of up days, the best and worst days and how many days moved 10% or more.
+- Bitcoin against gold, US shares (S&P 500, price only) and cash, from RM1,000 on 1 January of a chosen year, with the worst fall along the way. The KLCI and fixed deposits are left out: no free data with a clear licence was found.
+- Price alerts: above or below a price, checked every minute while the page or installed app is open (no server, so not when it is closed). Alerts stay in the browser.
+- Language switch: English, Bahasa Melayu and Chinese (`i18n.js`, `lang/ms.json`, `lang/zh.json`). Translations were made with AI and have not been checked by a native speaker; some long notes stay in English. A new English sentence shows in English until its translation is added to both files (numbers in a sentence become {0}, {1} ...; `i18n.js` shows how).
 - Regular-buy calculator: a fixed amount every week or month from a start date, compared with putting the same total in on day one (daily closes, no fees).
 - The backtest: a forecast from the 1st of every month since January 2016.
 
@@ -49,7 +54,7 @@ For 1 to 3 months ahead no model beat "the price stays the same". At one year th
 | `data/btc_daily.csv` | Daily close in USD, 2010-07-18 onward | 2010-07-18 to 2026-05-23: [Coin Metrics free data archive](https://github.com/coinmetrics/data) `csv/btc.csv` PriceUSD, licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). After that: Bitstamp daily close from [ff137/bitstamp-btcusd-minute-data](https://github.com/ff137/bitstamp-btcusd-minute-data) (MIT, see `data/LICENSE-bitstamp-btcusd-minute-data.txt`). |
 | `data/events.csv`, `data/events.json` | Dated events, each with the page it came from | Wikipedia's History of bitcoin and news reports |
 | `data/backtest.json` | Backtest results | `build/backtest.js` |
-| `data/rm_index.json` | Monthly ringgit per US dollar, monthly gold in USD, Malaysia's yearly consumer prices and a plate price per year | `build/rmindex.py` from [datasets/exchange-rates](https://github.com/datasets/exchange-rates) (US Federal Reserve H.10), [datasets/gold-prices](https://github.com/datasets/gold-prices) and [datasets/cpi](https://github.com/datasets/cpi) (World Bank). Plate prices of RM2.81 (2019) and RM3.70 (2025) are DOSM averages reported by The Star; other years are scaled by consumer prices. |
+| `data/rm_index.json` | Monthly ringgit per US dollar, monthly gold in USD, monthly S&P 500 (price only), Malaysia's yearly consumer prices and a plate price per year | `build/rmindex.py` from [datasets/exchange-rates](https://github.com/datasets/exchange-rates) (US Federal Reserve H.10), [datasets/gold-prices](https://github.com/datasets/gold-prices), [datasets/s-and-p-500](https://github.com/datasets/s-and-p-500) (ODC-PDDL) and [datasets/cpi](https://github.com/datasets/cpi) (World Bank). Plate prices of RM2.81 (2019) and RM3.70 (2025) are DOSM averages reported by The Star; other years are scaled by consumer prices. |
 
 On the 502 overlapping days the two price sources differ by 0.07% at the median. Because of the Coin Metrics licence, the data here is for non-commercial use.
 
@@ -65,13 +70,14 @@ node build/diary.js "$PWD/models.js" data/btc_daily.csv data/diary.csv
 
 The last line saves that week's forecast to the forecast diary; running it twice for the same date adds nothing. Commit all three data files.
 
-Optional, for the nasi lemak index (if it is skipped, the index keeps using the last saved rates):
+Optional, for the nasi lemak index and the comparison with gold and US shares (if it is skipped, both keep using the last saved figures):
 
 ```
 curl -L -o /tmp/fx.csv https://raw.githubusercontent.com/datasets/exchange-rates/main/data/daily.csv
 curl -L -o /tmp/gold.csv https://raw.githubusercontent.com/datasets/gold-prices/main/data/monthly.csv
 curl -L -o /tmp/cpi.csv https://raw.githubusercontent.com/datasets/cpi/main/data/cpi.csv
-python3 -I build/rmindex.py /tmp/fx.csv /tmp/gold.csv /tmp/cpi.csv data/rm_index.json
+curl -L -o /tmp/sp500.csv https://raw.githubusercontent.com/datasets/s-and-p-500/main/data/data.csv
+python3 -I build/rmindex.py /tmp/fx.csv /tmp/gold.csv /tmp/cpi.csv /tmp/sp500.csv data/rm_index.json
 ```
 
 Once a year, when DOSM publishes a new average nasi lemak price, add it to `ANCHORS` in `build/rmindex.py`.
