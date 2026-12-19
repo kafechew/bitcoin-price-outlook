@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitcoin price outlook card</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://bitcoin.kheai.com/">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#111111,#f4f4f4);--mute:light-dark(#5c5c5c,#a9a9a9);--acc:#f7931a;--acc2:light-dark(#b85f00,#ffb257);--line:light-dark(#dddddd,#333333)}
+html,body{margin:0;background:transparent}
+body{font:14px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
+a.card{display:block;box-sizing:border-box;max-width:340px;min-height:200px;padding:12px 14px;background:var(--bg);border:2px solid var(--ink);border-top:6px solid var(--acc);color:inherit;text-decoration:none}
+a.card:hover .go,a.card:focus-visible .go{text-decoration:underline}
+.t{font-weight:800;font-size:15px;margin:0}
+.p{font-weight:800;font-size:30px;line-height:1.1;margin:6px 0 0;font-variant-numeric:tabular-nums;color:var(--acc2)}
+.live{display:inline-block;vertical-align:middle;font-size:11px;font-weight:700;background:var(--acc);color:#111;padding:1px 5px;margin-left:6px}
+.s{color:var(--mute);margin:2px 0 8px}
+.r{margin:0;font-weight:700}
+.f{display:flex;justify-content:space-between;gap:8px;margin-top:8px;color:var(--mute);font-size:12px}
+.go{color:var(--acc2);font-weight:700}
+</style>
+</head>
+<body>
+<a class="card" id="card" href="https://bitcoin.kheai.com/" target="_blank" rel="noopener">
+  <p class="t" id="t">Bitcoin price outlook</p>
+  <p class="p"><span id="p">…</span><span class="live" id="live" hidden>LIVE</span></p>
+  <p class="s" id="s">&nbsp;</p>
+  <p class="r" id="r">&nbsp;</p>
+  <div class="f"><span id="d"></span><span class="go" id="go">See the forecast →</span></div>
+</a>
+<script>
+(async () => {
+  const q = new URLSearchParams(location.search), lang = ['ms', 'zh'].includes(q.get('lang')) ? q.get('lang') : 'en', rm = q.get('cur') === 'rm';
+  const T = {
+    en: { t: 'Bitcoin price outlook', s: (f, a) => `${f}% below the ${a} record`, r: (lo, hi) => `Most likely in a year: ${lo} to ${hi}`, d: (n) => `Day ${n} after the 2024 halving`, go: 'See the forecast →', close: (d) => `Close on ${d}` },
+    ms: { t: 'Tinjauan harga bitcoin', s: (f, a) => `${f}% di bawah rekod ${a}`, r: (lo, hi) => `Kemungkinan besar dalam setahun: ${lo} hingga ${hi}`, d: (n) => `Hari ke-${n} selepas halving 2024`, go: 'Lihat ramalan →', close: (d) => `Harga tutup ${d}` },
+    zh: { t: '比特币价格展望', s: (f, a) => `比${a}的纪录低${f}%`, r: (lo, hi) => `一年后最可能：${lo}至${hi}`, d: (n) => `2024年减半后第${n}天`, go: '查看预测 →', close: (d) => `${d}收盘` },
+  }[lang];
+  document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
+  const $ = (id) => document.getElementById(id);
+  $('t').textContent = T.t; $('go').textContent = T.go;
+  if (lang !== 'en') $('card').href = 'https://bitcoin.kheai.com/' + lang + '/';
+  let snap; try { snap = await (await fetch('data/snapshot.json', { cache: 'no-cache' })).json(); } catch (e) { $('p').textContent = '–'; return; }
+  const fx = rm ? (snap.fx || 4.2) : 1, money = (v) => (rm ? 'RM' : '$') + Math.round(v * fx).toLocaleString('en-US');
+  const show = (price, live) => {
+    $('p').textContent = money(price); $('live').hidden = !live;
+    $('s').textContent = T.s(Math.round((1 - price / snap.ath) * 100), money(snap.ath));
+  };
+  show(snap.price, false);
+  $('r').textContent = T.r(money(snap.lo), money(snap.hi));
+  $('d').textContent = T.d(snap.day);
+  try {
+    const c = new AbortController(); setTimeout(() => c.abort(), 6000);
+    const j = await (await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd', { signal: c.signal, cache: 'no-store' })).json();
+    const v = +j.bitcoin.usd; if (v > 0) show(v, true);
+  } catch (e) { $('d').textContent = T.close(snap.asofText); }
+})();
+</script>
+</body>
+</html>

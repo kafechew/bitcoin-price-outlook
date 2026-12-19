@@ -13,6 +13,7 @@
 <meta property="og:description" content="Di mana bitcoin mungkin berada dalam setahun, daripada 16 tahun harga, kitaran halving dan 50 peristiwa pasaran, dengan rekod prestasi yang jujur.">
 <meta property="og:url" content="https://bitcoin.kheai.com/ms/">
 <link rel="canonical" href="https://bitcoin.kheai.com/ms/">
+<link rel="alternate" type="application/rss+xml" title="Tinjauan harga bitcoin, mingguan" href="https://bitcoin.kheai.com/feed.xml">
 <link rel="alternate" hreflang="en" href="https://bitcoin.kheai.com/">
 <link rel="alternate" hreflang="ms" href="https://bitcoin.kheai.com/ms/">
 <link rel="alternate" hreflang="zh-Hans" href="https://bitcoin.kheai.com/zh/">
@@ -204,6 +205,13 @@ button.qm:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
   .stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+:root{--lost:light-dark(#6b6b6b,#8a8a8a)}
+#drawsvg{width:100%;height:clamp(280px,42vw,440px);display:block;touch-action:none;cursor:crosshair}
+.hclock{margin:10px 0 4px}.hclock small{display:block;color:var(--mute);font-size:14px}.hclock b{display:block;font-stretch:112%;font-weight:800;font-size:clamp(30px,6vw,56px);line-height:1.05;font-variant-numeric:tabular-nums;color:var(--acc2)}.hclock span{font-size:14px;color:var(--mute)}
+#supsvg{width:100%;display:block}
+#plchart{width:100%;height:280px;display:block}
+.evl{list-style:none;padding:0;margin:8px 0}.evl li{padding:8px 0;border-bottom:1px solid var(--line)}.evl small{display:block;color:var(--mute)}
+pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);padding:10px;font-size:13px;margin:0 0 10px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -227,11 +235,15 @@ button.qm:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
   <div class="wrap">
     <button type="button" data-go="forecast">Ramalan</button>
     <button type="button" data-go="live">Langsung</button>
+    <button type="button" data-go="supply">21 juta</button>
     <button type="button" data-go="odds">Peluang</button>
+    <button type="button" data-go="draw">Lukis laluan</button>
     <button type="button" data-go="cycles">Kitaran dan isyarat</button>
     <button type="button" data-go="events">Peristiwa</button>
     <button type="button" data-go="days">Pergerakan harian</button>
+    <button type="button" data-go="myday">Hari anda</button>
     <button type="button" data-go="nasi">Indeks nasi lemak</button>
+    <button type="button" data-go="plist">Harga dalam bitcoin</button>
     <button type="button" data-go="vs">Bitcoin lawan lain</button>
     <button type="button" data-go="dcasec">Kalkulator beli</button>
     <button type="button" data-go="record">Sejauh mana tepatnya?</button>
@@ -331,6 +343,19 @@ button.qm:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
     </div>
   </section>
 
+  <section id="supply" data-tab="l">
+    <h2 id="supTitle">21 juta: jam bekalan</h2>
+    <p class="sub">Setiap bitcoin yang akan wujud, sebagai 2,100 petak dengan 10,000 BTC setiap satu, dan kiraan detik ke pemotongan syiling baharu yang seterusnya.</p>
+    <div class="hclock"><small>Halving seterusnya dalam kira-kira</small><b id="hclock">–</b><span id="hclocks"></span></div>
+    <div class="gauge">
+      <div>
+        <svg id="supsvg" role="img" aria-label="Petak bagi semua 21 juta bitcoin: sudah dilombong, mungkin hilang dan belum dilombong"></svg>
+        <div class="legend"><span><i style="background:var(--acc)"></i>Sudah dilombong</span><span><i style="background:var(--lost)"></i>Mungkin hilang (anggaran)</span><span><i style="background:none;border:1.5px solid var(--mute)"></i>Belum dilombong</span></div>
+      </div>
+      <div><div class="kpis" id="supk"></div></div>
+    </div>
+    <p class="note" id="supnote"></p>
+  </section>
   <section id="odds" data-tab="d">
     <h2>Peluang sasaran harga</h2>
     <p class="sub">Peluang setiap model bahawa bitcoin ditutup pada atau melebihi sesuatu harga pada sesuatu tarikh, sehingga dua tahun ke depan.</p>
@@ -352,6 +377,16 @@ button.qm:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
     <p class="note" id="fallnote"></p>
   </section>
 
+  <section id="draw" data-tab="d">
+    <h2>Lukis laluan anda sendiri</h2>
+    <p class="sub">Seret merentasi bahagian kanan carta untuk melakar ke mana anda fikir bitcoin akan pergi, sehingga setahun ke depan. Kemudian lihat berapa kerap sejarah bergerak sebegitu dan apa kata model. Ini mainan untuk meneroka, bukan ramalan.</p>
+    <div class="ctl" id="drawpre"><button type="button" data-p="flat">Mendatar</button><button type="button" data-p="up">Berganda</button><button type="button" data-p="down">Separuh</button><button type="button" data-p="v">Jatuh, kemudian pulih</button><button type="button" id="drawclear">Padam</button></div>
+    <div class="chartbox"><svg id="drawsvg" role="img" aria-label="Carta untuk melukis laluan harga anda sendiri bagi setahun akan datang"></svg></div>
+    <div class="kpis" id="drawk" hidden></div>
+    <p class="verdict" id="drawv">Mula pada harga hari ini dan seret ke kanan.</p>
+    <p class="note" id="drawnote"></p>
+    <button type="button" id="sharedraw" hidden>Kongsi laluan saya</button>
+  </section>
   <section id="cycles" data-tab="y">
     <h2 id="cycTitle">Kitaran halving bersebelahan</h2>
     <p class="sub">Apa itu halving? <button type="button" class="qm" data-g="halving" aria-label="Terangkan: halving">?</button> Setiap garisan bermula pada hari halvingnya di 1x. Kitaran semasa berwarna oren; kitaran sebelum ini kelabu, lebih gelap bagi yang lebih baharu.</p>
@@ -419,6 +454,18 @@ button.qm:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
     <button type="button" id="daysmore">Tunjuk setiap tahun sejak 2013</button>
     <p class="note">Pergerakan dikira dari satu harga tutup harian ke harga tutup seterusnya, dalam dolar AS.</p>
   </section>
+  <section id="myday" data-tab="y">
+    <h2>Bitcoin pada hari anda</h2>
+    <p class="sub">Pilih hari lahir, hari perkahwinan atau mana-mana hari sejak 18 Julai 2010 untuk melihat harga bitcoin ketika itu dan apa yang berlaku. Apa yang anda taip di sini tidak keluar dari peranti ini.</p>
+    <div class="ctl">
+      <label>Hari anda <input type="date" id="mdate" min="2010-07-18"></label>
+      <label>Hari apa (pilihan) <input type="text" id="mwhat" maxlength="40" placeholder="Hari perkahwinan saya" autocomplete="off"></label>
+    </div>
+    <div class="kpis" id="mdk"></div>
+    <p class="verdict" id="mdv">Pilih tarikh untuk bermula.</p>
+    <ul class="evl" id="mdev"></ul>
+    <button type="button" id="sharemd" hidden>Kongsi hari ini</button>
+  </section>
   <section id="nasi" data-tab="t">
     <h2 id="nasiTitle">Indeks nasi lemak</h2>
     <p class="sub">Harga sepinggan nasi lemak dalam bitcoin, dan apa jadinya RM1,000 yang disimpan sebagai tunai, emas atau bitcoin. Sentiasa dalam ringgit.</p>
@@ -438,6 +485,14 @@ button.qm:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
     <p class="note" id="nasinote"></p>
   </section>
 
+  <section id="plist" data-tab="t">
+    <h2 id="plTitle">Harga di Malaysia dalam bitcoin</h2>
+    <p class="sub">Barangan harian di Malaysia dalam harga bitcoin, pada harga purata setiap tahun, hanya bagi tahun yang ada harga diterbitkan.</p>
+    <div class="scroll"><table id="pltab"></table></div>
+    <div class="ctl"><label>Tunjuk <select id="plsel" aria-label="Barang untuk ditunjukkan"><option value="pay">Gaji bulanan penengah</option><option value="myvi">Perodua Myvi</option><option value="teh">Teh tarik</option><option value="house">Rumah teres KL</option></select></label></div>
+    <div class="chartbox"><svg id="plchart" role="img" aria-label="Bitcoin yang diperlukan untuk barang yang dipilih, mengikut tahun"></svg><div class="tip" id="tip10"></div></div>
+    <p class="note" id="plnote"></p>
+  </section>
   <section id="vs" data-tab="t">
     <h2 id="vsTitle">Bitcoin berbanding emas, saham AS dan tunai, dalam ringgit</h2>
     <p class="sub">RM1,000 dimasukkan ke dalam setiap satu pada 1 Januari <select id="vsy" aria-label="Tahun mula"></select>, dan nilainya sekarang. Sentiasa dalam ringgit.</p>
@@ -476,6 +531,18 @@ button.qm:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
     <p class="sub">Setiap kemas kini harga mingguan menyimpan ramalan gabungan minggu itu untuk 3 bulan dan 1 tahun ke depan. Tidak seperti ujian balik, ramalan ini dibuat tanpa mengetahui apa yang berlaku seterusnya, jadi lama-kelamaan ia menunjukkan prestasi sebenar aplikasi ini.</p>
     <div class="scroll"><table id="diarytab" class="stack"></table></div>
     <p class="note" id="diarynote"></p>
+    </div>
+  </section>
+  <section id="embedsec" data-tab="t">
+    <h2>Letakkan di laman anda</h2>
+    <p class="sub">Kad kecil dengan harga hari ini dan julat setahun yang dikemas kini sendiri. Tampal kod ini dalam catatan blog atau halaman web.</p>
+    <div class="grid2">
+      <div><iframe id="embedprev" title="Kad tinjauan harga bitcoin" src="../embed.html" width="340" height="210" loading="lazy" style="border:0;max-width:100%"></iframe></div>
+      <div>
+        <pre class="code" id="embedcode" data-noi18n></pre>
+        <button type="button" id="embedcopy">Salin kod</button> <span id="embedok" role="status"></span>
+        <p class="note">Ikuti tinjauan mingguan dalam mana-mana pembaca suapan di <a href="../feed.xml" data-noi18n>bitcoin.kheai.com/feed.xml</a>. Entri baharu muncul selepas setiap kemas kini harga hari Ahad.</p>
+      </div>
     </div>
   </section>
   <section id="faq" data-tab="t">
@@ -822,7 +889,7 @@ function setCurrency(code, convertInputs) {
   $('tlabel').textContent = code === 'MYR' ? 'Price in ringgit (RM)' : 'Price in US dollars';
   $('dlabel').textContent = `Amount each time (${code === 'MYR' ? 'RM' : 'US$'})`;
   fxNote();
-  if (S) { presets(); headline(); render(); cycleTable(); eventsTable(); drawDrawdown(); drawDCA(); drawSignals(); drawMonths(); drawDiary(); drawSummary(); drawGame(); drawNasi(); drawVS(); drawAlerts(); if (NET.ok) drawNet(); }
+  if (S) { presets(); headline(); render(); cycleTable(); eventsTable(); drawDrawdown(); drawDCA(); drawSignals(); drawMonths(); drawDiary(); drawSummary(); drawGame(); drawNasi(); drawVS(); drawAlerts(); if (NET.ok) drawNet(); drawScore(); drawSupply(); drawPlist(); drawMyDay(); }
 }
 
 // ----- Where are we: fall from each cycle's peak -----
@@ -1091,7 +1158,7 @@ function drawDiary() {
 }
 
 // ----- Phone screens: Outlook, Odds, History, Tools -----
-const TABOF = { today: 'o', forecast: 'o', live: 'l', game: 'l', alerts: 'l', nasi: 't', vs: 't', days: 'y', odds: 'd', cycles: 'y', signals: 'y', events: 'y', months: 'y', dcasec: 't', record: 't', diary: 't', faq: 't' };
+const TABOF = { today: 'o', forecast: 'o', live: 'l', game: 'l', alerts: 'l', nasi: 't', vs: 't', days: 'y', odds: 'd', cycles: 'y', signals: 'y', events: 'y', months: 'y', dcasec: 't', record: 't', diary: 't', faq: 't', draw: 'd', supply: 'l', plist: 't', myday: 'y', embedsec: 't' };
 function go(id) { setTab(TABOF[id] || 'o', false, true); $(id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
 let tab = 'o';
 function setTab(t, scroll, push) { if (!/^[oldyt]$/.test(t)) return; const moved = t !== tab; tab = t; document.body.dataset.tab = t; for (const b of document.querySelectorAll('#tabbar button')) { const on = b.dataset.t === t; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; } if (scroll) scrollTo(0, 0); if (push && moved && S && matchMedia('(max-width: 700px)').matches) { try { history.pushState(null, '', '#' + viewHash()); return; } catch (e) {} } saveHash(); }
@@ -1173,6 +1240,7 @@ function drawNet() {
     ['One block\u2019s new coins', '3.125 BTC', `Worth ${money(3.125 * P)} at today\u2019s price`],
   ];
   $('ntiles').innerHTML = tiles.map(([k, b, t]) => `<div><small>${esc(k)}</small><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
+  drawSupply();
   $('netnote').textContent = `Live from mempool.space, last checked ${new Date(NET.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}. It checks again every minute while the page is open.`;
   netClock();
 }
@@ -1265,10 +1333,10 @@ function guessCard() {
   cardFoot(g, F, 1080); return c;
 }
 async function shareCard(kind) {
-  const btn = $(kind === 'nasi' ? 'sharenasi' : kind === 'guess' ? 'shareguess' : 'shareimg'); btn.disabled = true;
+  const btn = $({ nasi: 'sharenasi', guess: 'shareguess', draw: 'sharedraw', myday: 'sharemd' }[kind] || 'shareimg'); btn.disabled = true;
   try {
-    const name = kind === 'nasi' ? 'nasi-lemak-index.png' : kind === 'guess' ? 'my-bitcoin-guess.png' : 'bitcoin-outlook.png', label = TT(kind === 'nasi' ? 'The nasi lemak index' : kind === 'guess' ? 'My bitcoin guess' : 'Bitcoin price outlook');
-    const c = kind === 'nasi' ? nasiCard() : kind === 'guess' ? guessCard() : outlookCard();
+    const name = { nasi: 'nasi-lemak-index.png', guess: 'my-bitcoin-guess.png', draw: 'my-bitcoin-path.png', myday: 'bitcoin-on-my-day.png' }[kind] || 'bitcoin-outlook.png', label = TT({ nasi: 'The nasi lemak index', guess: 'My bitcoin guess', draw: 'My bitcoin path', myday: 'Bitcoin on my day' }[kind] || 'Bitcoin price outlook');
+    const c = kind === 'nasi' ? nasiCard() : kind === 'guess' ? guessCard() : kind === 'draw' ? drawCard() : kind === 'myday' ? mdCard() : outlookCard();
     const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
     const file = new File([blob], name, { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: label }); } catch (e) {} }
@@ -1542,7 +1610,191 @@ function extendWithLive(rows, live) {
 function measureEvents() {
   EVENTS.forEach((e) => { const d = M.dayOf(e.date), v = S.at(d); e.p0 = Math.pow(10, v); const a = S.at(d + 30), b = S.at(d + 90); e.m30 = isNaN(a) || d + 30 > CLOSE ? null : Math.pow(10, a - v) - 1; e.m90 = isNaN(b) || d + 90 > CLOSE ? null : Math.pow(10, b - v) - 1; });
 }
-function drawAll() { presets(); headline(); render(); drawCycles(); cycleTable(); eventsTable(); backtestTable(); drawDrawdown(); drawDCA(); drawSignals(); drawMonths(); drawDiary(); drawSummary(); staleNote(); statusNote(); drawGame(); drawNasi(); drawDays(); drawVS(); drawAlerts(); if (NET.ok) drawNet(); }
+// ----- Draw your own path -----
+const DR = { pts: null, past: [], drawing: false };
+function drawGeo() {
+  const svg = $('drawsvg'), W = svg.clientWidth || 600, H = svg.clientHeight || 340, P0 = S.at(LAST);
+  const d0 = LAST - 365, d1 = LAST + 365, L = 54, R = 10, T = 12, B = 26;
+  let lo = P0 - 0.62, hi = P0 + 0.62; for (let d = d0; d <= LAST; d += 3) { lo = Math.min(lo, S.at(d) - 0.05); hi = Math.max(hi, S.at(d) + 0.05); }
+  const X = (d) => L + (d - d0) / (d1 - d0) * (W - L - R), Y = (v) => T + (hi - v) / (hi - lo) * (H - T - B);
+  return { svg, W, H, L, R, T, B, d0, d1, lo, hi, X, Y, P0, ix: (px) => d0 + (px - L) / (W - L - R) * (d1 - d0), iy: (py) => hi - (py - T) / (H - T - B) * (hi - lo) };
+}
+const DSTEP = 5, DN = 73; // a point every 5 days, 365 days ahead
+function drawPath() {
+  const g = drawGeo(), { svg, W, H, L, R, T, B, X, Y } = g; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.replaceChildren();
+  el('rect', { x: X(LAST), y: T, width: W - R - X(LAST), height: H - T - B, fill: 'var(--acc)', 'fill-opacity': DR.pts ? 0.03 : 0.07 }, svg);
+  for (const t of niceTicks(g.lo, g.hi)) { el('line', { x1: L, x2: W - R, y1: Y(t), y2: Y(t), stroke: 'var(--line)' }, svg); el('text', { x: L - 6, y: Y(t) + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mute)' }, svg, tickLabel(t)); }
+  for (let y = +M.isoOf(g.d0).slice(0, 4) + 1; y <= +M.isoOf(g.d1).slice(0, 4); y++) { const x = X(M.dayOf(y + '-01-01')); el('text', { x, y: H - 8, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--mute)' }, svg, String(y)); }
+  // blend 80% range, faint
+  const fan = []; for (let k = 10; k <= 365; k += 10) fan.push([LAST + k, M.forecast(S, LAST, k, st.damp).bl.at]);
+  el('path', { d: `M${X(LAST)},${Y(g.P0)}` + fan.map(([d, a]) => `L${X(d)},${Y(a.hi)}`).join('') + fan.slice().reverse().map(([d, a]) => `L${X(d)},${Y(a.lo)}`).join('') + 'Z', fill: 'var(--band)', 'fill-opacity': 0.6 }, svg);
+  let hp = ''; for (let d = g.d0; d <= LAST; d += 2) hp += (hp ? 'L' : 'M') + X(d) + ',' + Y(S.at(d)); el('path', { d: hp, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2 }, svg);
+  DR.past.forEach((p, i) => { el('path', { d: `M${X(LAST)},${Y(g.P0)}` + p.path.map((v, k) => `L${X(LAST + (k + 1) * DSTEP)},${Y(g.P0 + v)}`).join(''), fill: 'none', stroke: 'var(--mute)', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }, svg); const k = p.path.length - 1; el('text', { x: X(LAST + (k + 1) * DSTEP) - 4, y: Y(g.P0 + p.path[k]) - 5, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--mute)' }, svg, String(+M.isoOf(p.s).slice(0, 4))); });
+  if (DR.pts) { let d = `M${X(LAST)},${Y(g.P0)}`; DR.pts.forEach((v, k) => { if (v != null) d += `L${X(LAST + (k + 1) * DSTEP)},${Y(g.P0 + v)}`; }); el('path', { d, fill: 'none', stroke: 'var(--acc)', 'stroke-width': 4, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg); }
+  el('circle', { cx: X(LAST), cy: Y(g.P0), r: 6, fill: 'var(--acc)' }, svg);
+  el('text', { x: X(LAST) + 8, y: T + 14, 'font-size': 12, fill: 'var(--mute)' }, svg, DR.pts ? '' : 'Draw here \u2192');
+}
+function drawSet(px, py, start) {
+  const g = drawGeo(), k = Math.round((g.ix(px) - LAST) / DSTEP) - 1; if (k < 0 || k >= DN) return;
+  const v = Math.max(g.lo, Math.min(g.hi, g.iy(py))) - g.P0;
+  if (!DR.pts) DR.pts = Array(DN).fill(null);
+  if (start) { let n = 0; while (n < DN && DR.pts[n] != null) n++; DR.lastK = Math.min(n, k + 1) - 1; DR.lastV = DR.lastK < 0 ? 0 : DR.pts[DR.lastK]; if (DR.lastK === k) { DR.lastK = k - 1; DR.lastV = k > 0 ? DR.pts[k - 1] : 0; } }
+  if (k === DR.lastK) { DR.pts[k] = v; DR.lastV = v; return; }
+  const a = DR.lastK, va = DR.lastV, step = k > a ? 1 : -1;
+  for (let i = a + step; i !== k; i += step) if (i >= 0) DR.pts[i] = va + (v - va) * (i - a) / (k - a);
+  DR.pts[k] = v; DR.lastK = k; DR.lastV = v;
+}
+function drawPreset(kind) {
+  DR.pts = Array.from({ length: DN }, (_, k) => { const t = (k + 1) / DN; return kind === 'up' ? Math.log10(2) * t : kind === 'down' ? Math.log10(0.5) * t : kind === 'v' ? (t < 0.4 ? Math.log10(0.7) * t / 0.4 : Math.log10(0.7) + (Math.log10(1.25) - Math.log10(0.7)) * (t - 0.4) / 0.6) : 0; });
+  drawScore();
+}
+function drawScore() {
+  const pts = DR.pts; if (!pts) { DR.past = []; $('drawk').hidden = true; $('sharedraw').hidden = true; $('drawv').textContent = 'Start at today\'s price and drag to the right.'; $('drawnote').textContent = ''; drawPath(); return; }
+  let n = 0; while (n < DN && pts[n] != null) n++;
+  if (n < 6) { $('drawv').textContent = 'Keep going: draw at least a month ahead.'; drawPath(); return; }
+  const path = pts.slice(0, n), h = n * DSTEP, end = path[n - 1], P0 = S.at(LAST), endP = Math.pow(10, P0 + end);
+  let worst = 0; for (const v of path) worst = Math.min(worst, v);
+  // compare with every stretch of the same length since 2013
+  const res = []; let sameEnd = 0, deep = 0, tot = 0;
+  for (let s = M.dayOf('2013-01-01'); s + h <= CLOSE; s++) {
+    const b = S.at(s); let e2 = 0, w = 0;
+    for (let k = 0; k < n; k++) { const v = S.at(s + (k + 1) * DSTEP) - b; e2 += (v - path[k]) * (v - path[k]); if (v < w) w = v; }
+    const ve = S.at(s + h) - b; tot++; if (end >= 0 ? ve >= end : ve <= end) sameEnd++; if (w <= worst) deep++;
+    res.push([Math.sqrt(e2 / n), s]);
+  }
+  res.sort((a, b) => a[0] - b[0]); const pick = [];
+  for (const [e, s] of res) { if (pick.every((p) => Math.abs(p.s - s) > 90)) pick.push({ s, e }); if (pick.length === 3) break; }
+  DR.past = pick.map((p) => ({ ...p, path: Array.from({ length: n }, (_, k) => S.at(p.s + (k + 1) * DSTEP) - S.at(p.s)) }));
+  const o = M.odds(S, LAST, h, endP, st.damp), P = (x) => x < 0.01 ? 'under 1%' : x > 0.99 ? 'over 99%' : Math.round(x * 100) + '%';
+  const pc = (v) => Math.round(Math.abs(Math.pow(10, v) - 1) * 100) + '%', endIso = M.isoOf(LAST + h);
+  const share = tot ? sameEnd / tot : 0, best = pick[0];
+  $('drawk').hidden = false;
+  $('drawk').innerHTML = [[money(endP), `your price on ${fmtDate(endIso)}, ${end >= 0 ? 'up' : 'down'} ${pc(end)}`], [P(end >= 0 ? o.bl : 1 - o.bl), `the blend's chance of a close ${end >= 0 ? 'at or above' : 'at or below'} that`], [P(share), `of ${h}-day stretches since 2013 ended ${end >= 0 ? 'up' : 'down'} at least that much`], [worst < -0.004 ? '\u2212' + pc(worst) : 'none', worst < -0.004 ? `deepest fall on your path; ${P(tot ? deep / tot : 0)} of past stretches fell this far` : 'your path never dips below today']].map(([b, t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
+  $('drawv').textContent = best ? `Your path looks most like the ${h} days from ${fmtDate(M.isoOf(best.s))}, when bitcoin went from ${money(Math.pow(10, S.at(best.s)))} to ${money(Math.pow(10, S.at(best.s + h)))}. The dashed lines are the three closest stretches since 2013.` : '';
+  $('drawnote').textContent = `Odds come from the blend model; history counts every starting day since 1 Jan 2013, so neighbouring stretches overlap. Past moves are not a promise.`;
+  $('sharedraw').hidden = false; drawPath();
+}
+function drawEvents() {
+  const svg = $('drawsvg'), pos = (e) => { const r = svg.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  svg.addEventListener('pointerdown', (e) => { const [x, y] = pos(e), g = drawGeo(); if (g.ix(x) < LAST - 60) return; DR.drawing = true; DR.past = []; if (g.ix(x) < LAST + DSTEP * 3) DR.pts = null; try { svg.setPointerCapture(e.pointerId); } catch (er) {} drawSet(Math.max(x, g.X(LAST + DSTEP)), y, true); drawPath(); e.preventDefault(); });
+  svg.addEventListener('pointermove', (e) => { if (!DR.drawing) return; const [x, y] = pos(e); drawSet(x, y); drawPath(); });
+  const end = () => { if (!DR.drawing) return; DR.drawing = false; drawScore(); }; svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+  $('drawpre').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'drawclear') { DR.pts = null; drawScore(); } else drawPreset(b.dataset.p); });
+}
+function drawCard() {
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1080; const g = c.getContext('2d'), F = 'Archivo, system-ui, sans-serif';
+  g.fillStyle = '#111'; g.fillRect(0, 0, 1080, 1080); g.fillStyle = '#f7931a'; g.fillRect(0, 0, 1080, 14);
+  g.fillStyle = '#f4f4f4'; g.font = `800 60px ${F}`; g.fillText(TT('My bitcoin path'), 64, 120);
+  let n = 0; while (n < DN && DR.pts[n] != null) n++; const h = n * DSTEP, endP = Math.pow(10, S.at(LAST) + DR.pts[n - 1]);
+  g.fillStyle = '#b9b9b9'; g.font = `400 32px ${F}`; cardText(g, TT(`From ${money(Math.pow(10, S.at(LAST)))} today to ${money(endP)} on ${fmtDate(M.isoOf(LAST + h))}`), 64, 172, 950, 40);
+  const x0 = 64, x1 = 1016, y0 = 250, y1 = 820, d0 = LAST - 365, d1 = LAST + 365; let lo = Infinity, hi = -Infinity;
+  for (let d = d0; d <= LAST; d += 2) { lo = Math.min(lo, S.at(d)); hi = Math.max(hi, S.at(d)); } for (const v of DR.pts.slice(0, n)) { lo = Math.min(lo, S.at(LAST) + v); hi = Math.max(hi, S.at(LAST) + v); }
+  lo -= 0.05; hi += 0.05; const X = (d) => x0 + (d - d0) / (d1 - d0) * (x1 - x0), Y = (v) => y1 - (v - lo) / (hi - lo) * (y1 - y0);
+  g.strokeStyle = '#f4f4f4'; g.lineWidth = 4; g.beginPath(); for (let d = d0; d <= LAST; d += 2) d === d0 ? g.moveTo(X(d), Y(S.at(d))) : g.lineTo(X(d), Y(S.at(d))); g.stroke();
+  g.strokeStyle = '#8a8a8a'; g.lineWidth = 2; g.setLineDash([10, 8]); for (const p of DR.past) { g.beginPath(); g.moveTo(X(LAST), Y(S.at(LAST))); p.path.forEach((v, k) => g.lineTo(X(LAST + (k + 1) * DSTEP), Y(S.at(LAST) + v))); g.stroke(); } g.setLineDash([]);
+  g.strokeStyle = '#f7931a'; g.lineWidth = 8; g.lineJoin = 'round'; g.beginPath(); g.moveTo(X(LAST), Y(S.at(LAST))); DR.pts.slice(0, n).forEach((v, k) => g.lineTo(X(LAST + (k + 1) * DSTEP), Y(S.at(LAST) + v))); g.stroke();
+  g.fillStyle = '#d6d6d6'; g.font = `400 34px ${F}`; cardText(g, TT('Can you draw a better one?'), 64, 900, 950, 42);
+  cardFoot(g, F, 1080); return c;
+}
+
+// ----- The supply clock -----
+const HALF_BLOCK = 1050000, MAX_SUPPLY = 20999999.9769;
+function tipNow() { if (NET.ok && NET.tip) return { h: NET.tip, live: true, ts: NET.blocks[0] ? NET.blocks[0].timestamp * 1000 : Date.now() }; const est = 840000 + Math.floor((Date.now() - 1713571767000) / 600000); return { h: est, live: false, ts: Date.now() }; }
+function drawSupply() {
+  const t = tipNow(), sup = supplyAt(t.h), left = MAX_SUPPLY - sup, P = Math.pow(10, S.at(LAST)), svg = $('supsvg');
+  const W = svg.clientWidth || 600, cols = W < 520 ? 42 : 60, rows = Math.ceil(2100 / cols), sz = W / cols, gap = Math.max(1, sz * 0.14);
+  svg.setAttribute('viewBox', `0 0 ${W} ${rows * sz}`); svg.style.height = rows * sz + 'px'; svg.replaceChildren();
+  const mined = Math.round(sup / 1e4), lost = 320; // about 3.2 million, the middle of Chainalysis's 2.8 to 3.8 million
+  for (let i = 0; i < 2100; i++) { const x = (i % cols) * sz, y = Math.floor(i / cols) * sz; const isLost = i < lost, isMined = i < mined;
+    el('rect', isMined ? { x: x + gap / 2, y: y + gap / 2, width: sz - gap, height: sz - gap, fill: isLost ? 'var(--lost)' : 'var(--acc)' } : { x: x + gap, y: y + gap, width: sz - 2 * gap, height: sz - 2 * gap, fill: 'none', stroke: 'var(--mute)', 'stroke-width': 1 }, svg); }
+  const day = 144 * 3.125, nf = (v, d) => v.toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: d });
+  $('supTitle').textContent = `${nf(sup / 1e6, 3)} million of 21 million bitcoin are mined`;
+  $('supk').innerHTML = [[`${nf(sup / MAX_SUPPLY * 100, 2)}%`, 'of all bitcoin are already mined'], [`${nf(left, 0)} BTC`, 'still to be mined, over the next 114 years or so'], [`About ${nf(day, 0)} BTC`, `new each day (144 blocks), worth ${money(day * P)}`], ['2.8M to 3.8M', 'probably lost for good, Chainalysis estimates'], ['About 2140', 'when the last fraction of a bitcoin is mined'], [`${nf(day / 2, 0)} BTC a day`, 'after the next halving']].map(([b, s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  $('supnote').textContent = (t.live ? `Block ${nf(t.h, 0)}, live from mempool.space.` : `Block ${nf(t.h, 0)} is an estimate from the usual pace of one block every 10 minutes, because the live network data couldn\u2019t be reached.`) + ' Each square is 10,000 BTC. The grey squares show about 3.2 million lost coins, the middle of the range in Chainalysis\u2019s 2017 study; nobody knows the true number or which coins they are.';
+  hTick();
+}
+function hTick() {
+  const t = tipNow(), left = HALF_BLOCK - t.h, per = NET.ok && NET.diff && NET.diff.timeAvg ? NET.diff.timeAvg : 600000, at = t.ts + left * per, s = Math.max(0, (at - Date.now()) / 1000);
+  const dd = Math.floor(s / 86400), hh = Math.floor(s % 86400 / 3600), mm = Math.floor(s % 3600 / 60), ss = Math.floor(s % 60), p2 = (v) => String(v).padStart(2, '0');
+  $('hclock').textContent = `${dd} days ${p2(hh)}:${p2(mm)}:${p2(ss)}`;
+  $('hclocks').textContent = `${left.toLocaleString('en-US')} blocks to go, to block 1,050,000 around ${new Date(at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}. The reward then drops from 3.125 to 1.5625 BTC.`;
+}
+
+// ----- Malaysian prices in bitcoin -----
+const PLIST = {
+  pay: { name: 'Median monthly pay', short: 'A month\u2019s median pay', v: { 2011: 1500, 2012: 1566, 2013: 1700, 2014: 1800, 2015: 1942, 2016: 2000, 2017: 2160, 2018: 2308, 2019: 2442, 2020: 2076, 2021: 2256, 2022: 2429, 2023: 2602, 2024: 2793, 2025: 2940 }, src: 'DOSM Salaries & Wages Survey, median for Malaysian citizens (2020 to 2022 as revised)' },
+  myvi: { name: 'Perodua Myvi', short: 'The cheapest new Myvi', v: { 2011: 43900, 2014: 40650, 2015: 39515, 2016: 39515, 2017: 44300, 2018: 41808, 2020: 41292, 2021: 45700, 2022: 45700, 2023: 46500, 2026: 46500 }, src: 'cheapest version, on the road without insurance, from The Star (2011) and paultan.org price lists' },
+  teh: { name: 'Teh tarik', short: 'A glass of teh tarik', v: { 2018: 1.55, 2019: 1.59, 2020: 1.61, 2023: 2.05, 2024: 2.16, 2025: 2.17 }, src: 'DOSM average prices, one month in each year' },
+  house: { name: 'KL terrace house', short: 'An average KL terrace house', v: { 2015: 759051, 2018: 864465, 2024: 937267 }, src: 'NAPIC average prices for Kuala Lumpur (late 2015, early 2018 and mid 2024)' },
+};
+function btcRM(y) { // average bitcoin price in ringgit over a year (this year: up to the last close)
+  const fxs = Object.entries(RMI.fx).filter(([k]) => k.startsWith(y + '-')).map(([, v]) => v), fx = fxs.length ? fxs.reduce((a, b) => a + b) / fxs.length : FX.rate;
+  let s = 0, n = 0; for (let d = Math.max(S.day0, M.dayOf(y + '-01-01')); d <= Math.min(LAST, M.dayOf(y + '-12-31')); d++) { s += Math.pow(10, S.at(d)); n++; } return n ? s / n * fx : NaN;
+}
+const btcAmt = (b) => b >= 100 ? Math.round(b).toLocaleString('en-US') + ' BTC' : b >= 1 ? (+b.toPrecision(3)).toLocaleString('en-US') + ' BTC' : b >= 0.01 ? (+b.toPrecision(2)) + ' BTC' : Math.round(b * 1e8).toLocaleString('en-US') + ' sats';
+function drawPlist() {
+  if (!RMI) { $('plnote').textContent = 'The ringgit price data couldn\u2019t be loaded.'; return; }
+  const nowRM = Math.pow(10, S.at(LAST)) * FX.rate, rm = (v) => 'RM' + (v >= 100 ? Math.round(v).toLocaleString('en-US') : v.toFixed(2));
+  const rows = Object.entries(PLIST).map(([k, it]) => { const ys = Object.keys(it.v).map(Number), y0 = ys[0], yl = ys[ys.length - 1]; return { k, it, y0, yl, then: it.v[y0] / btcRM(y0), now: it.v[yl] / nowRM }; });
+  $('pltab').innerHTML = '<thead><tr><th>Item</th><th>Latest price</th><th>In bitcoin today</th><th>Earliest year here</th></tr></thead><tbody>' + rows.map((r) => `<tr><td>${esc(r.it.name)}</td><td>${rm(r.it.v[r.yl])} (${r.yl})</td><td><b>${btcAmt(r.now)}</b></td><td>${btcAmt(r.then)} in ${r.y0}</td></tr>`).join('') + '</tbody>';
+  const pay = rows[0]; $('plTitle').textContent = `A month's median pay in Malaysia is ${btcAmt(pay.now)} today; in ${pay.y0} it was ${btcAmt(pay.then)}`;
+  const it = PLIST[$('plsel').value], thisYear = +M.isoOf(LAST).slice(0, 4), pts = Object.entries(it.v).filter(([y]) => +y < thisYear).map(([y, v]) => [String(y), v, v / btcRM(+y)]);
+  const latest = Object.values(it.v).pop(); pts.push([TT('Today'), latest, latest / nowRM]);
+  const svg = $('plchart'); svg.replaceChildren(); const W = svg.clientWidth, H = svg.clientHeight;
+  if (W) {
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); const L = 62, R = 8, T = 14, B = 26, vals = pts.map((p) => Math.log10(p[2] * 1e8)), lo = Math.floor(Math.min(...vals)), hi = Math.ceil(Math.max(...vals));
+    const y = (v) => T + (hi - v) / (hi - lo || 1) * (H - T - B), bw = (W - L - R) / pts.length;
+    for (let e = lo; e <= hi; e++) { el('line', { x1: L, x2: W - R, y1: y(e), y2: y(e), stroke: 'var(--line)' }, svg); el('text', { x: L - 6, y: y(e) + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--mute)' }, svg, btcAmt(Math.pow(10, e) / 1e8).replace(' sats', ' sat').replace(/^(\d+),000,000 sat$/, '$1M sat').replace(/^(\d+),000 sat$/, '$1k sat')); }
+    pts.forEach(([lab, v, b], i) => { const x0 = L + bw * i, last = i === pts.length - 1, top = y(Math.log10(b * 1e8)); el('rect', { x: x0 + bw * 0.18, y: top, width: bw * 0.64, height: H - B - top, fill: last ? 'var(--acc)' : 'var(--ink)', 'fill-opacity': last ? 1 : 0.55 }, svg); el('text', { x: x0 + bw / 2, y: H - 8, 'text-anchor': 'middle', 'font-size': 11, fill: 'var(--mute)' }, svg, last ? lab : (W > 520 || pts.length < 8 ? lab : "'" + lab.slice(2))); });
+    const tip = $('tip10');
+    svg.onpointermove = svg.onpointerdown = (e) => { const r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(pts.length - 1, Math.floor((e.clientX - r.left - L) / bw))), [lab, v, b] = pts[i]; tip.innerHTML = `<b>${esc(lab)}</b><br>${esc(rm(v))}<br>${esc(btcAmt(b))}`; tip.style.display = 'block'; tip.style.left = Math.min(r.width - 120, Math.max(0, e.clientX - r.left + 12)) + 'px'; tip.style.top = '10px'; };
+    svg.onpointerleave = () => { tip.style.display = 'none'; };
+  }
+  $('plnote').innerHTML = `<span>${esc(it.name)}</span>: <span>${esc(it.src)}</span>. <span>Bitcoin is that year's average closing price in ringgit; "Today" uses the latest price and the latest published item price. Years with no published price are left out rather than guessed.</span>`;
+}
+
+// ----- Bitcoin on your day -----
+const MDKEY = 'btc-myday';
+function drawMyDay() {
+  const iso = $('mdate').value, what = $('mwhat').value.trim(), out = $('mdv'), k = $('mdk'), ev = $('mdev');
+  try { localStorage.setItem(MDKEY, JSON.stringify({ iso, what })); } catch (e) {}
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) { k.innerHTML = ''; ev.innerHTML = ''; out.textContent = 'Pick a date to begin.'; $('sharemd').hidden = true; return; }
+  const d = M.dayOf(iso);
+  if (d < S.day0) { k.innerHTML = ''; ev.innerHTML = ''; $('sharemd').hidden = true; out.textContent = `The first daily price on record is from ${fmtDate(M.isoOf(S.day0))}, at ${money(Math.pow(10, S.at(S.day0)))}. Before that bitcoin had no market price; the network started on 3 Jan 2009.`; return; }
+  if (d > LAST) { k.innerHTML = ''; ev.innerHTML = ''; $('sharemd').hidden = true; out.textContent = 'Pick a day up to today.'; return; }
+  const p = Math.pow(10, S.at(d)), now = Math.pow(10, S.at(LAST)), mult = now / p;
+  let rec = S.day0; for (let x = S.day0; x <= d; x++) if (S.at(x) > S.at(rec)) rec = x;
+  const below = 1 - p / Math.pow(10, S.at(rec)), hv = M.HALVINGS.filter((x) => x.day <= d && !x.estimate).pop(), hi = M.HALVINGS.indexOf(hv);
+  const ym = iso.slice(0, 7), fx0 = RMI ? (RMI.fx[ym] || RMI.fx[RMI.fxLast]) : FX.rate, rm100 = 100 / (p * fx0) * now * FX.rate;
+  const label = what || fmtDate(iso);
+  k.innerHTML = [[money(p), `bitcoin's close on ${fmtDate(iso)}`], [mult >= 1 ? `${mult >= 10 ? Math.round(mult).toLocaleString('en-US') : mult.toFixed(1)}x` : `\u2212${Math.round((1 - mult) * 100)}%`, `from then to today's ${money(now)}`], [`RM${Math.round(rm100).toLocaleString('en-US')}`, 'what RM100 of bitcoin bought that day is worth now'], [below < 0.005 ? 'A record' : `\u2212${Math.round(below * 100)}%`, below < 0.005 ? 'that day was at or near its highest close so far' : `below the record of ${money(Math.pow(10, S.at(rec)))} at the time`]].map(([b, s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  out.innerHTML = `<b data-noi18n>${esc(label)}</b> <span>${esc(hi > 0 ? `Day ${(d - hv.day).toLocaleString('en-US')} after the ${hv.date.slice(0, 4)} halving, when each block paid ${hv.reward} BTC.` : 'Before the first halving, when each block paid 50 BTC.')}</span>`;
+  const near = EVENTS.map((e) => ({ e, gap: M.dayOf(e.date) - d })).filter((x) => Math.abs(x.gap) <= 60).sort((a, b) => Math.abs(a.gap) - Math.abs(b.gap)).slice(0, 3);
+  ev.innerHTML = near.length ? near.map(({ e, gap }) => `<li><b>${esc(I18.locDate(fmtDate(e.date), LANG))}</b>: <b data-noi18n>${esc(e.title)}</b><small><span>${gap === 0 ? 'That same day.' : `${Math.abs(gap)} days ${gap < 0 ? 'before' : 'after'}.`}</span> <span data-noi18n>${esc(e.note || '')}</span></small></li>`).join('') : `<li><small>No event from the app's list falls within two months of that day.</small></li>`;
+  $('sharemd').hidden = false; MD = { iso, what, p, now, mult, rm100 };
+}
+let MD = null;
+function mdCard() {
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1080; const g = c.getContext('2d'), F = 'Archivo, system-ui, sans-serif';
+  g.fillStyle = '#111'; g.fillRect(0, 0, 1080, 1080); g.fillStyle = '#f7931a'; g.fillRect(0, 0, 1080, 14);
+  g.fillStyle = '#f4f4f4'; g.font = `800 56px ${F}`; cardText(g, MD.what ? MD.what : TT('Bitcoin on my day'), 64, 120, 950, 64);
+  g.fillStyle = '#b9b9b9'; g.font = `400 34px ${F}`; g.fillText(I18.locDate(fmtDate(MD.iso), LANG), 64, 200);
+  g.fillStyle = '#d6d6d6'; g.font = `400 40px ${F}`; g.fillText(TT('One bitcoin cost'), 64, 320);
+  g.fillStyle = '#f7931a'; g.font = `800 130px ${F}`; g.fillText(money(MD.p), 64, 450);
+  g.fillStyle = '#d6d6d6'; g.font = `400 40px ${F}`; g.fillText(TT('Today it is'), 64, 570);
+  g.fillStyle = '#f4f4f4'; g.font = `800 96px ${F}`; g.fillText(money(MD.now), 64, 675);
+  g.fillStyle = '#d6d6d6'; g.font = `400 38px ${F}`; cardText(g, TT(`RM100 of bitcoin from that day would be worth RM${Math.round(MD.rm100).toLocaleString('en-US')} now.`), 64, 800, 950, 46);
+  cardFoot(g, F, 1080); return c;
+}
+
+// ----- Put it on your site -----
+function drawEmbed() {
+  const src = (CANPAGES ? location.origin + '/' : 'https://bitcoin.kheai.com/') + 'embed.html' + (LANG !== 'en' ? '?lang=' + LANG : '');
+  $('embedcode').textContent = `<iframe src="${src}" width="340" height="210" style="border:0;max-width:100%" title="Bitcoin price outlook" loading="lazy"></iframe>`;
+  if (CANPAGES && LANG !== 'en' && !$('embedprev').src.includes('lang=')) $('embedprev').src = ROOT + 'embed.html?lang=' + LANG;
+}
+
+function drawAll() { presets(); headline(); render(); drawCycles(); cycleTable(); eventsTable(); backtestTable(); drawDrawdown(); drawDCA(); drawSignals(); drawMonths(); drawDiary(); drawSummary(); staleNote(); statusNote(); drawGame(); drawNasi(); drawDays(); drawVS(); drawAlerts(); if (NET.ok) drawNet(); drawPath(); drawScore(); drawSupply(); drawPlist(); drawMyDay(); drawEmbed(); }
 function statusNote() { $('status').textContent = LIVE ? `Daily closes to ${fmtDate(M.isoOf(CLOSE))}; today's price is live from ${LIVE.src}${LAST - CLOSE > 1 ? `, with the ${LAST - CLOSE - 1} days in between drawn as a straight line` : ''}.` : `Daily closes to ${fmtDate(M.isoOf(CLOSE))}.`; }
 function staleNote() {
   const today = M.dayOf(new Date().toISOString().slice(0, 10)), age = today - CLOSE, el2 = $('stale');
@@ -1589,9 +1841,11 @@ async function load() {
   st.h = $('h').value; st.m = $('m').value; st.z = $('z').value; st.damp = +$('damp').value;
   st.asOf = LAST; readHash(); if (wantMYR) { setCurrency('MYR', false); if (!gotT) $('target').value = Math.round(100000 * CUR.rate / 100) * 100; if (!gotP) $('damt').value = Math.round(100 * CUR.rate); } if (st.asOf < M.dayOf('2016-01-01') || st.asOf > LAST) st.asOf = LAST; a.value = st.asOf;
   if (location.hash.startsWith('#v-') && (st.asOf !== LAST || Math.round(st.damp * 100) !== 60)) document.querySelector('details.more').open = true;
+  try { const m = JSON.parse(localStorage.getItem(MDKEY)); if (m && m.iso) { $('mdate').value = m.iso; $('mwhat').value = m.what || ''; } } catch (e) {}
   drawAll(); chartKeys();
   if ('IntersectionObserver' in window) new IntersectionObserver((en) => { if (en.some((x) => x.isIntersecting)) startNet(); }).observe($('live')); else startNet();
   new ResizeObserver(() => { drawNasi(); }).observe($('nasichart'));
+  new ResizeObserver(() => { drawPath(); }).observe($('drawsvg')); new ResizeObserver(() => { drawSupply(); }).observe($('supsvg')); new ResizeObserver(() => { drawPlist(); }).observe($('plchart'));
   new ResizeObserver(() => { drawVS(); }).observe($('vschart'));
   let dW = 0; new ResizeObserver(() => { const w = $('dayschart').clientWidth; if (w !== dW) { dW = w; drawDays(); } }).observe($('dayschart'));
   if (PAGELANG !== 'en') setLang(PAGELANG, true); else if (!CANPAGES && wantLang) setLang(wantLang, true);
@@ -1637,6 +1891,13 @@ $('shareimg').addEventListener('click', () => { shareCard('outlook').catch(() =>
 $('sharenasi').addEventListener('click', () => { if (NASI) shareCard('nasi').catch(() => {}); });
 $('shareguess').addEventListener('click', () => { shareCard('guess').catch(() => {}); });
 $('plate').addEventListener('input', () => drawNasi());
+drawEvents();
+$('plsel').addEventListener('change', () => drawPlist());
+$('mdate').addEventListener('change', () => drawMyDay()); $('mwhat').addEventListener('input', () => drawMyDay());
+$('sharedraw').addEventListener('click', () => { shareCard('draw').catch(() => {}); });
+$('sharemd').addEventListener('click', () => { shareCard('myday').catch(() => {}); });
+$('embedcopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('embedcode').textContent); $('embedok').textContent = 'Copied'; } catch (e) { const r = document.createRange(); r.selectNodeContents($('embedcode')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); $('embedok').textContent = 'Selected: press Ctrl+C or Copy'; } });
+setInterval(() => { if (S && !document.hidden && tab === 'l') hTick(); }, 1000);
 $('nasiy').addEventListener('change', () => drawNasi());
 $('share').addEventListener('click', () => {
   saveHash(); const url = location.href.split('#')[0] + '#' + viewHash();

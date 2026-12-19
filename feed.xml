@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Bitcoin price outlook, weekly</title>
+<link>https://bitcoin.kheai.com/</link>
+<atom:link href="https://bitcoin.kheai.com/feed.xml" rel="self" type="application/rss+xml"/>
+<description>Each Sunday: where bitcoin may be in three months and a year, from the halving cycles, the long-run trend and the last four years of moves. Past patterns, not promises, and not financial advice.</description>
+<language>en</language>
+<lastBuildDate>Fri, 18 Dec 2026 12:00:00 GMT</lastBuildDate>
+<item>
+<title>Bitcoin outlook from 18 Dec 2026: most likely $33,350 to $151,891 in a year</title>
+<link>https://bitcoin.kheai.com/#outlook-2026-12-18</link>
+<guid isPermaLink="false">bitcoin-outlook-2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+<description>From the close of $45,700 on 18 Dec 2026, the blend of three models puts bitcoin most likely between $33,350 and $151,891 a year later (middle $77,111), and between $37,102 and $86,513 in three months (middle $55,809). The real price lands outside these ranges about one time in five.</description>
+</item>
+</channel>
+</rss>

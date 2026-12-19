@@ -40,6 +40,11 @@ Open `index.html` through any web server (for example GitHub Pages, or `python3 
 - Bitcoin against gold, US shares (S&P 500, price only) and cash, from RM1,000 on 1 January of a chosen year, with the worst fall along the way. The KLCI and fixed deposits are left out: no free data with a clear licence was found.
 - Price alerts: above or below a price, checked every minute while the page or installed app is open (no server, so not when it is closed). Alerts stay in the browser.
 - Language switch: English, Bahasa Melayu and Chinese (`i18n.js`, `lang/ms.json`, `lang/zh.json`). Translations were made with AI and have not been checked by a native speaker; some long notes stay in English. A new English sentence shows in English until its translation is added to both files (numbers in a sentence become {0}, {1} ...; `i18n.js` shows how).
+- Draw your own path (Odds tab): sketch the next year by dragging, or pick a preset, and see the blend model's odds for your end price, how often past stretches since 2013 moved that far, and the three most similar past stretches. It can be shared as a picture.
+- 21 million supply clock (Live tab): mined, probably lost (Chainalysis's 2.8 to 3.8 million estimate) and unmined coins as 2,100 squares, with a live countdown to the 2028 halving. It uses the live block height from mempool.space, or an estimate when that can't be reached.
+- Malaysian prices in bitcoin (Tools tab): median monthly pay (DOSM Salaries & Wages Survey), the cheapest new Perodua Myvi (The Star, paultan.org), teh tarik (DOSM average prices) and an average KL terrace house (NAPIC), in bitcoin at each year's average price. Only years with a published price are shown. These prices are typed into `index.html` (`PLIST`); add a new year by hand when DOSM, NAPIC or Perodua publishes one.
+- Bitcoin on your day (History tab): the price on any date since July 2010, what RM100 then is worth now, where it fell in the halving cycle and the events nearby, with a share picture. The date and label stay in the browser.
+- Put it on your site: `embed.html` is a small card (price, distance from the record, one-year range) for an iframe on other sites, with `?lang=ms`, `?lang=zh` and `?cur=rm`. `feed.xml` is an RSS feed with one entry per weekly forecast, built by `build/snapshot.js` from the forecast diary.
 - Easy to find and share: the weekly refresh writes the forecast, the headline figures, eight questions and answers and the whole story into the HTML, so search engines and AI answer tools can read them without running the page. Bahasa Melayu and Chinese have their own pages at `/ms/` and `/zh/`, there is a `robots.txt` and `sitemap.xml`, the link-preview picture `og.png` is redrawn each week, and the nasi lemak index and the guessing game have their own share pictures.
 - Regular-buy calculator: a fixed amount every week or month from a start date, compared with putting the same total in on day one (daily closes, no fees).
 - The backtest: a forecast from the 1st of every month since January 2016.
@@ -76,9 +81,9 @@ node build/snapshot.js
 python3 -I build/og.py
 ```
 
-`snapshot.js` fills the forecast, figures, questions and story in `index.html` and `story.html`, rebuilds `ms/index.html`, `zh/index.html`, `sitemap.xml` and `data/snapshot.json`, and lists any English sentence that has no Malay or Chinese yet. `og.py` redraws the preview picture and needs Pillow (`pip install pillow`); without it the old picture stays.
+`snapshot.js` fills the forecast, figures, questions and story in `index.html` and `story.html`, rebuilds `ms/index.html`, `zh/index.html`, `sitemap.xml`, `feed.xml` and `data/snapshot.json`, and lists any English sentence that has no Malay or Chinese yet. `og.py` redraws the preview picture and needs Pillow (`pip install pillow`); without it the old picture stays.
 
-The diary line saves that week's forecast to the forecast diary; running it twice for the same date adds nothing. Commit the data files, `index.html`, `story.html`, `ms/`, `zh/`, `sitemap.xml` and `og.png`.
+The diary line saves that week's forecast to the forecast diary; running it twice for the same date adds nothing. Commit the data files, `index.html`, `story.html`, `ms/`, `zh/`, `sitemap.xml`, `feed.xml` and `og.png`.
 
 Optional, for the nasi lemak index and the comparison with gold and US shares (if it is skipped, both keep using the last saved figures):
 

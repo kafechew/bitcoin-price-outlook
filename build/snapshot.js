@@ -71,7 +71,7 @@ for (const [l, cfg] of Object.entries(LANGS)) {
     } else { out += inSkip || keep ? part : trText(part); keep = false; }
   }
   out = out.replace('<html lang="en">', `<html lang="${cfg.html}" data-root="../" data-pagelang="${l}">`)
-    .replace(/(href|src)="(manifest\.webmanifest|icon-192\.png|apple-touch-icon\.png|story\.html|models\.js|i18n\.js)"/g, '$1="../$2"')
+    .replace(/(href|src)="(manifest\.webmanifest|icon-192\.png|apple-touch-icon\.png|story\.html|models\.js|i18n\.js|embed\.html|feed\.xml)"/g, '$1="../$2"')
     .replace(`<link rel="canonical" href="${SITE}">`, `<link rel="canonical" href="${SITE}${l}/">`)
     .replace(`<meta property="og:url" content="${SITE}">`, `<meta property="og:url" content="${SITE}${l}/">`)
     .replace(/<meta (name="description"|property="og:title"|property="og:description") content="([^"]*)">/g, (m, a, v) => { const o = tr(v.replace(/&amp;/g, '&')); return o == null ? m : `<meta ${a} content="${esc(o)}">`; })
@@ -85,6 +85,27 @@ fs.writeFileSync(path.join(R, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF
   `  <url><loc>${SITE}story.html</loc><lastmod>${today}</lastmod></url>\n</urlset>\n`);
 const fan = []; for (let k = 10; k <= 365; k += 10) { const a = M.forecast(S, LAST, k, 0.6).bl.at; fan.push([LAST + k, a.lo, a.mid, a.hi]); }
 const hist = []; for (let d = M.dayOf('2020-01-01'); d <= LAST; d += 3) hist.push([d, S.at(d)]);
-fs.writeFileSync(path.join(R, 'data/snapshot.json'), JSON.stringify({ asof: M.isoOf(LAST), asofText: asof, price: Math.round(p), ath: Math.round(P(ath)), fall: Math.round((1 - p / P(ath)) * 100), lo: Math.round(Math.pow(10, f1.lo)), mid: Math.round(Math.pow(10, f1.mid)), hi: Math.round(Math.pow(10, f1.hi)), day: now, toNext, sats: Math.round(sats), hist, fan }));
+fs.writeFileSync(path.join(R, 'data/snapshot.json'), JSON.stringify({ asof: M.isoOf(LAST), asofText: asof, price: Math.round(p), ath: Math.round(P(ath)), fall: Math.round((1 - p / P(ath)) * 100), lo: Math.round(Math.pow(10, f1.lo)), mid: Math.round(Math.pow(10, f1.mid)), hi: Math.round(Math.pow(10, f1.hi)), day: now, toNext, sats: Math.round(sats), fx: +fxNow.toFixed(4), hist, fan }));
+// weekly feed from the forecast diary, newest first
+const diary = rd('data/diary.csv').trim().split('\n').slice(1).map((l) => l.split(',')).filter((r) => r.length >= 8).reverse().slice(0, 52);
+const x = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const rfc = (iso) => new Date(iso + 'T12:00:00Z').toUTCString();
+fs.writeFileSync(path.join(R, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Bitcoin price outlook, weekly</title>
+<link>${SITE}</link>
+<atom:link href="${SITE}feed.xml" rel="self" type="application/rss+xml"/>
+<description>Each Sunday: where bitcoin may be in three months and a year, from the halving cycles, the long-run trend and the last four years of moves. Past patterns, not promises, and not financial advice.</description>
+<language>en</language>
+<lastBuildDate>${rfc(M.isoOf(LAST))}</lastBuildDate>
+` + diary.map(([made, close, l3, m3, h3, l1, m1, h1]) => { const d = fmt(M.dayOf(made)); return `<item>
+<title>${x(`Bitcoin outlook from ${d}: most likely ${usd(+l1)} to ${usd(+h1)} in a year`)}</title>
+<link>${SITE}#outlook-${made}</link>
+<guid isPermaLink="false">bitcoin-outlook-${made}</guid>
+<pubDate>${rfc(made)}</pubDate>
+<description>${x(`From the close of ${usd(+close)} on ${d}, the blend of three models puts bitcoin most likely between ${usd(+l1)} and ${usd(+h1)} a year later (middle ${usd(+m1)}), and between ${usd(+l3)} and ${usd(+h3)} in three months (middle ${usd(+m3)}). The real price lands outside these ranges about one time in five.`)}</description>
+</item>
+`; }).join('') + '</channel>\n</rss>\n');
 const miss = Object.keys(missing); if (process.env.MISSJSON) fs.writeFileSync(process.env.MISSJSON, JSON.stringify(miss, null, 1));
 console.log(`snapshot: close ${asof}, ${usd(p)}; 1y ${Q(f1.lo)}-${Q(f1.hi)}; story ${SC.CH.length} chapters; pages en, ms, zh; sitemap ${today}` + (miss.length ? `\nnot yet translated (shown in English on the ms and zh pages): ${miss.length}\n  ` + miss.slice(0, 40).join('\n  ') : ''));
