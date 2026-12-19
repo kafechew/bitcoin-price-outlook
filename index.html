@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bitcoin price outlook</title>
-<meta name="claude:search" content="An interactive Bitcoin price forecast built from daily prices since 2010, the four halving cycles and 50 dated market events. It opens with a plain one-line forecast and a chart, then lets you pick a horizon and model, check the odds of reaching a target price by a date, and move a time machine back to test the models against what really happened. Includes a cycle overlay chart, an event list, the models' track record and a link to share any view. Also shows prices in US dollars or Malaysian ringgit, a where-are-we gauge comparing this fall with past bear markets, the average path after each kind of event, and a regular-buy calculator.">
+<meta name="claude:search" content="An interactive Bitcoin price forecast built from daily prices since 2010, the four halving cycles and 50 dated market events. It opens with a plain one-line forecast and a chart, then lets you pick a horizon and model, check the odds of reaching a target price by a date, and move a time machine back to test the models against what really happened. Includes a cycle overlay chart, an event list, the models' track record and a link to share any view. Also shows prices in US dollars or Malaysian ringgit, a where-are-we gauge comparing this fall with past bear markets, the average path after each kind of event, and a regular-buy calculator, bottom signals such as the 200-week average, odds of a further fall, month-of-year patterns, a weekly forecast diary, and phone tabs.">
 <meta name="theme-color" content="#111111">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -97,6 +97,28 @@ footer p{max-width:80ch}
 #dd,#evpath,#dca{height:clamp(240px,32vw,340px)}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin:12px 0}
 .kpis div{background:var(--bg);padding:10px 12px}.kpis b{display:block;font-size:clamp(20px,2.4vw,26px);font-stretch:112%;font-weight:800;line-height:1.15}.kpis span{font-size:13px;color:var(--mute)}
+.sigs{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--line)}
+.sigs li{display:grid;grid-template-columns:2em minmax(0,1fr);gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sigs .ic{font-size:20px;line-height:1.2;text-align:center;font-weight:800}
+.sigs .ic.on{color:var(--up)}.sigs .ic.off{color:var(--mute)}
+.sigs b{font-weight:700}.sigs small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+#wma,#mon{height:clamp(240px,32vw,340px)}
+h3.sm{margin:22px 0 6px;font-size:20px}
+.tabbar{display:none}
+@media(max-width:700px){
+  nav.jump{display:none}
+  .tabbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .tabbar button{border:0;min-height:58px;padding:4px 2px;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:none;color:var(--mute);font-weight:600}
+  .tabbar button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .tabbar button:hover{background:none;color:var(--ink)}
+  .tabbar button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 3px 0 var(--acc)}
+  body{padding-bottom:70px}
+  main section[data-tab]{display:none}
+  body[data-tab=o] section[data-tab=o],body[data-tab=d] section[data-tab=d],body[data-tab=y] section[data-tab=y],body[data-tab=t] section[data-tab=t]{display:block}
+  body:not([data-tab=o]) header .answer,body:not([data-tab=o]) header .lead,body:not([data-tab=o]) header .figs{display:none}
+  body:not([data-tab=o]) header h1{font-size:24px;margin:0}
+  body:not([data-tab=o]) header .wrap{padding-top:12px;padding-bottom:12px}
+}
 @media(max-width:600px){
   .wrap{padding:0 16px}
   table{font-size:13px}
@@ -113,7 +135,7 @@ footer p{max-width:80ch}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
-<body>
+<body data-tab="o">
 <header>
   <div class="wrap">
     <h1>Bitcoin price outlook</h1>
@@ -130,16 +152,19 @@ footer p{max-width:80ch}
 <nav class="jump" aria-label="Sections">
   <div class="wrap">
     <button type="button" data-go="forecast">Forecast</button>
-    <button type="button" data-go="odds">Target odds</button>
+    <button type="button" data-go="signals">Bottom signals</button>
+    <button type="button" data-go="odds">Odds</button>
     <button type="button" data-go="cycles">Halving cycles</button>
     <button type="button" data-go="events">Events</button>
+    <button type="button" data-go="months">Months</button>
     <button type="button" data-go="dcasec">Buy calculator</button>
+    <button type="button" data-go="diary">Diary</button>
     <button type="button" data-go="record">Track record</button>
   </div>
 </nav>
 
 <main class="wrap">
-  <section id="forecast">
+  <section id="forecast" data-tab="o">
     <h2>Forecast</h2>
     <div class="ctl">
       <label>How far ahead
@@ -196,7 +221,19 @@ footer p{max-width:80ch}
     </details>
   </section>
 
-  <section id="odds">
+  <section id="signals" data-tab="o">
+    <h2 id="sigTitle">Bottom signals</h2>
+    <p class="sub">Five readings that showed at each of the last three cycle lows, in 2015, 2018 and 2022. They say when bitcoin looked cheap against its own history, not the day of the low.</p>
+    <div class="gauge" style="margin-top:6px">
+      <div>
+        <div class="chartbox"><svg id="wma" role="img" aria-label="Price and its 200-week average since 2014"></svg><div class="tip" id="tip6"></div></div>
+        <div class="legend"><span><i style="background:var(--ink);height:3px"></i>Price</span><span><i style="background:var(--acc);height:3px"></i>200-week average</span><span><i style="background:var(--band)"></i>Price below the average</span><span><i style="background:var(--up);border-radius:50%;width:10px"></i>Past cycle low</span></div>
+      </div>
+      <div><ul class="sigs" id="sigs"></ul><p class="note" id="signote"></p></div>
+    </div>
+  </section>
+
+  <section id="odds" data-tab="d">
     <h2>Price target odds</h2>
     <p class="sub">Each model's chance that bitcoin closes at or above a price on a date, up to two years ahead.</p>
     <div class="ctl" id="presets"></div>
@@ -211,9 +248,13 @@ footer p{max-width:80ch}
     <div class="scroll"><table id="oddstab"></table></div>
     <p class="verdict" id="oddsv"></p>
     <p class="note" id="oddsnote"></p>
+    <h3 class="sm" id="fallTitle">Odds of a further fall</h3>
+    <p class="sub" id="fallsub"></p>
+    <div class="scroll"><table id="falltab"></table></div>
+    <p class="note" id="fallnote"></p>
   </section>
 
-  <section id="cycles">
+  <section id="cycles" data-tab="y">
     <h2 id="cycTitle">Halving cycles side by side</h2>
     <p class="sub">Each line starts on its halving day at 1x. The current cycle is orange; earlier cycles are grey, darker for more recent ones.</p>
     <div class="grid2">
@@ -232,7 +273,7 @@ footer p{max-width:80ch}
     </div>
   </section>
 
-  <section id="events">
+  <section id="events" data-tab="y">
     <h2>Events that moved the price</h2>
     <p class="sub" id="evsub"></p>
     <div class="ctl">
@@ -251,7 +292,16 @@ footer p{max-width:80ch}
     <button type="button" id="evmore" hidden></button>
   </section>
 
-  <section id="dcasec">
+  <section id="months" data-tab="y">
+    <h2 id="monTitle">Month patterns</h2>
+    <p class="sub">How bitcoin has done in each calendar month since 2011. Bars are the middle result, dots are single years. Treat this as a weak signal: each month has only about 15 years behind it.</p>
+    <div class="gauge" style="margin-top:6px">
+      <div class="chartbox"><svg id="mon" role="img" aria-label="Middle monthly change for each calendar month"></svg><div class="tip" id="tip7"></div></div>
+      <div><p class="verdict" id="monv"></p><p class="note" id="monnote"></p></div>
+    </div>
+  </section>
+
+  <section id="dcasec" data-tab="t">
     <h2>Regular-buy calculator</h2>
     <p class="sub">What buying a fixed amount every week or month would be worth today, next to putting the same total in at once on the first day. It looks back only and forecasts nothing.</p>
     <div class="ctl">
@@ -271,13 +321,26 @@ footer p{max-width:80ch}
     </div>
   </section>
 
-  <section id="record">
+  <section id="diary" data-tab="t">
+    <h2>Forecast diary</h2>
+    <p class="sub">Each weekly price refresh saves that week's blend forecast for 3 months and 1 year ahead. Unlike the track record, these were made without knowing what came next, so over time they show how the app really does.</p>
+    <div class="scroll"><table id="diarytab" class="stack"></table></div>
+    <p class="note" id="diarynote"></p>
+  </section>
+
+  <section id="record" data-tab="t">
     <h2>Track record</h2>
     <p class="sub">A forecast was made from the 1st of every month since January 2016, using only prices known on that day. "Miss" is the typical gap between the middle forecast and the real price; "in range" is how often the real price landed inside the 80% range.</p>
     <div class="scroll"><table id="bt"></table></div>
     <p class="verdict" id="btv"></p>
   </section>
 </main>
+<nav class="tabbar" id="tabbar" aria-label="Screens" role="tablist">
+  <button type="button" role="tab" data-t="o" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/></svg>Outlook</button>
+  <button type="button" role="tab" data-t="d" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Odds</button>
+  <button type="button" role="tab" data-t="y" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>History</button>
+  <button type="button" role="tab" data-t="t" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/></svg>Tools</button>
+</nav>
 
 <footer class="wrap">
   <p><b>This is not financial advice.</b> These models describe past patterns. Bitcoin has only had four halvings, so every cycle pattern rests on three or four examples, and news can move the price far outside any range here. Do not risk money you cannot afford to lose.</p>
@@ -573,7 +636,7 @@ function setCurrency(code, convertInputs) {
   $('tlabel').textContent = code === 'MYR' ? 'Price in ringgit (RM)' : 'Price in US dollars';
   $('dlabel').textContent = `Amount each time (${code === 'MYR' ? 'RM' : 'US$'})`;
   fxNote();
-  if (S) { presets(); headline(); render(); cycleTable(); eventsTable(); drawDrawdown(); drawDCA(); }
+  if (S) { presets(); headline(); render(); cycleTable(); eventsTable(); drawDrawdown(); drawDCA(); drawSignals(); drawMonths(); drawDiary(); }
 }
 
 // ----- Where are we: fall from each cycle's peak -----
@@ -678,7 +741,173 @@ function drawDCA() {
   svg.onpointerleave = () => { tip.style.display = 'none'; };
 }
 
-function render() { $('asofOut').textContent = fmtDate(M.isoOf(st.asOf)); $('dampOut').textContent = Math.round(st.damp * 100) + '%'; drawMain(); drawTable(); drawOdds(); saveHash(); }
+// ----- Bottom signals: readings that showed at each past cycle low -----
+let SIG = null;
+function sigData() {
+  if (SIG && SIG.last === LAST && SIG.d0 === S.day0) return SIG;
+  const n = S.n, pr = new Float64Array(n + 1);
+  for (let i = 0; i < n; i++) pr[i + 1] = pr[i] + Math.pow(10, S.y[i]);
+  const avg = (d, len) => { const i = d - S.day0; return i + 1 >= len ? (pr[i + 1] - pr[i + 1 - len]) / len : NaN; };
+  const P = (d) => Math.pow(10, S.at(d));
+  const cs = cyclePeaks(), past = cs.filter((c) => !c.cur), cur = cs.find((c) => c.cur);
+  const defs = [
+    { name: 'Price below its 200-week average', val: (d) => P(d) / avg(d, 1400), fmt: (v) => v.toFixed(2) + 'x the average', low: true, step: 1 },
+    { name: 'Price far below its 200-day average', val: (d) => P(d) / avg(d, 200), fmt: (v) => v.toFixed(2) + 'x the average', low: true, step: 1 },
+    { name: 'Price far below the long-run trend', val: (d) => M.powerLaw(S, d, 1).resPct, fmt: (v) => `further below the trend than on ${Math.round((1 - v) * 100)}% of earlier days`, short: (v) => Math.round((1 - v) * 100) + '%', low: true, step: 7 },
+    { name: 'Fall has lasted a year or more', val: (d, c) => d - c.pk, fmt: (v) => `${v} days since the peak`, low: false, step: 1 },
+    { name: 'Fall as deep as past bear markets', val: (d, c) => 1 - P(d) / P(c.pk), fmt: (v) => `${Math.round(v * 100)}% down`, low: false, step: 1, deepest: true },
+  ];
+  const sigs = defs.map((s) => {
+    const pastVals = past.map((c) => s.val(c.tr, c));
+    const thr = s.low ? Math.max(...pastVals) : Math.min(...pastVals);
+    const met = (v) => s.low ? v <= thr + 1e-9 : v >= thr - 1e-9;
+    const firstMet = (c, end) => { for (let d = c.pk; d <= end; d += s.step) if (met(s.val(d, c))) return d; return null; };
+    const leads = past.map((c) => { const f = firstMet(c, c.tr); return f == null ? 0 : c.tr - f; });
+    const nowV = s.deepest ? s.val(cur.tr, cur) : s.val(LAST, cur);
+    const on = met(nowV), since = on ? firstMet(cur, LAST) : null;
+    return { ...s, pastVals, thr, nowV, on, since, leads, today: s.val(LAST, cur) };
+  });
+  SIG = { last: LAST, d0: S.day0, sigs, past, cur, avg };
+  return SIG;
+}
+function drawSignals() {
+  const D = sigData(), on = D.sigs.filter((s) => s.on).length, yr = (c) => M.isoOf(c.tr).slice(0, 4);
+  $('sigTitle').textContent = `${on} of 5 bottom signals are showing`;
+  $('sigs').innerHTML = D.sigs.map((s) => {
+    const nowTxt = s.deepest ? `Now ${s.fmt(s.today)}, ${Math.round(s.nowV * 100)}% at worst so far` : `Now ${s.fmt(s.nowV)}`;
+    const pastTxt = `at the ${D.past.map(yr).join(', ')} lows: ${s.pastVals.map((v) => s.short ? s.short(v) : s.fmt(v).replace(/ (the average|since the peak|down)$/, '')).join(', ')}`;
+    const mx = Math.max(...s.leads);
+    const lead = mx > 0 ? ` It first showed ${Math.min(...s.leads)} to ${mx} days before those lows.` : ' It showed only at the lows themselves.';
+    const since = s.on && s.since != null ? ` Showing since ${fmtDate(M.isoOf(s.since))}.` : '';
+    return `<li><span class="ic ${s.on ? 'on' : 'off'}" aria-label="${s.on ? 'Showing' : 'Not yet'}">${s.on ? '✓' : '○'}</span><div><b>${esc(s.name)}</b><small>${esc(nowTxt)}; ${esc(pastTxt)}.${esc(lead + since)}</small></div></li>`;
+  }).join('');
+  const maxLead = Math.max(...D.sigs.flatMap((s) => s.leads));
+  $('signote').textContent = `A signal counts as showing when today's reading is at least as extreme as the mildest of the three past lows. The lows came while most of these were showing, but they also showed for months before, up to ${maxLead} days ahead of a low. Three lows are few to go on.`;
+  const svg = $('wma'); svg.replaceChildren();
+  const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const d0 = Math.max(M.dayOf('2014-06-01'), S.day0 + 1400), L = 52, R = 14, T = 12, B = 28, step = Math.max(1, Math.ceil((LAST - d0) / W));
+  const pts = []; for (let d = d0; d <= LAST; d += step) pts.push(d); if (pts[pts.length - 1] !== LAST) pts.push(LAST);
+  const av = (d) => Math.log10(D.avg(d, 1400));
+  let lo = Infinity, hi = -Infinity; for (const d of pts) { lo = Math.min(lo, S.at(d), av(d)); hi = Math.max(hi, S.at(d), av(d)); }
+  lo -= 0.05; hi += 0.05;
+  const x = (d) => L + (d - d0) / (LAST - d0) * (W - L - R), y = (v) => T + (hi - v) / (hi - lo) * (H - T - B), off = Math.log10(CUR.rate);
+  let runStart = null;
+  for (let d = d0; d <= LAST + 1; d++) { const below = d <= LAST && S.at(d) < av(d); if (below && runStart == null) runStart = d; if (!below && runStart != null) { el('rect', { x: x(runStart), y: T, width: Math.max(1, x(d - 1) - x(runStart)), height: H - T - B, fill: 'var(--band)' }, svg); runStart = null; } }
+  niceTicks(lo + off, hi + off).forEach((v) => { const yy = y(v - off); el('line', { x1: L, x2: W - R, y1: yy, y2: yy, stroke: 'var(--line)' }, svg); el('text', { x: L - 6, y: yy + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mute)' }, svg, tickLabel(v)); });
+  const y0 = +M.isoOf(d0).slice(0, 4), y1 = +M.isoOf(LAST).slice(0, 4), ev = Math.max(1, Math.ceil((y1 - y0) / (W / 60)));
+  for (let k = y0 + 1; k <= y1; k += ev) el('text', { x: x(M.dayOf(k + '-01-01')), y: H - 8, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--mute)' }, svg, W < 520 ? "'" + String(k).slice(2) : k);
+  el('polyline', { points: pts.map((d) => `${x(d)},${y(S.at(d))}`).join(' '), fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.4 }, svg);
+  el('polyline', { points: pts.map((d) => `${x(d)},${y(av(d))}`).join(' '), fill: 'none', stroke: 'var(--acc)', 'stroke-width': 2.5 }, svg);
+  const HALO = { stroke: 'var(--bg)', 'stroke-width': 4, 'paint-order': 'stroke', 'stroke-linejoin': 'round' };
+  for (const c of D.past) if (c.tr >= d0) { el('circle', { cx: x(c.tr), cy: y(S.at(c.tr)), r: 5, fill: 'var(--up)', stroke: 'var(--bg)', 'stroke-width': 2 }, svg); el('text', { x: x(c.tr), y: y(S.at(c.tr)) + 18, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--mute)', ...HALO }, svg, M.isoOf(c.tr).slice(0, 4) + ' low'); }
+  el('circle', { cx: x(LAST), cy: y(S.at(LAST)), r: 6, fill: 'var(--acc)', stroke: 'var(--bg)', 'stroke-width': 2 }, svg);
+  el('text', { x: x(LAST) - 8, y: y(S.at(LAST)) + 20, 'text-anchor': 'end', 'font-size': 13, 'font-weight': 700, fill: 'var(--acc2)', ...HALO }, svg, `Now ${(Math.pow(10, S.at(LAST)) / D.avg(LAST, 1400)).toFixed(2)}x`);
+  const tip = $('tip6');
+  svg.onpointermove = svg.onpointerdown = (e) => { const r = svg.getBoundingClientRect(), px = e.clientX - r.left; const d = Math.min(LAST, Math.max(d0, Math.round(d0 + (px - L) / (W - L - R) * (LAST - d0)))); const p = Math.pow(10, S.at(d)), a = D.avg(d, 1400); tip.innerHTML = `<b>${esc(fmtDate(M.isoOf(d)))}</b><br>Price ${money(p)}<br>200-week average ${money(a)}<br>${(p / a).toFixed(2)}x the average`; tip.style.display = 'block'; tip.style.left = Math.min(Math.max(0, px + 12), r.width - tip.offsetWidth) + 'px'; tip.style.top = '8px'; };
+  svg.onpointerleave = () => { tip.style.display = 'none'; };
+}
+
+// ----- Odds of a further fall, from every starting day in the four years before -----
+let FALLC = {};
+function fallStats(d0, from, h) {
+  const key = `${d0}-${from}-${h}`; if (FALLC[key]) return FALLC[key];
+  const dips = [], L80 = Math.log10(0.8), L120 = Math.log10(1.2); let fb = 0, nb = 0;
+  for (let s = Math.max(S.day0, from); s + h <= d0; s++) {
+    const ys = S.at(s); let m = 0, first = 0;
+    for (let t = s + 1; t <= s + h; t++) { const r = S.at(t) - ys; if (r < m) m = r; if (!first) { if (r <= L80) first = -1; else if (r >= L120) first = 1; } }
+    dips.push(m); nb++; if (first === -1) fb++;
+  }
+  dips.sort((a, b) => a - b);
+  const share = (x) => { const lim = Math.log10(1 - x); let k = 0; for (const v of dips) { if (v <= lim) k++; else break; } return k / dips.length; };
+  const out = { n: dips.length, p: [0.1, 0.2, 0.3].map(share), med: M.quantile(dips, 0.5), p10: M.quantile(dips, 0.1), fb: nb ? fb / nb : null };
+  FALLC[key] = out; return out;
+}
+function fallOdds() {
+  const d0 = st.asOf, p0 = Math.pow(10, S.at(d0)), HS = [90, 180, 365], from = d0 - 1461;
+  const st4 = HS.map((h) => fallStats(d0, from, h));
+  const P = (x) => x < 0.01 ? 'under 1%' : x > 0.99 ? 'over 99%' : Math.round(x * 100) + '%';
+  const rows = [0.1, 0.2, 0.3].map((x, i) => [`Falls another ${x * 100}% (to ${money(p0 * (1 - x))})`, st4.map((s) => P(s.p[i]))]);
+  rows.push(['Usual worst dip', st4.map((s) => pct(Math.pow(10, s.med) - 1))]);
+  rows.push(['Worst dip, 1 time in 10', st4.map((s) => pct(Math.pow(10, s.p10) - 1))]);
+  $('falltab').innerHTML = `<thead><tr><th>At some point within</th><th>3 months</th><th>6 months</th><th>1 year</th></tr></thead><tbody>` + rows.map(([a, v], i) => `<tr${i === 1 ? ' class="hl"' : ''}><td>${esc(a)}</td>${v.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('') + '</tbody>';
+  $('fallsub').textContent = `From ${money(p0)} on ${fmtDate(M.isoOf(d0))}: how often the price dipped this far at some point, even if it came back, counting every starting day in the four years before.`;
+  const all = fallStats(d0, M.dayOf('2013-01-01'), 365);
+  let txt = `In those four years, a 20% fall came before a 20% rise ${P(st4[2].fb)} of the time within a year. Across all history since 2013, a further 20% fall within a year happened ${P(all.p[1])} of the time.`;
+  if (d0 + 365 <= CLOSE) { let m = 0; for (let t = d0 + 1; t <= d0 + 365; t++) m = Math.min(m, S.at(t) - S.at(d0)); txt += ` From this date it really fell ${pct(Math.pow(10, m) - 1)} at worst within a year.`; }
+  $('fallnote').textContent = txt;
+}
+
+// ----- Month patterns -----
+let MON = null;
+const MNAME = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function monthData() {
+  if (MON && MON.last === LAST) return MON;
+  const iso = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  const endOf = (y, m) => M.dayOf(new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10)); // m is 1-based
+  const by = Array.from({ length: 12 }, () => []); let cur = null;
+  for (let y = 2011; ; y++) { let stop = false; for (let m = 1; m <= 12; m++) {
+    const prev = m === 1 ? endOf(y - 1, 12) : endOf(y, m - 1), end = endOf(y, m);
+    if (prev >= CLOSE) { stop = true; break; }
+    if (end > CLOSE) { cur = { m: m - 1, y, r: Math.pow(10, S.at(LAST) - S.at(prev)) - 1, to: LAST }; stop = true; break; }
+    by[m - 1].push({ y, r: Math.pow(10, S.at(end) - S.at(prev)) - 1 });
+  } if (stop) break; }
+  const med = (a) => M.quantile(a.map((o) => o.r).sort((p, q) => p - q), 0.5);
+  const stats = by.map((a) => ({ n: a.length, up: a.filter((o) => o.r > 0).length, med: med(a), list: a }));
+  // How often random shuffles give a spread this wide between the best and worst month
+  let seed = 7; const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  const pool = by.flat().map((o) => o.r), sizes = by.map((a) => a.length), obs = Math.max(...stats.map((s) => s.med)) - Math.min(...stats.map((s) => s.med));
+  let ge = 0; const R = 1000;
+  for (let it = 0; it < R; it++) { const a = pool.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } let k = 0, mx = -Infinity, mn = Infinity; for (const n of sizes) { const g = a.slice(k, k + n).sort((p, q) => p - q); k += n; const md = M.quantile(g, 0.5); mx = Math.max(mx, md); mn = Math.min(mn, md); } if (mx - mn >= obs) ge++; }
+  MON = { last: LAST, stats, cur, pval: ge / R, iso };
+  return MON;
+}
+function drawMonths() {
+  const D = monthData(), st2 = D.stats;
+  const best = st2.reduce((a, b, i) => b.med > st2[a].med ? i : a, 0), worst = st2.reduce((a, b, i) => b.med < st2[a].med ? i : a, 0);
+  $('monTitle').textContent = `${MNAME[best]} has been the strongest month, ${MNAME[worst]} the weakest`;
+  const cm = D.cur ? D.cur.m : (new Date().getUTCMonth()), nm = (cm + 1) % 12, line = (i) => `${MNAME[i]} has been up in ${st2[i].up} of ${st2[i].n} years, with a middle change of ${pct(st2[i].med)}.`;
+  $('monv').textContent = `${line(cm)} ${line(nm)}${D.cur ? ` ${MNAME[D.cur.m]} ${D.cur.y} so far: ${pct(D.cur.r)}.` : ''}`;
+  $('monnote').textContent = `A gap this wide between the best and worst months turned up in ${Math.round(D.pval * 100)}% of random shuffles of the same monthly moves, so it ${D.pval >= 0.1 ? 'may well be chance' : 'is unlikely to be pure chance, though where each year sat in the halving cycle may explain much of it'}. Where the cycle stands has mattered far more than the calendar.`;
+  const svg = $('mon'); svg.replaceChildren();
+  const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const L = 44, R = 8, T = 12, B = 28, top = 0.6, bot = -0.4, bw = (W - L - R) / 12;
+  const y = (v) => T + (top - Math.max(bot, Math.min(top, v))) / (top - bot) * (H - T - B);
+  for (const v of [-0.4, -0.2, 0, 0.2, 0.4, 0.6]) { el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: v === 0 ? 'var(--mute)' : 'var(--line)' }, svg); el('text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mute)' }, svg, pct(v)); }
+  st2.forEach((s, i) => {
+    const cx = L + bw * (i + 0.5);
+    if (i === cm) el('rect', { x: L + bw * i + 1, y: T, width: bw - 2, height: H - T - B, fill: 'var(--soft)' }, svg);
+    el('rect', { x: cx - bw * 0.3, y: Math.min(y(0), y(s.med)), width: bw * 0.6, height: Math.abs(y(s.med) - y(0)) || 1, fill: s.med >= 0 ? 'var(--up)' : 'var(--dn)', 'fill-opacity': 0.85 }, svg);
+    for (const o of s.list) el('circle', { cx: cx + ((o.y * 37) % 9 - 4) * bw / 30, cy: y(o.r), r: 2.4, fill: 'var(--ink)', 'fill-opacity': 0.35 }, svg);
+    el('text', { x: cx, y: H - 8, 'text-anchor': 'middle', 'font-size': 12, fill: i === cm ? 'var(--ink)' : 'var(--mute)', 'font-weight': i === cm ? 700 : 400 }, svg, W < 520 ? MNAME[i][0] : MNAME[i].slice(0, 3));
+  });
+  if (D.cur) el('circle', { cx: L + bw * (D.cur.m + 0.5), cy: y(D.cur.r), r: 5, fill: 'var(--acc)', stroke: 'var(--bg)', 'stroke-width': 2 }, svg);
+  const tip = $('tip7');
+  svg.onpointermove = svg.onpointerdown = (e) => { const r = svg.getBoundingClientRect(), px = e.clientX - r.left, i = Math.max(0, Math.min(11, Math.floor((px - L) / bw))), s = st2[i]; const srt = s.list.slice().sort((a, b) => b.r - a.r); tip.innerHTML = `<b>${MNAME[i]}</b><br>Up in ${s.up} of ${s.n} years<br>Middle ${pct(s.med)}<br>Best ${pct(srt[0].r)} (${srt[0].y}), worst ${pct(srt[srt.length - 1].r)} (${srt[srt.length - 1].y})`; tip.style.display = 'block'; tip.style.left = Math.min(Math.max(0, px + 12), r.width - tip.offsetWidth) + 'px'; tip.style.top = '8px'; };
+  svg.onpointerleave = () => { tip.style.display = 'none'; };
+}
+
+// ----- Forecast diary: forecasts saved by each weekly refresh -----
+let DIARY = [];
+function drawDiary() {
+  const tab = $('diarytab'), note = $('diarynote');
+  if (!DIARY.length) { tab.innerHTML = ''; note.textContent = 'No forecasts saved yet. The weekly refresh adds one each week.'; return; }
+  const P = (d) => Math.pow(10, S.at(d));
+  let due = 0, hit = 0, nextDue = null;
+  const res = (made, h, r) => { const dd = M.dayOf(made) + h; if (dd > CLOSE) { if (nextDue == null || dd < nextDue) nextDue = dd; return `<span>due ${esc(fmtDate(M.isoOf(dd)))}</span>`; } const a = P(dd), ok = a >= r[0] && a <= r[2]; due++; if (ok) hit++; return `<span class="${ok ? 'up' : 'dn'}">${esc(money(a))}, ${ok ? 'in range' : a > r[2] ? 'above' : 'below'}</span>`; };
+  const rng = (r) => `${money(r[0])} to ${money(r[2])} (middle ${money(r[1])})`;
+  tab.innerHTML = '<thead><tr><th class="l">Made on</th><th>Price then</th><th>3 months ahead</th><th>Result</th><th>1 year ahead</th><th>Result</th></tr></thead><tbody>' +
+    DIARY.slice().reverse().map((r) => `<tr><td class="l">${esc(fmtDate(r.made))}</td><td>${esc(money(r.close))}</td><td>${esc(rng(r.r90))}</td><td>${res(r.made, 90, r.r90)}</td><td>${esc(rng(r.r365))}</td><td>${res(r.made, 365, r.r365)}</td></tr>`).join('') + '</tbody>';
+  note.textContent = `${DIARY.length} forecast${DIARY.length === 1 ? '' : 's'} saved since ${fmtDate(DIARY[0].made)}. ` + (due ? `${hit} of ${due} results so far landed inside the 80% range.` : `The first result is due on ${fmtDate(M.isoOf(nextDue))}.`);
+}
+
+// ----- Phone screens: Outlook, Odds, History, Tools -----
+const TABOF = { forecast: 'o', signals: 'o', odds: 'd', cycles: 'y', events: 'y', months: 'y', dcasec: 't', diary: 't', record: 't' };
+let tab = 'o';
+function setTab(t, scroll) { if (!/^[odyt]$/.test(t)) return; tab = t; document.body.dataset.tab = t; for (const b of document.querySelectorAll('#tabbar button')) b.setAttribute('aria-selected', b.dataset.t === t ? 'true' : 'false'); if (scroll) scrollTo(0, 0); saveHash(); }
+
+function render() { $('asofOut').textContent = fmtDate(M.isoOf(st.asOf)); $('dampOut').textContent = Math.round(st.damp * 100) + '%'; drawMain(); drawTable(); drawOdds(); fallOdds(); saveHash(); }
 
 // Sharable links: the view lives in the address as #v-h365-bl-z2020[-a20250117][-c60][-t100000-d20271231]
 const HKEYS = { h: ['90', '180', '365', 'next', '730'], m: ['bl', 'pl', 'ca', 'rh'], z: ['all', '2016', '2020', '3y'] };
@@ -687,14 +916,15 @@ function viewHash() {
   if (st.asOf !== LAST) s += '-a' + M.isoOf(st.asOf).replace(/-/g, '');
   if (Math.round(st.damp * 100) !== 60) s += '-c' + Math.round(st.damp * 100);
   const t = Math.round(+$('target').value), d = $('tdate').value;
-  if (t > 0 && /^\d{4}-\d{2}-\d{2}$/.test(d) && (t !== Math.round(100000 * CUR.rate) || d !== '2027-12-31')) s += `-t${t}-d${d.replace(/-/g, '')}`;
+  if (t > 0 && /^\d{4}-\d{2}-\d{2}$/.test(d) && (t !== Math.round(100000 * CUR.rate / 100) * 100 || d !== '2027-12-31')) s += `-t${t}-d${d.replace(/-/g, '')}`;
   const pa = Math.round(+$('damt').value), pf = $('dfreq').value === '30' ? 'm' : 'w', ps = $('dstart').value;
   if (pa > 0 && /^\d{4}-\d{2}-\d{2}$/.test(ps) && (pa !== Math.round(100 * CUR.rate) || pf !== 'w' || ps !== '2022-01-01')) s += `-p${pa}${pf}${ps.replace(/-/g, '')}`;
   if (CUR.code === 'MYR') s += '-myr';
+  if (tab !== 'o') s += '-g' + tab;
   return s;
 }
 function saveHash() { if (!S) return; const hh = '#' + viewHash(); if (location.hash === hh) return; try { history.replaceState(null, '', hh); } catch (e) { try { location.hash = hh; } catch (e2) {} } }
-let wantMYR = false;
+let wantMYR = false, gotT = false, gotP = false;
 function readHash() {
   const m = /^#v-(.+)$/.exec(location.hash || ''); if (!m) return;
   const iso = (x) => x.slice(0, 4) + '-' + x.slice(4, 6) + '-' + x.slice(6, 8);
@@ -704,10 +934,11 @@ function readHash() {
     else if (p[0] === 'z' && HKEYS.z.includes(p.slice(1))) st.z = p.slice(1);
     else if (/^a\d{8}$/.test(p)) { const d = M.dayOf(iso(p.slice(1))); if (d >= M.dayOf('2016-01-01') && d <= LAST) st.asOf = d; }
     else if (/^c\d{2,3}$/.test(p)) { const c = +p.slice(1); if (c >= 30 && c <= 100) st.damp = c / 100; }
-    else if (/^t\d{1,9}$/.test(p)) $('target').value = p.slice(1);
+    else if (/^t\d{1,9}$/.test(p)) { $('target').value = p.slice(1); gotT = true; }
     else if (/^d\d{8}$/.test(p)) $('tdate').value = iso(p.slice(1));
-    else if (/^p\d{1,9}[wm]\d{8}$/.test(p)) { const mm = /^p(\d+)([wm])(\d{8})$/.exec(p); $('damt').value = mm[1]; $('dfreq').value = mm[2] === 'm' ? '30' : '7'; $('dstart').value = iso(mm[3]); }
+    else if (/^p\d{1,9}[wm]\d{8}$/.test(p)) { const mm = /^p(\d+)([wm])(\d{8})$/.exec(p); $('damt').value = mm[1]; $('dfreq').value = mm[2] === 'm' ? '30' : '7'; $('dstart').value = iso(mm[3]); gotP = true; }
     else if (p === 'myr') wantMYR = true;
+    else if (/^g[dyt]$/.test(p)) setTab(p[1], false);
   }
   $('h').value = st.h; $('m').value = st.m; $('z').value = st.z; $('asof').value = st.asOf; $('damp').value = st.damp;
 }
@@ -740,6 +971,7 @@ async function load() {
   if (live && LAST > CLOSE) LIVE = { ...live, when: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) };
   try { EVENTS = await (await fetch('data/events.json')).json(); } catch (e) { EVENTS = []; }
   try { BT = await (await fetch('data/backtest.json')).json(); } catch (e) { BT = null; }
+  try { const r = await fetch('data/diary.csv'); if (r.ok) DIARY = (await r.text()).trim().split('\n').slice(1).map((l) => { const c = l.split(','); return { made: c[0], close: +c[1], r90: [+c[2], +c[3], +c[4]], r365: [+c[5], +c[6], +c[7]] }; }).filter((r) => /^\d{4}-\d{2}-\d{2}$/.test(r.made) && r.close > 0); } catch (e) { DIARY = []; }
   EVENTS.forEach((e, i) => { const d = M.dayOf(e.date), v = S.at(d); e.i = i; e.p0 = Math.pow(10, v); const a = S.at(d + 30), b = S.at(d + 90); e.m30 = isNaN(a) ? null : Math.pow(10, a - v) - 1; e.m90 = isNaN(b) ? null : Math.pow(10, b - v) - 1; });
   EVENTS.sort((a, b) => a.date < b.date ? -1 : 1).forEach((e, i) => { e.i = i; });
   const cats = [...new Set(EVENTS.map((e) => e.cat))].sort();
@@ -748,15 +980,17 @@ async function load() {
   $('evsub').textContent = `${EVENTS.length} dated events since 2011. Of the ${measured.length} old enough to measure, ${measured.filter((e) => e.m30 < 0).length} were followed by a lower price 30 days later, but where the cycle stood mattered more than the news itself. Each event links to its source.`;
   const a = $('asof'); a.min = M.dayOf('2016-01-01'); a.max = LAST;
   st.h = $('h').value; st.m = $('m').value; st.z = $('z').value; st.damp = +$('damp').value;
-  st.asOf = LAST; readHash(); if (wantMYR) setCurrency('MYR', false); if (st.asOf < M.dayOf('2016-01-01') || st.asOf > LAST) st.asOf = LAST; a.value = st.asOf;
+  st.asOf = LAST; readHash(); if (wantMYR) { setCurrency('MYR', false); if (!gotT) $('target').value = Math.round(100000 * CUR.rate / 100) * 100; if (!gotP) $('damt').value = Math.round(100 * CUR.rate); } if (st.asOf < M.dayOf('2016-01-01') || st.asOf > LAST) st.asOf = LAST; a.value = st.asOf;
   if (location.hash.startsWith('#v-') && (st.asOf !== LAST || Math.round(st.damp * 100) !== 60)) document.querySelector('details.more').open = true;
-  presets(); headline(); render(); drawCycles(); cycleTable(); eventsTable(); backtestTable(); drawDrawdown(); drawDCA();
+  presets(); headline(); render(); drawCycles(); cycleTable(); eventsTable(); backtestTable(); drawDrawdown(); drawDCA(); drawSignals(); drawMonths(); drawDiary();
   $('status').textContent = LIVE ? `Daily closes to ${fmtDate(M.isoOf(CLOSE))}; today's price is live from ${LIVE.src}${LAST - CLOSE > 1 ? `, with the ${LAST - CLOSE - 1} days in between drawn as a straight line` : ''}.` : `Daily closes to ${fmtDate(M.isoOf(CLOSE))}.`;
   new ResizeObserver(() => { drawMain(); }).observe($('main'));
   new ResizeObserver(() => { drawCycles(); }).observe($('cyc'));
   new ResizeObserver(() => { drawDrawdown(); }).observe($('dd'));
   new ResizeObserver(() => { drawEventPaths(); }).observe($('evpath'));
   new ResizeObserver(() => { drawDCA(); }).observe($('dca'));
+  new ResizeObserver(() => { drawSignals(); }).observe($('wma'));
+  new ResizeObserver(() => { drawMonths(); }).observe($('mon'));
 }
 
 $('h').addEventListener('change', (e) => { st.h = e.target.value; render(); });
@@ -774,7 +1008,8 @@ $('cMYR').addEventListener('click', () => { setCurrency('MYR', true); saveHash()
 for (const id of ['damt', 'dstart', 'dfreq']) { $(id).addEventListener('input', drawDCA); $(id).addEventListener('change', () => { drawDCA(); saveHash(); }); }
 $('evmore').addEventListener('click', () => { evAll = !evAll; eventsTable(); });
 $('cat').addEventListener('change', () => { evAll = false; });
-document.querySelector('nav.jump').addEventListener('click', (e) => { const b = e.target.closest('button[data-go]'); if (b) $(b.dataset.go).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+$('tabbar').addEventListener('click', (e) => { const b = e.target.closest('button[data-t]'); if (b) setTab(b.dataset.t, true); });
+document.querySelector('nav.jump').addEventListener('click', (e) => { const b = e.target.closest('button[data-go]'); if (b) { setTab(TABOF[b.dataset.go] || 'o', false); } if (b) $(b.dataset.go).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
 $('share').addEventListener('click', () => {
   saveHash(); const url = location.href.split('#')[0] + '#' + viewHash();
   const done = (msg) => { $('copied').textContent = msg; setTimeout(() => { $('copied').textContent = ''; }, 2500); };

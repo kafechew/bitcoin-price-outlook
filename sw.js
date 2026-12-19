@@ -1,7 +1,7 @@
 // Offline support: always try the network first so new prices show, fall back to the saved copy.
-const CACHE = 'btc-outlook-v2';
+const CACHE = 'btc-outlook-v3';
 const FILES = ['./', 'index.html', 'models.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
-  'data/btc_daily.csv', 'data/events.json', 'data/backtest.json'];
+  'data/btc_daily.csv', 'data/events.json', 'data/backtest.json', 'data/diary.csv'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {

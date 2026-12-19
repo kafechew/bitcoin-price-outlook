@@ -22,6 +22,11 @@ Open `index.html` through any web server (for example GitHub Pages, or `python3 
 - All four halving cycles lined up from day 0.
 - Where are we: today's fall from the last peak against the earlier bear markets (days since the peak, depth so far, and the price if this fall matched the mildest past one).
 - Events with the price move 30 and 90 days after, plus the median path from 90 days before to 180 days after each kind of event.
+- Bottom signals: five readings that showed at the 2015, 2018 and 2022 lows (price against its 200-week and 200-day averages, against the long-run trend, how long and how deep the fall is), with how long before each low they first showed.
+- Odds of a further fall: how often the price dipped another 10%, 20% or 30% within 3, 6 and 12 months, from every starting day in the four years before, plus the usual worst dip.
+- Month patterns: each calendar month's middle change since 2011, with a shuffle test showing the spread may well be chance.
+- Forecast diary: each weekly refresh saves the blend forecast for 3 months and 1 year (`data/diary.csv`), shown later next to what happened.
+- On phones, a bottom tab bar splits the page into Outlook, Odds, History and Tools.
 - Regular-buy calculator: a fixed amount every week or month from a start date, compared with putting the same total in on day one (daily closes, no fees).
 - The backtest: a forecast from the 1st of every month since January 2016.
 
@@ -46,6 +51,9 @@ curl -L -o /tmp/cm.csv https://raw.githubusercontent.com/coinmetrics/data/master
 curl -L -o /tmp/bs.csv https://raw.githubusercontent.com/ff137/bitstamp-btcusd-minute-data/main/data/updates/btcusd_bitstamp_1min_latest.csv
 python3 build/daily.py /tmp/cm.csv /tmp/bs.csv data/btc_daily.csv
 node build/backtest.js "$PWD/models.js" data/btc_daily.csv > data/backtest.json
+node build/diary.js "$PWD/models.js" data/btc_daily.csv data/diary.csv
 ```
+
+The last line saves that week's forecast to the forecast diary; running it twice for the same date adds nothing. Commit all three data files.
 
 To add an event, add a line to `data/events.csv` and regenerate `data/events.json` (fields: date, title, note, cat, dir, src).
