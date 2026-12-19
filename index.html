@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bitcoin price outlook</title>
-<meta name="claude:search" content="An interactive Bitcoin price forecast built from daily prices since 2010, the four halving cycles and 50 dated market events. It opens with a plain one-line forecast and a chart, then lets you pick a horizon and model, check the odds of reaching a target price by a date, and move a time machine back to test the models against what really happened. Includes a cycle overlay chart, an event list, the models' track record and a link to share any view.">
+<meta name="claude:search" content="An interactive Bitcoin price forecast built from daily prices since 2010, the four halving cycles and 50 dated market events. It opens with a plain one-line forecast and a chart, then lets you pick a horizon and model, check the odds of reaching a target price by a date, and move a time machine back to test the models against what really happened. Includes a cycle overlay chart, an event list, the models' track record and a link to share any view. Also shows prices in US dollars or Malaysian ringgit, a where-are-we gauge comparing this fall with past bear markets, the average path after each kind of event, and a regular-buy calculator.">
 <meta name="theme-color" content="#111111">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -86,13 +86,24 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:14px}
 footer p{max-width:80ch}
 #status{color:var(--mute)}
 #copied{color:var(--up);font-size:14px;margin-left:8px}
+.tools{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:12px}
+.tools button{background:#111;color:#f4f4f4;border:2px solid #f4f4f4;min-height:40px}
+.tools button:hover{background:#f4f4f4;color:#111}
+.tools .seg{display:inline-flex}.tools .seg button{border-width:2px;margin-left:-2px}.tools .seg button[aria-pressed=true]{background:var(--acc);color:#111;border-color:var(--acc)}
+.tools small{color:#b9b9b9;font-size:13px}
+#copied{color:#7fe0a8}
+.gauge{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;margin-top:26px}
+@media(max-width:860px){.gauge{grid-template-columns:minmax(0,1fr)}}
+#dd,#evpath,#dca{height:clamp(240px,32vw,340px)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin:12px 0}
+.kpis div{background:var(--bg);padding:10px 12px}.kpis b{display:block;font-size:clamp(20px,2.4vw,26px);font-stretch:112%;font-weight:800;line-height:1.15}.kpis span{font-size:13px;color:var(--mute)}
 @media(max-width:600px){
   .wrap{padding:0 16px}
   table{font-size:13px}
   th,td{padding:7px 5px}
   .wide{display:none}
   .ctl{gap:10px 12px}
-  .ctl label{flex:1 1 140px}
+  .ctl label{flex:1 1 170px}
   .ctl label select{width:100%}
   .evlist li{grid-template-columns:minmax(0,1fr) auto auto}.evlist li>div:nth-child(2){grid-column:1/-1}
   .evlist .d{grid-column:1/-1}
@@ -109,6 +120,11 @@ footer p{max-width:80ch}
     <p class="answer" id="answer">Loading 16 years of daily prices…</p>
     <p class="lead" id="lead"></p>
     <div class="figs" id="figs"></div>
+    <div class="tools">
+      <span class="seg" role="group" aria-label="Currency"><button type="button" id="cUSD" aria-pressed="true">US$</button><button type="button" id="cMYR" aria-pressed="false">RM</button></span>
+      <button type="button" id="share">Copy link</button><span id="copied" role="status"></span>
+      <small id="fxnote"></small>
+    </div>
   </div>
 </header>
 <nav class="jump" aria-label="Sections">
@@ -117,8 +133,8 @@ footer p{max-width:80ch}
     <button type="button" data-go="odds">Target odds</button>
     <button type="button" data-go="cycles">Halving cycles</button>
     <button type="button" data-go="events">Events</button>
+    <button type="button" data-go="dcasec">Buy calculator</button>
     <button type="button" data-go="record">Track record</button>
-    <button type="button" class="share" id="share">Copy link</button><span id="copied" role="status"></span>
   </div>
 </nav>
 
@@ -185,7 +201,7 @@ footer p{max-width:80ch}
     <p class="sub">Each model's chance that bitcoin closes at or above a price on a date, up to two years ahead.</p>
     <div class="ctl" id="presets"></div>
     <div class="ctl">
-      <label>Price in US dollars
+      <label><span id="tlabel">Price in US dollars</span>
         <input type="number" id="target" min="1" step="1000" value="100000" inputmode="numeric">
       </label>
       <label>On this date
@@ -204,6 +220,16 @@ footer p{max-width:80ch}
       <div class="chartbox"><svg id="cyc" role="img" aria-label="Price since each halving"></svg><div class="tip" id="tip2"></div></div>
       <div class="scroll"><table id="cyctab"></table></div>
     </div>
+    <div class="gauge">
+      <div>
+        <h3 id="ddTitle" style="margin:0 0 6px;font-size:20px">How this fall compares</h3>
+        <div class="chartbox"><svg id="dd" role="img" aria-label="Fall from each cycle peak by days since the peak"></svg><div class="tip" id="tip3"></div></div>
+      </div>
+      <div>
+        <div class="kpis" id="ddk"></div>
+        <p class="note" id="ddnote"></p>
+      </div>
+    </div>
   </section>
 
   <section id="events">
@@ -214,8 +240,35 @@ footer p{max-width:80ch}
         <select id="cat"><option value="">All kinds</option></select>
       </label>
     </div>
+    <div class="gauge" style="margin-top:6px">
+      <div>
+        <h3 id="epTitle" style="margin:0 0 6px;font-size:20px">Price around these events</h3>
+        <div class="chartbox"><svg id="evpath" role="img" aria-label="Price path from 90 days before to 90 days after each event"></svg><div class="tip" id="tip4"></div></div>
+      </div>
+      <p class="note" id="epnote" style="align-self:center"></p>
+    </div>
     <ul class="evlist" id="evtab"></ul>
     <button type="button" id="evmore" hidden></button>
+  </section>
+
+  <section id="dcasec">
+    <h2>Regular-buy calculator</h2>
+    <p class="sub">What buying a fixed amount every week or month would be worth today, next to putting the same total in at once on the first day. It looks back only and forecasts nothing.</p>
+    <div class="ctl">
+      <label><span id="dlabel">Amount each time (US$)</span>
+        <input type="number" id="damt" min="1" step="10" value="100" inputmode="numeric">
+      </label>
+      <label>How often
+        <select id="dfreq"><option value="7" selected>Every week</option><option value="30">Every month</option></select>
+      </label>
+      <label>Starting on
+        <input type="date" id="dstart" value="2022-01-01">
+      </label>
+    </div>
+    <div class="gauge" style="margin-top:6px">
+      <div class="chartbox"><svg id="dca" role="img" aria-label="Value of regular buys compared with money put in"></svg><div class="tip" id="tip5"></div></div>
+      <div><div class="kpis" id="dcak"></div><p class="note" id="dcanote"></p></div>
+    </div>
   </section>
 
   <section id="record">
@@ -238,7 +291,10 @@ const $ = (i) => document.getElementById(i);
 const NS = 'http://www.w3.org/2000/svg';
 const M = window.BTCM;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const money = (v) => v >= 100 ? '$' + Math.round(v).toLocaleString('en-US') : v >= 1 ? '$' + v.toFixed(2) : '$' + v.toPrecision(2);
+// Currency: prices are stored in US dollars; RM shows them at today's exchange rate.
+const CUR = { code: 'USD', rate: 1, sym: '$' };
+let FX = { rate: 4.1825, date: '2026-12-17', src: 'stored rate (ECB via Frankfurter)' };
+const money = (u) => { const v = u * CUR.rate; return CUR.sym + (v >= 100 ? Math.round(v).toLocaleString('en-US') : v >= 1 ? v.toFixed(2) : v.toPrecision(2)); };
 const pct = (v) => { const r = Math.round(v * 100); return r === 0 ? '0%' : (r > 0 ? '+' : '−') + Math.abs(r) + '%'; };
 const fmtDate = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const MODELS = { bl: 'Blend of all three', pl: 'Power-law trend', ca: 'Halving-cycle analog', rh: 'Last 4 years of moves' };
@@ -259,7 +315,7 @@ function niceTicks(lo, hi) { // log10 values -> ticks at 1,2,5 x 10^n
   for (let e = Math.floor(lo) - 1; e <= Math.ceil(hi); e++) for (const m of [1, 2, 5]) { const v = e + Math.log10(m); if (v >= lo && v <= hi) out.push(v); }
   return out.length > 9 ? out.filter((v) => Math.abs(v - Math.round(v)) < 1e-9) : out;
 }
-function tickLabel(v) { const p = Number(Math.pow(10, v).toPrecision(3)); return p >= 1e6 ? '$' + +(p / 1e6).toPrecision(3) + 'M' : p >= 1e3 ? '$' + +(p / 1e3).toPrecision(3) + 'k' : p >= 1 ? '$' + Math.round(p) : '$' + +p.toPrecision(1); }
+function tickLabel(v) { const c = CUR.sym, p = Number(Math.pow(10, v).toPrecision(3)); return p >= 1e6 ? c + +(p / 1e6).toPrecision(3) + 'M' : p >= 1e3 ? c + +(p / 1e3).toPrecision(3) + 'k' : p >= 1 ? c + Math.round(p) : c + +p.toPrecision(1); }
 
 // model output at k days ahead, as {mid, lo, hi} in log10
 function modelAt(k) {
@@ -293,7 +349,8 @@ function drawMain() {
   const y = (v) => T + (hi - v) / (hi - lo) * (H - T - B);
   // grid
   const g = el('g', {}, svg);
-  niceTicks(lo, hi).forEach((v) => { el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: 'var(--line)' }, g); el('text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mute)' }, g, tickLabel(v)); });
+  const off = Math.log10(CUR.rate);
+  niceTicks(lo + off, hi + off).forEach((v) => { const yy = y(v - off); el('line', { x1: L, x2: W - R, y1: yy, y2: yy, stroke: 'var(--line)' }, g); el('text', { x: L - 6, y: yy + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mute)' }, g, tickLabel(v)); });
   const y0Year = new Date(M.GENESIS + d0 * M.DAY).getUTCFullYear(), y1Year = new Date(M.GENESIS + d1 * M.DAY).getUTCFullYear();
   const every = Math.max(1, Math.ceil((y1Year - y0Year) / (W / 70)));
   for (let yr = y0Year + 1; yr <= y1Year; yr++) { if ((yr - y0Year) % every) continue; const d = M.dayOf(yr + '-01-01'); if (d < d0 || d > d1) continue; el('text', { x: x(d), y: H - 8, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--mute)' }, g, yr); el('line', { x1: x(d), x2: x(d), y1: H - B, y2: H - B + 4, stroke: 'var(--mute)' }, g); }
@@ -325,7 +382,7 @@ function drawMain() {
   if (fan.length) el('polyline', { points: [`${x(st.asOf)},${y(S.at(st.asOf))}`].concat(fan.map(([d, a]) => `${x(d)},${y(a.mid)}`)).join(' '), fill: 'none', stroke: 'var(--acc)', 'stroke-width': 2.5 }, svg);
   // events
   const eg = el('g', {}, svg);
-  EVENTS.forEach((e) => { const d = M.dayOf(e.date); if (d < d0 || d > LAST) return; const v = S.at(d); const c = el('circle', { cx: x(d), cy: y(v), r: 4.5, fill: e.m30 == null ? 'var(--mute)' : e.m30 >= 0 ? 'var(--up)' : 'var(--dn)', stroke: 'var(--bg)', 'stroke-width': 1.5 }, eg); c.dataset.ev = e.i; });
+  EVENTS.forEach((e) => { const d = M.dayOf(e.date); if (d < d0 || d > LAST) return; const v = S.at(d); const big = W < 600; el('circle', { cx: x(d), cy: y(v), r: big ? 6 : 4.5, fill: e.m30 == null ? 'var(--mute)' : e.m30 >= 0 ? 'var(--up)' : 'var(--dn)', stroke: 'var(--bg)', 'stroke-width': 1.5, 'pointer-events': 'none' }, eg); const hit = el('circle', { cx: x(d), cy: y(v), r: big ? 14 : 9, fill: 'transparent' }, eg); hit.dataset.ev = e.i; });
   // start marker and end label
   el('circle', { cx: x(st.asOf), cy: y(S.at(st.asOf)), r: 5, fill: 'var(--acc)', stroke: 'var(--bg)', 'stroke-width': 2 }, svg);
   if (fan.length) { const [d, a] = fan[fan.length - 1]; const tx = Math.min(x(d), W - R - 4); el('text', { x: tx, y: y(a.mid) - 8, 'text-anchor': 'end', 'font-size': 13, 'font-weight': 700, fill: 'var(--acc2)' }, svg, money(Math.pow(10, a.mid))); }
@@ -351,6 +408,7 @@ function drawMain() {
     const tw = tip.offsetWidth; tip.style.left = Math.min(Math.max(0, px + 12), r.width - tw) + 'px'; tip.style.top = Math.max(0, ev.clientY - r.top - 60) + 'px';
   };
   svg.onpointerleave = () => { tip.style.display = 'none'; cross.setAttribute('visibility', 'hidden'); };
+  svg.onpointerdown = svg.onpointermove;
 }
 
 function drawTable() {
@@ -402,6 +460,7 @@ function drawCycles() {
     tip.style.left = Math.min(Math.max(0, px + 12), r.width - tip.offsetWidth) + 'px'; tip.style.top = Math.max(0, ev.clientY - r.top - 70) + 'px';
   };
   svg.onpointerleave = () => { tip.style.display = 'none'; };
+  svg.onpointerdown = svg.onpointermove;
 }
 
 function cycleTable() {
@@ -426,6 +485,7 @@ function eventsTable() {
   const shown = evAll ? list : list.slice(0, 10);
   const mv = (m, lbl) => `<span class="${m == null ? '' : m >= 0 ? 'up' : 'dn'}">${m == null ? 'not yet' : pct(m)}</span><small>${lbl}</small>`;
   $('evtab').innerHTML = shown.map((e) => `<li><div class="d">${esc(fmtDate(e.date))} · ${money(e.p0)}</div><div><a href="${esc(e.src)}" target="_blank" rel="noopener">${esc(e.title)}</a><span class="tag">${esc(e.cat)}</span><div class="n">${esc(e.note)}</div></div><div class="mv">${mv(e.m30, '30 days')}</div><div class="mv">${mv(e.m90, '90 days')}</div></li>`).join('');
+  drawEventPaths();
   const b = $('evmore'); b.hidden = list.length <= 10; b.textContent = evAll ? 'Show the latest 10' : `Show all ${list.length} events`;
 }
 
@@ -456,7 +516,7 @@ function headline() {
 }
 
 function drawOdds() {
-  const tgt = +$('target').value, td = $('tdate').value;
+  const tgt = +$('target').value / CUR.rate, td = $('tdate').value;
   const tab = $('oddstab'), v = $('oddsv'), note = $('oddsnote');
   if (!(tgt > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(td)) { tab.innerHTML = ''; v.textContent = 'Enter a price and a date.'; note.textContent = ''; return; }
   let h = M.dayOf(td) - st.asOf, clipped = false;
@@ -489,7 +549,130 @@ function presets() {
     [`Back to the ${money(r0(S.at(ath)))} record by the next halving`, r0(S.at(ath)), M.HALVINGS[5].date],
   ];
   $('presets').innerHTML = list.map(([l], i) => `<button type="button" class="pre" data-i="${i}">${esc(l)}</button>`).join('');
-  $('presets').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const [, p, d] = list[+b.dataset.i]; st.asOf = LAST; $('asof').value = LAST; $('target').value = p; $('tdate').value = d; render(); };
+  $('presets').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const [, p, d] = list[+b.dataset.i]; st.asOf = LAST; $('asof').value = LAST; $('target').value = Math.round(p * CUR.rate); $('tdate').value = d; render(); };
+}
+
+
+// ----- Currency switch -----
+async function liveFX() {
+  const get = async (url, pick) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 6000); try { const r = await fetch(url, { signal: c.signal, cache: 'no-store' }); if (!r.ok) return null; const j = await r.json(); const v = pick(j); return v > 1 && v < 20 ? { rate: v, date: j.date || (j.time_last_update_utc || '').slice(5, 16) } : null; } catch (e) { return null; } finally { clearTimeout(t); } };
+  let v = await get('https://api.frankfurter.dev/v1/latest?from=USD&to=MYR', (j) => +j.rates.MYR);
+  if (v) return { ...v, src: 'ECB via Frankfurter' };
+  v = await get('https://open.er-api.com/v6/latest/USD', (j) => +j.rates.MYR);
+  return v ? { ...v, src: 'ExchangeRate-API' } : null;
+}
+function fxNote() {
+  $('fxnote').textContent = CUR.code === 'MYR' ? `RM at ${FX.rate.toFixed(4)} per US$ (${FX.src}, ${FX.date}). Past prices use today's rate.` : '';
+}
+function setCurrency(code, convertInputs) {
+  if (code === CUR.code) return;
+  const old = CUR.rate;
+  CUR.code = code; CUR.rate = code === 'MYR' ? FX.rate : 1; CUR.sym = code === 'MYR' ? 'RM' : '$';
+  if (convertInputs) for (const id of ['target', 'damt']) { const v = +$(id).value; if (v > 0) $(id).value = id === 'target' ? Math.round(v / old * CUR.rate / 100) * 100 || Math.round(v / old * CUR.rate) : Math.round(v / old * CUR.rate); }
+  $('cUSD').setAttribute('aria-pressed', code === 'USD'); $('cMYR').setAttribute('aria-pressed', code === 'MYR');
+  $('tlabel').textContent = code === 'MYR' ? 'Price in ringgit (RM)' : 'Price in US dollars';
+  $('dlabel').textContent = `Amount each time (${code === 'MYR' ? 'RM' : 'US$'})`;
+  fxNote();
+  if (S) { presets(); headline(); render(); cycleTable(); eventsTable(); drawDrawdown(); drawDCA(); }
+}
+
+// ----- Where are we: fall from each cycle's peak -----
+function cyclePeaks() {
+  const out = [];
+  for (let k = 1; k <= 4; k++) {
+    const hd = M.HALVINGS[k].day, endD = Math.min(M.HALVINGS[k + 1].day - 1, LAST);
+    let pk = hd; for (let d = hd; d <= Math.min(endD, hd + 800); d++) if (S.at(d) > S.at(pk)) pk = d;
+    let tr = pk; for (let d = pk; d <= endD; d++) if (S.at(d) < S.at(tr)) tr = d;
+    out.push({ k, pk, tr, cur: k === 4 });
+  }
+  return out;
+}
+function drawDrawdown() {
+  const svg = $('dd'); svg.replaceChildren();
+  const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const cs = cyclePeaks(), maxT = 650, L = 44, R = 14, T = 12, B = 28;
+  const x = (t) => L + t / maxT * (W - L - R), y = (f) => T + (-f) / 0.9 * (H - T - B); // f = 0 .. -0.9
+  for (const f of [0, -0.2, -0.4, -0.6, -0.8]) { el('line', { x1: L, x2: W - R, y1: y(f), y2: y(f), stroke: f === 0 ? 'var(--mute)' : 'var(--line)' }, svg); el('text', { x: L - 6, y: y(f) + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mute)' }, svg, f === 0 ? 'Peak' : `${Math.round(f * 100)}%`); }
+  for (let t = 0; t <= maxT; t += 100) el('text', { x: x(t), y: H - 8, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--mute)' }, svg, t === 0 ? 'Day 0' : t);
+  const shade = { 1: 0.3, 2: 0.5, 3: 0.75 };
+  cs.forEach((c) => {
+    let p = ''; const top = S.at(c.pk), endT = Math.min(maxT, LAST - c.pk);
+    for (let t = 0; t <= endT; t += 2) p += `${x(t)},${y(Math.pow(10, S.at(c.pk + t) - top) - 1)} `;
+    el('polyline', { points: p, fill: 'none', stroke: c.cur ? 'var(--acc)' : 'var(--ink)', 'stroke-opacity': c.cur ? 1 : shade[c.k], 'stroke-width': c.cur ? 3 : 1.6 }, svg);
+    const lt = c.tr - c.pk, lf = Math.pow(10, S.at(c.tr) - top) - 1;
+    if (!c.cur && lt <= maxT) { el('circle', { cx: x(lt), cy: y(lf), r: 4, fill: 'var(--ink)', 'fill-opacity': shade[c.k] }, svg); el('text', { x: x(lt) + 6, y: y(lf) + 14, 'font-size': 12, fill: 'var(--mute)' }, svg, `${M.isoOf(c.pk).slice(0, 4)} peak`); }
+    if (c.cur) { const nt = LAST - c.pk, nf = Math.pow(10, S.at(LAST) - top) - 1; el('circle', { cx: x(nt), cy: y(nf), r: 6, fill: 'var(--acc)', stroke: 'var(--bg)', 'stroke-width': 2 }, svg); el('text', { x: x(nt) + (x(nt) > W * 0.7 ? -8 : 8), y: y(nf) - 10, 'text-anchor': x(nt) > W * 0.7 ? 'end' : 'start', 'font-size': 13, 'font-weight': 700, fill: 'var(--acc2)' }, svg, `Now: ${Math.round(nf * 100)}%, day ${nt}`); }
+  });
+  const past = cs.filter((c) => !c.cur), cur = cs.find((c) => c.cur);
+  const days = past.map((c) => c.tr - c.pk), falls = past.map((c) => 1 - Math.pow(10, S.at(c.tr) - S.at(c.pk)));
+  const nowDays = LAST - cur.pk, nowFall = 1 - Math.pow(10, S.at(LAST) - S.at(cur.pk)), deep = 1 - Math.pow(10, S.at(cur.tr) - S.at(cur.pk));
+  const lo = (a) => Math.round(Math.min(...a)), hi = (a) => Math.round(Math.max(...a));
+  $('ddTitle').textContent = `This fall has ${nowDays > Math.max(...days) ? 'lasted longer than' : 'not yet lasted as long as'} past bear markets, ${deep < Math.min(...falls) ? 'but it has been shallower' : 'and it has been as deep'}`;
+  $('ddk').innerHTML = [[`${nowDays} days`, `since the ${fmtDate(M.isoOf(cur.pk))} peak; past lows came after ${lo(days)} to ${hi(days)}`], [`−${Math.round(deep * 100)}%`, `deepest so far (${money(Math.pow(10, S.at(cur.tr)))}, ${fmtDate(M.isoOf(cur.tr))}); past lows were −${lo(falls.map((f) => f * 100))}% to −${hi(falls.map((f) => f * 100))}%`], [`−${Math.round(nowFall * 100)}%`, 'below the peak today'], [`${money(Math.pow(10, S.at(cur.pk)) * (1 - Math.min(...falls)))}`, `price if this fall matched the mildest past one (−${lo(falls.map((f) => f * 100))}%)`]].map(([b, t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
+  $('ddnote').textContent = `Each earlier bear market bottomed ${lo(days)} to ${hi(days)} days after its peak, ${lo(falls.map((f) => f * 100))}% to ${hi(falls.map((f) => f * 100))}% down, and each fall was milder than the one before. This one has run longer but not as deep, which fits a low already made at ${money(Math.pow(10, S.at(cur.tr)))} or a further leg down; three examples can't tell which.`;
+}
+
+// ----- Event patterns: price from 90 days before to 90 days after -----
+function drawEventPaths() {
+  const svg = $('evpath'); svg.replaceChildren();
+  const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const cat = $('cat').value, list = EVENTS.filter((e) => !cat || e.cat === cat), K = 90, step = 3;
+  const paths = list.map((e) => { const d = M.dayOf(e.date), base = S.at(d), pts = []; for (let k = -K; k <= K; k += step) { const v = S.at(d + k); if (!isNaN(v) && d + k <= CLOSE) pts.push([k, v - base]); } return { e, pts }; }).filter((p) => p.pts.length > 5);
+  const med = []; for (let k = -K; k <= K; k += step) { const vs = paths.map((p) => p.pts.find((q) => q[0] === k)).filter(Boolean).map((q) => q[1]).sort((a, b) => a - b); if (vs.length) med.push([k, M.quantile(vs, 0.5), vs.length]); }
+  const lim = Math.log10(3), L = 46, R = 14, T = 12, B = 28;
+  const cl = (v) => Math.max(-lim, Math.min(lim, v));
+  const x = (k) => L + (k + K) / (2 * K) * (W - L - R), y = (v) => T + (lim - cl(v)) / (2 * lim) * (H - T - B);
+  for (const m of [1 / 3, 1 / 2, 1, 2, 3]) { const v = Math.log10(m); el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: m === 1 ? 'var(--mute)' : 'var(--line)' }, svg); el('text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mute)' }, svg, m === 1 ? '0%' : pct(m - 1)); }
+  for (const k of [-90, -60, -30, 0, 30, 60, 90]) el('text', { x: x(k), y: H - 8, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--mute)' }, svg, k === 0 ? 'Event' : (k > 0 ? '+' : '') + k + 'd');
+  el('line', { x1: x(0), x2: x(0), y1: T, y2: H - B, stroke: 'var(--acc2)', 'stroke-dasharray': '3 3' }, svg);
+  paths.forEach((p) => el('polyline', { points: p.pts.map(([k, v]) => `${x(k)},${y(v)}`).join(' '), fill: 'none', stroke: 'var(--ink)', 'stroke-opacity': 0.18, 'stroke-width': 1 }, svg));
+  el('polyline', { points: med.map(([k, v]) => `${x(k)},${y(v)}`).join(' '), fill: 'none', stroke: 'var(--acc)', 'stroke-width': 3 }, svg);
+  const after = paths.map((p) => p.pts.find((q) => q[0] === K)).filter(Boolean).map((q) => q[1]);
+  const before = paths.map((p) => p.pts.find((q) => q[0] === -K)).filter(Boolean).map((q) => -q[1]);
+  const m90 = after.length ? Math.pow(10, M.quantile(after.slice().sort((a, b) => a - b), 0.5)) - 1 : null, b90 = before.length ? Math.pow(10, M.quantile(before.slice().sort((a, b) => a - b), 0.5)) - 1 : null;
+  const name = cat ? cat : 'all kinds of events';
+  $('epTitle').textContent = m90 == null ? 'Price around these events' : `After ${name}: median ${pct(m90)} 90 days later`;
+  $('epnote').textContent = `${paths.length} event${paths.length === 1 ? '' : 's'}. The orange line is the middle path; grey lines are each event, clipped at 3x and a third. ${after.length ? `90 days later the price was higher after ${after.filter((v) => v > 0).length} of ${after.length}.` : ''} ${b90 != null ? `In the 90 days before, it had moved ${pct(b90)} (median).` : ''} With so few events in some kinds, one big cycle move can decide the line.`;
+  const tip = $('tip4');
+  svg.onpointermove = svg.onpointerdown = (ev) => { const r = svg.getBoundingClientRect(), px = ev.clientX - r.left, k = Math.round(((px - L) / (W - L - R) * 2 * K - K) / step) * step; const m = med.find((q) => q[0] === k); if (!m) { tip.style.display = 'none'; return; } tip.innerHTML = `<b>${k === 0 ? 'Event day' : (k > 0 ? k + ' days after' : -k + ' days before')}</b><br>Middle path ${pct(Math.pow(10, m[1]) - 1)} (${m[2]} events)`; tip.style.display = 'block'; tip.style.left = Math.min(Math.max(0, px + 12), r.width - tip.offsetWidth) + 'px'; tip.style.top = '8px'; };
+  svg.onpointerleave = () => { tip.style.display = 'none'; };
+}
+
+// ----- Regular-buy calculator (looks back only) -----
+function drawDCA() {
+  const amt = +$('damt').value, start = $('dstart').value, freq = +$('dfreq').value, svg = $('dca');
+  svg.replaceChildren();
+  if (!(amt > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(start)) { $('dcak').innerHTML = ''; $('dcanote').textContent = 'Enter an amount and a start date.'; return; }
+  let d0 = Math.max(M.dayOf(start), S.day0); if (d0 > LAST - 7) { $('dcak').innerHTML = ''; $('dcanote').textContent = `Pick a start date before ${fmtDate(M.isoOf(LAST - 7))}.`; return; }
+  const usd = amt / CUR.rate, buys = [];
+  if (freq === 30) { const dt = new Date(M.isoOf(d0) + 'T00:00:00Z'); for (let i = 0; ; i++) { const t = new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth() + i, Math.min(dt.getUTCDate(), 28))); const d = M.dayOf(t.toISOString().slice(0, 10)); if (d > LAST) break; buys.push(d); } }
+  else for (let d = d0; d <= LAST; d += 7) buys.push(d);
+  let btc = 0, put = 0; const pts = [];
+  const P = (d) => Math.pow(10, S.at(d));
+  let bi = 0;
+  for (let d = buys[0]; d <= LAST; d += Math.max(1, Math.floor((LAST - buys[0]) / 400))) { while (bi < buys.length && buys[bi] <= d) { btc += usd / P(buys[bi]); put += usd; bi++; } pts.push([d, put, btc * P(d)]); }
+  while (bi < buys.length) { btc += usd / P(buys[bi]); put += usd; bi++; }
+  pts.push([LAST, put, btc * P(LAST)]);
+  const worth = btc * P(LAST), lump = put / P(buys[0]) * P(LAST), avg = put / btc;
+  $('dcak').innerHTML = [[money(put), `put in over ${buys.length} buys`], [money(worth), `worth on ${fmtDate(M.isoOf(LAST))}`], [pct(worth / put - 1), `gain or loss; average buy price ${money(avg)}`], [money(lump), `if the same ${money(put)} went in on ${fmtDate(M.isoOf(buys[0]))}`]].map(([b, t], i) => `<div><b class="${i === 2 ? (worth >= put ? 'up' : 'dn') : ''}">${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
+  $('dcanote').textContent = `Uses daily closes and ignores fees and spreads.${CUR.code === 'MYR' ? ' Ringgit amounts are turned into US dollars at today\u2019s rate for every buy, not the rate on the day.' : ''} Past results don't show what comes next.`;
+  const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const top = Math.max(...pts.map((p) => Math.max(p[1], p[2]))) * 1.08, L = 58, R = 14, T = 12, B = 28;
+  const x = (d) => L + (d - pts[0][0]) / Math.max(1, LAST - pts[0][0]) * (W - L - R), y = (v) => T + (1 - v / top) * (H - T - B);
+  const stepv = (() => { const raw = top * CUR.rate / 4, e = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 5, 10].map((m) => m * e).find((m) => m >= raw) / CUR.rate; })();
+  for (let v = 0; v <= top; v += stepv) { el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: 'var(--line)' }, svg); el('text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mute)' }, svg, tickLabel(Math.log10(Math.max(v * CUR.rate, 1)))); }
+  const y0 = new Date(M.GENESIS + pts[0][0] * M.DAY).getUTCFullYear(), y1 = new Date(M.GENESIS + LAST * M.DAY).getUTCFullYear(), ev = Math.max(1, Math.ceil((y1 - y0) / (W / 70)));
+  for (let yr = y0 + 1; yr <= y1; yr += ev) { const d = M.dayOf(yr + '-01-01'); el('text', { x: x(d), y: H - 8, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--mute)' }, svg, yr); }
+  el('polyline', { points: pts.map((p) => `${x(p[0])},${y(p[1])}`).join(' '), fill: 'none', stroke: 'var(--mute)', 'stroke-width': 2, 'stroke-dasharray': '5 4' }, svg);
+  el('polyline', { points: pts.map((p) => `${x(p[0])},${y(p[2])}`).join(' '), fill: 'none', stroke: 'var(--acc)', 'stroke-width': 2.5 }, svg);
+  el('text', { x: W - R, y: y(pts[pts.length - 1][2]) - 8, 'text-anchor': 'end', 'font-size': 13, 'font-weight': 700, fill: 'var(--acc2)' }, svg, 'Worth');
+  el('text', { x: W - R, y: y(pts[pts.length - 1][1]) + 16, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mute)' }, svg, 'Put in');
+  const tip = $('tip5');
+  svg.onpointermove = svg.onpointerdown = (e) => { const r = svg.getBoundingClientRect(), px = e.clientX - r.left, d = pts[0][0] + (px - L) / (W - L - R) * (LAST - pts[0][0]); let best = pts[0]; for (const p of pts) if (Math.abs(p[0] - d) < Math.abs(best[0] - d)) best = p; tip.innerHTML = `<b>${esc(fmtDate(M.isoOf(best[0])))}</b><br>Put in ${money(best[1])}<br>Worth ${money(best[2])}`; tip.style.display = 'block'; tip.style.left = Math.min(Math.max(0, px + 12), r.width - tip.offsetWidth) + 'px'; tip.style.top = '8px'; };
+  svg.onpointerleave = () => { tip.style.display = 'none'; };
 }
 
 function render() { $('asofOut').textContent = fmtDate(M.isoOf(st.asOf)); $('dampOut').textContent = Math.round(st.damp * 100) + '%'; drawMain(); drawTable(); drawOdds(); saveHash(); }
@@ -501,10 +684,14 @@ function viewHash() {
   if (st.asOf !== LAST) s += '-a' + M.isoOf(st.asOf).replace(/-/g, '');
   if (Math.round(st.damp * 100) !== 60) s += '-c' + Math.round(st.damp * 100);
   const t = Math.round(+$('target').value), d = $('tdate').value;
-  if (t > 0 && /^\d{4}-\d{2}-\d{2}$/.test(d) && (t !== 100000 || d !== '2027-12-31')) s += `-t${t}-d${d.replace(/-/g, '')}`;
+  if (t > 0 && /^\d{4}-\d{2}-\d{2}$/.test(d) && (t !== Math.round(100000 * CUR.rate) || d !== '2027-12-31')) s += `-t${t}-d${d.replace(/-/g, '')}`;
+  const pa = Math.round(+$('damt').value), pf = $('dfreq').value === '30' ? 'm' : 'w', ps = $('dstart').value;
+  if (pa > 0 && /^\d{4}-\d{2}-\d{2}$/.test(ps) && (pa !== Math.round(100 * CUR.rate) || pf !== 'w' || ps !== '2022-01-01')) s += `-p${pa}${pf}${ps.replace(/-/g, '')}`;
+  if (CUR.code === 'MYR') s += '-myr';
   return s;
 }
 function saveHash() { if (!S) return; const hh = '#' + viewHash(); if (location.hash === hh) return; try { history.replaceState(null, '', hh); } catch (e) { try { location.hash = hh; } catch (e2) {} } }
+let wantMYR = false;
 function readHash() {
   const m = /^#v-(.+)$/.exec(location.hash || ''); if (!m) return;
   const iso = (x) => x.slice(0, 4) + '-' + x.slice(4, 6) + '-' + x.slice(6, 8);
@@ -516,6 +703,8 @@ function readHash() {
     else if (/^c\d{2,3}$/.test(p)) { const c = +p.slice(1); if (c >= 30 && c <= 100) st.damp = c / 100; }
     else if (/^t\d{1,9}$/.test(p)) $('target').value = p.slice(1);
     else if (/^d\d{8}$/.test(p)) $('tdate').value = iso(p.slice(1));
+    else if (/^p\d{1,9}[wm]\d{8}$/.test(p)) { const mm = /^p(\d+)([wm])(\d{8})$/.exec(p); $('damt').value = mm[1]; $('dfreq').value = mm[2] === 'm' ? '30' : '7'; $('dstart').value = iso(mm[3]); }
+    else if (p === 'myr') wantMYR = true;
   }
   $('h').value = st.h; $('m').value = st.m; $('z').value = st.z; $('asof').value = st.asOf; $('damp').value = st.damp;
 }
@@ -541,7 +730,8 @@ async function load() {
   if (res.body && res.body.getReader) { const rd = res.body.getReader(), dec = new TextDecoder(); let got = 0; for (;;) { const { done, value } = await rd.read(); if (done) break; got += value.length; text += dec.decode(value, { stream: true }); $('answer').textContent = `Loading daily prices… ${Math.round(got / 1024)} KB`; } text += dec.decode(); } else text = await res.text();
   let rows = text.trim().split('\n').slice(1).map((l) => { const p = l.split(','); return [p[0], +p[1]]; });
   CLOSE = M.dayOf(rows[rows.length - 1][0]);
-  const live = await livePrice();
+  const [live, fx] = await Promise.all([livePrice(), liveFX()]);
+  if (fx) FX = fx;
   rows = extendWithLive(rows, live);
   S = M.makeSeries(rows); LAST = S.day0 + S.n - 1;
   if (live && LAST > CLOSE) LIVE = { ...live, when: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) };
@@ -555,12 +745,15 @@ async function load() {
   $('evsub').textContent = `${EVENTS.length} dated events since 2011. Of the ${measured.length} old enough to measure, ${measured.filter((e) => e.m30 < 0).length} were followed by a lower price 30 days later, but where the cycle stood mattered more than the news itself. Each event links to its source.`;
   const a = $('asof'); a.min = M.dayOf('2016-01-01'); a.max = LAST;
   st.h = $('h').value; st.m = $('m').value; st.z = $('z').value; st.damp = +$('damp').value;
-  st.asOf = LAST; readHash(); if (st.asOf < M.dayOf('2016-01-01') || st.asOf > LAST) st.asOf = LAST; a.value = st.asOf;
+  st.asOf = LAST; readHash(); if (wantMYR) setCurrency('MYR', false); if (st.asOf < M.dayOf('2016-01-01') || st.asOf > LAST) st.asOf = LAST; a.value = st.asOf;
   if (location.hash.startsWith('#v-') && (st.asOf !== LAST || Math.round(st.damp * 100) !== 60)) document.querySelector('details.more').open = true;
-  presets(); headline(); render(); drawCycles(); cycleTable(); eventsTable(); backtestTable();
+  presets(); headline(); render(); drawCycles(); cycleTable(); eventsTable(); backtestTable(); drawDrawdown(); drawDCA();
   $('status').textContent = LIVE ? `Daily closes to ${fmtDate(M.isoOf(CLOSE))}; today's price is live from ${LIVE.src}${LAST - CLOSE > 1 ? `, with the ${LAST - CLOSE - 1} days in between drawn as a straight line` : ''}.` : `Daily closes to ${fmtDate(M.isoOf(CLOSE))}.`;
   new ResizeObserver(() => { drawMain(); }).observe($('main'));
   new ResizeObserver(() => { drawCycles(); }).observe($('cyc'));
+  new ResizeObserver(() => { drawDrawdown(); }).observe($('dd'));
+  new ResizeObserver(() => { drawEventPaths(); }).observe($('evpath'));
+  new ResizeObserver(() => { drawDCA(); }).observe($('dca'));
 }
 
 $('h').addEventListener('change', (e) => { st.h = e.target.value; render(); });
@@ -573,6 +766,9 @@ $('cat').addEventListener('change', eventsTable);
 $('target').addEventListener('input', drawOdds);
 $('tdate').addEventListener('input', drawOdds);
 addEventListener('claude:export', (e) => e.detail.setRows('#evtab', EVENTS.slice().reverse().map((v) => ({ Date: v.date, Event: v.title, Kind: v.cat, Note: v.note, 'Price that day': money(v.p0), '30 days later': v.m30 == null ? 'not yet' : pct(v.m30), '90 days later': v.m90 == null ? 'not yet' : pct(v.m90), Source: v.src }))));
+$('cUSD').addEventListener('click', () => { setCurrency('USD', true); saveHash(); });
+$('cMYR').addEventListener('click', () => { setCurrency('MYR', true); saveHash(); });
+for (const id of ['damt', 'dstart', 'dfreq']) { $(id).addEventListener('input', drawDCA); $(id).addEventListener('change', () => { drawDCA(); saveHash(); }); }
 $('evmore').addEventListener('click', () => { evAll = !evAll; eventsTable(); });
 $('cat').addEventListener('change', () => { evAll = false; });
 document.querySelector('nav.jump').addEventListener('click', (e) => { const b = e.target.closest('button[data-go]'); if (b) $(b.dataset.go).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });

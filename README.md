@@ -8,7 +8,8 @@ Open `index.html` through any web server (for example GitHub Pages, or `python3 
 
 - A plain one-line forecast for a year ahead at the top, with a phone-first layout and section links.
 - Today's live price from CoinGecko (or Coinbase if that fails) where the browser can reach them; the days since the last weekly close are filled in as a straight line on the log scale. If neither service answers, the page uses the last daily close.
-- Copy link: every view (horizon, model, time-machine date, target odds) is kept in the address, for example `#v-h730-pl-z2020`.
+- Copy link: every view (horizon, model, time-machine date, target odds, buy calculator, currency) is kept in the address, for example `#v-h730-pl-z2020` or `#v-h365-bl-z2020-p500m20220101-myr`.
+- Prices in US dollars or Malaysian ringgit. The ringgit rate comes from Frankfurter (ECB) or open.er-api.com, with a stored rate as fallback; past prices are converted at today's rate.
 - Installable: on Android, open the page in Chrome and choose Add to home screen; it opens full screen and works offline (`manifest.webmanifest`, `sw.js`).
 
 - Price history on a log scale with halvings, events, the long-run power-law trend band and a forecast fan.
@@ -19,7 +20,9 @@ Open `index.html` through any web server (for example GitHub Pages, or `python3 
 - Price target odds: each model's chance of closing at or above a price on a date up to two years ahead, with how reliable such odds were in the backtest.
 - A time machine to rerun the models as of any day since 2016 and compare with what happened.
 - All four halving cycles lined up from day 0.
-- Events with the price move 30 and 90 days after.
+- Where are we: today's fall from the last peak against the earlier bear markets (days since the peak, depth so far, and the price if this fall matched the mildest past one).
+- Events with the price move 30 and 90 days after, plus the median path from 90 days before to 180 days after each kind of event.
+- Regular-buy calculator: a fixed amount every week or month from a start date, compared with putting the same total in on day one (daily closes, no fees).
 - The backtest: a forecast from the 1st of every month since January 2016.
 
 ## Honest limits
