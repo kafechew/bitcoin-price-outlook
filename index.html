@@ -116,6 +116,7 @@ footer p{max-width:80ch}
 #wma,#mon{height:clamp(240px,32vw,340px)}
 h3.sm{margin:22px 0 6px;font-size:20px}
 .tabbar{display:none}
+.picov{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}.picov>div{background:var(--bg);padding:12px;max-width:440px;width:100%;max-height:100%;overflow:auto}.picov img{width:100%;display:block}.picov p{margin:8px 0;font-size:14px}
 nav.jump a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 10px;font-weight:600;font-size:15px;color:var(--acc2);text-decoration:none}
 .storylink{color:#ffb257;font-weight:600;padding:0 4px;min-height:40px;display:inline-flex;align-items:center}
 .blocks{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 12px;scrollbar-width:thin}
@@ -1169,6 +1170,7 @@ async function shareCard() {
     const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
     const file = new File([blob], 'bitcoin-outlook.png', { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'Bitcoin price outlook' }); } catch (e) {} }
+    else if (window.top !== window) { const u = URL.createObjectURL(blob), ov = document.createElement('div'); ov.className = 'picov'; ov.innerHTML = `<div><img alt="Today's bitcoin outlook as a picture" src="${u}"><p>Press and hold, or right-click, to save the picture.</p><button type="button">Close</button></div>`; ov.querySelector('button').onclick = () => { ov.remove(); URL.revokeObjectURL(u); }; document.body.appendChild(ov); ov.querySelector('button').focus(); }
     else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'bitcoin-outlook.png'; document.body.appendChild(a); a.click(); a.remove(); $('copied').textContent = 'Picture saved'; setTimeout(() => { $('copied').textContent = ''; }, 2500); }
   } finally { btn.disabled = false; }
 }
