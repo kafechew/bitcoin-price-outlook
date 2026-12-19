@@ -1163,7 +1163,7 @@ function drawNasi() {
   pts.push([thisYear, plateNow / (Pnow * fxNow) * 1e8]);
   const satsNow = pts[pts.length - 1][1], first = pts[0];
   $('nasiTitle').textContent = `A plate of nasi lemak costs about ${Math.round(satsNow).toLocaleString('en-US')} sats today`;
-  $('nasik').innerHTML = [[`${Math.round(satsNow).toLocaleString('en-US')} sats`, `for a RM${plateNow.toFixed(2)} plate at today\u2019s price`], [`${Math.round(first[1]).toLocaleString('en-US')} sats`, `for the same plate in ${first[0]}, on that year\u2019s average price`], [`${Math.round(1e8 / satsNow).toLocaleString('en-US')} plates`, 'for one whole bitcoin today'], [`RM${RMI.plate[String(thisYear - 1)].toFixed(2)}`, `average plate price in ${thisYear - 1} (DOSM)`]].map(([b, t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
+  $('nasik').innerHTML = [[`${Math.round(satsNow).toLocaleString('en-US')} sats`, `for a RM${plateNow.toFixed(2)} plate at today\u2019s price`], [`${Math.round(first[1]).toLocaleString('en-US')} sats`, `for the same plate in ${first[0]} at that year\u2019s average price`], [`${Math.round(1e8 / satsNow).toLocaleString('en-US')} plates`, 'for one whole bitcoin today'], [`RM${RMI.plate[String(thisYear - 1)].toFixed(2)}`, `average plate price in ${thisYear - 1} (DOSM)`]].map(([b, t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
   // chart: sats per plate, log scale bars
   const svg = $('nasichart'); svg.replaceChildren(); const W = svg.clientWidth, H = svg.clientHeight;
   if (W) {
@@ -1378,7 +1378,8 @@ async function setLang(l, fromLoad) {
   trNode(document.body); document.title = tr(document.title) || document.title;
   MO = new MutationObserver((ms) => { MO.disconnect(); for (const m of ms) { if (m.type === 'characterData') trNode(m.target); else m.addedNodes.forEach(trNode); } MO.observe(document.body, { childList: true, subtree: true, characterData: true }); });
   MO.observe(document.body, { childList: true, subtree: true, characterData: true });
-  if (!fromLoad) { try { localStorage.setItem('btc-lang', l); } catch (e) {} saveHash(); }
+  if (!fromLoad) { try { localStorage.setItem('btc-lang', l); } catch (e) {} }
+  saveHash();
 }
 
 // Charts by keyboard: arrow keys move a cursor across the chart and read the values aloud.

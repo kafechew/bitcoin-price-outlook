@@ -222,7 +222,6 @@
 "Satoshis needed for one plate of nasi lemak, by year": "按年份计，一盘椰浆饭所需的聪数",
 "{0} sats": "{0}聪",
 "for a {0} plate at today’s price": "按今日价格买一盘{0}的椰浆饭",
-"for the same plate in {0} on that year’s average price": "按当年平均价格，买{0}年的同一盘",
 "{0} plates": "{0}盘",
 "for one whole bitcoin today": "今天一整枚比特币可换",
 "average plate price in {0} (DOSM)": "{0}年一盘平均价格（DOSM）",
@@ -356,5 +355,6 @@
 "reached {0}": "于{0}触发",
 "Every day since {0}: up or down": "自{0}年以来的每一天：涨还是跌",
 "Bitcoin is already above {0} ({1} now), so that alert would go off at once.": "比特币已高于{0}（现为{1}），这个提醒会立即触发。",
-"Bitcoin is {0} below your {1} alert.": "比特币现为{0}，已低于你设置的{1}提醒。"
+"Bitcoin is {0} below your {1} alert.": "比特币现为{0}，已低于你设置的{1}提醒。",
+"for the same plate in {0} at that year’s average price": "按当年平均价格，买{0}年的同一盘"
 }

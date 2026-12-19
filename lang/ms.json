@@ -222,7 +222,6 @@
 "Satoshis needed for one plate of nasi lemak, by year": "Satoshi yang diperlukan untuk sepinggan nasi lemak, mengikut tahun",
 "{0} sats": "{0} sats",
 "for a {0} plate at today’s price": "untuk sepinggan {0} pada harga hari ini",
-"for the same plate in {0} on that year’s average price": "untuk pinggan yang sama pada {0} mengikut harga purata tahun itu",
 "{0} plates": "{0} pinggan",
 "for one whole bitcoin today": "untuk satu bitcoin penuh hari ini",
 "average plate price in {0} (DOSM)": "harga purata sepinggan pada {0} (DOSM)",
@@ -356,5 +355,6 @@
 "reached {0}": "dicapai {0}",
 "Every day since {0}: up or down": "Setiap hari sejak {0}: naik atau turun",
 "Bitcoin is already above {0} ({1} now), so that alert would go off at once.": "Bitcoin sudah melebihi {0} ({1} sekarang), jadi amaran itu akan berbunyi serta-merta.",
-"Bitcoin is {0} below your {1} alert.": "Bitcoin kini {0} di bawah amaran {1} anda."
+"Bitcoin is {0} below your {1} alert.": "Bitcoin kini {0} di bawah amaran {1} anda.",
+"for the same plate in {0} at that year’s average price": "untuk pinggan yang sama pada {0} mengikut harga purata tahun itu"
 }
