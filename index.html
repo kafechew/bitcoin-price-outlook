@@ -11,8 +11,8 @@
 <meta property="og:site_name" content="Bitcoin price outlook">
 <meta property="og:title" content="Bitcoin price outlook">
 <meta property="og:description" content="Where bitcoin may be in a year, from 16 years of prices, halving cycles and 50 market events, with an honest track record.">
-<meta property="og:url" content="https://kafechew.github.io/bitcoin-price-outlook/">
-<meta property="og:image" content="https://kafechew.github.io/bitcoin-price-outlook/og.png">
+<meta property="og:url" content="https://bitcoin.kheai.com/">
+<meta property="og:image" content="https://bitcoin.kheai.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Bitcoin price outlook: a log chart of bitcoin's price since 2013">
@@ -1214,7 +1214,7 @@ async function shareCard() {
     const D = sigData(), on = D.sigs.filter((x) => x.on).length, fs = fallStats(LAST, LAST - 1461, 365);
     const facts = [[`${on} of ${D.sigs.length}`, 'bottom signals showing'], [`${Math.round(fs.p[1] * 100)}%`, 'odds of another 20% fall within a year'], [`Day ${LAST - M.HALVINGS[4].day}`, 'since the April 2024 halving']];
     facts.forEach(([b, t], i) => { const x = 64 + i * 330; g.fillStyle = '#f4f4f4'; g.font = `800 48px ${F}`; g.fillText(b, x, 1130); g.fillStyle = '#b9b9b9'; g.font = `400 26px ${F}`; const words = t.split(' '); let line = '', yy = 1172; for (const w of words) { if (g.measureText(line + w).width > 300) { g.fillText(line, x, yy); line = ''; yy += 32; } line += w + ' '; } g.fillText(line, x, yy); });
-    g.fillStyle = '#f7931a'; g.font = `700 30px ${F}`; g.fillText('kafechew.github.io/bitcoin-price-outlook', 64, 1290);
+    g.fillStyle = '#f7931a'; g.font = `700 30px ${F}`; g.fillText('bitcoin.kheai.com', 64, 1290);
     g.fillStyle = '#8a8a8a'; g.font = `400 24px ${F}`; g.fillText('Past patterns, not promises. Not financial advice.', 64, 1326);
     const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
     const file = new File([blob], 'bitcoin-outlook.png', { type: 'image/png' });
