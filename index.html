@@ -798,7 +798,7 @@ function drawSignals() {
   const D = sigData(), on = D.sigs.filter((s) => s.on).length, yr = (c) => M.isoOf(c.tr).slice(0, 4);
   $('sigTitle').textContent = `${on} of 5 bottom signals are showing`;
   $('sigs').innerHTML = D.sigs.map((s) => {
-    const nowTxt = s.deepest ? `Last close ${s.fmt(s.today)}, ${Math.round(s.nowV * 100)}% at worst so far` : `Last close ${s.fmt(s.nowV)}`;
+    const nowTxt = s.deepest ? `${s.fmt(s.today)} at the last close, ${Math.round(s.nowV * 100)}% at worst so far` : s.g ? `Last close ${s.fmt(s.nowV)}` : `${s.fmt(s.nowV)} at the last close`;
     const pastTxt = `at the ${D.past.map(yr).join(', ')} lows: ${s.pastVals.map((v) => s.short ? s.short(v) : s.fmt(v).replace(/ (the average|since the peak|down)$/, '')).join(', ')}`;
     const mx = Math.max(...s.leads);
     const lead = mx > 0 ? ` It first showed ${Math.min(...s.leads)} to ${mx} days before those lows.` : ' It showed only at the lows themselves.';
