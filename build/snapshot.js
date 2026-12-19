@@ -110,7 +110,7 @@ const recapOf = (w, i) => {
 <p>Day ${d - M.HALVINGS[4].day} after the April 2024 halving, and about ${M.HALVINGS[5].day - d} days before the next one, expected around April 2028.</p>
 <h2>In the news</h2>
 ${evs.length ? '<ul>' + evs.map((e) => `<li><b>${esc(fmt(M.dayOf(e.date)))}: ${esc(e.title)}.</b> ${esc(e.note || '')} <a href="${esc(e.src)}" rel="noopener">Source</a></li>`).join('') + '</ul>' : '<p>No event from the app\u2019s list fell in this week.</p>'}
-<p>${nav}</p>
+${nav ? `<p>${nav}</p>` : ''}
 <p><a href="${SITE}">Open the full forecast, odds and charts</a></p>
 </main>
 <footer class="wrap">Prices are daily closes in US dollars from Coin Metrics and Bitstamp. Past patterns are not promises, and nothing here is financial advice.</footer>`;

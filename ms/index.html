@@ -1630,7 +1630,7 @@ function readHash() {
     else if (/^g[ldyt]$/.test(p)) gotG = p[1];
   }
   $('h').value = st.h; $('m').value = st.m; $('z').value = st.z; $('asof').value = st.asOf; $('damp').value = st.damp;
-  if (gotG !== tab) { tab = gotG; document.body.dataset.tab = gotG; for (const b of document.querySelectorAll('#tabbar button')) { const on = b.dataset.t === gotG; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; } }
+  if (gotG !== tab) { tab = gotG; document.body.dataset.tab = gotG; for (const b of document.querySelectorAll('#tabbar button')) { const on = b.dataset.t === gotG; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; } for (const b of document.querySelectorAll('nav.jump button[data-t]')) { if (b.dataset.t === gotG) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); } drawToc(); }
 }
 
 // Live price: on the GitHub copy, today's price from a public service extends the daily closes.
