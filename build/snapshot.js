@@ -56,14 +56,15 @@ fs.writeFileSync(path.join(R, 'index.html'), idx);
 let st = rd('story.html'); st = put(st, 'steps', SC.build(S, LAST, EV).html); st = st.replace(/og\.png(\?v=\d+)?"/g, `og.png?v=${stamp}"`); fs.writeFileSync(path.join(R, 'story.html'), st);
 // Malay and Chinese pages
 const LANGS = { ms: { html: 'ms', note: 'Terjemahan ini dibuat dengan AI dan belum disemak oleh penutur asli. Sesetengah nota panjang masih dalam bahasa Inggeris.' }, zh: { html: 'zh-Hans', note: '此翻译由AI完成，尚待母语人士审阅。部分较长的说明仍为英文。' } };
-const missing = {};
+const missing = {}; let inFaq = false; // the questions are written so no comma rides on a number
 for (const [l, cfg] of Object.entries(LANGS)) {
-  const D = JSON.parse(rd(`lang/${l}.json`)), tr = (s) => { const { key, vals } = I18.template(s); const t = D[key]; if (t == null) { if (/[A-Za-z]{3}/.test(key)) missing[key] = 1; return null; } return t.replace(/\{(\d+)\}/g, (_, i) => vals[+i] == null ? '' : I18.locDate(vals[+i].replace(/,$/, ''), l)); };
+  const D = JSON.parse(rd(`lang/${l}.json`)), tr = (s) => { const { key, vals } = I18.template(s); const t = D[key]; if (t == null) { if (/[A-Za-z]{3}/.test(key)) missing[key] = 1; return null; } return I18.tidy(t.replace(/\{(\d+)\}/g, (_, i) => vals[+i] == null ? '' : inFaq ? I18.locDate(vals[+i].replace(/,$/, ''), l) : I18.loc(vals[+i], l)), l); };
   const trText = (raw) => { if (!/[A-Za-z]{2}/.test(raw)) return raw; const dec = raw.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"'); const o = tr(dec.trim()); return o == null ? raw : raw.match(/^\s*/)[0] + esc(o) + raw.match(/\s*$/)[0]; };
   // split head/body; translate body text nodes outside scripts and styles, plus a few attributes
-  let out = '', inSkip = false, keep = false; const parts = idx.split(/(<[^>]+>)/);
+  let out = '', inSkip = false, keep = false; inFaq = false; const parts = idx.split(/(<[^>]+>)/);
   for (const part of parts) {
     if (part.startsWith('<')) {
+      if (part === '<!--snap:faq-->') inFaq = true; else if (part === '<!--/snap:faq-->') inFaq = false;
       if (/^<(script|style)\b/i.test(part)) inSkip = true; else if (/^<\/(script|style)>/i.test(part)) inSkip = false;
       if (/data-noi18n/.test(part)) { out += part; keep = !part.startsWith('</'); continue; }
       out += inSkip ? part : part.replace(/\b(aria-label|title|alt|placeholder)="([^"]*)"/g, (m, a, v) => { const o = /[A-Za-z]{2}/.test(v) ? tr(v.replace(/&amp;/g, '&')) : null; return o == null ? m : `${a}="${esc(o)}"`; });
