@@ -105,3 +105,66 @@ for LANG in ('en', 'ms', 'zh'):
 
     im.save(os.path.join(ROOT, 'og.png' if LANG == 'en' else 'og-%s.png' % LANG), optimize=True)
 print('og.png, og-ms.png, og-zh.png: %s, 1-year range %s to %s' % (d['asofText'], usd(d['lo']), usd(d['hi'])))
+
+# ----- a share picture for each standalone page, from data/og_pages.json (written by build/pages.js) -----
+import io
+spec_path = os.path.join(ROOT, 'data', 'og_pages.json')
+if os.path.exists(spec_path):
+    specs = json.load(open(spec_path, encoding='utf-8'))
+    have_zh = any(os.path.exists(f) for f in ZH)
+    drawn = same = 0
+
+    def wrap(g, text, bold, size, maxw, lines):
+        while size > 26:
+            f = font(bold, size)
+            words = text.split(' ') if LANG != 'zh' else list(text)
+            out, cur = [], ''
+            for w in words:
+                t = (cur + (' ' if cur and LANG != 'zh' else '') + w)
+                if g.textlength(t, font=f) <= maxw:
+                    cur = t
+                else:
+                    out.append(cur); cur = w
+            out.append(cur)
+            if len(out) <= lines:
+                return f, out
+            size -= 4
+        return font(bold, size), out[:lines]
+
+    for sp in specs:
+        LANG = sp['lang']
+        if LANG == 'zh' and not have_zh:
+            continue
+        W, H = 1200, 630
+        im = Image.new('RGB', (W, H), BG)
+        g = ImageDraw.Draw(im, 'RGBA')
+        g.rectangle([0, 0, W, 10], fill=ORANGE)
+        g.text((56, 52), sp.get('kicker', ''), font=fit(False, 28, sp.get('kicker', ''), 620), fill=MUTE)
+        f, lines = wrap(g, sp.get('title', ''), True, 56, 620, 2)
+        y = 100
+        for ln in lines:
+            g.text((56, y), ln, font=f, fill=INK); y += int(f.size * 1.2)
+        y = max(y + 24, 270)
+        g.text((56, y), sp.get('big', ''), font=fit(True, 84, sp.get('big', ''), 620), fill=ORANGE)
+        g.text((56, y + 112), sp.get('bigLabel', ''), font=fit(False, 30, sp.get('bigLabel', ''), 620), fill=INK)
+        g.text((56, y + 160), sp.get('line', ''), font=fit(False, 26, sp.get('line', ''), 620), fill=MUTE)
+        g.text((56, 572), 'bitcoin.kheai.com', font=font(True, 26), fill=ORANGE)
+        ch = sp.get('chart')
+        if ch and ch.get('pts'):
+            x0, x1, y0, y1 = 720, 1150, 120, 520
+            g.line([(x0 + px * (x1 - x0), y1 - py * (y1 - y0)) for px, py in ch['pts']], fill=INK, width=3, joint='curve')
+            if ch.get('mark'):
+                mx, my = ch['mark']
+                X, Y = x0 + mx * (x1 - x0), y1 - my * (y1 - y0)
+                g.line([(X, y0 - 10), (X, y1 + 10)], fill=ORANGE + (160,), width=2)
+                g.ellipse([X - 9, Y - 9, X + 9, Y + 9], fill=ORANGE)
+        out = os.path.join(ROOT, sp['file'])
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        buf = io.BytesIO()
+        im.convert('P', palette=Image.ADAPTIVE, colors=48).save(buf, 'PNG', optimize=True)
+        data = buf.getvalue()
+        if os.path.exists(out) and open(out, 'rb').read() == data:
+            same += 1
+            continue
+        open(out, 'wb').write(data); drawn += 1
+    print('page pictures: %d drawn, %d unchanged' % (drawn, same))

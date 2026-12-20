@@ -49,14 +49,32 @@ const faq = `<h2>Questions people ask</h2>\n    <p class="sub">Answers use the d
 // write into the pages
 function put(html, name, content) { const re = new RegExp(`(<!--snap:${name}-->)[\\s\\S]*?(<!--/snap:${name}-->)`); if (!re.test(html)) throw new Error('marker missing: ' + name); return html.replace(re, (m, a, b) => a + content + b); }
 let idx = rd('index.html');
-idx = put(idx, 'answer', answer); idx = put(idx, 'lead', esc(lead)); idx = put(idx, 'figs', figs); idx = put(idx, 'faq', '\n    ' + faq + '    ');
+idx = put(idx, 'answer', answer); idx = put(idx, 'lead', esc(lead)); idx = put(idx, 'figs', figs); idx = put(idx, 'faq', '\n    ' + faq + '    '); idx = put(idx, 'upd', esc(`Updated ${fmt(LAST)}`));
+// structured data for the app page: the site, who makes it, the app, the price data and the questions (read back from the page so each language gets its own words)
+const unesc = (t) => t.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
+function ldFor(html, l) {
+  const url = SITE + (l === 'en' ? '' : l + '/'), lang = { en: 'en', ms: 'ms', zh: 'zh-Hans' }[l];
+  const pub = { '@type': 'Organization', '@id': 'https://kheai.com/#org', name: 'kheai', url: 'https://kheai.com/' };
+  const desc = unesc((html.match(/<meta name="description" content="([^"]*)"/) || [, ''])[1]);
+  const fq = (html.match(/<!--snap:faq-->([\s\S]*?)<!--\/snap:faq-->/) || [, ''])[1];
+  const qa = []; fq.replace(/<h3>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h3>|$)/g, (m, q, a) => { qa.push({ '@type': 'Question', name: unesc(q), acceptedAnswer: { '@type': 'Answer', text: unesc(a.replace(/<\/(p|li)>/g, ' ')) } }); return m; });
+  const g = [
+    { '@type': 'WebSite', '@id': SITE + '#site', name: 'Bitcoin price outlook', url: SITE, inLanguage: ['en', 'ms', 'zh-Hans'], publisher: { '@id': pub['@id'] } },
+    pub,
+    { '@type': 'WebApplication', name: 'Bitcoin price outlook', url, inLanguage: lang, description: desc, applicationCategory: 'FinanceApplication', operatingSystem: 'Any (web browser)', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, dateModified: M.isoOf(LAST), author: { '@id': pub['@id'] }, publisher: { '@id': pub['@id'] }, image: SITE + (l === 'en' ? 'og.png' : `og-${l}.png`) },
+    { '@type': 'Dataset', name: 'Bitcoin daily closing price in US dollars, since 2010', description: 'One closing price per day from July 2010, used by the app\u2019s models and refreshed every Sunday. Coin Metrics data to May 2026, Bitstamp after that; for non-commercial use.', url: SITE + 'data/btc_daily.csv', creditText: 'Coin Metrics (CC BY-NC 4.0) to May 2026, Bitstamp after that; for non-commercial use', isAccessibleForFree: true, creator: { '@id': pub['@id'] }, temporalCoverage: `2010-07-18/${M.isoOf(LAST)}`, dateModified: M.isoOf(LAST), distribution: { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: SITE + 'data/btc_daily.csv' } },
+  ];
+  if (qa.length) g.push({ '@type': 'FAQPage', url, inLanguage: lang, mainEntity: qa });
+  return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': g }).replace(/</g, '\\u003c')}</script>`;
+}
+idx = put(idx, 'ld', ldFor(idx, 'en'));
 // weekly recap pages, one per diary row (each Sunday refresh adds a row)
 const allDiary = rd('data/diary.csv').trim().split('\n').slice(1).map((l) => l.split(',')).filter((r) => r.length >= 8);
 const wk = (r) => ({ made: r[0], close: +r[1], l3: +r[2], m3: +r[3], h3: +r[4], l1: +r[5], m1: +r[6], h1: +r[7] });
 const weeks = allDiary.map(wk).filter((w) => M.dayOf(w.made) <= LAST);
 const missing = {};
 // the standalone pages in English, Malay and Chinese (recaps, events, halving, learn, how it was made, privacy)
-const PG = require(path.join(R, 'build/pages.js'))({ R, S, M, P, EV, RMI, LAST, cyc, past, cur, lowFall, now, p, asof, b365, measured, weeks, I18, fmt, usd, rm, pc, esc, SITE, missing });
+const PG = require(path.join(R, 'build/pages.js'))({ BT, R, S, M, P, EV, RMI, LAST, cyc, past, cur, lowFall, now, p, asof, b365, measured, weeks, I18, fmt, usd, rm, pc, esc, SITE, missing });
 const recaps = PG.recaps.map((r) => ({ file: r.rel, title: r.title }));
 // the latest four in the app's Tools tab
 idx = put(idx, 'recaps', recaps.slice(-4).reverse().map((r) => `<li><a href="${SITE}${r.file}" data-noi18n>${esc(r.title)}</a></li>`).join(''));
@@ -90,6 +108,7 @@ for (const [l, cfg] of Object.entries(LANGS)) {
     .replace(`<meta property="og:url" content="${SITE}">`, `<meta property="og:url" content="${SITE}${l}/">`)
     .replace(/<meta (name="description"|property="og:title"|property="og:description") content="([^"]*)">/g, (m, a, v) => { const o = tr(v.replace(/&amp;/g, '&')); return o == null ? m : `<meta ${a} content="${esc(o)}">`; })
     .replace(/<small id="langnote" hidden data-noi18n><\/small>/, `<small id="langnote" data-noi18n>${esc(cfg.note)}</small>`);
+  out = put(out, 'ld', ldFor(out, l));
   fs.mkdirSync(path.join(R, l), { recursive: true }); fs.writeFileSync(path.join(R, l, 'index.html'), out);
 }
 // sitemap and snapshot data for the preview image

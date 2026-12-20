@@ -1692,6 +1692,10 @@ $('share').addEventListener('click', () => {
   const done = (msg) => { $('copied').textContent = msg; setTimeout(() => { $('copied').textContent = ''; }, 2500); };
   try { navigator.clipboard.writeText(url).then(() => done('Link copied'), () => done(url)); } catch (e) { done(url); }
 });
+// one-tap share links: the forecast line and the current view's link, filled in just before the tap opens them
+function shareLinks() { saveHash(); const url = location.href.split('#')[0] + '#' + viewHash(), u = encodeURIComponent(url), t = encodeURIComponent(TT('Bitcoin price outlook') + ': ' + ($('answer').textContent || '').trim());
+  $('shwa').href = `https://wa.me/?text=${t}%20${u}`; $('shtg').href = `https://t.me/share/url?url=${u}&text=${t}`; $('shx').href = `https://x.com/intent/post?text=${t}&url=${u}`; $('shfb').href = `https://www.facebook.com/sharer/sharer.php?u=${u}`; }
+for (const [id, n] of [['shwa', 'whatsapp'], ['shtg', 'telegram'], ['shx', 'x'], ['shfb', 'facebook']]) { const a = $(id); if (!a) continue; const go = () => { try { if (S) shareLinks(); } catch (e) {} }; a.addEventListener('pointerdown', go); a.addEventListener('focus', go); a.addEventListener('click', () => { go(); tk('share-' + n); }); }
 $('target').addEventListener('change', saveHash);
 $('tdate').addEventListener('change', saveHash);
 $('z').addEventListener('change', saveHash);

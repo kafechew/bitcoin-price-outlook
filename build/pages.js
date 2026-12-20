@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path');
 
 module.exports = function build(c) {
-  const { R, S, M, P, EV, RMI, LAST, cyc, past, cur, lowFall, now, p, asof, b365, measured, weeks, I18, fmt, usd, rm, pc, esc, SITE, missing } = c;
+  const { BT, R, S, M, P, EV, RMI, LAST, cyc, past, cur, lowFall, now, p, asof, b365, measured, weeks, I18, fmt, usd, rm, pc, esc, SITE, missing } = c;
   const LANGS = ['en', 'ms', 'zh'], HTML_LANG = { en: 'en', ms: 'ms', zh: 'zh-Hans' };
   const DICT = { ms: JSON.parse(fs.readFileSync(path.join(R, 'lang/ms.json'), 'utf8')), zh: JSON.parse(fs.readFileSync(path.join(R, 'lang/zh.json'), 'utf8')) };
   const T = (l, s) => {
@@ -21,7 +21,23 @@ module.exports = function build(c) {
   const ord = ['', '1st', '2nd', '3rd', '4th', '5th'];
   const pages = [];   // [relative path] for the sitemap
 
-  const page = (l, title, desc, rel, body) => `<!DOCTYPE html>
+  const OGS = [];   // share pictures for build/og.py to draw
+  const ogFor = (l, name, spec) => { const file = `og/${l}/${name}.png`; OGS.push({ file, lang: l, ...spec }); return fs.existsSync(path.join(R, file)) ? SITE + file : SITE + (l === 'en' ? 'og.png' : `og-${l}.png`); };
+  const isoAsof = M.isoOf(LAST);
+  const ld = (l, title, desc, rel, meta) => {
+    const pub = { '@type': 'Organization', name: 'kheai', url: 'https://kheai.com/' };
+    const o = { '@context': 'https://schema.org', '@type': meta.type || 'WebPage', headline: title.split(' | ')[0], name: title.split(' | ')[0], description: desc, url: base(l) + rel, inLanguage: HTML_LANG[l], dateModified: meta.modified || isoAsof, author: pub, publisher: pub, isPartOf: { '@type': 'WebSite', name: 'Bitcoin price outlook', url: SITE } };
+    if (meta.published) o.datePublished = meta.published;
+    if (meta.about) o.about = meta.about;
+    if (meta.image) o.image = meta.image;
+    const crumbs = [{ '@type': 'ListItem', position: 1, name: T(l, 'Bitcoin price outlook'), item: base(l) }].concat(meta.crumb ? [{ '@type': 'ListItem', position: 2, name: meta.crumb[0], item: base(l) + meta.crumb[1] }] : []).concat([{ '@type': 'ListItem', position: meta.crumb ? 3 : 2, name: title.split(' | ')[0], item: base(l) + rel }]);
+    return `<script type="application/ld+json">${JSON.stringify([o, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs }]).replace(/</g, '\\u003c')}</script>`;
+  };
+  const shareRow = (l, title, url) => { const t = encodeURIComponent(title.split(' | ')[0]), u = encodeURIComponent(url), tu = encodeURIComponent(title.split(' | ')[0] + ' ' + url);
+    return `<p class="wrap share">${esc(T(l, 'Share'))}: <a href="https://wa.me/?text=${tu}" rel="noopener" target="_blank">WhatsApp</a> \u00b7 <a href="https://t.me/share/url?url=${u}&amp;text=${t}" rel="noopener" target="_blank">Telegram</a> \u00b7 <a href="https://x.com/intent/post?text=${t}&amp;url=${u}" rel="noopener" target="_blank">X</a> \u00b7 <a href="https://www.facebook.com/sharer/sharer.php?u=${u}" rel="noopener" target="_blank">Facebook</a></p>`; };
+  const page = (l, title, desc, rel, body0, meta = {}) => { const img = meta.og ? ogFor(l, meta.og.name, meta.og) : SITE + (l === 'en' ? 'og.png' : `og-${l}.png`); meta.image = img;
+    const body = body0.replace('</div></header>', `<p class="upd">${esc(T(l, `Updated ${fmt(LAST)}`))}${meta.published ? ' \u00b7 ' + esc(T(l, `First published ${fmt(M.dayOf(meta.published))}`)) : ''}</p></div></header>`).replace('<footer', shareRow(l, title, base(l) + rel) + '\n<footer');
+    return `<!DOCTYPE html>
 <html lang="${HTML_LANG[l]}">
 <head>
 <meta charset="utf-8">
@@ -35,8 +51,14 @@ ${LANGS.map((x) => `<link rel="alternate" hreflang="${HTML_LANG[x]}" href="${bas
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${base(l)}${rel}">
-<meta property="og:image" content="${SITE}${l === 'en' ? 'og.png' : `og-${l}.png`}">
+<meta property="og:image" content="${img}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="${esc(T(l, 'Bitcoin price outlook'))}">
+<meta property="og:locale" content="${{ en: 'en_US', ms: 'ms_MY', zh: 'zh_CN' }[l]}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${img}">
+${ld(l, title, desc, rel, meta)}
 <link rel="alternate" type="application/rss+xml" title="Bitcoin price outlook, weekly" href="${SITE}feed.xml">
 <link rel="icon" href="${SITE}icon-192.png">
 <style>
@@ -58,6 +80,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 .pic{width:100%;height:auto;display:block;margin:12px 0;color:var(--ink)}
 footer{color:var(--mute);font-size:14px;padding:28px 0 40px}
 footer a{color:var(--mute)}
+.upd{font-size:14px;color:#a3a3a3;margin:6px 0 0}
+.share{font-size:15px;margin-top:24px}
 </style>
 </head>
 <body>
@@ -65,11 +89,11 @@ ${body}
 <script src="${SITE}count.js" defer></script>
 </body>
 </html>
-`;
+`; };
   // the top bar and the footer, shared by every page
   const langLinks = (l, rel) => `<span class="lang">${LANGS.filter((x) => x !== l).map((x) => `<a href="${base(x)}${rel}" hreflang="${HTML_LANG[x]}" lang="${HTML_LANG[x]}">${{ en: 'English', ms: 'Bahasa Melayu', zh: '中文' }[x]}</a>`).join(' \u00b7 ')}</span>`;
   const top = (l, rel, extra = '') => `${langLinks(l, rel)}<a href="${base(l)}">\u2190 ${esc(T(l, 'Bitcoin price outlook'))}</a>${extra}`;
-  const foot = (l, lead) => `<footer class="wrap">${lead ? esc(T(l, lead)) + ' ' : ''}${esc(T(l, 'Nothing here is financial advice.'))}<br><a href="${base(l)}learn.html">${esc(T(l, 'Bitcoin in 5 minutes'))}</a> \u00b7 <a href="${base(l)}halving/">${esc(T(l, 'Next halving'))}</a> \u00b7 <a href="${base(l)}event/">${esc(T(l, 'All events'))}</a> \u00b7 <a href="${base(l)}week/">${esc(T(l, 'Weekly recaps'))}</a> \u00b7 <a href="${base(l)}how-it-was-made.html">${esc(T(l, 'How this was made'))}</a> \u00b7 <a href="${base(l)}privacy.html">${esc(T(l, 'Privacy'))}</a>${l === 'en' ? '' : `<br>${esc(T(l, 'This translation was made with AI and has not been checked by a native speaker.'))}`}</footer>`;
+  const foot = (l, lead) => `<footer class="wrap">${lead ? esc(T(l, lead)) + ' ' : ''}${esc(T(l, 'Nothing here is financial advice.'))}<br><a href="${base(l)}learn.html">${esc(T(l, 'Bitcoin in 5 minutes'))}</a> \u00b7 <a href="${base(l)}prediction-2027.html">${esc(T(l, 'Prediction for 2027'))}</a> \u00b7 <a href="${base(l)}prediction-2028.html">${esc(T(l, 'Prediction for 2028'))}</a> \u00b7 <a href="${base(l)}halving/">${esc(T(l, 'Next halving'))}</a> \u00b7 <a href="${base(l)}event/">${esc(T(l, 'All events'))}</a> \u00b7 <a href="${base(l)}week/">${esc(T(l, 'Weekly recaps'))}</a> \u00b7 <a href="${base(l)}how-it-was-made.html">${esc(T(l, 'How this was made'))}</a> \u00b7 <a href="${base(l)}privacy.html">${esc(T(l, 'Privacy'))}</a>${l === 'en' ? '' : `<br>${esc(T(l, 'This translation was made with AI and has not been checked by a native speaker.'))}`}</footer>`;
   const fig = (b, t) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`;
   const cat = (l, k) => T(l, { adoption: 'adoption', 'hack/failure': 'hack or failure', 'leverage/liquidation': 'leverage and liquidations', macro: 'the wider economy', 'market structure': 'market structure', policy: 'policy', regulation: 'regulation' }[k] || k);
 
@@ -88,6 +112,9 @@ ${body}
       + (mark ? `<line x1="${X(d).toFixed(1)}" x2="${X(d).toFixed(1)}" y1="${Tt}" y2="${H - B}" stroke="#f7931a" stroke-width="2"/><circle cx="${X(d).toFixed(1)}" cy="${Y(S.at(d)).toFixed(1)}" r="5" fill="#f7931a"/>` : '')
       + `<text x="${L}" y="${H - 6}" font-size="12" fill="currentColor" fill-opacity=".6">${M.isoOf(a).slice(0, 4)}</text><text x="${W - Rr}" y="${H - 6}" text-anchor="end" font-size="12" fill="currentColor" fill-opacity=".6">${M.isoOf(b).slice(0, 4)}</text></svg>`;
   }
+
+  // points for a share picture's small chart, each [x, y] from 0 to 1, and where to mark
+  const ptsFor = (a, b, d) => { a = Math.max(S.day0, a); b = Math.min(LAST, b); let lo = Infinity, hi = -Infinity; for (let x = a; x <= b; x++) { lo = Math.min(lo, S.at(x)); hi = Math.max(hi, S.at(x)); } const st = Math.max(1, Math.floor((b - a) / 140)), out2 = []; for (let x = a; x <= b; x += st) out2.push([+((x - a) / (b - a)).toFixed(4), +((S.at(x) - lo) / (hi - lo || 1)).toFixed(4)]); return { pts: out2, mark: d == null ? null : [+((d - a) / (b - a)).toFixed(4), +((S.at(d) - lo) / (hi - lo || 1)).toFixed(4)] }; };
 
   // ----- weekly recaps -----
   const recapOf = (l, w, i) => {
@@ -114,7 +141,7 @@ ${nav ? `<p>${nav}</p>` : ''}
 <p><a href="${base(l)}">${esc(T(l, 'Open the full forecast, odds and charts'))}</a></p>
 </main>
 ${foot(l, 'Prices are daily closes in US dollars from Coin Metrics and Bitstamp. Past patterns are not promises.')}`;
-    return { rel, title, html: page(l, title + ' | ' + T(l, 'Bitcoin price outlook'), desc, rel, body) };
+    return { rel, title, html: page(l, title + ' | ' + T(l, 'Bitcoin price outlook'), desc, rel, body, { type: 'Article', published: w.made, crumb: [T(l, 'Weekly recaps'), 'week/'], og: { name: `week/${w.made}`, kicker: T(l, 'Weekly recap'), title: T(l, `Week to ${fmt(d)}`), big: usd(w.close), bigLabel: T(l, `${sgn(chg)} on the week`), line: T(l, `One-year range ${usd(w.l1)} to ${usd(w.h1)}`), chart: ptsFor(d - 120, d, d) } }) };
   };
 
   // ----- one page per event -----
@@ -145,7 +172,7 @@ ${same.length ? `<h2>${esc(T(l, 'Related events'))}</h2><ul>${same.map((x) => `<
 <p><a href="${base(l)}">${esc(T(l, 'Open the forecast and the average path after each kind of event'))}</a></p>
 </main>
 ${foot(l, 'Prices are daily closes in US dollars from Coin Metrics and Bitstamp, updated every Sunday. Past patterns are not promises.')}`;
-    return page(l, title + ' | ' + T(l, 'Bitcoin price outlook'), desc, rel, body);
+    return page(l, title + ' | ' + T(l, 'Bitcoin price outlook'), desc, rel, body, { type: 'Article', crumb: [T(l, 'All events'), 'event/'], about: { '@type': 'Event', name: e.title, startDate: e.date }, og: { name: `event/${e.slug}`, kicker: T(l, 'Bitcoin event') + ' \u00b7 ' + FD(l, e.d), title: et, big: m30 == null ? usd(p0) : sgn(m30), bigLabel: m30 == null ? T(l, `close on ${fmt(e.d)}`) : T(l, '30 days later'), line: m90 == null ? T(l, `close on ${fmt(e.d)}`) + ' ' + usd(p0) : T(l, `${sgn(m90)} after 90 days`), chart: ptsFor(e.d - 90, e.d + 180, e.d) } });
   };
 
   // ----- the next halving -----
@@ -169,7 +196,7 @@ ${miniChart(LAST, T(l, 'Bitcoin price since 2012 with each halving marked'), M.d
 </main>
 ${foot(l, 'Block dates are estimates until the block is mined. Prices are daily closes in US dollars from Coin Metrics and Bitstamp, updated every Sunday.')}
 <script>(async()=>{try{const r=await fetch('https://mempool.space/api/blocks/tip/height');const h=+await r.text();if(!(h>0))return;const left=1050000-h,at=new Date(Date.now()+left*6e5),el=document.getElementById('hlive');el.hidden=false;el.textContent=${JSON.stringify(liveTpl)}.replace('{h}',h.toLocaleString('en-US')).replace('{left}',left.toLocaleString('en-US')).replace('{date}',at.toLocaleDateString(${JSON.stringify(HTML_LANG[l] === 'en' ? 'en-GB' : HTML_LANG[l])},{day:'numeric',month:'short',year:'numeric'}))}catch(e){}})()</script>`;
-    return page(l, T(l, 'Next bitcoin halving: around April 2028') + ' | ' + T(l, 'Bitcoin price outlook'), T(l, 'The fifth bitcoin halving is expected around April 2028 at block 1,050,000, when the block reward falls to 1.5625 BTC. What happened after each past halving.'), rel, body);
+    return page(l, T(l, 'Next bitcoin halving: around April 2028') + ' | ' + T(l, 'Bitcoin price outlook'), T(l, 'The fifth bitcoin halving is expected around April 2028 at block 1,050,000, when the block reward falls to 1.5625 BTC. What happened after each past halving.'), rel, body, { type: 'Article', og: { name: 'halving', kicker: T(l, 'Next halving'), title: T(l, 'Around April 2028'), big: T(l, `${dTo} days`), bigLabel: T(l, 'to block 1,050,000'), line: T(l, 'The reward falls from 3.125 to 1.5625 BTC'), chart: ptsFor(M.dayOf('2012-01-01'), LAST, null) } });
   };
 
   // ----- Bitcoin in 5 minutes -----
@@ -193,7 +220,36 @@ ${sec('Staying safe', 'Never share your recovery phrase, the list of words that 
 <p><a href="${base(l)}#quiz">${esc(T(l, 'Take the ten-question bitcoin history quiz'))}</a> \u00b7 <a href="${base(l)}halving/">${esc(T(l, 'Read about the next halving'))}</a> \u00b7 <a href="${base(l)}">${esc(T(l, 'See the price forecast'))}</a></p>
 </main>
 ${foot(l, '')}`;
-    return page(l, T(l, 'Bitcoin in 5 minutes') + ' | ' + T(l, 'Bitcoin price outlook'), T(l, 'What bitcoin is, how blocks, mining and the halving work, and why the price swings so much, explained in plain words.'), rel, body);
+    return page(l, T(l, 'Bitcoin in 5 minutes') + ' | ' + T(l, 'Bitcoin price outlook'), T(l, 'What bitcoin is, how blocks, mining and the halving work, and why the price swings so much, explained in plain words.'), rel, body, { type: 'Article', og: { name: 'learn', kicker: T(l, 'Bitcoin price outlook'), title: T(l, 'Bitcoin in 5 minutes'), big: T(l, '21 million'), bigLabel: T(l, 'the most bitcoin there will ever be'), line: T(l, 'Blocks, mining, the halving and why the price swings'), chart: ptsFor(M.dayOf('2012-01-01'), LAST, null) } });
+  };
+
+  // ----- price prediction for a calendar year -----
+  const predPage = (l, Y) => {
+    const rel = `prediction-${Y}.html`, endD = M.dayOf(`${Y}-12-31`), k = endD - LAST, f = M.forecast(S, LAST, k, 0.6), Q = (v) => usd(Math.pow(10, v));
+    let athD = S.day0; for (let x = S.day0; x <= LAST; x++) if (S.at(x) > S.at(athD)) athD = x;
+    const oNow = M.odds(S, LAST, k, p).bl, oAth = M.odds(S, LAST, k, P(athD)).bl;
+    const yr = (y) => P(M.dayOf(`${y}-12-31`)) / P(M.dayOf(`${y}-01-01`)) - 1;
+    const bt = BT.horizons[k > 500 ? '730' : '365'], horizonWord = k > 500 ? 'two-year' : 'one-year';
+    const title = T(l, `Bitcoin price prediction for ${Y}: what the models say`);
+    const lead = T(l, `From the close of ${usd(p)} on ${asof}, the blend of three models puts bitcoin at the end of ${Y} most likely between ${Q(f.bl.at.lo)} and ${Q(f.bl.at.hi)}, with a middle of ${Q(f.bl.at.mid)}. That is a range from a study of past patterns, not a target or a promise.`);
+    const cyc2 = Y === 2027 ? T(l, `${Y} is the year before the next halving, expected around April 2028. The same year in earlier cycles: 2015 ${sgn(yr(2015))}, 2019 ${sgn(yr(2019))} and 2023 ${sgn(yr(2023))}.`) : T(l, `${Y} is a halving year, with the halving expected around April. Earlier halving years: 2012 ${sgn(yr(2012))}, 2016 ${sgn(yr(2016))}, 2020 ${sgn(yr(2020))} and 2024 ${sgn(yr(2024))}.`);
+    const row = (name, a) => `<tr><td>${esc(T(l, name))}</td><td>${esc(Q(a.lo))}</td><td>${esc(Q(a.mid))}</td><td>${esc(Q(a.hi))}</td></tr>`;
+    const other = Y === 2027 ? 2028 : 2027;
+    const body = `<header><div class="wrap">${top(l, rel)}<h1>${esc(title)}</h1><p>${esc(lead)}</p></div></header>
+<main class="wrap">
+<div class="figs">${fig(Q(f.bl.at.lo), T(l, 'low end of the 80% range'))}${fig(Q(f.bl.at.mid), T(l, 'middle'))}${fig(Q(f.bl.at.hi), T(l, 'high end of the 80% range'))}${fig(pc(oNow), T(l, `chance the models give of ending ${Y} above ${usd(p)}`))}${fig(pc(oAth), T(l, `chance of ending ${Y} above the ${usd(P(athD))} record`))}${fig(usd(p), T(l, `close on ${asof}`))}</div>
+<h2>${esc(T(l, 'Each model\u2019s view'))}</h2>
+<div style="overflow-x:auto"><table><thead><tr><th>${esc(T(l, 'Model'))}</th><th>${esc(T(l, 'Low'))}</th><th>${esc(T(l, 'Middle'))}</th><th>${esc(T(l, 'High'))}</th></tr></thead><tbody>${row('Power-law trend', f.pl.at)}${row('Halving-cycle analog', f.ca.at)}${row('Last 4 years of moves', f.rh.at)}${row('Blend of all three', f.bl.at)}</tbody></table></div>
+<h2>${esc(T(l, `Where ${Y} sits in the halving cycle`))}</h2>
+<p>${esc(cyc2)}</p>
+<h2>${esc(T(l, 'How far to trust it'))}</h2>
+<p>${esc(T(l, `In the backtest since 2016, ${pc(bt.bl.coverage)} of the blend's ${horizonWord} ranges held the real price, but its typical miss on the middle was ${Math.round(bt.bl.medianMissPct)}%. Missing by half the price is normal this far ahead.`))}</p>
+<h2>${esc(T(l, 'Why no one can know'))}</h2>
+<p>${esc(T(l, 'Bitcoin has had only four halvings, so every pattern here rests on a handful of examples, and news can push the price far outside any range. The figures update every Sunday as new prices come in. Nothing here is financial advice.'))}</p>
+<p><a href="${base(l)}">${esc(T(l, 'See the live forecast and change the horizon'))}</a> \u00b7 <a href="${base(l)}prediction-${other}.html">${esc(T(l, `Bitcoin price prediction for ${other}`))}</a> \u00b7 <a href="${base(l)}halving/">${esc(T(l, 'Next halving'))}</a></p>
+</main>
+${foot(l, 'Prices are daily closes in US dollars from Coin Metrics and Bitstamp, updated every Sunday. Past patterns are not promises.')}`;
+    return page(l, title + ' | ' + T(l, 'Bitcoin price outlook'), lead, rel, body, { type: 'Article', og: { name: `prediction-${Y}`, kicker: T(l, 'Bitcoin price prediction'), title: String(Y), big: `${Q(f.bl.at.lo)} \u2013 ${Q(f.bl.at.hi)}`, bigLabel: T(l, `most likely range at the end of ${Y}`), line: T(l, `middle ${Q(f.bl.at.mid)} \u00b7 not financial advice`), chart: ptsFor(LAST - 4 * 365, LAST, LAST) } });
   };
 
   // ----- how it was made, and privacy -----
@@ -214,7 +270,7 @@ ${foot(l, '')}`;
 <p><a href="https://kheai.com/"><b>${esc(T(l, 'See kheai.com'))}</b></a> \u00b7 <a href="https://kheai.com/blog/what-is-visibility-engineering">${esc(T(l, 'What is visibility engineering?'))}</a></p>
 </main>
 ${foot(l, 'Bitcoin has had only four halvings, so every pattern rests on a handful of examples.')}`;
-    return page(l, T(l, 'How the Bitcoin price outlook was made') + ' | ' + T(l, 'Bitcoin price outlook'), T(l, 'A small case study in building a forecast site that people, search engines and AI tools can all read.'), rel, body);
+    return page(l, T(l, 'How the Bitcoin price outlook was made') + ' | ' + T(l, 'Bitcoin price outlook'), T(l, 'A small case study in building a forecast site that people, search engines and AI tools can all read.'), rel, body, { type: 'Article' });
   };
   const privacyPage = (l) => {
     const rel = 'privacy.html', li = (s) => `<li>${esc(T(l, s))}</li>`;
@@ -242,9 +298,12 @@ ${foot(l, 'Past patterns are not promises.')}`));
 ${foot(l, 'Past patterns are not promises.')}`));
     out(l, 'halving/index.html', halvingPage(l));
     out(l, 'learn.html', learnPage(l));
+    out(l, 'prediction-2027.html', predPage(l, 2027));
+    out(l, 'prediction-2028.html', predPage(l, 2028));
     out(l, 'how-it-was-made.html', howPage(l));
     out(l, 'privacy.html', privacyPage(l));
   }
-  pages.push('week/', ...weeks.map((w) => `week/${w.made}.html`), 'event/', ...EVS.map((e) => `event/${e.slug}.html`), 'halving/', 'learn.html', 'how-it-was-made.html', 'privacy.html');
+  pages.push('week/', ...weeks.map((w) => `week/${w.made}.html`), 'event/', ...EVS.map((e) => `event/${e.slug}.html`), 'halving/', 'learn.html', 'prediction-2027.html', 'prediction-2028.html', 'how-it-was-made.html', 'privacy.html');
+  fs.writeFileSync(path.join(R, 'data/og_pages.json'), JSON.stringify(OGS));
   return { recaps: recapsEn, pages, EVS };
 };
