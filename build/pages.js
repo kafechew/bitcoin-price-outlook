@@ -12,7 +12,7 @@ module.exports = function build(c) {
     if (l === 'en') return s;
     const { key, vals } = I18.template(s), t = DICT[l][key];
     if (t == null) { if (/[A-Za-z]{3}/.test(key)) missing[key] = 1; return s; }
-    return I18.tidy(t.replace(/\{(\d+)\}/g, (_, i) => vals[+i] == null ? '' : I18.loc(vals[+i], l)), l);
+    return I18.tidy(t.replace(/\{(\d+)\}/g, (_, i) => vals[+i] == null ? '' : I18.loc(vals[+i], l)), l).replace(/,\s*([,，。])/g, '$1');
   };
   const base = (l) => SITE + (l === 'en' ? '' : l + '/');
   const out = (l, rel, html) => { const f = path.join(R, l === 'en' ? '' : l, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); };
