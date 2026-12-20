@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>比特币价格展望是如何打造的 | 比特币价格展望</title>
+<meta name="description" content="一个小型案例研究：打造一个人类、搜索引擎和AI工具都能读懂的预测网站。">
+<link rel="canonical" href="https://bitcoin.kheai.com/zh/how-it-was-made.html">
+<link rel="alternate" hreflang="en" href="https://bitcoin.kheai.com/how-it-was-made.html">
+<link rel="alternate" hreflang="ms" href="https://bitcoin.kheai.com/ms/how-it-was-made.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://bitcoin.kheai.com/zh/how-it-was-made.html">
+<link rel="alternate" hreflang="x-default" href="https://bitcoin.kheai.com/how-it-was-made.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="比特币价格展望是如何打造的 | 比特币价格展望">
+<meta property="og:description" content="一个小型案例研究：打造一个人类、搜索引擎和AI工具都能读懂的预测网站。">
+<meta property="og:url" content="https://bitcoin.kheai.com/zh/how-it-was-made.html">
+<meta property="og:image" content="https://bitcoin.kheai.com/og-zh.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Bitcoin price outlook, weekly" href="https://bitcoin.kheai.com/feed.xml">
+<link rel="icon" href="https://bitcoin.kheai.com/icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f1f1f1);--mute:light-dark(#5f5f5f,#a3a3a3);--line:light-dark(#e2e2e2,#2b2b2b);--acc:#f7931a;--acc2:light-dark(#b85f00,#ffb257)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#111;color:#f4f4f4;border-top:6px solid var(--acc)}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header .wrap{padding:22px 20px}
+header a{color:#ffb257}
+h1{font-size:clamp(26px,4.5vw,38px);line-height:1.15;margin:8px 0}
+h2{font-size:22px;margin:28px 0 8px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin:16px 0}
+.figs div{background:var(--bg);padding:10px 12px}.figs b{display:block;font-size:24px;line-height:1.2}.figs span{font-size:14px;color:var(--mute)}
+a{color:var(--acc2)}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.lang{float:right;font-size:14px}
+.pic{width:100%;height:auto;display:block;margin:12px 0;color:var(--ink)}
+footer{color:var(--mute);font-size:14px;padding:28px 0 40px}
+footer a{color:var(--mute)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="lang"><a href="https://bitcoin.kheai.com/how-it-was-made.html" hreflang="en" lang="en">English</a> · <a href="https://bitcoin.kheai.com/ms/how-it-was-made.html" hreflang="ms" lang="ms">Bahasa Melayu</a></span><a href="https://bitcoin.kheai.com/zh/">← 比特币价格展望</a><h1>比特币价格展望是如何打造的</h1><p>一个小型案例研究：打造一个人类、搜索引擎和AI工具都能读懂的预测网站。</p></div></header>
+<main class="wrap">
+<h2>这是什么</h2>
+<p>一个公开的预测，推算比特币一年后可能的价位，依据16年的每日价格、四个减半周期和50个有日期的事件。它公开自身的历史表现，让访客看到预测偏差有多大。这是对过往规律的研究，不构成投资建议，没有广告，也没有购买链接。</p>
+<h2>预测如何运作</h2>
+<p>将三个简单模型综合起来：长期幂律趋势、以往减半周期的走势（彼此向中间收缩），以及过去四年价格变动的分布。回测从2016起，在每月1日做一次预测，只使用当时已知的价格。在一年期上，综合模型的区间有93%涵盖了真实价格，但其中间值的典型偏差为57%。预测日记每周保存当周的预测，让真实记录随时间累积。</p>
+<h2>是什么让它容易被找到</h2>
+<ul><li>预测、数据和解答每周都直接写进HTML，因此不运行脚本的工具也能读取。</li><li>每个页面都有英文、马来文和中文版本，各有独立网址并互相链接，还有各自的链接预览图。</li><li>问答部分回答人们搜索的问题，答案就在第一句。</li><li>50个事件各有专属页面，另有下一次减半的页面和一份给新手的简短指南，每周还会新增一篇回顾页面。</li><li>网站地图列出所有页面，订阅源则推送每周展望。</li><li>访客可以分享一张图片，或一段自2010以来比特币走势的短回放视频。</li></ul>
+<h2>刻意省略了什么</h2>
+<p>没有llms.txt文件，也没有FAQ标记，因为两者对搜索或AI回答的效果都未获证实。不承诺排名，因为搜索引擎以外没有人能做此承诺。没有广告、打赏或推荐链接。</p>
+<h2>数据来源</h2>
+<p>每日收盘价来自Coin Metrics免费数据档案（CC BY-NC 4.0），截至2026年5月，之后使用Bitstamp分钟数据，每周日更新。实时价格来自CoinGecko或Coinbase，网络数据来自mempool.space，汇率来自欧洲央行（经由Frankfurter）。每个事件都链接到各自的来源。</p>
+<p><a href="https://kheai.com/"><b>查看kheai.com</b></a> · <a href="https://kheai.com/blog/what-is-visibility-engineering">什么是可见性工程？</a></p>
+</main>
+<footer class="wrap">比特币只经历过四次减半，所以每个规律都只建立在寥寥几个例子上。 本页内容不构成投资建议。<br><a href="https://bitcoin.kheai.com/zh/learn.html">5分钟了解比特币</a> · <a href="https://bitcoin.kheai.com/zh/halving/">下次减半</a> · <a href="https://bitcoin.kheai.com/zh/event/">全部事件</a> · <a href="https://bitcoin.kheai.com/zh/week/">每周回顾</a> · <a href="https://bitcoin.kheai.com/zh/how-it-was-made.html">制作过程</a> · <a href="https://bitcoin.kheai.com/zh/privacy.html">隐私</a><br>本译文由AI生成，未经母语人士校对。</footer>
+<script src="https://bitcoin.kheai.com/count.js" defer></script>
+</body>
+</html>

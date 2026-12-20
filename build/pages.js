@@ -1,0 +1,250 @@
+// The standalone pages, each in English, Malay and Chinese: weekly recaps, one page per event, the next halving,
+// Bitcoin in 5 minutes, how it was made, and privacy. Called by build/snapshot.js, which passes the week's figures.
+// Sentences are written in English and swapped for the lang/ms.json and lang/zh.json translations; numbers, prices and
+// dates in a sentence become {0}, {1}... so one translation fits every week. A sentence with no translation stays in English.
+const fs = require('fs'), path = require('path');
+
+module.exports = function build(c) {
+  const { R, S, M, P, EV, RMI, LAST, cyc, past, cur, lowFall, now, p, asof, b365, measured, weeks, I18, fmt, usd, rm, pc, esc, SITE, missing } = c;
+  const LANGS = ['en', 'ms', 'zh'], HTML_LANG = { en: 'en', ms: 'ms', zh: 'zh-Hans' };
+  const DICT = { ms: JSON.parse(fs.readFileSync(path.join(R, 'lang/ms.json'), 'utf8')), zh: JSON.parse(fs.readFileSync(path.join(R, 'lang/zh.json'), 'utf8')) };
+  const T = (l, s) => {
+    if (l === 'en') return s;
+    const { key, vals } = I18.template(s), t = DICT[l][key];
+    if (t == null) { if (/[A-Za-z]{3}/.test(key)) missing[key] = 1; return s; }
+    return I18.tidy(t.replace(/\{(\d+)\}/g, (_, i) => vals[+i] == null ? '' : I18.loc(vals[+i], l)), l);
+  };
+  const base = (l) => SITE + (l === 'en' ? '' : l + '/');
+  const out = (l, rel, html) => { const f = path.join(R, l === 'en' ? '' : l, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); };
+  const FD = (l, d) => l === 'en' ? fmt(d) : I18.locDate(fmt(d), l);
+  const sgn = (x) => (x >= 0 ? '+' : '\u2212') + pc(Math.abs(x));
+  const ord = ['', '1st', '2nd', '3rd', '4th', '5th'];
+  const pages = [];   // [relative path] for the sitemap
+
+  const page = (l, title, desc, rel, body) => `<!DOCTYPE html>
+<html lang="${HTML_LANG[l]}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${base(l)}${rel}">
+${LANGS.map((x) => `<link rel="alternate" hreflang="${HTML_LANG[x]}" href="${base(x)}${rel}">`).join('\n')}
+<link rel="alternate" hreflang="x-default" href="${SITE}${rel}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${base(l)}${rel}">
+<meta property="og:image" content="${SITE}${l === 'en' ? 'og.png' : `og-${l}.png`}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Bitcoin price outlook, weekly" href="${SITE}feed.xml">
+<link rel="icon" href="${SITE}icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f1f1f1);--mute:light-dark(#5f5f5f,#a3a3a3);--line:light-dark(#e2e2e2,#2b2b2b);--acc:#f7931a;--acc2:light-dark(#b85f00,#ffb257)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#111;color:#f4f4f4;border-top:6px solid var(--acc)}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header .wrap{padding:22px 20px}
+header a{color:#ffb257}
+h1{font-size:clamp(26px,4.5vw,38px);line-height:1.15;margin:8px 0}
+h2{font-size:22px;margin:28px 0 8px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin:16px 0}
+.figs div{background:var(--bg);padding:10px 12px}.figs b{display:block;font-size:24px;line-height:1.2}.figs span{font-size:14px;color:var(--mute)}
+a{color:var(--acc2)}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.lang{float:right;font-size:14px}
+.pic{width:100%;height:auto;display:block;margin:12px 0;color:var(--ink)}
+footer{color:var(--mute);font-size:14px;padding:28px 0 40px}
+footer a{color:var(--mute)}
+</style>
+</head>
+<body>
+${body}
+<script src="${SITE}count.js" defer></script>
+</body>
+</html>
+`;
+  // the top bar and the footer, shared by every page
+  const langLinks = (l, rel) => `<span class="lang">${LANGS.filter((x) => x !== l).map((x) => `<a href="${base(x)}${rel}" hreflang="${HTML_LANG[x]}" lang="${HTML_LANG[x]}">${{ en: 'English', ms: 'Bahasa Melayu', zh: '中文' }[x]}</a>`).join(' \u00b7 ')}</span>`;
+  const top = (l, rel, extra = '') => `${langLinks(l, rel)}<a href="${base(l)}">\u2190 ${esc(T(l, 'Bitcoin price outlook'))}</a>${extra}`;
+  const foot = (l, lead) => `<footer class="wrap">${lead ? esc(T(l, lead)) + ' ' : ''}${esc(T(l, 'Nothing here is financial advice.'))}<br><a href="${base(l)}learn.html">${esc(T(l, 'Bitcoin in 5 minutes'))}</a> \u00b7 <a href="${base(l)}halving/">${esc(T(l, 'Next halving'))}</a> \u00b7 <a href="${base(l)}event/">${esc(T(l, 'All events'))}</a> \u00b7 <a href="${base(l)}week/">${esc(T(l, 'Weekly recaps'))}</a> \u00b7 <a href="${base(l)}how-it-was-made.html">${esc(T(l, 'How this was made'))}</a> \u00b7 <a href="${base(l)}privacy.html">${esc(T(l, 'Privacy'))}</a>${l === 'en' ? '' : `<br>${esc(T(l, 'This translation was made with AI and has not been checked by a native speaker.'))}`}</footer>`;
+  const fig = (b, t) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`;
+  const cat = (l, k) => T(l, { adoption: 'adoption', 'hack/failure': 'hack or failure', 'leverage/liquidation': 'leverage and liquidations', macro: 'the wider economy', 'market structure': 'market structure', policy: 'policy', regulation: 'regulation' }[k] || k);
+
+  // ----- a small static price chart: 90 days before to 180 days after a day, log scale -----
+  function miniChart(d, label, a0, b0, mark = true) {
+    const a = Math.max(S.day0, a0 == null ? d - 90 : a0), b = Math.min(LAST, b0 == null ? d + 180 : b0), W = 680, H = 220, L = 54, Rr = 10, Tt = 14, B = 24;
+    let lo = Infinity, hi = -Infinity; for (let x = a; x <= b; x++) { const v = S.at(x); lo = Math.min(lo, v); hi = Math.max(hi, v); }
+    lo -= 0.03; hi += 0.03; const X = (x) => L + (x - a) / Math.max(1, b - a) * (W - L - Rr), Y = (v) => Tt + (hi - v) / (hi - lo) * (H - Tt - B);
+    let pts = ''; for (let x = a; x <= b; x += Math.max(1, Math.floor((b - a) / 300))) pts += `${X(x).toFixed(1)},${Y(S.at(x)).toFixed(1)} `; pts += `${X(b).toFixed(1)},${Y(S.at(b)).toFixed(1)}`;
+    const ticks = []; for (let e = Math.floor(lo); e <= Math.ceil(hi); e++) for (const m of (hi - lo > 2 ? [1] : [1, 2, 5])) { const v = Math.log10(m) + e; if (v > lo && v < hi) ticks.push(v); }
+    const lab = (v) => { const q = Number(Math.pow(10, v).toPrecision(2)); return '$' + (q >= 1e6 ? q / 1e6 + 'M' : q >= 1000 ? q / 1000 + 'k' : q); };
+    return `<svg class="pic" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">`
+      + ticks.map((v) => `<line x1="${L}" x2="${W - Rr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="currentColor" stroke-opacity=".15"/><text x="${L - 6}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end" font-size="12" fill="currentColor" fill-opacity=".6">${lab(v)}</text>`).join('')
+      + (mark ? '' : M.HALVINGS.slice(1, 5).filter((h) => h.day > a && h.day < b).map((h) => `<line x1="${X(h.day).toFixed(1)}" x2="${X(h.day).toFixed(1)}" y1="${Tt}" y2="${H - B}" stroke="#f7931a" stroke-dasharray="4 4"/><text x="${(X(h.day) + 4).toFixed(1)}" y="${Tt + 10}" font-size="12" fill="#f7931a">${h.date.slice(0, 4)}</text>`).join(''))
+      + `<polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="1.8"/>`
+      + (mark ? `<line x1="${X(d).toFixed(1)}" x2="${X(d).toFixed(1)}" y1="${Tt}" y2="${H - B}" stroke="#f7931a" stroke-width="2"/><circle cx="${X(d).toFixed(1)}" cy="${Y(S.at(d)).toFixed(1)}" r="5" fill="#f7931a"/>` : '')
+      + `<text x="${L}" y="${H - 6}" font-size="12" fill="currentColor" fill-opacity=".6">${M.isoOf(a).slice(0, 4)}</text><text x="${W - Rr}" y="${H - 6}" text-anchor="end" font-size="12" fill="currentColor" fill-opacity=".6">${M.isoOf(b).slice(0, 4)}</text></svg>`;
+  }
+
+  // ----- weekly recaps -----
+  const recapOf = (l, w, i) => {
+    const d = M.dayOf(w.made), prevD = d - 7, p0 = P(prevD), chg = w.close / p0 - 1, prev = weeks[i - 1], nx = weeks[i + 1];
+    let hiD = prevD + 1, loD = prevD + 1; for (let x = prevD + 1; x <= d; x++) { if (S.at(x) > S.at(hiD)) hiD = x; if (S.at(x) < S.at(loD)) loD = x; }
+    let rec = S.day0; for (let x = S.day0; x <= d; x++) if (S.at(x) > S.at(rec)) rec = x;
+    const evs = EV.filter((e) => { const x = M.dayOf(e.date); return x > prevD && x <= d; });
+    const fxw = RMI.fx[w.made.slice(0, 7)] || RMI.fx[RMI.fxLast];
+    const title = T(l, `Bitcoin week to ${fmt(d)}: ${usd(w.close)}, ${sgn(chg)} on the week`);
+    const desc = T(l, `Bitcoin closed the week at ${usd(w.close)} on ${fmt(d)}. The blend of three models put it most likely between ${usd(w.l1)} and ${usd(w.h1)} a year later.`);
+    const fc = prev ? T(l, `Last week the one-year range was ${usd(prev.l1)} to ${usd(prev.h1)} (middle ${usd(prev.m1)}); this week it is ${usd(w.l1)} to ${usd(w.h1)} (middle ${usd(w.m1)}).`) : T(l, `The one-year range is ${usd(w.l1)} to ${usd(w.h1)}, with a middle of ${usd(w.m1)}. This is the first saved week, so there is no earlier week to compare.`);
+    const nav = [prev ? `<a href="${base(l)}week/${prev.made}.html">\u2190 ${esc(T(l, `Week to ${fmt(M.dayOf(prev.made))}`))}</a>` : '', nx ? `<a href="${base(l)}week/${nx.made}.html">${esc(T(l, `Week to ${fmt(M.dayOf(nx.made))}`))} \u2192</a>` : ''].filter(Boolean).join(' \u00b7 ');
+    const rel = `week/${w.made}.html`;
+    const body = `<header><div class="wrap">${top(l, rel, ` \u00b7 <a href="${base(l)}week/">${esc(T(l, 'All weeks'))}</a>`)}<h1>${esc(title)}</h1><p>${esc(desc)}</p></div></header>
+<main class="wrap">
+<div class="figs">${fig(usd(w.close), T(l, `close on ${fmt(d)}, about ${rm(w.close * fxw)}`))}${fig(sgn(chg), T(l, `from ${usd(p0)} a week earlier`))}${fig(`${usd(P(hiD))} / ${usd(P(loD))}`, T(l, 'highest and lowest close of the week'))}${fig('\u2212' + pc(1 - w.close / P(rec)), T(l, `below the ${usd(P(rec))} record of ${fmt(rec)}`))}</div>
+<h2>${esc(T(l, 'The forecast'))}</h2>
+<p>${esc(fc)} ${esc(T(l, `For three months ahead it is ${usd(w.l3)} to ${usd(w.h3)}. Each range should hold the real price about four times in five.`))}</p>
+<h2>${esc(T(l, 'The cycle'))}</h2>
+<p>${esc(T(l, `Day ${d - M.HALVINGS[4].day} after the April 2024 halving, and about ${M.HALVINGS[5].day - d} days before the next one, expected around April 2028.`))}</p>
+<h2>${esc(T(l, 'In the news'))}</h2>
+${evs.length ? '<ul>' + evs.map((e) => `<li><b>${esc(FD(l, (M.dayOf(e.date))))}: <a href="${base(l)}event/${slugOf(e)}.html">${esc(T(l, e.title))}</a>.</b> ${esc(T(l, e.note || ''))}</li>`).join('') + '</ul>' : `<p>${esc(T(l, 'No event from the app\u2019s list fell in this week.'))}</p>`}
+${nav ? `<p>${nav}</p>` : ''}
+<p><a href="${base(l)}">${esc(T(l, 'Open the full forecast, odds and charts'))}</a></p>
+</main>
+${foot(l, 'Prices are daily closes in US dollars from Coin Metrics and Bitstamp. Past patterns are not promises.')}`;
+    return { rel, title, html: page(l, title + ' | ' + T(l, 'Bitcoin price outlook'), desc, rel, body) };
+  };
+
+  // ----- one page per event -----
+  const slugOf = (e) => e.date + '-' + e.title.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/, '');
+  const cycleText = (l, d) => { const k = M.cycleOf(d); return k === 0 ? T(l, `It came ${d - M.HALVINGS[0].day} days after the first block, before any halving.`) : T(l, `It came on day ${d - M.HALVINGS[k].day} after the ${M.HALVINGS[k].date.slice(0, 4)} halving.`); };
+  const recBefore = (d) => { let r = S.day0; for (let x = S.day0; x <= d; x++) if (S.at(x) > S.at(r)) r = x; return r; };
+  const EVS = EV.map((e) => ({ ...e, d: M.dayOf(e.date), slug: slugOf(e) })).filter((e) => e.d >= S.day0 && e.d <= LAST).sort((a, b) => a.d - b.d);
+  const later = (d, n) => d + n <= LAST ? P(d + n) / P(d) - 1 : null;
+  const eventPage = (l, e, i) => {
+    const p0 = P(e.d), m7 = later(e.d, 7), m30 = later(e.d, 30), m90 = later(e.d, 90), m365 = later(e.d, 365), b30 = e.d - 30 >= S.day0 ? p0 / P(e.d - 30) - 1 : null;
+    const rec = recBefore(e.d), below = 1 - p0 / P(rec), et = T(l, e.title), rel = `event/${e.slug}.html`;
+    const ans = m30 == null ? T(l, `Bitcoin closed at ${usd(p0)} on ${fmt(e.d)}. It is too soon to say what came after: the 30-day mark falls on ${fmt(e.d + 30)}.`)
+      : m90 == null ? T(l, `Bitcoin closed at ${usd(p0)} on ${fmt(e.d)}. Thirty days later it was ${usd(P(e.d + 30))} (${sgn(m30)}).`)
+      : T(l, `Bitcoin closed at ${usd(p0)} on ${fmt(e.d)}. Thirty days later it was ${usd(P(e.d + 30))} (${sgn(m30)}), and after 90 days ${usd(P(e.d + 90))} (${sgn(m90)}).`);
+    const title = T(l, '{title}: what bitcoin did next').replace('{title}', et);
+    const desc = (T(l, e.note) + ' ' + ans).slice(0, 300);
+    const same = EVS.filter((x) => x.cat === e.cat && x.slug !== e.slug).slice(-6), prev = EVS[i - 1], next = EVS[i + 1], nt = (v) => v == null ? T(l, 'not yet') : sgn(v);
+    const body = `<header><div class="wrap">${top(l, rel, ` \u00b7 <a href="${base(l)}event/">${esc(T(l, 'All events'))}</a>`)}<h1>${esc(title)}</h1><p>${esc(ans)}</p></div></header>
+<main class="wrap">
+<p>${esc(T(l, e.note))} <a href="${esc(e.src)}" rel="noopener">${esc(T(l, 'Source'))}</a></p>
+<div class="figs">${fig(usd(p0), T(l, `close on ${fmt(e.d)}`))}${fig(nt(m7), T(l, '7 days later'))}${fig(nt(m30), T(l, '30 days later'))}${fig(nt(m90), T(l, '90 days later'))}${fig(nt(m365), T(l, 'one year later'))}${fig(b30 == null ? '\u2013' : sgn(b30), T(l, 'in the 30 days before'))}</div>
+${miniChart(e.d, T(l, `Bitcoin price from 90 days before to 180 days after ${fmt(e.d)}`))}
+<h2>${esc(T(l, 'Where it fell in the cycle'))}</h2>
+<p>${esc(cycleText(l, e.d))} ${esc(below < 0.005 ? T(l, 'The price was at a record high that day.') : T(l, `The price was ${pc(below)} below the record of ${usd(P(rec))} set on ${fmt(rec)}.`))} ${esc(T(l, 'The app files it under {cat}.').replace('{cat}', cat(l, e.cat)))}</p>
+<p>${esc(T(l, `One event rarely explains a move by itself. Across all ${EVS.length} events in the app, where the halving cycle stood mattered more than the news.`))}</p>
+${same.length ? `<h2>${esc(T(l, 'Related events'))}</h2><ul>${same.map((x) => `<li><a href="${base(l)}event/${x.slug}.html">${esc(T(l, x.title))}</a> (${esc(FD(l, (x.d)))})</li>`).join('')}</ul>` : ''}
+<p>${[prev ? `<a href="${base(l)}event/${prev.slug}.html">\u2190 ${esc(T(l, prev.title))}</a>` : '', next ? `<a href="${base(l)}event/${next.slug}.html">${esc(T(l, next.title))} \u2192</a>` : ''].filter(Boolean).join(' \u00b7 ')}</p>
+<p><a href="${base(l)}">${esc(T(l, 'Open the forecast and the average path after each kind of event'))}</a></p>
+</main>
+${foot(l, 'Prices are daily closes in US dollars from Coin Metrics and Bitstamp, updated every Sunday. Past patterns are not promises.')}`;
+    return page(l, title + ' | ' + T(l, 'Bitcoin price outlook'), desc, rel, body);
+  };
+
+  // ----- the next halving -----
+  const halvingPage = (l) => {
+    const H5 = M.HALVINGS[5], dTo = H5.day - LAST, rel = 'halving/';
+    const rows = cyc.map((cc) => { const hp = P(cc.hd), pkP = P(cc.pk), trP = P(cc.tr), done = cc.k < 4; return `<tr><td>${esc(T(l, `${ord[cc.k]} halving, ${fmt(cc.hd)}`))}</td><td>${(cc.k * 210000).toLocaleString('en-US')}</td><td>${M.HALVINGS[cc.k].reward} BTC</td><td>${esc(usd(hp))}</td><td>${esc(T(l, `${usd(pkP)}, ${(pkP / hp).toFixed(1)}x, day ${cc.pk - cc.hd}`))}</td><td>${esc(done ? T(l, `${usd(trP)}, \u2212${pc(1 - trP / pkP)}, day ${cc.tr - cc.hd}`) : T(l, `${usd(trP)} so far, \u2212${pc(1 - trP / pkP)}`))}</td></tr>`; }).join('');
+    const title = T(l, 'The next bitcoin halving: around April 2028');
+    const lead = T(l, `The fifth halving is expected around April 2028, at block 1,050,000, when the new bitcoin paid for each block falls from 3.125 to 1.5625 BTC. On ${asof} that was about ${dTo} days away, at the usual pace of one block every 10 minutes.`);
+    const liveTpl = T(l, 'Live: block {h}, so {left} blocks to go, around {date}.');
+    const body = `<header><div class="wrap">${top(l, rel)}<h1>${esc(title)}</h1><p>${esc(lead)}</p><p id="hlive" hidden></p></div></header>
+<main class="wrap">
+<h2>${esc(T(l, 'What a halving is'))}</h2>
+<p>${esc(T(l, 'Bitcoin pays the miner of each new block a set number of new coins. Every 210,000 blocks, about four years, that number halves. It started at 50 BTC in 2009 and is 3.125 BTC now. The halvings continue until about 2140, when the 21 million coins are all mined.'))}</p>
+<h2>${esc(T(l, 'What happened after each halving'))}</h2>
+<div style="overflow-x:auto"><table><thead><tr><th>${esc(T(l, 'Halving'))}</th><th>${esc(T(l, 'Block'))}</th><th>${esc(T(l, 'Reward after'))}</th><th>${esc(T(l, 'Price that day'))}</th><th>${esc(T(l, 'Peak after'))}</th><th>${esc(T(l, 'Low after the peak'))}</th></tr></thead><tbody>${rows}</tbody></table></div>
+${miniChart(LAST, T(l, 'Bitcoin price since 2012 with each halving marked'), M.dayOf('2012-01-01'), LAST, false)}
+<p>${esc(T(l, `Each past cycle peaked ${Math.min(...past.map((x) => x.pk - x.hd))} to ${Math.max(...past.map((x) => x.pk - x.hd))} days after its halving, then fell ${Math.round(Math.min(...lowFall) * 100)}% to ${Math.round(Math.max(...lowFall) * 100)}% to a low. The current cycle peaked at ${usd(P(cur.pk))} on ${fmt(cur.pk)}, day ${cur.pk - cur.hd}, and on ${asof}, day ${now}, the price was ${usd(p)}.`))}</p>
+<h2>${esc(T(l, 'Why this is thin evidence'))}</h2>
+<p>${esc(T(l, 'Three finished cycles are very few to learn from. Each peak was smaller than the one before, and big buyers such as funds now trade bitcoin, so the next cycle may not look like the last ones. The app\u2019s track record shows how wide forecasts miss.'))}</p>
+<p><a href="${base(l)}">${esc(T(l, 'See the one-year forecast, the cycle chart and the live countdown'))}</a> \u00b7 <a href="${base(l)}learn.html">${esc(T(l, 'Bitcoin in 5 minutes'))}</a></p>
+</main>
+${foot(l, 'Block dates are estimates until the block is mined. Prices are daily closes in US dollars from Coin Metrics and Bitstamp, updated every Sunday.')}
+<script>(async()=>{try{const r=await fetch('https://mempool.space/api/blocks/tip/height');const h=+await r.text();if(!(h>0))return;const left=1050000-h,at=new Date(Date.now()+left*6e5),el=document.getElementById('hlive');el.hidden=false;el.textContent=${JSON.stringify(liveTpl)}.replace('{h}',h.toLocaleString('en-US')).replace('{left}',left.toLocaleString('en-US')).replace('{date}',at.toLocaleDateString(${JSON.stringify(HTML_LANG[l] === 'en' ? 'en-GB' : HTML_LANG[l])},{day:'numeric',month:'short',year:'numeric'}))}catch(e){}})()</script>`;
+    return page(l, T(l, 'Next bitcoin halving: around April 2028') + ' | ' + T(l, 'Bitcoin price outlook'), T(l, 'The fifth bitcoin halving is expected around April 2028 at block 1,050,000, when the block reward falls to 1.5625 BTC. What happened after each past halving.'), rel, body);
+  };
+
+  // ----- Bitcoin in 5 minutes -----
+  const supplyAt = (h) => { let s = 0; for (let i = 0; i < 34; i++) { const n = Math.min(210000, Math.max(0, h + 1 - i * 210000)); s += n * 50 / Math.pow(2, i); } return s; };
+  const learnPage = (l) => {
+    const rel = 'learn.html', height = 840000 + Math.round((LAST - M.HALVINGS[4].day) * 144), mined = supplyAt(height) / 1e6;
+    const blocks = `<svg class="pic" viewBox="0 0 680 120" role="img" aria-label="${esc(T(l, 'Four blocks in a row, each linked to the one before'))}">${[0, 1, 2, 3].map((i) => `<rect x="${10 + i * 170}" y="20" width="130" height="80" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="${75 + i * 170}" y="55" text-anchor="middle" font-size="15" fill="currentColor">${esc(T(l, 'Block'))}</text><text x="${75 + i * 170}" y="78" text-anchor="middle" font-size="14" fill="currentColor" fill-opacity=".7">${(height - 3 + i).toLocaleString('en-US')}</text>${i < 3 ? `<line x1="${140 + i * 170}" y1="60" x2="${180 + i * 170}" y2="60" stroke="#f7931a" stroke-width="3"/>` : ''}`).join('')}</svg>`;
+    const steps = [[2009, 50], [2012, 25], [2016, 12.5], [2020, 6.25], [2024, 3.125], [2028, 1.5625]];
+    const rew = `<svg class="pic" viewBox="0 0 680 200" role="img" aria-label="${esc(T(l, 'The new bitcoin per block: 50, 25, 12.5, 6.25, 3.125, then 1.5625 from about 2028'))}">${steps.map(([y, r], i) => { const x = 20 + i * 110, h = r / 50 * 140; return `<rect x="${x}" y="${170 - h}" width="80" height="${h}" fill="${i === 5 ? 'none' : '#f7931a'}" stroke="#f7931a" stroke-width="2"${i === 5 ? ' stroke-dasharray="4 4"' : ''}/><text x="${x + 40}" y="${160 - h}" text-anchor="middle" font-size="14" fill="currentColor">${r}</text><text x="${x + 40}" y="192" text-anchor="middle" font-size="13" fill="currentColor" fill-opacity=".7">${y}</text>`; }).join('')}</svg>`;
+    const sec = (h, ...ps) => `<h2>${esc(T(l, h))}</h2>${ps.map((x) => x.startsWith('<') ? x : `<p>${esc(T(l, x))}</p>`).join('')}`;
+    const body = `<header><div class="wrap">${top(l, rel)}<h1>${esc(T(l, 'Bitcoin in 5 minutes'))}</h1><p>${esc(T(l, 'What bitcoin is, how it works and why its price swings so much, in plain words. It explains; it doesn\u2019t tell you to buy.'))}</p></div></header>
+<main class="wrap">
+${sec('What bitcoin is', 'Bitcoin is digital money that no company or government runs. Thousands of computers around the world keep the same record of who owns which coins, and anyone can check it.')}
+${sec('How a payment is recorded', 'Payments wait in a queue until a miner packs them into a block. A new block is added about every 10 minutes, and each one links to the one before, forming a chain. Changing an old payment would mean redoing every block after it, which is why the record is so hard to fake.', blocks)}
+${sec('What miners do', 'Miners run machines that race to solve a number puzzle. The winner adds the next block and is paid in new bitcoin plus the fees of the payments inside it. Today that is 3.125 new BTC per block.')}
+${sec('The halving', 'Every 210,000 blocks, about four years, the new bitcoin per block is cut in half. It started at 50 in 2009, and the next cut, around April 2028, takes it to 1.5625.', rew)}
+${sec('Why there will only ever be 21 million', `Because the reward keeps halving, the total can never pass 21 million. About ${mined.toFixed(2)} million are already mined, and the last tiny fraction is due around 2140.`)}
+${sec('Why the price swings so much', 'The supply of new bitcoin is fixed in advance, so every change in demand shows up in the price. In each past cycle it rose many times over, then fell 77% to 85%. Nobody knows whether the next cycle will look the same.', miniChart(LAST, T(l, 'Bitcoin price since 2012 with each halving marked'), M.dayOf('2012-01-01'), LAST, false))}
+${sec('Staying safe', 'Never share your recovery phrase, the list of words that unlocks a wallet, with anyone, including people who say they are support staff. Anyone who promises a guaranteed return, or asks you to send bitcoin so they can send back double, is running a scam. Only put in money you can afford to lose.')}
+<h2>${esc(T(l, 'Test yourself'))}</h2>
+<p><a href="${base(l)}#quiz">${esc(T(l, 'Take the ten-question bitcoin history quiz'))}</a> \u00b7 <a href="${base(l)}halving/">${esc(T(l, 'Read about the next halving'))}</a> \u00b7 <a href="${base(l)}">${esc(T(l, 'See the price forecast'))}</a></p>
+</main>
+${foot(l, '')}`;
+    return page(l, T(l, 'Bitcoin in 5 minutes') + ' | ' + T(l, 'Bitcoin price outlook'), T(l, 'What bitcoin is, how blocks, mining and the halving work, and why the price swings so much, explained in plain words.'), rel, body);
+  };
+
+  // ----- how it was made, and privacy -----
+  const howPage = (l) => {
+    const rel = 'how-it-was-made.html', li = (s) => `<li>${esc(T(l, s))}</li>`;
+    const body = `<header><div class="wrap">${top(l, rel)}<h1>${esc(T(l, 'How the Bitcoin price outlook was made'))}</h1><p>${esc(T(l, 'A small case study in building a forecast site that people, search engines and AI tools can all read.'))}</p></div></header>
+<main class="wrap">
+<h2>${esc(T(l, 'What it is'))}</h2>
+<p>${esc(T(l, `An open forecast of where bitcoin may be in a year, built from ${Math.round((LAST - S.day0) / 365.25)} years of daily prices, the four halving cycles and ${EVS.length} dated events. It shows its own track record, so visitors can see how wide the misses are. It is a study of past patterns, not financial advice, with no ads and no buying links.`))}</p>
+<h2>${esc(T(l, 'How the forecast works'))}</h2>
+<p>${esc(T(l, `Three simple models are blended: a long-run power-law trend, the paths of earlier halving cycles shrunk toward each other, and the spread of the last four years of moves. A backtest made a forecast from the 1st of every month since 2016 using only prices known then. At one year, ${pc(b365.bl.coverage)} of the blend's ranges held the real price, but its typical miss on the middle was ${Math.round(b365.bl.medianMissPct)}%. A forecast diary saves each week's forecast so the real record builds up over time.`))}</p>
+<h2>${esc(T(l, 'What makes it findable'))}</h2>
+<ul>${li('The forecast, the figures and the answers are written into the HTML each week, so tools that don\u2019t run scripts can read them.')}${li('Every page comes in English, Malay and Chinese, each at its own address and linked to the others, with its own link preview picture.')}${li('A questions section answers what people search for, with the answer in the first sentence.')}${li(`Each of the ${EVS.length} events has its own page, there is a page for the next halving and a short guide for newcomers, and a recap page is added every week.`)}${li('A sitemap lists every page, and a feed carries the weekly outlook.')}${li('Visitors can share a picture or a short replay video of bitcoin since 2010.')}</ul>
+<h2>${esc(T(l, 'What was left out on purpose'))}</h2>
+<p>${esc(T(l, 'No llms.txt file and no FAQ markup, because neither has a confirmed effect on search or AI answers. No promise of rankings, since nobody outside a search engine can promise that. No ads, tips or referral links.'))}</p>
+<h2>${esc(T(l, 'Where the data comes from'))}</h2>
+<p>${esc(T(l, 'Daily closes from the Coin Metrics free data archive (CC BY-NC 4.0) to May 2026, then Bitstamp minute data, refreshed every Sunday. Live prices from CoinGecko or Coinbase, network data from mempool.space, exchange rates from the European Central Bank through Frankfurter. Each event links to its own source.'))}</p>
+<p><a href="https://kheai.com/"><b>${esc(T(l, 'See kheai.com'))}</b></a> \u00b7 <a href="https://kheai.com/blog/what-is-visibility-engineering">${esc(T(l, 'What is visibility engineering?'))}</a></p>
+</main>
+${foot(l, 'Bitcoin has had only four halvings, so every pattern rests on a handful of examples.')}`;
+    return page(l, T(l, 'How the Bitcoin price outlook was made') + ' | ' + T(l, 'Bitcoin price outlook'), T(l, 'A small case study in building a forecast site that people, search engines and AI tools can all read.'), rel, body);
+  };
+  const privacyPage = (l) => {
+    const rel = 'privacy.html', li = (s) => `<li>${esc(T(l, s))}</li>`;
+    const body = `<header><div class="wrap">${top(l, rel)}<h1>${esc(T(l, 'Privacy'))}</h1><p>${esc(T(l, 'This site has no accounts and no sign-up. What you type stays in your browser.'))}</p></div></header>
+<main class="wrap"><ul>${li('Your language, your guesses in the game, your price alerts, the buys in My stack, your saved day, your best quiz score and whether you\u2019ve seen the Start here cards are kept in your browser\u2019s local storage, on your own device only. Clearing the site\u2019s data removes them.')}${li('Your browser fetches live data straight from CoinGecko or Coinbase (price), mempool.space (blocks and fees) and Frankfurter or ExchangeRate-API (exchange rates). Like any website, those services can see that a request came from your device.')}${li('Visit counts use GoatCounter when switched on, which counts visits without cookies or personal data.')}${li('Share pictures, videos and sounds are made on your device and only go where you send them.')}${li('The site shows no ads.')}</ul></main>
+${foot(l, '')}`;
+    return page(l, T(l, 'Privacy') + ' | ' + T(l, 'Bitcoin price outlook'), T(l, 'This site has no accounts and no sign-up. What you type stays in your browser.'), rel, body);
+  };
+
+  // ----- write everything -----
+  let recapsEn = [];
+  for (const l of LANGS) {
+    const recaps = weeks.map((w, i) => recapOf(l, w, i));
+    for (const r of recaps) { out(l, r.rel, r.html); }
+    if (l === 'en') recapsEn = recaps;
+    out(l, 'week/index.html', page(l, T(l, 'Bitcoin weekly recaps') + ' | ' + T(l, 'Bitcoin price outlook'), T(l, 'A short page each Sunday on bitcoin\u2019s price, the one-year forecast and the week\u2019s news.'), 'week/', `<header><div class="wrap">${top(l, 'week/')}<h1>${esc(T(l, 'Bitcoin weekly recaps'))}</h1><p>${esc(T(l, 'A short page each Sunday on bitcoin\u2019s price, the one-year forecast and the week\u2019s news.'))}</p></div></header>
+<main class="wrap"><ul>${recaps.slice().reverse().map((r) => `<li><a href="${base(l)}${r.rel}">${esc(r.title)}</a></li>`).join('')}</ul></main>
+${foot(l, 'Past patterns are not promises.')}`));
+    const evDir = path.join(R, l === 'en' ? '' : l, 'event');
+    if (fs.existsSync(evDir)) for (const f of fs.readdirSync(evDir)) if (/\.html$/.test(f) && f !== 'index.html' && !EVS.some((e) => e.slug + '.html' === f)) fs.unlinkSync(path.join(evDir, f));
+    EVS.forEach((e, i) => out(l, `event/${e.slug}.html`, eventPage(l, e, i)));
+    const years = [...new Set(EVS.map((e) => e.date.slice(0, 4)))].reverse();
+    out(l, 'event/index.html', page(l, T(l, 'Bitcoin events and what the price did next') + ' | ' + T(l, 'Bitcoin price outlook'), T(l, `${EVS.length} dated events since 2011, from hacks and bans to ETFs and rate rises, with bitcoin's price 30 and 90 days later.`), 'event/', `<header><div class="wrap">${top(l, 'event/')}<h1>${esc(T(l, 'Bitcoin events and what the price did next'))}</h1><p>${esc(T(l, `${EVS.length} dated events since 2011, each with bitcoin's close that day and the move 30 days later. Of those old enough to measure, ${measured.filter((x) => x.m < 0).length} of ${measured.length} were followed by a lower price.`))}</p></div></header>
+<main class="wrap">${years.map((y) => `<h2>${y}</h2><ul>${EVS.filter((e) => e.date.startsWith(y)).reverse().map((e) => { const m = later(e.d, 30); return `<li><a href="${base(l)}event/${e.slug}.html">${esc(T(l, e.title))}</a> (${esc(FD(l, (e.d)))}): ${esc(m == null ? T(l, 'too recent to measure') : T(l, `${sgn(m)} after 30 days`))}</li>`; }).join('')}</ul>`).join('\n')}</main>
+${foot(l, 'Past patterns are not promises.')}`));
+    out(l, 'halving/index.html', halvingPage(l));
+    out(l, 'learn.html', learnPage(l));
+    out(l, 'how-it-was-made.html', howPage(l));
+    out(l, 'privacy.html', privacyPage(l));
+  }
+  pages.push('week/', ...weeks.map((w) => `week/${w.made}.html`), 'event/', ...EVS.map((e) => `event/${e.slug}.html`), 'halving/', 'learn.html', 'how-it-was-made.html', 'privacy.html');
+  return { recaps: recapsEn, pages, EVS };
+};

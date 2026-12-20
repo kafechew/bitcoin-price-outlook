@@ -64,6 +64,11 @@ Open `index.html` through any web server (for example GitHub Pages, or `python3 
 - Next halving page: `halving/index.html`, with what happened after each halving and a live block count from mempool.space.
 - `how-it-was-made.html` (with a kheai.com credit) and `privacy.html`, linked from the footer of every page.
 - Link previews per language: `og.py` draws `og.png`, `og-ms.png` and `og-zh.png` (Chinese needs a CJK font such as WenQuanYi Zen Hei); the /ms/ and /zh/ pages point to their own picture.
+- Every standalone page (weekly recaps, event pages, the halving page, Bitcoin in 5 minutes, how it was made, privacy) is built by `build/pages.js` in English, Malay and Chinese, under `/`, `/ms/` and `/zh/`, linked to each other with hreflang. Sentences come from `lang/ms.json` and `lang/zh.json`; a sentence with no translation stays in English and `snapshot.js` lists it.
+- Bitcoin in 5 minutes (`learn.html`): what bitcoin is, blocks, mining, the halving, the 21 million cap, why the price swings and how to stay safe from scams, with simple pictures.
+- The page script lives in `app.js` (shared by the three language pages and cached once); `snapshot.js` stamps its address with a hash so a new page never runs an old script.
+- Hear bitcoin's history: a button that plays the history replay as sound, pitch following the price, with a ping at each halving. Off until pressed.
+- App shortcuts: long-press the installed app's icon for Big screen, My stack, Goal planner or the quiz (`/#big`, `/#stack`, `/#goal`, `/#quiz` work as links too). Offline, the app opens with the saved prices and says so.
 - Private visit counts: `count.js` loads GoatCounter (no cookies) only on bitcoin.kheai.com and only once its site code is filled in. It counts page views plus events such as screen changes, quiz starts, share pictures and calendar downloads.
 - Easy to find and share: the weekly refresh writes the forecast, the headline figures, eight questions and answers and the whole story into the HTML, so search engines and AI answer tools can read them without running the page. Bahasa Melayu and Chinese have their own pages at `/ms/` and `/zh/`, there is a `robots.txt` and `sitemap.xml`, the link-preview picture `og.png` is redrawn each week, and the nasi lemak index and the guessing game have their own share pictures.
 - Regular-buy calculator: a fixed amount every week or month from a start date, compared with putting the same total in on day one (daily closes, no fees).
@@ -103,7 +108,7 @@ python3 -I build/og.py
 
 `snapshot.js` fills the forecast, figures, questions and story in `index.html` and `story.html`, rebuilds `ms/index.html`, `zh/index.html`, `sitemap.xml`, `feed.xml` and `data/snapshot.json`, and lists any English sentence that has no Malay or Chinese yet. `og.py` redraws the preview picture and needs Pillow (`pip install pillow`); without it the old picture stays.
 
-The diary line saves that week's forecast to the forecast diary; running it twice for the same date adds nothing. Commit the data files, `index.html`, `story.html`, `ms/`, `zh/`, `sitemap.xml`, `feed.xml`, `week/`, `event/`, `halving/`, `how-it-was-made.html`, `privacy.html`, `og.png`, `og-ms.png` and `og-zh.png`.
+The diary line saves that week's forecast to the forecast diary; running it twice for the same date adds nothing. Commit the data files, `index.html`, `story.html`, `ms/`, `zh/`, `sitemap.xml`, `feed.xml`, `week/`, `event/`, `halving/`, `learn.html`, `how-it-was-made.html`, `privacy.html`, `og.png`, `og-ms.png` and `og-zh.png`.
 
 Checks before pushing (push nothing if any fails): `data/btc_daily.csv` has one row for every day with no gaps, its last row is yesterday in UTC, it has more rows than before the refresh, and the newest close is within about 30% of the one a week earlier. `snapshot.js` must finish without an error; if only `og.py` fails, keep last week's picture.
 
