@@ -100,6 +100,10 @@ python3 -I build/og.py
 
 The diary line saves that week's forecast to the forecast diary; running it twice for the same date adds nothing. Commit the data files, `index.html`, `story.html`, `ms/`, `zh/`, `sitemap.xml`, `feed.xml`, `week/` and `og.png`.
 
+Checks before pushing (push nothing if any fails): `data/btc_daily.csv` has one row for every day with no gaps, its last row is yesterday in UTC, it has more rows than before the refresh, and the newest close is within about 30% of the one a week earlier. `snapshot.js` must finish without an error; if only `og.py` fails, keep last week's picture.
+
+Pushing needs write access to this repository. A scheduled run that starts in a fresh cloud session has none unless the repository is attached to that session first (in Claude Code on the web, `add_repo` for `kafechew/bitcoin-price-outlook`); without it, GitHub refuses the push and nothing changes on the site.
+
 Optional, for the nasi lemak index and the comparison with gold and US shares (if it is skipped, both keep using the last saved figures):
 
 ```
