@@ -51,7 +51,7 @@ MS_MON = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 
 EN_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 TEXTS = {
     'en': {'title': 'Bitcoin price outlook', 'close': 'Close on %s', 'below': '%d%% below the %s record', 'likely': 'Most likely in a year', 'range': '%s to %s', 'mid': 'middle %s', 'day': 'Day %d after the April 2024 halving', 'next': 'About %d days to the next one'},
-    'ms': {'title': 'Unjuran harga bitcoin', 'close': 'Harga tutup %s', 'below': '%d%% di bawah rekod %s', 'likely': 'Paling mungkin dalam setahun', 'range': '%s hingga %s', 'mid': 'tengah %s', 'day': 'Hari ke-%d selepas separuh April 2024', 'next': 'Kira-kira %d hari ke separuh seterusnya'},
+    'ms': {'title': 'Unjuran harga bitcoin', 'close': 'Harga tutup %s', 'below': '%d%% di bawah rekod %s', 'likely': 'Paling mungkin dalam setahun', 'range': '%s hingga %s', 'mid': 'tengah %s', 'day': 'Hari ke-%d selepas halving April 2024', 'next': 'Kira-kira %d hari ke halving seterusnya'},
     'zh': {'title': '比特币价格展望', 'close': '%s收盘价', 'below': '比 %s 的纪录低 %d%%', 'likely': '一年后最可能的区间', 'range': '%s 至 %s', 'mid': '中间值 %s', 'day': '2024年4月减半后第 %d 天', 'next': '距下次减半约 %d 天'},
 }
 
