@@ -828,7 +828,7 @@ function drawMain() {
   EVENTS.forEach((e) => { const d = M.dayOf(e.date); if (d < d0 || d > LAST || d > d1) return; const v = S.at(d); const big = W < 600; el('circle', { cx: x(d), cy: y(v), r: big ? 6 : 4.5, fill: e.m30 == null ? 'var(--mute)' : e.m30 >= 0 ? 'var(--up)' : 'var(--dn)', stroke: 'var(--bg)', 'stroke-width': 1.5, 'pointer-events': 'none' }, eg); const hit = el('circle', { cx: x(d), cy: y(v), r: big ? 14 : 9, fill: 'transparent' }, eg); hit.dataset.ev = e.i; });
   // start marker and end label
   el('circle', { cx: x(st.asOf), cy: y(S.at(st.asOf)), r: 5, fill: 'var(--acc)', stroke: 'var(--bg)', 'stroke-width': 2 }, svg);
-  if (fan.length) { const [d, a] = fan[fan.length - 1]; const tx = Math.min(x(d), W - R - 4); el('text', { x: tx, y: y(a.mid) - 8, 'text-anchor': 'end', 'font-size': 13, 'font-weight': 700, fill: 'var(--acc2)' }, svg, money(Math.pow(10, a.mid))); }
+  if (fan.length && fan[fan.length - 1][0] <= d1) { const [d, a] = fan[fan.length - 1]; const tx = Math.min(x(d), W - R - 4); el('text', { x: tx, y: y(a.mid) - 8, 'text-anchor': 'end', 'font-size': 13, 'font-weight': 700, fill: 'var(--acc2)' }, svg, money(Math.pow(10, a.mid))); }
   // keep the zoomed drawing inside the plot
   const cp = el('clipPath', { id: 'mclip' }, el('defs', {}, svg)); el('rect', { x: L, y: 0, width: W - L - R, height: H - B }, cp);
   for (const n of svg.children) if (/^(polygon|polyline|circle)$/.test(n.tagName)) n.setAttribute('clip-path', 'url(#mclip)');
@@ -957,7 +957,7 @@ function baseView() {
   return [d0, Math.max(LAST, end) + Math.round((Math.max(LAST, end) - d0) * 0.02)];
 }
 function zoomTo(a, b) { ZOOM = a == null ? null : [a, b]; if (!zRaf) zRaf = requestAnimationFrame(() => { zRaf = 0; drawMain(); }); }
-function zoomBy(f, mid) { const [a, b] = ZOOM || [MG.d0, MG.d1], c = mid == null ? (a + b) / 2 : mid, span = (b - a) * f; const [b0, b1] = baseView(); if (span >= b1 - S.day0 || (f > 1 && !ZOOM && span >= b1 - b0)) return zoomTo(null); zoomTo(c - (c - a) * f, c - (c - a) * f + span); }
+function zoomBy(f, mid) { const [a, b] = ZOOM || [MG.d0, MG.d1], c = mid == null ? b : mid, span = (b - a) * f; const [b0, b1] = baseView(); if (span >= b1 - S.day0 || (f > 1 && !ZOOM && span >= b1 - b0)) return zoomTo(null); zoomTo(c - (c - a) * f, c - (c - a) * f + span); }
 function zoomInit() {
   const svg = $('main'), pts = new Map(); let drag = null, pinch = null, pan = null, sel = null;
   const dayAt = (cx) => { const r = svg.getBoundingClientRect(); return MG.d0 + (cx - r.left - MG.L) / (r.width - MG.L - MG.R) * (MG.d1 - MG.d0); };
