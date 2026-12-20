@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//bitcoin.kheai.com//Bitcoin price outlook//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:weekly-outlook@bitcoin.kheai.com
+DTSTAMP:20261220T000000Z
+DTSTART:20261227T100000
+DURATION:PT15M
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:New bitcoin outlook
+DESCRIPTION:The weekly bitcoin outlook and recap are refreshed on Sundays. Past patterns\, not promises\, and not financial advice.
+URL:https://bitcoin.kheai.com/week/
+END:VEVENT
+END:VCALENDAR

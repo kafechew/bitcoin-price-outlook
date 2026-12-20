@@ -577,5 +577,19 @@
 "New questions": "换一组题",
 "Share my score": "分享我的得分",
 "I scored": "我的得分",
-"Ten questions on {0} years of bitcoin prices and news. Can you beat me?": "十道关于比特币{0}年价格和新闻的题目。你能超过我吗？"
+"Ten questions on {0} years of bitcoin prices and news. Can you beat me?": "十道关于比特币{0}年价格和新闻的题目。你能超过我吗？",
+"New here? Start with these": "第一次来？从这里开始",
+"{0}. The forecast": "{0}. 预测",
+"Where bitcoin may be in a year, from {0} years of prices and the halving cycles.": "根据{0}年的价格和减半周期，推算比特币一年后可能的价位。",
+"{0}. How far to trust it": "{0}. 可信度有多高",
+"How often past forecasts held, and how wide the misses were.": "过去的预测有多常命中，偏差又有多大。",
+"{0}. The fun parts": "{0}. 好玩的部分",
+"Try one of these:": "试试这些：",
+"Got it": "知道了",
+"Find: halving, nasi, quiz…": "搜索：减半、椰浆饭、测验…",
+"Find a section": "查找栏目",
+"Nothing found. Try halving, forecast, nasi or quiz.": "没有找到。试试减半、预测、椰浆饭或测验。",
+"Add the halving to my calendar": "把减半加入我的日历",
+"Add a Sunday reminder to my calendar": "在日历中添加周日提醒",
+"Visits are counted with GoatCounter, without cookies or personal data.": "访问量由GoatCounter统计，不使用Cookie，也不收集个人数据。"
 }

@@ -88,6 +88,7 @@ footer{color:var(--mute);font-size:14px;padding:28px 0 40px}
 </head>
 <body>
 ${body}
+<script src="${SITE}count.js" defer></script>
 </body>
 </html>
 `;
@@ -145,7 +146,7 @@ for (const [l, cfg] of Object.entries(LANGS)) {
     } else { out += inSkip || keep ? part : trText(part); keep = false; }
   }
   out = out.replace('<html lang="en">', `<html lang="${cfg.html}" data-root="../" data-pagelang="${l}">`)
-    .replace(/(href|src)="(manifest\.webmanifest|icon-192\.png|apple-touch-icon\.png|story\.html|models\.js|i18n\.js|embed\.html|feed\.xml)"/g, '$1="../$2"')
+    .replace(/(href|src)="(manifest\.webmanifest|icon-192\.png|apple-touch-icon\.png|story\.html|models\.js|i18n\.js|embed\.html|feed\.xml|count\.js|sunday\.ics)"/g, '$1="../$2"')
     .replace(`<link rel="canonical" href="${SITE}">`, `<link rel="canonical" href="${SITE}${l}/">`)
     .replace(`<meta property="og:url" content="${SITE}">`, `<meta property="og:url" content="${SITE}${l}/">`)
     .replace(/<meta (name="description"|property="og:title"|property="og:description") content="([^"]*)">/g, (m, a, v) => { const o = tr(v.replace(/&amp;/g, '&')); return o == null ? m : `<meta ${a} content="${esc(o)}">`; })

@@ -190,6 +190,19 @@ nav.jump button[aria-current=page]{box-shadow:inset 0 -3px 0 var(--acc)}
 .conv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 14px;margin-top:10px}
 .conv label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute)}
 .conv input{width:100%;box-sizing:border-box;font-size:18px;font-variant-numeric:tabular-nums}
+.start{border:2px solid var(--acc);padding:14px 16px;margin:16px 0 4px;background:var(--soft)}
+.start h2{font-size:clamp(20px,2.6vw,26px);margin:0 0 10px}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.sgrid>button,.sgrid>div{text-align:left;display:flex;flex-direction:column;gap:4px;padding:10px 12px;border:1.5px solid var(--line);background:var(--bg);min-height:0}
+.sgrid span{font-size:14px;color:var(--mute);font-weight:400}.sgrid p{margin:4px 0 0;display:flex;flex-wrap:wrap;gap:6px}.sgrid p button{min-height:36px;font-size:14px}
+@media(max-width:700px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+.find{position:relative;margin:14px 0 0;max-width:420px}
+.find input{width:100%;box-sizing:border-box;min-height:42px;padding:0 12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;border-radius:0}
+.find input:focus{border-color:var(--ink);outline:none}
+.findres{position:absolute;left:0;right:0;top:100%;z-index:30;background:var(--bg);border:1.5px solid var(--ink);border-top:0;max-height:60vh;overflow:auto}
+.findres button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);min-height:44px;padding:6px 12px;font-size:15px;background:var(--bg)}
+.findres button small{color:var(--mute);margin-left:6px}.findres button:hover,.findres button.on{background:var(--soft)}
+.findres p{margin:0;padding:10px 12px;color:var(--mute);font-size:14px}
 @media(max-width:700px){.conv{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pbars{margin:10px 0}.pbars div{display:grid;grid-template-columns:minmax(90px,9em) minmax(0,1fr) 7.5em;gap:10px;align-items:center;padding:4px 0;font-size:14px}
 .pbars i{display:block;height:16px;background:var(--ink);opacity:.55}.pbars div:first-child i{background:var(--acc);opacity:1}.pbars span{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
@@ -262,6 +275,16 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
 </nav>
 
 <main class="wrap">
+  <section id="start" class="start" hidden>
+    <h2>第一次来？从这里开始</h2>
+    <div class="sgrid">
+      <button type="button" data-go="forecast"><b>1. 预测</b><span>根据16年的价格和减半周期，推算比特币一年后可能的价位。</span></button>
+      <button type="button" data-go="record"><b>2. 可信度有多高</b><span>过去的预测有多常命中，偏差又有多大。</span></button>
+      <div><b>3. 好玩的部分</b><span>试试这些：</span><p><button type="button" data-go="quiz">测验</button> <button type="button" data-go="draw">画走势</button> <button type="button" data-go="myday">你的日子</button></p></div>
+    </div>
+    <button type="button" id="startclose">知道了</button>
+  </section>
+  <div class="find"><input type="search" id="find" placeholder="搜索：减半、椰浆饭、测验…" aria-label="查找栏目" autocomplete="off"><div id="findres" class="findres" hidden></div></div>
   <nav class="toc" id="toc" aria-label="本页内容"></nav>
   <section id="today" data-tab="o" class="today">
     <h2>30秒看懂今天</h2>
@@ -390,6 +413,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
       <div><div class="kpis" id="supk"></div></div>
     </div>
     <p class="note" id="supnote"></p>
+    <button type="button" id="halvcal">把减半加入我的日历</button>
   </section>
   <section id="pools" data-tab="l">
     <h2 id="poolTitle">谁在挖比特币</h2>
@@ -570,7 +594,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     <h2>每周回顾</h2>
     <p class="sub">每周日一页简短回顾，介绍当周的变化：价格、预测和新闻。</p>
     <ul class="evl" id="recaplist"><!--snap:recaps--><li><a href="https://bitcoin.kheai.com/week/2026-12-18.html" data-noi18n>Bitcoin week to 18 Dec 2026: $45,700, down 3% on the week</a></li><!--/snap:recaps--></ul>
-    <p class="note"><a href="https://bitcoin.kheai.com/week/" data-noi18n>All weekly recaps</a></p>
+    <p class="note"><a href="https://bitcoin.kheai.com/week/" data-noi18n>All weekly recaps</a> · <a href="../sunday.ics" id="sundaycal" download>在日历中添加周日提醒</a></p>
   </section>
   <section id="embedsec" data-tab="t">
     <h2>放到你的网站上</h2>
@@ -632,9 +656,11 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
 <footer class="wrap">
   <p><b>这不是财务建议。</b> 这些模型描述的是过去的规律。比特币只经历过四次减半，因此每个周期规律都只基于三四个例子，而新闻可能使价格远远超出这里的任何区间。不要拿你承受不起损失的钱去冒险。</p>
   <p>价格：以美元计的每日收盘价，2010年7月18日至2026年5月23日来自 <a href="https://github.com/coinmetrics/data">Coin Metrics免费数据档案</a> （CC BY-NC 4.0），之后来自 <a href="https://github.com/ff137/bitstamp-btcusd-minute-data">Bitstamp分钟数据</a>，每周更新。在可行时，本页会加入来自 <a href="https://www.coingecko.com/">CoinGecko</a> 或 <a href="https://www.coinbase.com/">Coinbase</a>的今日实时价格。事件：每个都附有来源链接。下次减半日期是根据区块高度估算的。 <span id="status"></span></p>
+  <p id="countnote" hidden>访问量由GoatCounter统计，不使用Cookie，也不收集个人数据。</p>
 </footer>
 
 <script src="../models.js"></script>
+<script src="../count.js" defer></script>
 <script src="../i18n.js"></script>
 <script>
 {
@@ -920,6 +946,7 @@ function fxNote() {
   $('fxnote').textContent = CUR.code === 'MYR' ? `RM at ${FX.rate.toFixed(4)} per US$ (${FX.src}, ${FX.date}). Past prices use today's rate.` : '';
 }
 function setCurrency(code, convertInputs) {
+  if (convertInputs) tk('currency-' + code);
   if (code === CUR.code) return;
   const old = CUR.rate;
   CUR.code = code; CUR.rate = code === 'MYR' ? FX.rate : 1; CUR.sym = code === 'MYR' ? 'RM' : '$';
@@ -928,7 +955,7 @@ function setCurrency(code, convertInputs) {
   $('tlabel').textContent = code === 'MYR' ? 'Price in ringgit (RM)' : 'Price in US dollars';
   $('dlabel').textContent = `Amount each time (${code === 'MYR' ? 'RM' : 'US$'})`;
   fxNote();
-  if (S) { presets(); headline(); render(); cycleTable(); eventsTable(); drawDrawdown(); drawDCA(); drawSignals(); drawMonths(); drawDiary(); drawSummary(); drawGame(); drawNasi(); drawVS(); drawAlerts(); if (NET.ok) drawNet(); drawScore(); drawSupply(); drawPlist(); drawMyDay(); drawConv(); }
+  if (S) drawAll();
 }
 
 // ----- Where are we: fall from each cycle's peak -----
@@ -1200,9 +1227,10 @@ function drawDiary() {
 const TABOF = { today: 'o', forecast: 'o', live: 'l', game: 'l', alerts: 'l', nasi: 't', vs: 't', days: 'y', odds: 'd', cycles: 'y', signals: 'y', events: 'y', months: 'y', dcasec: 't', record: 'o', diary: 'o', faq: 't', draw: 'd', supply: 'l', plist: 't', myday: 'y', embedsec: 't', conv: 'l', pools: 'l', quiz: 'y', recaps: 't' };
 function go(id) { setTab(TABOF[id] || 'o', false, true); $(id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
 let tab = 'o';
+const tk = (n) => { try { if (window.trackEvent) window.trackEvent(n); } catch (e) {} };
 const TOC = { o: [['today', 'Today'], ['forecast', 'Forecast'], ['record', 'Track record']], l: [['live', 'Network'], ['alerts', 'Price alert'], ['game', 'Beat the model'], ['conv', 'Converter'], ['supply', '21 million'], ['pools', 'Who mines']], d: [['odds', 'Target odds'], ['draw', 'Draw a path']], y: [['cycles', 'Halving cycles'], ['signals', 'Bottom signals'], ['events', 'Events'], ['months', 'Month patterns'], ['days', 'Daily moves'], ['myday', 'Your day'], ['quiz', 'Quiz']], t: [['nasi', 'Nasi lemak'], ['plist', 'Prices in bitcoin'], ['vs', 'Against gold and shares'], ['dcasec', 'Buy calculator'], ['recaps', 'Weekly recaps'], ['embedsec', 'Put it on your site'], ['faq', 'Questions']] };
 function drawToc() { const items = (TOC[tab] || []).filter(([id]) => document.getElementById(id)); $('toc').innerHTML = items.length > 2 ? '<small>On this screen</small>' + items.map(([id, l]) => `<button type="button" data-go="${id}">${esc(l)}</button>`).join('') : ''; }
-function setTab(t, scroll, push) { if (!/^[oldyt]$/.test(t)) return; const moved = t !== tab; tab = t; document.body.dataset.tab = t; for (const b of document.querySelectorAll('nav.jump button[data-t]')) { if (b.dataset.t === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); } drawToc(); for (const b of document.querySelectorAll('#tabbar button')) { const on = b.dataset.t === t; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; } if (scroll) scrollTo(0, 0); if (push && moved && S) { try { history.pushState(null, '', '#' + viewHash()); return; } catch (e) {} } saveHash(); }
+function setTab(t, scroll, push) { if (!/^[oldyt]$/.test(t)) return; const moved = t !== tab; tab = t; document.body.dataset.tab = t; for (const b of document.querySelectorAll('nav.jump button[data-t]')) { if (b.dataset.t === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); } drawToc(); drawTab(t); if (moved) tk('screen-' + ({ o: 'outlook', l: 'live', d: 'odds', y: 'history', t: 'tools' })[t]); for (const b of document.querySelectorAll('#tabbar button')) { const on = b.dataset.t === t; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; } if (scroll) scrollTo(0, 0); if (push && moved && S) { try { history.pushState(null, '', '#' + viewHash()); return; } catch (e) {} } saveHash(); }
 
 // ----- Today in 30 seconds -----
 function drawSummary() {
@@ -1295,7 +1323,7 @@ function drawGame() {
   const all = gLoad(), tgt = gTarget(), open = all.find((g) => g.t === tgt), mid = Math.pow(10, M.forecast(S, LAST, Math.max(2, tgt - LAST)).bl.at.mid);
   const when = fmtDate(M.isoOf(tgt));
   $('gamebox').innerHTML = `<div class="guess"><p>Your guess for the close on Saturday ${esc(when)} (UTC). The model's middle is <b>${esc(money(open ? open.m : mid))}</b>.${open ? ` Your guess is in: <b>${esc(money(open.g))}</b>. You can change it until Thursday.` : ''}</p><label>My guess (${CUR.code === 'MYR' ? 'RM' : 'US$'})<input type="number" id="gin" min="1" step="100" inputmode="numeric" value="${open ? Math.round(open.g * CUR.rate) : ''}"></label><button type="button" id="gbtn">${open ? 'Change my guess' : 'Lock in my guess'}</button></div>`;
-  $('gbtn').onclick = () => { const v = +$('gin').value / CUR.rate; if (!(v > 0)) { $('gamenote').textContent = 'Type a price first.'; return; } const a = gLoad().filter((g) => g.t !== tgt); a.push({ t: tgt, g: Math.round(v), m: Math.round(open ? open.m : mid), at: new Date().toISOString().slice(0, 10) }); gSave(a); drawGame(); };
+  $('gbtn').onclick = () => { const v = +$('gin').value / CUR.rate; if (!(v > 0)) { $('gamenote').textContent = 'Type a price first.'; return; } const a = gLoad().filter((g) => g.t !== tgt); a.push({ t: tgt, g: Math.round(v), m: Math.round(open ? open.m : mid), at: new Date().toISOString().slice(0, 10) }); gSave(a); tk('guess-locked'); drawGame(); };
   const done = all.filter((g) => g.t <= CLOSE).sort((a, b) => b.t - a.t);
   let wins = 0, streak = 0, run = true;
   const rows = done.map((g) => { const a = Math.pow(10, S.at(g.t)), me = Math.abs(g.g - a) / a, mo = Math.abs(g.m - a) / a, win = me < mo; if (win) wins++; if (run && win) streak++; else run = false; return `<tr><td class="l">${esc(fmtDate(M.isoOf(g.t)))}</td><td>${esc(money(a))}</td><td>${esc(money(g.g))}, off ${Math.round(me * 100)}%</td><td>${esc(money(g.m))}, off ${Math.round(mo * 100)}%</td><td class="${win ? 'up' : 'dn'}">${win ? 'You' : 'Model'}</td></tr>`; });
@@ -1374,6 +1402,7 @@ function guessCard() {
   cardFoot(g, F, 1080); return c;
 }
 async function shareCard(kind) {
+  tk('share-' + (kind || 'outlook'));
   const btn = $({ nasi: 'sharenasi', guess: 'shareguess', draw: 'sharedraw', myday: 'sharemd', quiz: 'sharequiz' }[kind] || 'shareimg'); btn.disabled = true;
   try {
     const name = { nasi: 'nasi-lemak-index.png', guess: 'my-bitcoin-guess.png', draw: 'my-bitcoin-path.png', myday: 'bitcoin-on-my-day.png', quiz: 'my-bitcoin-quiz-score.png' }[kind] || 'bitcoin-outlook.png', label = TT({ nasi: 'The nasi lemak index', guess: 'My bitcoin guess', draw: 'My bitcoin path', myday: 'Bitcoin on my day', quiz: 'Bitcoin history quiz' }[kind] || 'Bitcoin price outlook');
@@ -1421,6 +1450,7 @@ function outlookCard() {
 let RP = null;
 function replayStop() { if (!RP) return; cancelAnimationFrame(RP.raf); RP = null; $('replaybox').hidden = true; $('replay').setAttribute('aria-pressed', 'false'); $('replay').textContent = '\u25b6 Replay history'; }
 function replayStart() {
+  tk('replay');
   if (RP) { replayStop(); return; }
   const box = $('replaybox'); box.hidden = false; $('replay').setAttribute('aria-pressed', 'true'); $('replay').textContent = '\u25a0 Stop replay';
   const svg = $('rsvg'); svg.replaceChildren(); const W = svg.clientWidth, H = svg.clientHeight; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
@@ -1541,6 +1571,7 @@ async function checkAlerts(p) {
   if (fired) { aSave(); drawAlerts(); }
 }
 function addAlert() {
+  tk('alert-set');
   const v = +$('aprice').value / CUR.rate, dir = $('adir').value; $('anote').dataset.msg = '';
   if (!(v > 0)) { $('anote').textContent = 'Type a price first.'; return; }
   const now = LIVE ? LIVE.price : Math.pow(10, S.at(LAST));
@@ -1560,6 +1591,7 @@ function trNode(n) {
   n.childNodes.forEach(trNode);
 }
 async function setLang(l, fromLoad) {
+  if (!fromLoad) tk('language-' + l);
   if (!fromLoad) {
     try { localStorage.setItem('btc-lang', l); } catch (e) {}
     if (CANPAGES) { if (l !== PAGELANG) location.href = (ROOT || './') + (l === 'en' ? '' : l + '/') + '#' + viewHash(); return; }
@@ -1630,7 +1662,7 @@ function readHash() {
     else if (/^g[ldyt]$/.test(p)) gotG = p[1];
   }
   $('h').value = st.h; $('m').value = st.m; $('z').value = st.z; $('asof').value = st.asOf; $('damp').value = st.damp;
-  if (gotG !== tab) { tab = gotG; document.body.dataset.tab = gotG; for (const b of document.querySelectorAll('#tabbar button')) { const on = b.dataset.t === gotG; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; } for (const b of document.querySelectorAll('nav.jump button[data-t]')) { if (b.dataset.t === gotG) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); } drawToc(); }
+  if (gotG !== tab) { tab = gotG; document.body.dataset.tab = gotG; for (const b of document.querySelectorAll('#tabbar button')) { const on = b.dataset.t === gotG; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; } for (const b of document.querySelectorAll('nav.jump button[data-t]')) { if (b.dataset.t === gotG) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); } drawToc(); drawTab(gotG); }
 }
 
 // Live price: on the GitHub copy, today's price from a public service extends the daily closes.
@@ -1719,7 +1751,7 @@ function drawEvents() {
   const svg = $('drawsvg'), pos = (e) => { const r = svg.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   svg.addEventListener('pointerdown', (e) => { const [x, y] = pos(e), g = drawGeo(); if (g.ix(x) < LAST - 60) return; DR.drawing = true; DR.past = []; if (g.ix(x) < LAST + DSTEP * 3) DR.pts = null; try { svg.setPointerCapture(e.pointerId); } catch (er) {} drawSet(Math.max(x, g.X(LAST + DSTEP)), y, true); drawPath(); e.preventDefault(); });
   svg.addEventListener('pointermove', (e) => { if (!DR.drawing) return; const [x, y] = pos(e); drawSet(x, y); drawPath(); });
-  const end = () => { if (!DR.drawing) return; DR.drawing = false; drawScore(); }; svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+  const end = () => { if (!DR.drawing) return; DR.drawing = false; drawScore(); tk('draw-path'); }; svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
   $('drawpre').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'drawclear') { DR.pts = null; drawScore(); } else drawPreset(b.dataset.p); });
 }
 function drawCard() {
@@ -1888,8 +1920,8 @@ function drawQuiz() {
 }
 function quizClick(e) {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.id === 'qstart' || b.id === 'qagain') { quizMake(); drawQuiz(); const f = $('quizbox').querySelector('.opts button'); if (f) f.focus(); return; }
-  if (b.id === 'qnext') { QZ.i++; QZ.answered = null; drawQuiz(); const f = $('quizbox').querySelector('.opts button, #qagain'); if (f) f.focus(); return; }
+  if (b.id === 'qstart' || b.id === 'qagain') { tk('quiz-start'); quizMake(); drawQuiz(); const f = $('quizbox').querySelector('.opts button'); if (f) f.focus(); return; }
+  if (b.id === 'qnext') { QZ.i++; if (QZ.i >= QZ.qs.length) tk('quiz-finish'); QZ.answered = null; drawQuiz(); const f = $('quizbox').querySelector('.opts button, #qagain'); if (f) f.focus(); return; }
   if (b.id === 'sharequiz') { shareCard('quiz').catch(() => {}); return; }
   if (b.dataset.k != null && QZ && QZ.answered == null) { QZ.answered = +b.dataset.k; if (QZ.answered === QZ.qs[QZ.i].a) QZ.score++; drawQuiz(); }
 }
@@ -1903,7 +1935,53 @@ function quizCard() {
   cardFoot(g, F, 1080); return c;
 }
 
-function drawAll() { drawToc(); presets(); headline(); render(); drawCycles(); cycleTable(); eventsTable(); backtestTable(); drawDrawdown(); drawDCA(); drawSignals(); drawMonths(); drawDiary(); drawSummary(); staleNote(); statusNote(); drawGame(); drawNasi(); drawDays(); drawVS(); drawAlerts(); if (NET.ok) drawNet(); drawPath(); drawScore(); drawSupply(); drawPlist(); drawMyDay(); drawEmbed(); drawConv(); drawQuiz(); drawPools(); }
+// Each screen is drawn when it is first opened, and again after the data changes, so a first visit does less work.
+const TABDRAW = {
+  o: () => { backtestTable(); drawDiary(); },
+  l: () => { drawGame(); drawAlerts(); if (NET.ok) drawNet(); drawSupply(); drawConv(); drawPools(); },
+  d: () => { drawPath(); drawScore(); },
+  y: () => { drawCycles(); cycleTable(); eventsTable(); drawDrawdown(); drawSignals(); drawMonths(); drawDays(); drawMyDay(); drawQuiz(); },
+  t: () => { drawNasi(); drawPlist(); drawVS(); drawDCA(); drawEmbed(); },
+};
+const DRAWN = new Set();
+function drawTab(t) { if (!S || DRAWN.has(t) || !TABDRAW[t]) return; DRAWN.add(t); TABDRAW[t](); }
+// ----- Start here, for a first visit -----
+const SKEY = 'btc-seen-start';
+function startInit() { let seen = false; try { seen = !!localStorage.getItem(SKEY); } catch (e) {} if (!seen) $('start').hidden = false; }
+function startDone() { $('start').hidden = true; try { localStorage.setItem(SKEY, '1'); } catch (e) {} }
+
+// ----- Find anything -----
+const FINDKW = { today: 'summary today', forecast: 'forecast prediction price outlook chart', record: 'accuracy backtest track record diary trust', live: 'blocks fees mempool network live', alerts: 'alert notify notification', game: 'guess game beat', conv: 'sats satoshi convert converter ringgit rm usd dollar', supply: '21 million supply halving countdown lost coins mined', pools: 'mining miners pools hashrate who mines', odds: 'target odds chance probability fall', draw: 'draw path sketch', cycles: 'halving cycle peak low', signals: 'bottom signals 200-week average', events: 'news events', months: 'month seasonality calendar', days: 'daily moves heatmap', myday: 'birthday wedding date your day', quiz: 'quiz test game questions', nasi: 'nasi lemak sats plate', plist: 'myvi teh tarik salary pay house prices malaysia', vs: 'gold s&p shares stocks compare cash', dcasec: 'dca regular buy calculator', recaps: 'weekly recap summary sunday calendar reminder', embedsec: 'embed widget iframe blog card feed rss', faq: 'questions faq answers' };
+const TABNAME = { o: 'Outlook', l: 'Live', d: 'Odds', y: 'History', t: 'Tools' };
+let FINDIX = null, findSel = 0, findHits = [];
+function findIndex() {
+  const out = [];
+  for (const [t, list] of Object.entries(TOC)) for (const [id, label] of list) { const el = document.getElementById(id); if (!el) continue; out.push({ id, t, el, label: TT(label), hay: (label + ' ' + (FINDKW[id] || '') + ' ' + (el.querySelector('h2,h3') ? el.querySelector('h2,h3').textContent : '') + ' ' + tr2(label)).toLowerCase() }); }
+  document.querySelectorAll('#faq h3').forEach((h) => out.push({ id: 'faq', t: 't', el: h, label: h.textContent, hay: h.textContent.toLowerCase() }));
+  return out;
+}
+const tr2 = (x) => (LANG !== 'en' && typeof tr === 'function' && tr(x)) || '';
+function findRun() {
+  const q = $('find').value.trim().toLowerCase(), box = $('findres');
+  if (!q) { box.hidden = true; return; }
+  if (!FINDIX) FINDIX = findIndex();
+  const words = q.split(/\s+/).filter(Boolean);
+  findHits = FINDIX.map((e) => ({ e, sc: words.reduce((a, w) => a + (e.hay.includes(w) ? (e.label.toLowerCase().includes(w) ? 2 : 1) : 0), 0) })).filter((x) => x.sc >= words.length).sort((a, b) => b.sc - a.sc).slice(0, 7).map((x) => x.e);
+  findSel = 0;
+  box.innerHTML = findHits.length ? findHits.map((e, i) => `<button type="button" data-i="${i}"${i === 0 ? ' class="on"' : ''}>${esc(e.label)}<small>${esc(TT(TABNAME[e.t]))}</small></button>`).join('') : `<p>Nothing found. Try halving, forecast, nasi or quiz.</p>`;
+  box.hidden = false;
+}
+function findGo(i) { const e = findHits[i]; if (!e) return; $('findres').hidden = true; $('find').value = ''; tk('find'); setTab(e.t, false, true); e.el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+
+// ----- The halving in your calendar -----
+function halvingIcs() {
+  const t = tipNow(), per = NET.ok && NET.diff && NET.diff.timeAvg ? NET.diff.timeAvg : 600000, at = new Date(t.ts + (HALF_BLOCK - t.h) * per);
+  const ymd = (d) => d.toISOString().slice(0, 10).replace(/-/g, ''), next = new Date(at.getTime() + 86400000), stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+  const txt = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//bitcoin.kheai.com//Bitcoin price outlook//EN', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', 'UID:halving-5@bitcoin.kheai.com', 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + ymd(at), 'DTEND;VALUE=DATE:' + ymd(next), 'SUMMARY:Bitcoin halving (estimate)', `DESCRIPTION:Block 1\\,050\\,000 is expected around this day\\, when the reward per block drops from 3.125 to 1.5625 BTC. This date is an estimate made on ${new Date().toISOString().slice(0, 10)} and can shift by days. The countdown on bitcoin.kheai.com tracks it.`, 'URL:https://bitcoin.kheai.com/', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n') + '\r\n';
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/calendar' })); a.download = 'bitcoin-halving-2028.ics'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); tk('calendar-halving');
+}
+
+function drawAll() { drawToc(); presets(); headline(); render(); drawSummary(); staleNote(); statusNote(); DRAWN.clear(); drawTab(tab); }
 function statusNote() { $('status').textContent = LIVE ? `Daily closes to ${fmtDate(M.isoOf(CLOSE))}; today's price is live from ${LIVE.src}${LAST - CLOSE > 1 ? `, with the ${LAST - CLOSE - 1} days in between drawn as a straight line` : ''}.` : `Daily closes to ${fmtDate(M.isoOf(CLOSE))}.`; }
 function staleNote() {
   const today = M.dayOf(new Date().toISOString().slice(0, 10)), age = today - CLOSE, el2 = $('stale');
@@ -1951,7 +2029,7 @@ async function load() {
   st.asOf = LAST; readHash(); if (wantMYR) { setCurrency('MYR', false); if (!gotT) $('target').value = Math.round(100000 * CUR.rate / 100) * 100; if (!gotP) $('damt').value = Math.round(100 * CUR.rate); } if (st.asOf < M.dayOf('2016-01-01') || st.asOf > LAST) st.asOf = LAST; a.value = st.asOf;
   if (location.hash.startsWith('#v-') && (st.asOf !== LAST || Math.round(st.damp * 100) !== 60)) document.querySelector('details.more').open = true;
   try { const m = JSON.parse(localStorage.getItem(MDKEY)); if (m && m.iso) { $('mdate').value = m.iso; $('mwhat').value = m.what || ''; } } catch (e) {}
-  drawAll(); chartKeys();
+  drawAll(); chartKeys(); startInit();
   if ('IntersectionObserver' in window) new IntersectionObserver((en) => { if (en.some((x) => x.isIntersecting)) startNet(); }).observe($('live')); else startNet();
   new ResizeObserver(() => { drawNasi(); }).observe($('nasichart'));
   new ResizeObserver(() => { drawPath(); }).observe($('drawsvg')); new ResizeObserver(() => { drawSupply(); }).observe($('supsvg')); new ResizeObserver(() => { drawPlist(); }).observe($('plchart'));
@@ -1985,7 +2063,7 @@ $('evmore').addEventListener('click', () => { evAll = !evAll; eventsTable(); });
 $('cat').addEventListener('change', () => { evAll = false; });
 $('tabbar').addEventListener('click', (e) => { const b = e.target.closest('button[data-t]'); if (b) setTab(b.dataset.t, true, true); });
 $('tabbar').addEventListener('keydown', (e) => { const order = ['o', 'l', 'd', 'y', 't']; let i = order.indexOf(tab); if (e.key === 'ArrowRight') i = (i + 1) % 5; else if (e.key === 'ArrowLeft') i = (i + 4) % 5; else if (e.key === 'Home') i = 0; else if (e.key === 'End') i = 4; else return; e.preventDefault(); setTab(order[i], true, true); document.querySelector(`#tabbar button[data-t="${order[i]}"]`).focus(); });
-$('toc').addEventListener('click', (e) => { const b = e.target.closest('button[data-go]'); if (b) $(b.dataset.go).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+$('toc').addEventListener('click', (e) => { const b = e.target.closest('button[data-go]'); if (b) { tk('jump-' + b.dataset.go); $(b.dataset.go).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } });
 $('summary').addEventListener('click', (e) => { const b = e.target.closest('button[data-go]'); if (b) go(b.dataset.go); });
 document.querySelector('nav.jump').addEventListener('click', (e) => { const t = e.target.closest('button[data-t]'); if (t) { setTab(t.dataset.t, false, true); return; } const b = e.target.closest('button[data-go]'); if (b) { setTab(TABOF[b.dataset.go] || 'o', false, true); } if (b) $(b.dataset.go).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
 $('replay').addEventListener('click', () => replayStart());
@@ -2002,13 +2080,21 @@ $('sharenasi').addEventListener('click', () => { if (NASI) shareCard('nasi').cat
 $('shareguess').addEventListener('click', () => { shareCard('guess').catch(() => {}); });
 $('plate').addEventListener('input', () => drawNasi());
 drawEvents();
+$('start').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.go) { tk('start-' + b.dataset.go); startDone(); go(b.dataset.go); } else if (b.id === 'startclose') { tk('start-close'); startDone(); } });
+$('find').addEventListener('input', findRun);
+$('find').addEventListener('keydown', (e) => { if ($('findres').hidden) return; const n = findHits.length; if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); findSel = (findSel + (e.key === 'ArrowDown' ? 1 : n - 1)) % Math.max(1, n); $('findres').querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === findSel)); } else if (e.key === 'Enter') { e.preventDefault(); findGo(findSel); } else if (e.key === 'Escape') { $('findres').hidden = true; } });
+$('findres').addEventListener('click', (e) => { const b = e.target.closest('button[data-i]'); if (b) findGo(+b.dataset.i); });
+document.addEventListener('click', (e) => { if (!e.target.closest('.find')) $('findres').hidden = true; });
+$('halvcal').addEventListener('click', halvingIcs);
+$('sundaycal').addEventListener('click', () => tk('calendar-sunday'));
 for (const [id, k] of [['cvRM', 'RM'], ['cvUSD', 'USD'], ['cvSAT', 'SAT'], ['cvBTC', 'BTC']]) $(id).addEventListener('input', () => { if ($(id).value !== '') drawConv(k); });
+$('conv').addEventListener('change', () => tk('converter'), { once: true });
 $('quizbox').addEventListener('click', quizClick);
 $('plsel').addEventListener('change', () => drawPlist());
-$('mdate').addEventListener('change', () => drawMyDay()); $('mwhat').addEventListener('input', () => drawMyDay());
+$('mdate').addEventListener('change', () => { drawMyDay(); tk('your-day'); }); $('mwhat').addEventListener('input', () => drawMyDay());
 $('sharedraw').addEventListener('click', () => { shareCard('draw').catch(() => {}); });
 $('sharemd').addEventListener('click', () => { shareCard('myday').catch(() => {}); });
-$('embedcopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('embedcode').textContent); $('embedok').textContent = 'Copied'; } catch (e) { const r = document.createRange(); r.selectNodeContents($('embedcode')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); $('embedok').textContent = 'Selected: press Ctrl+C or Copy'; } });
+$('embedcopy').addEventListener('click', async () => { tk('embed-copy'); try { await navigator.clipboard.writeText($('embedcode').textContent); $('embedok').textContent = 'Copied'; } catch (e) { const r = document.createRange(); r.selectNodeContents($('embedcode')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); $('embedok').textContent = 'Selected: press Ctrl+C or Copy'; } });
 setInterval(() => { if (S && !document.hidden && tab === 'l') hTick(); }, 1000);
 $('nasiy').addEventListener('change', () => drawNasi());
 $('share').addEventListener('click', () => {

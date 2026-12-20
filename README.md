@@ -50,6 +50,11 @@ Open `index.html` through any web server (for example GitHub Pages, or `python3 
 - Who mines bitcoin (Live): the mining pools behind the last seven days of blocks, live from mempool.space.
 - Bitcoin history quiz (History): ten random questions built from the app's prices and events, with the best score kept in the browser and a share picture.
 - Weekly recaps: `build/snapshot.js` writes `week/<date>.html` for each forecast-diary row and `week/index.html`, lists the latest four on the Tools screen, links them from the feed and adds them to the sitemap.
+- Start here: three cards on a first visit (forecast, track record, the fun parts), shown once per browser.
+- Find anything: a search box at the top of every screen that jumps to a section or one of the questions.
+- Lighter first load: each screen's charts are drawn the first time it is opened, and again after new data.
+- Calendar: "Add the halving to my calendar" makes a calendar file from the current block estimate, and `sunday.ics` is a weekly Sunday reminder.
+- Private visit counts: `count.js` loads GoatCounter (no cookies) only on bitcoin.kheai.com and only once its site code is filled in. It counts page views plus events such as screen changes, quiz starts, share pictures and calendar downloads.
 - Easy to find and share: the weekly refresh writes the forecast, the headline figures, eight questions and answers and the whole story into the HTML, so search engines and AI answer tools can read them without running the page. Bahasa Melayu and Chinese have their own pages at `/ms/` and `/zh/`, there is a `robots.txt` and `sitemap.xml`, the link-preview picture `og.png` is redrawn each week, and the nasi lemak index and the guessing game have their own share pictures.
 - Regular-buy calculator: a fixed amount every week or month from a start date, compared with putting the same total in on day one (daily closes, no fees).
 - The backtest: a forecast from the 1st of every month since January 2016.
