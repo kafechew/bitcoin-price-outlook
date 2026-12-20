@@ -172,7 +172,7 @@ ${same.length ? `<h2>${esc(T(l, 'Related events'))}</h2><ul>${same.map((x) => `<
 <p><a href="${base(l)}">${esc(T(l, 'Open the forecast and the average path after each kind of event'))}</a></p>
 </main>
 ${foot(l, 'Prices are daily closes in US dollars from Coin Metrics and Bitstamp, updated every Sunday. Past patterns are not promises.')}`;
-    return page(l, title + ' | ' + T(l, 'Bitcoin price outlook'), desc, rel, body, { type: 'Article', crumb: [T(l, 'All events'), 'event/'], about: { '@type': 'Event', name: e.title, startDate: e.date }, og: { name: `event/${e.slug}`, kicker: T(l, 'Bitcoin event') + ' \u00b7 ' + FD(l, e.d), title: et, big: m30 == null ? usd(p0) : sgn(m30), bigLabel: m30 == null ? T(l, `close on ${fmt(e.d)}`) : T(l, '30 days later'), line: m90 == null ? T(l, `close on ${fmt(e.d)}`) + ' ' + usd(p0) : T(l, `${sgn(m90)} after 90 days`), chart: ptsFor(e.d - 90, e.d + 180, e.d) } });
+    return page(l, title + ' | ' + T(l, 'Bitcoin price outlook'), desc, rel, body, { type: 'Article', crumb: [T(l, 'All events'), 'event/'], about: { '@type': 'Event', name: e.title, startDate: e.date }, og: { name: `event/${e.slug}`, kicker: T(l, 'Bitcoin event') + ' \u00b7 ' + FD(l, e.d), title: et, big: m30 == null ? usd(p0) : sgn(m30), bigLabel: m30 == null ? T(l, `close on ${fmt(e.d)}`) : T(l, '30 days later'), line: m30 == null ? T(l, 'Too soon to measure what came after') : m90 == null ? T(l, `close on ${fmt(e.d)}`) + ' ' + usd(p0) : T(l, `${sgn(m90)} after 90 days`), chart: ptsFor(e.d - 90, e.d + 180, e.d) } });
   };
 
   // ----- the next halving -----
