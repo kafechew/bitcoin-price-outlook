@@ -344,7 +344,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     <div class="chartbox"><svg id="main" role="img" aria-label="Sejarah harga bitcoin dengan ramalan"></svg><div class="tip" id="tip"></div>
       <div class="replay" id="replaybox" hidden><svg id="rsvg" aria-hidden="true"></svg><div class="rcap" aria-live="polite"><b id="ryear"></b> <span id="rprice"></span> <small id="rath"></small><p id="rev"></p></div></div></div>
     <div class="zoomctl"><button type="button" id="zin">Zum masuk</button><button type="button" id="zout">Zum keluar</button><button type="button" id="zreset" hidden>Tunjuk seluruh julat</button><small id="zhint">Seret merentasi carta untuk zum masuk, atau cubit dengan dua jari pada telefon. Ketik dua kali untuk kembali.</small></div>
-    <button type="button" id="replay" class="replaybtn" aria-pressed="false">▶ Main semula sejarah</button> <button type="button" id="sndbtn" class="replaybtn" aria-pressed="false" title="Nada mengikut harga; bunyi ping tinggi ialah separuh">Dengar sejarah bitcoin</button> <button type="button" id="vidbtn" class="replaybtn">Buat video ulang tayang untuk dikongsi</button> <small id="vidnote" role="status"></small>
+    <button type="button" id="replay" class="replaybtn" aria-pressed="false">▶ Main semula sejarah</button> <button type="button" id="sndbtn" class="replaybtn" aria-pressed="false" title="Nada mengikut harga; bunyi ping tinggi ialah halving">Dengar sejarah bitcoin</button> <button type="button" id="vidbtn" class="replaybtn">Buat video ulang tayang untuk dikongsi</button> <small id="vidnote" role="status"></small>
     <div class="legend">
       <span><i style="background:var(--ink);height:3px"></i>Harga</span>
       <span><i style="background:var(--acc);height:3px"></i>Ramalan tengah</span>
@@ -437,7 +437,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
       <div><div class="kpis" id="supk"></div></div>
     </div>
     <p class="note" id="supnote"></p>
-    <button type="button" id="halvcal">Tambah halving ke kalendar saya</button> <a href="halving/">Apa yang berlaku selepas setiap separuh</a>
+    <button type="button" id="halvcal">Tambah halving ke kalendar saya</button> <a href="halving/">Apa yang berlaku selepas setiap halving</a>
   </section>
   <section id="pools" data-tab="l">
     <h2 id="poolTitle">Siapa yang melombong bitcoin</h2>
@@ -469,7 +469,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
   <section id="draw" data-tab="d">
     <h2>Lukis laluan anda sendiri</h2>
     <p class="sub">Seret merentasi bahagian kanan carta untuk melakar ke mana anda fikir bitcoin akan pergi, sehingga setahun ke depan. Kemudian lihat berapa kerap sejarah bergerak sebegitu dan apa kata model. Ini mainan untuk meneroka, bukan ramalan.</p>
-    <div class="ctl" id="drawpre"><button type="button" data-p="flat">Mendatar</button><button type="button" data-p="up">Berganda</button><button type="button" data-p="down">Separuh</button><button type="button" data-p="v">Jatuh, kemudian pulih</button><button type="button" id="drawclear">Padam</button></div>
+    <div class="ctl" id="drawpre"><button type="button" data-p="flat">Mendatar</button><button type="button" data-p="up">Berganda</button><button type="button" data-p="down">Halving</button><button type="button" data-p="v">Jatuh, kemudian pulih</button><button type="button" id="drawclear">Padam</button></div>
     <div class="chartbox"><svg id="drawsvg" role="img" aria-label="Carta untuk melukis laluan harga anda sendiri bagi setahun akan datang"></svg></div>
     <div class="kpis" id="drawk" hidden></div>
     <p class="verdict" id="drawv">Mula pada harga hari ini dan seret ke kanan.</p>
@@ -707,7 +707,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
   <button type="button" id="bigclose" class="bigx">Tutup</button>
   <div class="bigp"><small>Bitcoin</small><b id="bigprice"></b><span id="bigchg"></span></div>
   <div class="bigg">
-    <div><small>Separuh seterusnya dalam</small><b id="bighalv"></b><span id="bighalvs"></span></div>
+    <div><small>Halving seterusnya dalam</small><b id="bighalv"></b><span id="bighalvs"></span></div>
     <div><small>Blok terkini</small><b id="bigblock"></b><span id="bigblockago"></span></div>
     <div><small>Unjuran setahun, tengah</small><b id="bigout"></b><span id="bigrange"></span></div>
     <div><small id="bigsatl"></small><b id="bigsat"></b><span id="bigsats"></span></div>
@@ -717,7 +717,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
 <footer class="wrap">
   <p><b>Ini bukan nasihat kewangan.</b> Model-model ini menggambarkan corak masa lalu. Bitcoin baru melalui empat halving, jadi setiap corak kitaran bergantung pada tiga atau empat contoh, dan berita boleh menggerakkan harga jauh di luar mana-mana julat di sini. Jangan pertaruhkan wang yang anda tidak mampu kehilangan.</p>
   <p>Harga: harga tutup harian dalam dolar AS, 18 Jul 2010 hingga 23 Mei 2026 daripada <a href="https://github.com/coinmetrics/data">arkib data percuma Coin Metrics</a> (CC BY-NC 4.0), kemudian <a href="https://github.com/ff137/bitstamp-btcusd-minute-data">data minit Bitstamp</a>, dikemas kini setiap minggu. Jika boleh, halaman ini menambah harga langsung hari ini daripada <a href="https://www.coingecko.com/">CoinGecko</a> atau <a href="https://www.coinbase.com/">Coinbase</a>. Peristiwa: setiap satu dipautkan ke sumbernya. Tarikh halving seterusnya ialah anggaran berdasarkan ketinggian blok. <span id="status"></span></p>
-  <p><a href="learn.html">Bitcoin dalam 5 minit</a> · <a href="halving/">Separuh seterusnya</a> · <a href="event/">Semua peristiwa</a> · <a href="week/">Rumusan mingguan</a> · <a href="how-it-was-made.html">Bagaimana ini dibuat</a> · <a href="privacy.html">Privasi</a></p>
+  <p><a href="learn.html">Bitcoin dalam 5 minit</a> · <a href="halving/">Halving seterusnya</a> · <a href="event/">Semua peristiwa</a> · <a href="week/">Rumusan mingguan</a> · <a href="how-it-was-made.html">Bagaimana ini dibuat</a> · <a href="privacy.html">Privasi</a></p>
   <p id="countnote" hidden>Lawatan dikira dengan GoatCounter, tanpa kuki atau data peribadi.</p>
 </footer>
 
