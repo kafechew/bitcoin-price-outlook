@@ -2,7 +2,7 @@
 // Numbers, prices and dates in a sentence become {0}, {1}... so one translation fits every price.
 (function (root) {
   const MON = '(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)';
-  const TOK = new RegExp(`\\d{1,2} ${MON} \\d{4}|\\d{1,2} ${MON}\\b|${MON} \\d{4}|[\u2212+-]?(?:US\\$|RM|\\$)?\\d[\\d,]*(?:\\.\\d+)?(?:[%x\u00a2kMB]|M\\b)?`, 'g');
+  const TOK = new RegExp(`\\d{1,2} ${MON} \\d{4}|\\d{1,2} ${MON}\\b|${MON} \\d{4}|[\u2212+-]?(?:US\\$|S\\$|RM|Rp|\\$|\u0e3f|\u20b1)?\\d[\\d,]*(?:\\.\\d+)?(?:[%x\u00a2kMBT]|M\\b)?`, 'g');
   function template(s) { const vals = []; const key = s.replace(/\s+/g, ' ').trim().replace(TOK, (m) => { vals.push(m); return '{' + (vals.length - 1) + '}'; }); return { key, vals }; }
   // Dates inside a translated sentence: 18 Dec 2026 becomes 18 Dis 2026 or 2026年12月18日.
   const MONS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], MS_MON = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'];

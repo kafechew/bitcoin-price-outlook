@@ -73,7 +73,22 @@ input[type=range]{width:min(360px,100%);accent-color:var(--acc);min-height:44px}
 .tm output{font-weight:700;color:var(--ink)}
 .chartbox{position:relative}
 svg{display:block;width:100%;font-family:Archivo,system-ui,sans-serif}
-#main{height:clamp(300px,52vw,560px)}
+#main{height:clamp(300px,52vw,560px);touch-action:pan-y}
+.big{position:fixed;inset:0;z-index:60;background:#0b0b0b;color:#f1f1f1;display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,4vh,48px);padding:clamp(16px,4vw,64px);overflow:auto}
+.big[hidden]{display:none}
+.bigx{position:absolute;top:12px;right:12px;background:transparent;color:#f1f1f1;border:2px solid #444}
+.bigp small,.bigg small{display:block;font-size:clamp(14px,1.6vw,22px);color:#a3a3a3;font-weight:600}
+.bigp b{display:block;font-size:clamp(56px,13vw,220px);line-height:1;font-weight:800;font-stretch:112%;color:#f7931a;font-variant-numeric:tabular-nums}
+.bigp span{font-size:clamp(16px,2vw,28px);color:#cfcfcf}
+.bigg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,32px)}
+.bigg b{display:block;font-size:clamp(22px,3.4vw,56px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.bigg span{display:block;font-size:clamp(13px,1.3vw,20px);color:#a3a3a3}
+.bigfoot{color:#777;font-size:clamp(12px,1.2vw,18px);margin:0}
+@media(max-width:760px){.bigg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+body.noscroll{overflow:hidden}
+.bigbtn{margin-top:8px}
+.stk{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}.stk td,.stk th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}.stk td:first-child,.stk th:first-child{text-align:left}.stk button{min-height:32px;padding:2px 10px;font-size:13px}
+.zoomctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.zoomctl small{color:var(--mute)}
 #cyc{height:clamp(280px,40vw,440px)}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:6px 9px;white-space:nowrap;display:none;z-index:2}
 .legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute);margin:8px 0 0}
@@ -106,7 +121,7 @@ footer p{max-width:80ch}
 .tools{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:12px}
 .tools button{background:#111;color:#f4f4f4;border:2px solid #f4f4f4;min-height:40px}
 .tools button:hover{background:#f4f4f4;color:#111}
-.tools .seg{display:inline-flex}.tools .seg button{border-width:2px;margin-left:-2px}.tools .seg button[aria-pressed=true]{background:var(--acc);color:#111;border-color:var(--acc)}
+.tools .seg{display:inline-flex}.tools .seg select{border:2px solid var(--line);margin-left:-2px;font:inherit;font-weight:600;padding:0 8px;background:var(--bg);color:var(--ink);border-radius:0 8px 8px 0;min-height:40px}.tools .seg select.on{background:var(--acc);color:#111;border-color:var(--acc)}.tools .seg button{border-width:2px;margin-left:-2px}.tools .seg button[aria-pressed=true]{background:var(--acc);color:#111;border-color:var(--acc)}
 .tools small{color:#b9b9b9;font-size:13px}
 #copied{color:#7fe0a8}
 .gauge{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;margin-top:26px}
@@ -256,7 +271,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     <p class="stale" id="stale" role="status" hidden></p>
     <div class="figs" id="figs"><!--snap:figs--><div class="fig"><b class="acc">$45,700</b><span>Close on 18 Dec 2026</span></div><div class="fig"><b>−63%</b><span>Below the $124,824 record of 6 Oct 2025</span></div><div class="fig"><b>Day 972</b><span>Since the 20 Apr 2024 halving</span></div><div class="fig"><b>479 days</b><span>To the next halving, about Apr 2028</span></div><div class="fig"><b>$148,056</b><span>Long-run trend; the price is further below it than on 99% of past days</span></div><!--/snap:figs--></div>
     <div class="tools">
-      <span class="seg" role="group" aria-label="Currency"><button type="button" id="cUSD" aria-pressed="true">US$</button><button type="button" id="cMYR" aria-pressed="false">RM</button></span>
+      <span class="seg" role="group" aria-label="Currency"><button type="button" id="cUSD" aria-pressed="true">US$</button><button type="button" id="cMYR" aria-pressed="false">RM</button><select id="cMore" aria-label="Other currency"><option value="">More</option><option value="SGD">S$ SGD</option><option value="IDR">Rp IDR</option><option value="THB">฿ THB</option><option value="PHP">₱ PHP</option></select></span>
       <button type="button" id="share">Copy link</button><button type="button" id="shareimg">Share picture</button><a class="storylink" href="story.html">The story so far</a><span class="seg" role="group" aria-label="Language" id="langseg" data-noi18n><button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" data-lang="ms" aria-pressed="false" lang="ms">BM</button><button type="button" data-lang="zh" aria-pressed="false" lang="zh">中文</button></span><span id="copied" role="status"></span>
       <small id="langnote" hidden data-noi18n></small>
       <small id="fxnote"></small>
@@ -289,6 +304,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
   <section id="today" data-tab="o" class="today">
     <h2>Today in 30 seconds</h2>
     <div class="sumgrid" id="summary"></div>
+    <button type="button" class="bigbtn" data-big>Big screen</button>
   </section>
   <section id="forecast" data-tab="o">
     <h2>Forecast</h2>
@@ -316,11 +332,13 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
           <option value="2016">Since 2016</option>
           <option value="2020" selected>Since 2020</option>
           <option value="3y">Last 3 years</option>
+          <option value="1y">Last year</option>
         </select>
       </label>
     </div>
     <div class="chartbox"><svg id="main" role="img" aria-label="Bitcoin price history with forecast"></svg><div class="tip" id="tip"></div>
       <div class="replay" id="replaybox" hidden><svg id="rsvg" aria-hidden="true"></svg><div class="rcap" aria-live="polite"><b id="ryear"></b> <span id="rprice"></span> <small id="rath"></small><p id="rev"></p></div></div></div>
+    <div class="zoomctl"><button type="button" id="zin">Zoom in</button><button type="button" id="zout">Zoom out</button><button type="button" id="zreset" hidden>Show the whole range</button><small id="zhint">Drag across the chart to zoom in, or pinch with two fingers on a phone. Double-tap to go back.</small></div>
     <button type="button" id="replay" class="replaybtn" aria-pressed="false">▶ Replay history</button>
     <div class="legend">
       <span><i style="background:var(--ink);height:3px"></i>Price</span>
@@ -366,6 +384,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
   <section id="live" data-tab="l">
     <h2>Bitcoin right now</h2>
     <p class="sub">The network as it runs, block by block. New blocks drop in as they are found.</p>
+    <button type="button" class="bigbtn" data-big>Big screen for a TV or spare monitor</button>
     <div class="blocks" id="blocks" aria-live="polite"></div>
     <div class="ntiles" id="ntiles"></div>
     <p class="note" id="netnote">Connecting to the bitcoin network…</p>
@@ -590,6 +609,32 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     </div>
   </section>
 
+  <section id="stack" data-tab="t">
+    <h2>My stack</h2>
+    <p class="sub">Note down what you bought to see what it is worth today and where the forecast range would put it in a year. Everything stays on this device: nothing is sent anywhere, and it won't show on your other phone or computer.</p>
+    <div class="ctl">
+      <label>Date bought<input type="date" id="sdate" min="2010-07-18"></label>
+      <label><span id="spaidl">Paid (US$)</span><input type="number" id="spaid" min="0" step="any" inputmode="decimal"></label>
+      <label>Bitcoin received (optional)<input type="number" id="sbtc" min="0" step="any" inputmode="decimal" placeholder="From that day's price"></label>
+    </div>
+    <button type="button" id="sadd">Add to my stack</button>
+    <p class="note" id="smsg" role="status"></p>
+    <div id="sbox"></div>
+  </section>
+
+  <section id="goal" data-tab="t">
+    <h2>Goal planner</h2>
+    <p class="sub">How much a month it could take to reach an amount of bitcoin by a date, if prices followed the low, middle or high end of the forecast range. It shows the arithmetic, not what will happen.</p>
+    <div class="ctl">
+      <label>Goal (BTC)<input type="number" id="ggoal" min="0.00001" step="0.001" value="0.01" inputmode="decimal"></label>
+      <label>I already have (BTC)<input type="number" id="ghave" min="0" step="0.001" value="0" inputmode="decimal"></label>
+      <label>Reach it by<input type="date" id="gby"></label>
+    </div>
+    <div class="kpis" id="gk"></div>
+    <p class="note" id="gnote"></p>
+    <p class="note"><b>Not financial advice.</b> This is an illustration of the sums using the model's range, not a plan or a recommendation to buy. Real prices jump around and can fall far below the low end. Only put in money you can afford to lose.</p>
+  </section>
+
   <section id="recaps" data-tab="t">
     <h2>Weekly recaps</h2>
     <p class="sub">A short page each Sunday on what changed that week: the price, the forecast and the news.</p>
@@ -653,6 +698,17 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
   <button type="button" role="tab" data-t="t" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/></svg>Tools</button>
 </nav>
 
+<div id="big" class="big" hidden role="dialog" aria-modal="true" aria-label="Big screen">
+  <button type="button" id="bigclose" class="bigx">Close</button>
+  <div class="bigp"><small>Bitcoin</small><b id="bigprice"></b><span id="bigchg"></span></div>
+  <div class="bigg">
+    <div><small>Next halving in</small><b id="bighalv"></b><span id="bighalvs"></span></div>
+    <div><small>Latest block</small><b id="bigblock"></b><span id="bigblockago"></span></div>
+    <div><small>One-year outlook, middle</small><b id="bigout"></b><span id="bigrange"></span></div>
+    <div><small id="bigsatl"></small><b id="bigsat"></b><span id="bigsats"></span></div>
+  </div>
+  <p class="bigfoot"><span id="bigclock"></span> · bitcoin.kheai.com · <span id="bigsrc"></span> · Not financial advice</p>
+</div>
 <footer class="wrap">
   <p><b>This is not financial advice.</b> These models describe past patterns. Bitcoin has only had four halvings, so every cycle pattern rests on three or four examples, and news can move the price far outside any range here. Do not risk money you cannot afford to lose.</p>
   <p>Prices: daily closes in US dollars, 18 Jul 2010 to 23 May 2026 from the <a href="https://github.com/coinmetrics/data">Coin Metrics free data archive</a> (CC BY-NC 4.0), then <a href="https://github.com/ff137/bitstamp-btcusd-minute-data">Bitstamp minute data</a>, refreshed weekly. Where it can, the page adds today's live price from <a href="https://www.coingecko.com/">CoinGecko</a> or <a href="https://www.coinbase.com/">Coinbase</a>. Events: each links to its source. The next halving date is an estimate from block height. <span id="status"></span></p>
@@ -670,7 +726,11 @@ const M = window.BTCM;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // Currency: prices are stored in US dollars; RM shows them at today's exchange rate.
 const CUR = { code: 'USD', rate: 1, sym: '$' };
-let FX = { rate: 4.1825, date: '2026-12-17', src: 'stored rate (ECB via Frankfurter)' };
+const CURS = { USD: { sym: '$', lab: 'US$', name: 'US dollars' }, MYR: { sym: 'RM', lab: 'RM', name: 'ringgit' }, SGD: { sym: 'S$', lab: 'S$', name: 'Singapore dollars' }, IDR: { sym: 'Rp', lab: 'Rp', name: 'rupiah' }, THB: { sym: '\u0e3f', lab: '\u0e3f', name: 'baht' }, PHP: { sym: '\u20b1', lab: '\u20b1', name: 'pesos' } };
+const OTHER = ['SGD', 'IDR', 'THB', 'PHP'];
+let FX = { rate: 4.186, date: '2026-12-18', src: 'stored rate (ECB via Frankfurter)', rates: { MYR: 4.186, SGD: 1.3017, IDR: 18420, THB: 34.2, PHP: 64.144 } };
+const rateOf = (c) => c === 'USD' ? 1 : c === 'MYR' ? FX.rate : FX.rates[c];
+const curLab = () => CURS[CUR.code].lab;
 const money = (u) => { const v = u * CUR.rate; return CUR.sym + (v >= 100 ? Math.round(v).toLocaleString('en-US') : v >= 1 ? v.toFixed(2) : v.toPrecision(2)); };
 const pct = (v) => { const r = Math.round(v * 100); return r === 0 ? '0%' : (r > 0 ? '+' : '−') + Math.abs(r) + '%'; };
 const fmtDate = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
@@ -696,7 +756,7 @@ function niceTicks(lo, hi) { // log10 values -> ticks at 1,2,5 x 10^n
   for (let e = Math.floor(lo) - 1; e <= Math.ceil(hi); e++) for (const m of [1, 2, 5]) { const v = e + Math.log10(m); if (v >= lo && v <= hi) out.push(v); }
   return out.length > 9 ? out.filter((v) => Math.abs(v - Math.round(v)) < 1e-9) : out;
 }
-function tickLabel(v) { const c = CUR.sym, p = Number(Math.pow(10, v).toPrecision(3)); return p >= 1e6 ? c + +(p / 1e6).toPrecision(3) + 'M' : p >= 1e3 ? c + +(p / 1e3).toPrecision(3) + 'k' : p >= 1 ? c + Math.round(p) : c + +p.toPrecision(1); }
+function tickLabel(v) { const c = CUR.sym, p = Number(Math.pow(10, v).toPrecision(3)); return p >= 1e12 ? c + +(p / 1e12).toPrecision(3) + 'T' : p >= 1e9 ? c + +(p / 1e9).toPrecision(3) + 'B' : p >= 1e6 ? c + +(p / 1e6).toPrecision(3) + 'M' : p >= 1e3 ? c + +(p / 1e3).toPrecision(3) + 'k' : p >= 1 ? c + Math.round(p) : c + +p.toPrecision(1); }
 
 // model output at k days ahead, as {mid, lo, hi} in log10
 function modelAt(k) {
@@ -715,15 +775,17 @@ function drawMain() {
   const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   const h = horizon(), end = st.asOf + h;
-  const startIso = { all: '2010-07-18', 2016: '2016-01-01', 2020: '2020-01-01' }[st.z];
-  const d0 = startIso ? M.dayOf(startIso) : LAST - 3 * 365;
-  const d1 = Math.max(LAST, end) + Math.round((Math.max(LAST, end) - d0) * 0.02);
+  const [b0, b1] = baseView(); let d0 = b0, d1 = b1;
+  if (ZOOM) { const span = Math.min(Math.max(30, ZOOM[1] - ZOOM[0]), b1 - S.day0); d0 = Math.max(S.day0, Math.min(ZOOM[0], b1 - span)); d1 = d0 + span; ZOOM = [d0, d1]; }
+  MG = { L: 52, R: 14, W, d0, d1 };
+  $('zreset').hidden = !ZOOM; $('zout').disabled = !ZOOM;
   const pl = M.powerLaw(S, st.asOf, h);
   const steps = 48, fan = [];
   for (let i = 0; i <= steps; i++) { const k = Math.max(1, Math.round(h * i / steps)); const a = modelAt(k); if (a) fan.push([st.asOf + k, a]); }
   let lo = Infinity, hi = -Infinity;
-  for (let d = d0; d <= LAST; d++) { const y = S.at(d); if (!isNaN(y)) { lo = Math.min(lo, y); hi = Math.max(hi, y); } }
-  fan.forEach(([, a]) => { lo = Math.min(lo, a.lo); hi = Math.max(hi, a.hi); });
+  for (let d = Math.max(d0, S.day0); d <= Math.min(d1, LAST); d++) { const y = S.at(d); if (!isNaN(y)) { lo = Math.min(lo, y); hi = Math.max(hi, y); } }
+  fan.forEach(([d, a]) => { if (d < d0 || d > d1) return; lo = Math.min(lo, a.lo); hi = Math.max(hi, a.hi); });
+  if (!isFinite(lo)) { lo = S.at(LAST) - 0.3; hi = S.at(LAST) + 0.3; }
   lo -= 0.08; hi += 0.08;
   const L = 52, R = 14, T = 26, B = 28;
   const x = (d) => L + (d - d0) / (d1 - d0) * (W - L - R);
@@ -746,7 +808,7 @@ function drawMain() {
   // halvings
   M.HALVINGS.slice(1).forEach((hv) => { if (hv.day < d0 || hv.day > d1) return; const hx = x(hv.day); el('line', { x1: hx, x2: hx, y1: T - 6, y2: H - B, stroke: 'var(--acc2)', 'stroke-width': 1, 'stroke-dasharray': hv.estimate ? '2 4' : '' }, svg); el('text', { x: hx + 4, y: T - 10, 'font-size': 12, fill: 'var(--acc2)', 'font-weight': 600 }, svg, hv.label.replace(' (estimate)', ' (est.)')); });
   // price before asOf, and what happened after
-  const line = (a, b) => { let p = ''; const stp = Math.max(1, Math.floor((b - a) / (W * 1.5))); for (let d = a; d <= b; d += stp) { const v = S.at(d); if (!isNaN(v)) p += `${x(d)},${y(v)} `; } const v = S.at(b); if (!isNaN(v)) p += `${x(b)},${y(v)}`; return p; };
+  const line = (a, b) => { a = Math.max(a, d0 - 2); b = Math.min(b, d1 + 2); if (b <= a) return ''; let p = ''; const stp = Math.max(1, Math.floor((b - a) / (W * 1.5))); for (let d = a; d <= b; d += stp) { const v = S.at(d); if (!isNaN(v)) p += `${x(d)},${y(v)} `; } const v = S.at(b); if (!isNaN(v)) p += `${x(b)},${y(v)}`; return p; };
   // fan
   if (fan.length) {
     const startY = S.at(st.asOf);
@@ -763,10 +825,13 @@ function drawMain() {
   if (fan.length) el('polyline', { points: [`${x(st.asOf)},${y(S.at(st.asOf))}`].concat(fan.map(([d, a]) => `${x(d)},${y(a.mid)}`)).join(' '), fill: 'none', stroke: 'var(--acc)', 'stroke-width': 2.5 }, svg);
   // events
   const eg = el('g', {}, svg);
-  EVENTS.forEach((e) => { const d = M.dayOf(e.date); if (d < d0 || d > LAST) return; const v = S.at(d); const big = W < 600; el('circle', { cx: x(d), cy: y(v), r: big ? 6 : 4.5, fill: e.m30 == null ? 'var(--mute)' : e.m30 >= 0 ? 'var(--up)' : 'var(--dn)', stroke: 'var(--bg)', 'stroke-width': 1.5, 'pointer-events': 'none' }, eg); const hit = el('circle', { cx: x(d), cy: y(v), r: big ? 14 : 9, fill: 'transparent' }, eg); hit.dataset.ev = e.i; });
+  EVENTS.forEach((e) => { const d = M.dayOf(e.date); if (d < d0 || d > LAST || d > d1) return; const v = S.at(d); const big = W < 600; el('circle', { cx: x(d), cy: y(v), r: big ? 6 : 4.5, fill: e.m30 == null ? 'var(--mute)' : e.m30 >= 0 ? 'var(--up)' : 'var(--dn)', stroke: 'var(--bg)', 'stroke-width': 1.5, 'pointer-events': 'none' }, eg); const hit = el('circle', { cx: x(d), cy: y(v), r: big ? 14 : 9, fill: 'transparent' }, eg); hit.dataset.ev = e.i; });
   // start marker and end label
   el('circle', { cx: x(st.asOf), cy: y(S.at(st.asOf)), r: 5, fill: 'var(--acc)', stroke: 'var(--bg)', 'stroke-width': 2 }, svg);
   if (fan.length) { const [d, a] = fan[fan.length - 1]; const tx = Math.min(x(d), W - R - 4); el('text', { x: tx, y: y(a.mid) - 8, 'text-anchor': 'end', 'font-size': 13, 'font-weight': 700, fill: 'var(--acc2)' }, svg, money(Math.pow(10, a.mid))); }
+  // keep the zoomed drawing inside the plot
+  const cp = el('clipPath', { id: 'mclip' }, el('defs', {}, svg)); el('rect', { x: L, y: 0, width: W - L - R, height: H - B }, cp);
+  for (const n of svg.children) if (/^(polygon|polyline|circle)$/.test(n.tagName)) n.setAttribute('clip-path', 'url(#mclip)');
   // hover
   const cross = el('line', { y1: T, y2: H - B, stroke: 'var(--mute)', 'stroke-width': 1, visibility: 'hidden' }, svg);
   const tip = $('tip');
@@ -790,6 +855,139 @@ function drawMain() {
   };
   svg.onpointerleave = () => { tip.style.display = 'none'; cross.setAttribute('visibility', 'hidden'); };
   svg.onpointerdown = svg.onpointermove;
+}
+
+// ----- My stack: buys noted on this device only -----
+const SKS = 'btc-stack', nfx = (v, d) => v.toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: d });
+const fmtC = (v, c) => CURS[c].sym + (v >= 100 ? Math.round(v).toLocaleString('en-US') : nfx(v, 2));
+function stkLoad() { try { const a = JSON.parse(localStorage.getItem(SKS) || '[]'); return Array.isArray(a) ? a.filter((b) => b && /^\d{4}-\d{2}-\d{2}$/.test(b.d) && b.btc > 0 && b.btc < 21e6 && b.paid >= 0 && CURS[b.c]) : []; } catch (e) { return []; } }
+function stkSave(a) { try { localStorage.setItem(SKS, JSON.stringify(a)); return true; } catch (e) { return false; } }
+const fxOn = (c, iso) => c === 'USD' ? 1 : c === 'MYR' && RMI && RMI.fx ? (RMI.fx[iso.slice(0, 7)] || FX.rate) : rateOf(c);
+const toUsdNow = (b) => b.paid / rateOf(b.c);
+let FC1 = null;
+function fc1() { if (!FC1 || FC1.last !== LAST) FC1 = { last: LAST, at: M.forecast(S, LAST, 365, st.damp).bl.at }; return FC1.at; }
+function stkAdd() {
+  const d = $('sdate').value, paidV = $('spaid').value, btcV = $('sbtc').value, paid = +paidV, bIn = +btcV;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || M.dayOf(d) < S.day0 || M.dayOf(d) > LAST) { $('smsg').textContent = `Pick a date between 18 Jul 2010 and ${fmtDate(M.isoOf(LAST))}.`; return; }
+  if (!(paid > 0) && !(bIn > 0)) { $('smsg').textContent = 'Type what you paid, the bitcoin you got, or both.'; return; }
+  if ((paidV !== '' && !(paid >= 0)) || (btcV !== '' && !(bIn >= 0))) { $('smsg').textContent = 'Use positive numbers only.'; return; }
+  const pUsd = Math.pow(10, S.at(M.dayOf(d))), fx = fxOn(CUR.code, d);
+  const btc = bIn > 0 ? bIn : paid / fx / pUsd, cost = paid > 0 ? paid : bIn * pUsd * fx;
+  const a = stkLoad(); if (a.length >= 500) { $('smsg').textContent = 'The list is full at 500 buys.'; return; }
+  a.push({ d, paid: Math.round(cost * 100) / 100, c: CUR.code, btc: Math.round(btc * 1e8) / 1e8 });
+  if (!stkSave(a)) { $('smsg').textContent = 'This browser won\u2019t let the page save it.'; return; }
+  $('spaid').value = ''; $('sbtc').value = ''; $('smsg').textContent = `Added ${nfx(btc, 8)} BTC bought on ${fmtDate(d)}.`; tk('stack-add'); drawStack();
+}
+let stkClear = 0;
+function drawStack() {
+  const box = $('sbox'), a = stkLoad().sort((x, y) => x.d < y.d ? -1 : 1);
+  if (!$('sdate').value) $('sdate').value = M.isoOf(Math.min(LAST, M.dayOf(new Date().toISOString().slice(0, 10))));
+  $('sdate').max = M.isoOf(LAST);
+  if (!a.length) { box.innerHTML = '<p class="note">Nothing noted yet. Add a buy above to see its value.</p>'; return; }
+  const P = Math.pow(10, S.at(LAST)), btc = a.reduce((t, b) => t + b.btc, 0), paid = a.reduce((t, b) => t + toUsdNow(b), 0), worth = btc * P, f = fc1();
+  const mixed = a.some((b) => b.c !== a[0].c);
+  box.innerHTML = `<div class="kpis">${[[money(worth), `worth now, ${nfx(btc, 8)} BTC (${Math.round(btc * 1e8).toLocaleString('en-US')} sats)`], [money(paid), `paid in ${a.length} buy${a.length > 1 ? 's' : ''}`], [paid > 0 ? pct(worth / paid - 1) : '\u2013', `gain or loss; average price ${money(paid / btc)} per bitcoin`], [`${money(btc * Math.pow(10, f.lo))} to ${money(btc * Math.pow(10, f.hi))}`, `in a year if the price lands in the forecast's 80% range; middle ${money(btc * Math.pow(10, f.mid))}`]].map(([b, t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('')}</div>`
+    + `<table class="stk"><thead><tr><th>Date</th><th>Paid</th><th>Bitcoin</th><th>Worth now</th><th></th></tr></thead><tbody>${a.map((b, i) => `<tr><td>${esc(fmtDate(b.d))}</td><td data-noi18n>${esc(fmtC(b.paid, b.c))}</td><td data-noi18n>${esc(nfx(b.btc, 8))}</td><td>${esc(money(b.btc * P))}</td><td><button type="button" data-del="${i}" aria-label="Remove the buy of ${esc(fmtDate(b.d))}">Remove</button></td></tr>`).join('')}</tbody></table>`
+    + `<button type="button" id="sclear">${stkClear ? 'Tap again to remove every buy' : 'Remove every buy'}</button>`
+    + `<p class="note">Worth uses today's price${LIVE ? ` (live from ${esc(LIVE.src)})` : ''}. Where you left the bitcoin blank, it is worked out from that day's close and ignores fees.${mixed ? ' Buys in other currencies are turned into today\u2019s currency at today\u2019s rate.' : ''} The forecast range is the blend model's, not a promise.</p>`;
+  box.querySelectorAll('button[data-del]').forEach((btn) => { btn.onclick = () => { const list = stkLoad().sort((x, y) => x.d < y.d ? -1 : 1); list.splice(+btn.dataset.del, 1); stkSave(list); $('smsg').textContent = 'Removed.'; drawStack(); }; });
+  $('sclear').onclick = () => { if (!stkClear) { stkClear = 1; setTimeout(() => { stkClear = 0; }, 5000); drawStack(); return; } stkClear = 0; stkSave([]); $('smsg').textContent = 'Every buy removed from this device.'; drawStack(); };
+}
+
+// ----- Goal planner: an illustration of the sums, not advice -----
+let GFC = null;
+function gAt(k) { if (!GFC || GFC.last !== LAST || GFC.damp !== st.damp) GFC = { last: LAST, damp: st.damp, m: {} }; if (k <= 0) { const y = S.at(LAST); return { lo: y, mid: y, hi: y }; } return GFC.m[k] || (GFC.m[k] = M.forecast(S, LAST, k, st.damp).bl.at); }
+function drawGoal() {
+  const gby = $('gby'), minD = LAST + 31, maxD = LAST + 730;
+  gby.min = M.isoOf(minD); gby.max = M.isoOf(maxD);
+  if (!gby.value) { const hv = M.HALVINGS[5].day; gby.value = M.isoOf(hv > minD && hv < maxD ? hv : LAST + 365); }
+  const goal = +$('ggoal').value, have = +$('ghave').value || 0, by = gby.value;
+  if (!(goal > 0) || goal > 21e6) { $('gk').innerHTML = ''; $('gnote').textContent = 'Type a goal in bitcoin, such as 0.01.'; return; }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(by) || M.dayOf(by) < minD || M.dayOf(by) > maxD) { $('gk').innerHTML = ''; $('gnote').textContent = `Pick a date between ${fmtDate(M.isoOf(minD))} and ${fmtDate(M.isoOf(maxD))}; the forecast doesn't reach further than two years.`; return; }
+  const need = goal - have;
+  if (!(need > 0)) { $('gk').innerHTML = ''; $('gnote').textContent = 'You already have that much, so there is nothing left to plan.'; return; }
+  const n = Math.max(1, Math.floor((M.dayOf(by) - LAST) / 30.44) + 1), inv = { lo: 0, mid: 0, hi: 0 };
+  for (let i = 0; i < n; i++) { const a = gAt(Math.round(i * 30.44)); for (const k of ['lo', 'mid', 'hi']) inv[k] += Math.pow(10, -a[k]); }
+  const m = { lo: need / inv.lo, mid: need / inv.mid, hi: need / inv.hi }, lump = need * Math.pow(10, S.at(LAST));
+  $('gk').innerHTML = [[money(m.lo), 'a month if prices tracked the low end of the range'], [money(m.mid), 'a month if prices tracked the middle'], [money(m.hi), 'a month if prices tracked the high end'], [money(lump), `all at once at today's price, for ${nfx(need, need < 0.01 ? 5 : 3)} BTC`]].map(([b, t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
+  $('gnote').textContent = `${n} monthly buys from today to ${fmtDate(by)}, the first at today's price. Lower prices mean less money for the same bitcoin, so the low end needs the least. Each path is a smooth line through the model's range; real prices swing far more, so the real figure could land outside all three.`;
+}
+
+// ----- Big screen for a TV or spare monitor -----
+let BIG = null;
+const wantBig = location.hash === '#big';
+function bigOpen() {
+  if (!S || BIG) return; tk('big-screen'); const b = $('big'); b.hidden = false; document.body.classList.add('noscroll');
+  try { if (b.requestFullscreen && !document.fullscreenElement) b.requestFullscreen().catch(() => {}); } catch (e) {}
+  startNet();
+  BIG = { t1: setInterval(bigTick, 1000), t2: setInterval(bigPrice, 60000), lock: null, back: document.activeElement };
+  bigLock(); bigTick(); $('bigclose').focus();
+}
+async function bigLock() { try { if (BIG && navigator.wakeLock && !document.hidden) BIG.lock = await navigator.wakeLock.request('screen'); } catch (e) {} }
+function bigClose() {
+  if (!BIG) return; clearInterval(BIG.t1); clearInterval(BIG.t2); try { if (BIG.lock) BIG.lock.release(); } catch (e) {}
+  const back = BIG.back; BIG = null; $('big').hidden = true; document.body.classList.remove('noscroll');
+  try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (e) {}
+  if (back && back.focus) back.focus();
+}
+async function bigPrice() { if (document.hidden) return; const live = await livePrice(); if (live && ROWS) applyLive(live, null); }
+function bigTick() {
+  if (!BIG || !S) return;
+  const P = Math.pow(10, S.at(LAST)), Pc = Math.pow(10, S.at(CLOSE)), ch = P / Pc - 1;
+  $('bigprice').textContent = money(P);
+  $('bigchg').textContent = LAST > CLOSE ? `${ch >= 0 ? '+' : '\u2212'}${Math.abs(ch * 100).toFixed(1)}% since the ${fmtDate(M.isoOf(CLOSE))} close` : `Close on ${fmtDate(M.isoOf(CLOSE))}`;
+  const t = tipNow(), left = HALF_BLOCK - t.h, per = NET.ok && NET.diff && NET.diff.timeAvg ? NET.diff.timeAvg : 600000, at = t.ts + left * per, sec = Math.max(0, (at - Date.now()) / 1000), p2 = (v) => String(v).padStart(2, '0');
+  $('bighalv').textContent = `${Math.floor(sec / 86400)} days ${p2(Math.floor(sec % 86400 / 3600))}:${p2(Math.floor(sec % 3600 / 60))}:${p2(Math.floor(sec % 60))}`;
+  $('bighalvs').textContent = `${left.toLocaleString('en-US')} blocks to go, around ${new Date(at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}`;
+  if (NET.ok && NET.blocks[0]) { $('bigblock').textContent = NET.tip.toLocaleString('en-US'); $('bigblockago').textContent = `found ${mmss(Date.now() / 1000 - NET.blocks[0].timestamp)} ago`; }
+  else { $('bigblock').textContent = `about ${t.h.toLocaleString('en-US')}`; $('bigblockago').textContent = 'estimate; live network data not reached'; }
+  const f = fc1(); $('bigout').textContent = money(Math.pow(10, f.mid)); $('bigrange').textContent = `80% range ${money(Math.pow(10, f.lo))} to ${money(Math.pow(10, f.hi))}`;
+  const unit = { IDR: 1000, THB: 10, PHP: 10 }[CUR.code] || 1;
+  $('bigsatl').textContent = `Sats for ${curLab()}${unit.toLocaleString('en-US')}`; $('bigsat').textContent = Math.round(unit / CUR.rate / P * 1e8).toLocaleString('en-US'); $('bigsats').textContent = 'a sat is a hundred-millionth of a bitcoin';
+  $('bigclock').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  $('bigsrc').textContent = LIVE ? `Price live from ${LIVE.src}, checked every minute` : 'Price from the last daily close';
+}
+
+// ----- Zoom on the main chart -----
+let ZOOM = null, MG = null, zRaf = 0;
+function baseView() {
+  const h = horizon(), end = st.asOf + h;
+  const startIso = { all: '2010-07-18', 2016: '2016-01-01', 2020: '2020-01-01' }[st.z];
+  const d0 = startIso ? M.dayOf(startIso) : LAST - (st.z === '1y' ? 365 : 3 * 365);
+  return [d0, Math.max(LAST, end) + Math.round((Math.max(LAST, end) - d0) * 0.02)];
+}
+function zoomTo(a, b) { ZOOM = a == null ? null : [a, b]; if (!zRaf) zRaf = requestAnimationFrame(() => { zRaf = 0; drawMain(); }); }
+function zoomBy(f, mid) { const [a, b] = ZOOM || [MG.d0, MG.d1], c = mid == null ? (a + b) / 2 : mid, span = (b - a) * f; const [b0, b1] = baseView(); if (span >= b1 - S.day0 || (f > 1 && !ZOOM && span >= b1 - b0)) return zoomTo(null); zoomTo(c - (c - a) * f, c - (c - a) * f + span); }
+function zoomInit() {
+  const svg = $('main'), pts = new Map(); let drag = null, pinch = null, pan = null, sel = null;
+  const dayAt = (cx) => { const r = svg.getBoundingClientRect(); return MG.d0 + (cx - r.left - MG.L) / (r.width - MG.L - MG.R) * (MG.d1 - MG.d0); };
+  svg.addEventListener('pointerdown', (e) => {
+    if (!MG) return; pts.set(e.pointerId, e.clientX);
+    if (e.pointerType === 'mouse') { if (e.button === 0) drag = { x0: e.clientX, x1: e.clientX }; return; }
+    if (pts.size === 2) { const [p1, p2] = [...pts.values()]; pinch = { dist: Math.max(20, Math.abs(p1 - p2)), mid: dayAt((p1 + p2) / 2), view: [MG.d0, MG.d1] }; pan = null; }
+    else if (pts.size === 1 && ZOOM) pan = { x0: e.clientX, view: [MG.d0, MG.d1] };
+  });
+  svg.addEventListener('pointermove', (e) => {
+    if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, e.clientX);
+    if (drag) { drag.x1 = e.clientX; const r = svg.getBoundingClientRect(), a = Math.min(drag.x0, drag.x1) - r.left, w = Math.abs(drag.x1 - drag.x0); if (w > 6) { if (!sel || !sel.isConnected) sel = el('rect', { y: 20, fill: 'var(--band)', stroke: 'var(--acc)', 'pointer-events': 'none' }, svg); sel.setAttribute('x', a); sel.setAttribute('width', w); sel.setAttribute('height', r.height - 46); } }
+    else if (pinch && pts.size === 2) { const [p1, p2] = [...pts.values()], f = pinch.dist / Math.max(20, Math.abs(p1 - p2)), [a, b] = pinch.view, span = (b - a) * f; const [b0, b1] = baseView(); if (span >= b1 - b0 && f > 1) zoomTo(null); else zoomTo(pinch.mid - (pinch.mid - a) * f, pinch.mid - (pinch.mid - a) * f + span); }
+    else if (pan) { const r = svg.getBoundingClientRect(), dd = (e.clientX - pan.x0) / (r.width - MG.L - MG.R) * (pan.view[1] - pan.view[0]); zoomTo(pan.view[0] - dd, pan.view[1] - dd); }
+  });
+  const end = (e) => {
+    pts.delete(e.pointerId);
+    if (drag) { const w = Math.abs(drag.x1 - drag.x0); if (w > 12 && e.type === 'pointerup') { const a = dayAt(Math.min(drag.x0, drag.x1)), b = dayAt(Math.max(drag.x0, drag.x1)); tk('chart-zoom'); zoomTo(a, b); } drag = null; if (sel) sel.remove(); sel = null; }
+    if (pts.size < 2) { if (pinch) tk('chart-zoom'); pinch = null; }
+    if (!pts.size) pan = null;
+  };
+  for (const t of ['pointerup', 'pointercancel', 'pointerleave']) svg.addEventListener(t, end);
+  let lastTap = 0, downX = 0;
+  svg.addEventListener('pointerdown', (e) => { downX = e.clientX; });
+  svg.addEventListener('dblclick', () => zoomTo(null));
+  svg.addEventListener('pointerup', (e) => { if (e.pointerType === 'mouse' || Math.abs(e.clientX - downX) > 10) return; const t = Date.now(); if (t - lastTap < 320 && ZOOM) zoomTo(null); lastTap = t; });
+  svg.addEventListener('keydown', (e) => { if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomBy(0.5); } else if (e.key === '-') { e.preventDefault(); zoomBy(2); } else if (e.key === '0') zoomTo(null); });
+  $('zin').addEventListener('click', () => { tk('chart-zoom'); zoomBy(0.5); });
+  $('zout').addEventListener('click', () => zoomBy(2));
+  $('zreset').addEventListener('click', () => zoomTo(null));
 }
 
 function drawTable() {
@@ -936,24 +1134,26 @@ function presets() {
 
 // ----- Currency switch -----
 async function liveFX() {
-  const get = async (url, pick) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 6000); try { const r = await fetch(url, { signal: c.signal, cache: 'no-store' }); if (!r.ok) return null; const j = await r.json(); const v = pick(j); return v > 1 && v < 20 ? { rate: v, date: j.date || (j.time_last_update_utc || '').slice(5, 16) } : null; } catch (e) { return null; } finally { clearTimeout(t); } };
-  let v = await get('https://api.frankfurter.dev/v1/latest?from=USD&to=MYR', (j) => +j.rates.MYR);
+  const ok = (j) => { const r = {}; for (const c of ['MYR'].concat(OTHER)) { const v = +(j.rates || {})[c], ref = FX.rates[c]; if (!(v > ref * 0.5 && v < ref * 2)) return null; r[c] = v; } return r; };
+  const get = async (url) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 6000); try { const r = await fetch(url, { signal: c.signal, cache: 'no-store' }); if (!r.ok) return null; const j = await r.json(); const rates = ok(j); return rates ? { rate: rates.MYR, rates, date: j.date || (j.time_last_update_utc || '').slice(5, 16) } : null; } catch (e) { return null; } finally { clearTimeout(t); } };
+  let v = await get('https://api.frankfurter.dev/v1/latest?from=USD&to=MYR,SGD,IDR,THB,PHP');
   if (v) return { ...v, src: 'ECB via Frankfurter' };
-  v = await get('https://open.er-api.com/v6/latest/USD', (j) => +j.rates.MYR);
+  v = await get('https://open.er-api.com/v6/latest/USD');
   return v ? { ...v, src: 'ExchangeRate-API' } : null;
 }
 function fxNote() {
-  $('fxnote').textContent = CUR.code === 'MYR' ? `RM at ${FX.rate.toFixed(4)} per US$ (${FX.src}, ${FX.date}). Past prices use today's rate.` : '';
+  const r = CUR.rate; $('fxnote').textContent = CUR.code === 'USD' ? '' : `${curLab()} at ${r >= 100 ? Math.round(r).toLocaleString('en-US') : r.toFixed(4)} per US$ (${FX.src}, ${FX.date}). Past prices use today's rate.`;
 }
 function setCurrency(code, convertInputs) {
   if (convertInputs) tk('currency-' + code);
   if (code === CUR.code) return;
   const old = CUR.rate;
-  CUR.code = code; CUR.rate = code === 'MYR' ? FX.rate : 1; CUR.sym = code === 'MYR' ? 'RM' : '$';
+  CUR.code = code; CUR.rate = rateOf(code); CUR.sym = CURS[code].sym;
   if (convertInputs) for (const id of ['target', 'damt']) { const v = +$(id).value; if (v > 0) $(id).value = id === 'target' ? Math.round(v / old * CUR.rate / 100) * 100 || Math.round(v / old * CUR.rate) : Math.round(v / old * CUR.rate); }
   $('cUSD').setAttribute('aria-pressed', code === 'USD'); $('cMYR').setAttribute('aria-pressed', code === 'MYR');
-  $('tlabel').textContent = code === 'MYR' ? 'Price in ringgit (RM)' : 'Price in US dollars';
-  $('dlabel').textContent = `Amount each time (${code === 'MYR' ? 'RM' : 'US$'})`;
+  $('cMore').value = OTHER.includes(code) ? code : ''; $('cMore').classList.toggle('on', OTHER.includes(code));
+  $('tlabel').textContent = code === 'USD' ? 'Price in US dollars' : `Price in ${CURS[code].name} (${CURS[code].lab})`;
+  $('dlabel').textContent = `Amount each time (${CURS[code].lab})`; $('spaidl').textContent = `Paid (${CURS[code].lab})`;
   fxNote();
   if (S) drawAll();
 }
@@ -1042,7 +1242,7 @@ function drawDCA() {
   pts.push([LAST, put, btc * P(LAST)]);
   const worth = btc * P(LAST), lump = put / P(buys[0]) * P(LAST), avg = put / btc;
   $('dcak').innerHTML = [[money(put), `put in over ${buys.length} buys`], [money(worth), `worth on ${fmtDate(M.isoOf(LAST))}`], [pct(worth / put - 1), `gain or loss; average buy price ${money(avg)}`], [money(lump), `if the same ${money(put)} went in on ${fmtDate(M.isoOf(buys[0]))}`]].map(([b, t], i) => `<div><b class="${i === 2 ? (worth >= put ? 'up' : 'dn') : ''}">${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
-  $('dcanote').textContent = `Uses daily closes and ignores fees and spreads.${CUR.code === 'MYR' ? ' Ringgit amounts are turned into US dollars at today\u2019s rate for every buy, not the rate on the day.' : ''} Past results don't show what comes next.`;
+  $('dcanote').textContent = `Uses daily closes and ignores fees and spreads.${CUR.code !== 'USD' ? ` Amounts in ${CURS[CUR.code].name} are turned into US dollars at today\u2019s rate for every buy, not the rate on the day.` : ''} Past results don't show what comes next.`;
   const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   const top = Math.max(...pts.map((p) => Math.max(p[1], p[2]))) * 1.08, L = 58, R = 14, T = 12, B = 28;
@@ -1228,7 +1428,7 @@ const TABOF = { today: 'o', forecast: 'o', live: 'l', game: 'l', alerts: 'l', na
 function go(id) { setTab(TABOF[id] || 'o', false, true); $(id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
 let tab = 'o';
 const tk = (n) => { try { if (window.trackEvent) window.trackEvent(n); } catch (e) {} };
-const TOC = { o: [['today', 'Today'], ['forecast', 'Forecast'], ['record', 'Track record']], l: [['live', 'Network'], ['alerts', 'Price alert'], ['game', 'Beat the model'], ['conv', 'Converter'], ['supply', '21 million'], ['pools', 'Who mines']], d: [['odds', 'Target odds'], ['draw', 'Draw a path']], y: [['cycles', 'Halving cycles'], ['signals', 'Bottom signals'], ['events', 'Events'], ['months', 'Month patterns'], ['days', 'Daily moves'], ['myday', 'Your day'], ['quiz', 'Quiz']], t: [['nasi', 'Nasi lemak'], ['plist', 'Prices in bitcoin'], ['vs', 'Against gold and shares'], ['dcasec', 'Buy calculator'], ['recaps', 'Weekly recaps'], ['embedsec', 'Put it on your site'], ['faq', 'Questions']] };
+const TOC = { o: [['today', 'Today'], ['forecast', 'Forecast'], ['record', 'Track record']], l: [['live', 'Network'], ['alerts', 'Price alert'], ['game', 'Beat the model'], ['conv', 'Converter'], ['supply', '21 million'], ['pools', 'Who mines']], d: [['odds', 'Target odds'], ['draw', 'Draw a path']], y: [['cycles', 'Halving cycles'], ['signals', 'Bottom signals'], ['events', 'Events'], ['months', 'Month patterns'], ['days', 'Daily moves'], ['myday', 'Your day'], ['quiz', 'Quiz']], t: [['nasi', 'Nasi lemak'], ['plist', 'Prices in bitcoin'], ['vs', 'Against gold and shares'], ['dcasec', 'Buy calculator'], ['stack', 'My stack'], ['goal', 'Goal planner'], ['recaps', 'Weekly recaps'], ['embedsec', 'Put it on your site'], ['faq', 'Questions']] };
 function drawToc() { const items = (TOC[tab] || []).filter(([id]) => document.getElementById(id)); $('toc').innerHTML = items.length > 2 ? '<small>On this screen</small>' + items.map(([id, l]) => `<button type="button" data-go="${id}">${esc(l)}</button>`).join('') : ''; }
 function setTab(t, scroll, push) { if (!/^[oldyt]$/.test(t)) return; const moved = t !== tab; tab = t; document.body.dataset.tab = t; for (const b of document.querySelectorAll('nav.jump button[data-t]')) { if (b.dataset.t === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); } drawToc(); drawTab(t); if (moved) tk('screen-' + ({ o: 'outlook', l: 'live', d: 'odds', y: 'history', t: 'tools' })[t]); for (const b of document.querySelectorAll('#tabbar button')) { const on = b.dataset.t === t; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; } if (scroll) scrollTo(0, 0); if (push && moved && S) { try { history.pushState(null, '', '#' + viewHash()); return; } catch (e) {} } saveHash(); }
 
@@ -1322,7 +1522,7 @@ function gTarget() { const today = M.dayOf(new Date().toISOString().slice(0, 10)
 function drawGame() {
   const all = gLoad(), tgt = gTarget(), open = all.find((g) => g.t === tgt), mid = Math.pow(10, M.forecast(S, LAST, Math.max(2, tgt - LAST)).bl.at.mid);
   const when = fmtDate(M.isoOf(tgt));
-  $('gamebox').innerHTML = `<div class="guess"><p>Your guess for the close on Saturday ${esc(when)} (UTC). The model's middle is <b>${esc(money(open ? open.m : mid))}</b>.${open ? ` Your guess is in: <b>${esc(money(open.g))}</b>. You can change it until Thursday.` : ''}</p><label>My guess (${CUR.code === 'MYR' ? 'RM' : 'US$'})<input type="number" id="gin" min="1" step="100" inputmode="numeric" value="${open ? Math.round(open.g * CUR.rate) : ''}"></label><button type="button" id="gbtn">${open ? 'Change my guess' : 'Lock in my guess'}</button></div>`;
+  $('gamebox').innerHTML = `<div class="guess"><p>Your guess for the close on Saturday ${esc(when)} (UTC). The model's middle is <b>${esc(money(open ? open.m : mid))}</b>.${open ? ` Your guess is in: <b>${esc(money(open.g))}</b>. You can change it until Thursday.` : ''}</p><label>My guess (${curLab()})<input type="number" id="gin" min="1" step="100" inputmode="numeric" value="${open ? Math.round(open.g * CUR.rate) : ''}"></label><button type="button" id="gbtn">${open ? 'Change my guess' : 'Lock in my guess'}</button></div>`;
   $('gbtn').onclick = () => { const v = +$('gin').value / CUR.rate; if (!(v > 0)) { $('gamenote').textContent = 'Type a price first.'; return; } const a = gLoad().filter((g) => g.t !== tgt); a.push({ t: tgt, g: Math.round(v), m: Math.round(open ? open.m : mid), at: new Date().toISOString().slice(0, 10) }); gSave(a); tk('guess-locked'); drawGame(); };
   const done = all.filter((g) => g.t <= CLOSE).sort((a, b) => b.t - a.t);
   let wins = 0, streak = 0, run = true;
@@ -1553,7 +1753,7 @@ const AKEY = 'btc-alerts-v1';
 let ALERTS = (() => { try { return JSON.parse(localStorage.getItem(AKEY)) || []; } catch (e) { return []; } })(), aTimer = 0;
 const aSave = () => { try { localStorage.setItem(AKEY, JSON.stringify(ALERTS)); } catch (e) {} };
 function drawAlerts() {
-  $('alabel').textContent = `Price (${CUR.code === 'MYR' ? 'RM' : 'US$'})`;
+  $('alabel').textContent = `Price (${curLab()})`;
   $('alist').innerHTML = ALERTS.map((a, i) => `<li>${a.dir === 'above' ? 'Above' : 'Below'} <b>${esc(money(a.usd))}</b>${a.hit ? ` <span class="${a.dir === 'above' ? 'up' : 'dn'}">reached ${esc(fmtDate(a.hit))}</span>` : ''} <button type="button" data-ai="${i}">Remove</button></li>`).join('');
   const on = ALERTS.filter((a) => !a.hit).length;
   if (!$('anote').dataset.msg) $('anote').textContent = on ? `Watching ${on} alert${on > 1 ? 's' : ''}: the price is checked every minute while this page is open.` : 'No alerts set.';
@@ -1630,7 +1830,7 @@ function chartKeys() {
 function render() { $('asofOut').textContent = fmtDate(M.isoOf(st.asOf)); $('dampOut').textContent = Math.round(st.damp * 100) + '%'; drawMain(); drawTable(); drawOdds(); fallOdds(); saveHash(); }
 
 // Sharable links: the view lives in the address as #v-h365-bl-z2020[-a20250117][-c60][-t100000-d20271231]
-const HKEYS = { h: ['90', '180', '365', 'next', '730'], m: ['bl', 'pl', 'ca', 'rh'], z: ['all', '2016', '2020', '3y'] };
+const HKEYS = { h: ['90', '180', '365', 'next', '730'], m: ['bl', 'pl', 'ca', 'rh'], z: ['all', '2016', '2020', '3y', '1y'] };
 function viewHash() {
   let s = `v-h${st.h}-${st.m}-z${st.z}`;
   if (st.asOf !== LAST) s += '-a' + M.isoOf(st.asOf).replace(/-/g, '');
@@ -1639,12 +1839,12 @@ function viewHash() {
   if (t > 0 && /^\d{4}-\d{2}-\d{2}$/.test(d) && (t !== Math.round(100000 * CUR.rate / 100) * 100 || d !== '2027-12-31')) s += `-t${t}-d${d.replace(/-/g, '')}`;
   const pa = Math.round(+$('damt').value), pf = $('dfreq').value === '30' ? 'm' : 'w', ps = $('dstart').value;
   if (pa > 0 && /^\d{4}-\d{2}-\d{2}$/.test(ps) && (pa !== Math.round(100 * CUR.rate) || pf !== 'w' || ps !== '2022-01-01')) s += `-p${pa}${pf}${ps.replace(/-/g, '')}`;
-  if (CUR.code === 'MYR') s += '-myr';
+  if (CUR.code !== 'USD') s += '-' + CUR.code.toLowerCase();
   if (tab !== 'o') s += '-g' + tab;
   return s;
 }
 function saveHash() { if (!S) return; const hh = '#' + viewHash(); if (location.hash === hh) return; try { history.replaceState(null, '', hh); } catch (e) { try { location.hash = hh; } catch (e2) {} } }
-let wantMYR = false, gotT = false, gotP = false, wantLang = (() => { try { const l = localStorage.getItem('btc-lang'); return l === 'ms' || l === 'zh' ? l : null; } catch (e) { return null; } })();
+let wantCur = null, gotT = false, gotP = false, wantLang = (() => { try { const l = localStorage.getItem('btc-lang'); return l === 'ms' || l === 'zh' ? l : null; } catch (e) { return null; } })();
 function readHash() {
   const m = /^#v-(.+)$/.exec(location.hash || ''); if (!m) return; let gotG = 'o';
   const iso = (x) => x.slice(0, 4) + '-' + x.slice(4, 6) + '-' + x.slice(6, 8);
@@ -1657,7 +1857,7 @@ function readHash() {
     else if (/^t\d{1,9}$/.test(p)) { $('target').value = p.slice(1); gotT = true; }
     else if (/^d\d{8}$/.test(p)) $('tdate').value = iso(p.slice(1));
     else if (/^p\d{1,9}[wm]\d{8}$/.test(p)) { const mm = /^p(\d+)([wm])(\d{8})$/.exec(p); $('damt').value = mm[1]; $('dfreq').value = mm[2] === 'm' ? '30' : '7'; $('dstart').value = iso(mm[3]); gotP = true; }
-    else if (p === 'myr') wantMYR = true;
+    else if (CURS[p.toUpperCase()] && p !== 'usd') wantCur = p.toUpperCase();
     else if (p === 'ms' || p === 'zh') wantLang = p;
     else if (/^g[ldyt]$/.test(p)) gotG = p[1];
   }
@@ -1941,7 +2141,7 @@ const TABDRAW = {
   l: () => { drawGame(); drawAlerts(); if (NET.ok) drawNet(); drawSupply(); drawConv(); drawPools(); },
   d: () => { drawPath(); drawScore(); },
   y: () => { drawCycles(); cycleTable(); eventsTable(); drawDrawdown(); drawSignals(); drawMonths(); drawDays(); drawMyDay(); drawQuiz(); },
-  t: () => { drawNasi(); drawPlist(); drawVS(); drawDCA(); drawEmbed(); },
+  t: () => { drawNasi(); drawPlist(); drawVS(); drawDCA(); drawStack(); drawGoal(); drawEmbed(); },
 };
 const DRAWN = new Set();
 function drawTab(t) { if (!S || DRAWN.has(t) || !TABDRAW[t]) return; DRAWN.add(t); TABDRAW[t](); }
@@ -1951,7 +2151,7 @@ function startInit() { let seen = false; try { seen = !!localStorage.getItem(SKE
 function startDone() { $('start').hidden = true; try { localStorage.setItem(SKEY, '1'); } catch (e) {} }
 
 // ----- Find anything -----
-const FINDKW = { today: 'summary today', forecast: 'forecast prediction price outlook chart', record: 'accuracy backtest track record diary trust', live: 'blocks fees mempool network live', alerts: 'alert notify notification', game: 'guess game beat', conv: 'sats satoshi convert converter ringgit rm usd dollar', supply: '21 million supply halving countdown lost coins mined', pools: 'mining miners pools hashrate who mines', odds: 'target odds chance probability fall', draw: 'draw path sketch', cycles: 'halving cycle peak low', signals: 'bottom signals 200-week average', events: 'news events', months: 'month seasonality calendar', days: 'daily moves heatmap', myday: 'birthday wedding date your day', quiz: 'quiz test game questions', nasi: 'nasi lemak sats plate', plist: 'myvi teh tarik salary pay house prices malaysia', vs: 'gold s&p shares stocks compare cash', dcasec: 'dca regular buy calculator', recaps: 'weekly recap summary sunday calendar reminder', embedsec: 'embed widget iframe blog card feed rss', faq: 'questions faq answers' };
+const FINDKW = { stack: 'portfolio holdings my stack bought tracker wallet', goal: 'goal plan planner save saving target monthly how much', today: 'summary today big screen tv', forecast: 'forecast prediction price outlook chart', record: 'accuracy backtest track record diary trust', live: 'blocks fees mempool network live', alerts: 'alert notify notification', game: 'guess game beat', conv: 'sats satoshi convert converter ringgit rm usd dollar', supply: '21 million supply halving countdown lost coins mined', pools: 'mining miners pools hashrate who mines', odds: 'target odds chance probability fall', draw: 'draw path sketch', cycles: 'halving cycle peak low', signals: 'bottom signals 200-week average', events: 'news events', months: 'month seasonality calendar', days: 'daily moves heatmap', myday: 'birthday wedding date your day', quiz: 'quiz test game questions', nasi: 'nasi lemak sats plate', plist: 'myvi teh tarik salary pay house prices malaysia', vs: 'gold s&p shares stocks compare cash', dcasec: 'dca regular buy calculator', recaps: 'weekly recap summary sunday calendar reminder', embedsec: 'embed widget iframe blog card feed rss', faq: 'questions faq answers' };
 const TABNAME = { o: 'Outlook', l: 'Live', d: 'Odds', y: 'History', t: 'Tools' };
 let FINDIX = null, findSel = 0, findHits = [];
 function findIndex() {
@@ -1991,10 +2191,10 @@ function staleNote() {
 let ROWS = null;
 function applyLive(live, fx) {
   let changed = false;
-  if (fx) { const old = FX.rate; FX = fx; if (CUR.code === 'MYR' && CUR.rate !== FX.rate) {
-    if (+$('target').value === Math.round(100000 * old / 100) * 100) $('target').value = Math.round(100000 * FX.rate / 100) * 100;
-    if (+$('damt').value === Math.round(100 * old)) $('damt').value = Math.round(100 * FX.rate);
-    CUR.rate = FX.rate; changed = true; } fxNote(); }
+  if (fx) { const old = CUR.rate; FX = fx; const nr = rateOf(CUR.code); if (CUR.code !== 'USD' && CUR.rate !== nr) {
+    if (+$('target').value === Math.round(100000 * old / 100) * 100) $('target').value = Math.round(100000 * nr / 100) * 100;
+    if (+$('damt').value === Math.round(100 * old)) $('damt').value = Math.round(100 * nr);
+    CUR.rate = nr; changed = true; } fxNote(); }
   const rows = extendWithLive(ROWS, live);
   if (rows.length !== ROWS.length) {
     const wasToday = st.asOf === LAST;
@@ -2026,10 +2226,10 @@ async function load() {
   $('evsub').textContent = `${EVENTS.length} dated events since 2011. Of the ${measured.length} old enough to measure, ${measured.filter((e) => e.m30 < 0).length} were followed by a lower price 30 days later, but where the cycle stood mattered more than the news itself. Each event links to its source.`;
   const a = $('asof'); a.min = M.dayOf('2016-01-01'); a.max = LAST;
   st.h = $('h').value; st.m = $('m').value; st.z = $('z').value; st.damp = +$('damp').value;
-  st.asOf = LAST; readHash(); if (wantMYR) { setCurrency('MYR', false); if (!gotT) $('target').value = Math.round(100000 * CUR.rate / 100) * 100; if (!gotP) $('damt').value = Math.round(100 * CUR.rate); } if (st.asOf < M.dayOf('2016-01-01') || st.asOf > LAST) st.asOf = LAST; a.value = st.asOf;
+  st.asOf = LAST; readHash(); if (wantCur) { setCurrency(wantCur, false); if (!gotT) $('target').value = Math.round(100000 * CUR.rate / 100) * 100; if (!gotP) $('damt').value = Math.round(100 * CUR.rate); } if (st.asOf < M.dayOf('2016-01-01') || st.asOf > LAST) st.asOf = LAST; a.value = st.asOf;
   if (location.hash.startsWith('#v-') && (st.asOf !== LAST || Math.round(st.damp * 100) !== 60)) document.querySelector('details.more').open = true;
   try { const m = JSON.parse(localStorage.getItem(MDKEY)); if (m && m.iso) { $('mdate').value = m.iso; $('mwhat').value = m.what || ''; } } catch (e) {}
-  drawAll(); chartKeys(); startInit();
+  drawAll(); chartKeys(); startInit(); if (wantBig) bigOpen();
   if ('IntersectionObserver' in window) new IntersectionObserver((en) => { if (en.some((x) => x.isIntersecting)) startNet(); }).observe($('live')); else startNet();
   new ResizeObserver(() => { drawNasi(); }).observe($('nasichart'));
   new ResizeObserver(() => { drawPath(); }).observe($('drawsvg')); new ResizeObserver(() => { drawSupply(); }).observe($('supsvg')); new ResizeObserver(() => { drawPlist(); }).observe($('plchart'));
@@ -2046,9 +2246,17 @@ async function load() {
   new ResizeObserver(() => { drawMonths(); }).observe($('mon'));
 }
 
-$('h').addEventListener('change', (e) => { st.h = e.target.value; render(); });
+$('h').addEventListener('change', (e) => { st.h = e.target.value; ZOOM = null; render(); });
 $('m').addEventListener('change', (e) => { st.m = e.target.value; render(); });
-$('z').addEventListener('change', (e) => { st.z = e.target.value; drawMain(); });
+$('z').addEventListener('change', (e) => { st.z = e.target.value; ZOOM = null; drawMain(); });
+zoomInit();
+$('sadd').addEventListener('click', stkAdd);
+for (const id of ['spaid', 'sbtc']) $(id).addEventListener('keydown', (e) => { if (e.key === 'Enter') stkAdd(); });
+let gRaf = 0; for (const id of ['ggoal', 'ghave', 'gby']) $(id).addEventListener('input', () => { if (!gRaf) gRaf = requestAnimationFrame(() => { gRaf = 0; if (S) drawGoal(); }); });
+document.querySelectorAll('[data-big]').forEach((b) => b.addEventListener('click', bigOpen));
+$('bigclose').addEventListener('click', bigClose);
+$('big').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); bigClose(); } else if (e.key === 'Tab') { e.preventDefault(); $('bigclose').focus(); } });
+document.addEventListener('visibilitychange', () => { if (BIG && !document.hidden) { bigLock(); bigPrice(); } });
 let rafA = 0; $('asof').addEventListener('input', (e) => { st.asOf = +e.target.value; if (!rafA) rafA = requestAnimationFrame(() => { rafA = 0; render(); }); });
 $('damp').addEventListener('input', (e) => { st.damp = +e.target.value; render(); });
 $('backtoday').addEventListener('click', () => { st.asOf = LAST; $('asof').value = LAST; render(); });
@@ -2058,6 +2266,7 @@ $('tdate').addEventListener('input', drawOdds);
 addEventListener('claude:export', (e) => e.detail.setRows('#evtab', EVENTS.slice().reverse().map((v) => ({ Date: v.date, Event: v.title, Kind: v.cat, Note: v.note, 'Price that day': money(v.p0), '30 days later': v.m30 == null ? 'not yet' : pct(v.m30), '90 days later': v.m90 == null ? 'not yet' : pct(v.m90), Source: v.src }))));
 $('cUSD').addEventListener('click', () => { setCurrency('USD', true); saveHash(); });
 $('cMYR').addEventListener('click', () => { setCurrency('MYR', true); saveHash(); });
+$('cMore').addEventListener('change', (e) => { setCurrency(e.target.value || 'USD', true); saveHash(); });
 for (const id of ['damt', 'dstart', 'dfreq']) { $(id).addEventListener('input', drawDCA); $(id).addEventListener('change', () => { drawDCA(); saveHash(); }); }
 $('evmore').addEventListener('click', () => { evAll = !evAll; eventsTable(); });
 $('cat').addEventListener('change', () => { evAll = false; });
