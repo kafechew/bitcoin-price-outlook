@@ -710,11 +710,11 @@ function drawDiary() {
 }
 
 // ----- Phone screens: Outlook, Odds, History, Tools -----
-const TABOF = { today: 'o', forecast: 'o', live: 'l', game: 'l', alerts: 'l', nasi: 't', vs: 't', days: 'y', odds: 'd', cycles: 'y', signals: 'y', events: 'y', months: 'y', dcasec: 't', record: 'o', diary: 'o', faq: 't', draw: 'd', supply: 'l', plist: 't', myday: 'y', embedsec: 't', conv: 'l', pools: 'l', quiz: 'y', recaps: 't' };
+const TABOF = { spiral: 'y', today: 'o', forecast: 'o', live: 'l', game: 'l', alerts: 'l', nasi: 't', vs: 't', days: 'y', odds: 'd', cycles: 'y', signals: 'y', events: 'y', months: 'y', dcasec: 't', record: 'o', diary: 'o', faq: 't', draw: 'd', supply: 'l', plist: 't', myday: 'y', embedsec: 't', conv: 'l', pools: 'l', quiz: 'y', recaps: 't' };
 function go(id) { setTab(TABOF[id] || 'o', false, true); $(id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
 let tab = 'o';
 const tk = (n) => { try { if (window.trackEvent) window.trackEvent(n); } catch (e) {} };
-const TOC = { o: [['today', 'Today'], ['forecast', 'Forecast'], ['record', 'Track record']], l: [['live', 'Network'], ['alerts', 'Price alert'], ['game', 'Beat the model'], ['conv', 'Converter'], ['supply', '21 million'], ['pools', 'Who mines']], d: [['odds', 'Target odds'], ['draw', 'Draw a path']], y: [['cycles', 'Halving cycles'], ['signals', 'Bottom signals'], ['events', 'Events'], ['months', 'Month patterns'], ['days', 'Daily moves'], ['myday', 'Your day'], ['quiz', 'Quiz']], t: [['nasi', 'Nasi lemak'], ['plist', 'Prices in bitcoin'], ['vs', 'Against gold and shares'], ['dcasec', 'Buy calculator'], ['stack', 'My stack'], ['goal', 'Goal planner'], ['recaps', 'Weekly recaps'], ['embedsec', 'Put it on your site'], ['faq', 'Questions']] };
+const TOC = { o: [['today', 'Today'], ['forecast', 'Forecast'], ['record', 'Track record']], l: [['live', 'Network'], ['alerts', 'Price alert'], ['game', 'Beat the model'], ['conv', 'Converter'], ['supply', '21 million'], ['pools', 'Who mines']], d: [['odds', 'Target odds'], ['draw', 'Draw a path']], y: [['cycles', 'Halving cycles'], ['spiral', 'Halving spiral'], ['signals', 'Bottom signals'], ['events', 'Events'], ['months', 'Month patterns'], ['days', 'Daily moves'], ['myday', 'Your day'], ['quiz', 'Quiz']], t: [['nasi', 'Nasi lemak'], ['plist', 'Prices in bitcoin'], ['vs', 'Against gold and shares'], ['dcasec', 'Buy calculator'], ['stack', 'My stack'], ['goal', 'Goal planner'], ['recaps', 'Weekly recaps'], ['embedsec', 'Put it on your site'], ['faq', 'Questions']] };
 function drawToc() { const items = (TOC[tab] || []).filter(([id]) => document.getElementById(id)); $('toc').innerHTML = items.length > 2 ? '<small>On this screen</small>' + items.map(([id, l]) => `<button type="button" data-go="${id}">${esc(l)}</button>`).join('') : ''; }
 function setTab(t, scroll, push) { if (!/^[oldyt]$/.test(t)) return; const moved = t !== tab; tab = t; document.body.dataset.tab = t; for (const b of document.querySelectorAll('nav.jump button[data-t]')) { if (b.dataset.t === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); } drawToc(); drawTab(t); if (moved) tk('screen-' + ({ o: 'outlook', l: 'live', d: 'odds', y: 'history', t: 'tools' })[t]); for (const b of document.querySelectorAll('#tabbar button')) { const on = b.dataset.t === t; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; } if (scroll) scrollTo(0, 0); if (push && moved && S) { try { history.pushState(null, '', '#' + viewHash()); return; } catch (e) {} } saveHash(); }
 
@@ -889,10 +889,10 @@ function guessCard() {
 }
 async function shareCard(kind) {
   tk('share-' + (kind || 'outlook'));
-  const btn = $({ nasi: 'sharenasi', guess: 'shareguess', draw: 'sharedraw', myday: 'sharemd', quiz: 'sharequiz' }[kind] || 'shareimg'); btn.disabled = true;
+  const btn = $({ nasi: 'sharenasi', guess: 'shareguess', draw: 'sharedraw', myday: 'sharemd', quiz: 'sharequiz', spiral: 'spishare' }[kind] || 'shareimg'); btn.disabled = true;
   try {
-    const name = { nasi: 'nasi-lemak-index.png', guess: 'my-bitcoin-guess.png', draw: 'my-bitcoin-path.png', myday: 'bitcoin-on-my-day.png', quiz: 'my-bitcoin-quiz-score.png' }[kind] || 'bitcoin-outlook.png', label = TT({ nasi: 'The nasi lemak index', guess: 'My bitcoin guess', draw: 'My bitcoin path', myday: 'Bitcoin on my day', quiz: 'Bitcoin history quiz' }[kind] || 'Bitcoin price outlook');
-    const c = kind === 'nasi' ? nasiCard() : kind === 'guess' ? guessCard() : kind === 'draw' ? drawCard() : kind === 'myday' ? mdCard() : kind === 'quiz' ? quizCard() : outlookCard();
+    const name = { nasi: 'nasi-lemak-index.png', guess: 'my-bitcoin-guess.png', draw: 'my-bitcoin-path.png', myday: 'bitcoin-on-my-day.png', quiz: 'my-bitcoin-quiz-score.png', spiral: 'bitcoin-halving-spiral.png' }[kind] || 'bitcoin-outlook.png', label = TT({ nasi: 'The nasi lemak index', guess: 'My bitcoin guess', draw: 'My bitcoin path', myday: 'Bitcoin on my day', quiz: 'Bitcoin history quiz', spiral: 'The halving spiral' }[kind] || 'Bitcoin price outlook');
+    const c = kind === 'nasi' ? nasiCard() : kind === 'guess' ? guessCard() : kind === 'draw' ? drawCard() : kind === 'myday' ? mdCard() : kind === 'quiz' ? quizCard() : kind === 'spiral' ? spiralCard() : outlookCard();
     const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
     const file = new File([blob], name, { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: label }); } catch (e) {} }
@@ -1519,9 +1519,61 @@ const TABDRAW = {
   o: () => { backtestTable(); drawDiary(); },
   l: () => { drawGame(); drawAlerts(); if (NET.ok) drawNet(); drawSupply(); drawConv(); drawPools(); },
   d: () => { drawPath(); drawScore(); },
-  y: () => { drawCycles(); cycleTable(); eventsTable(); drawDrawdown(); drawSignals(); drawMonths(); drawDays(); drawMyDay(); drawQuiz(); },
+  y: () => { drawCycles(); drawSpiral(); cycleTable(); eventsTable(); drawDrawdown(); drawSignals(); drawMonths(); drawDays(); drawMyDay(); drawQuiz(); },
   t: () => { drawNasi(); drawPlist(); drawVS(); drawDCA(); drawStack(); drawGoal(); drawEmbed(); },
 };
+
+// ----- the halving spiral: one lap per four-year cycle, price on a log scale from the centre -----
+const SPCOL = ['var(--mute)', 'var(--blue)', 'var(--gold)', 'var(--acc)'], SPHEX = ['#9a9a9a', '#6ea8ff', '#e2bb4d', '#f7931a'];
+let SPIRAL = null;
+function spiralGeo(W, pad) {   // laps of [x, y] points, peaks and today, for a square of side W
+  const c = W / 2, R = W / 2 - pad, r0 = R * 0.1, L0 = 1, L1 = 5.4, H = M.HALVINGS, end = S.day0 + S.n - 1;
+  const rad = (lv) => r0 + (Math.max(lv, L0) - L0) / (L1 - L0) * (R - r0);
+  const pt = (d) => { const k = M.cycleOf(d), a = H[k], b = H[k + 1] || { day: a.day + 1460 }; const ang = -Math.PI / 2 + 2 * Math.PI * (d - a.day) / (b.day - a.day), r = rad(S.at(d)); return [c + r * Math.cos(ang), c + r * Math.sin(ang)]; };
+  const laps = [];
+  for (let k = 1; k <= 4; k++) { const a = H[k].day, b = Math.min(end, (H[k + 1] || { day: end + 1 }).day - 1); if (a > end) break; const pts = []; let pk = a; for (let d = a; d <= b; d += 2) pts.push(pt(d)); for (let d = a; d <= Math.min(b, a + 800); d++) if (S.at(d) > S.at(pk)) pk = d; laps.push({ k, yr: H[k].date.slice(0, 4), pts, pk, pkPt: pt(pk) }); }
+  return { c, R, r0, rad, laps, end, today: pt(end), angOf: (t) => -Math.PI / 2 + 2 * Math.PI * t };
+}
+function drawSpiral() {
+  const svg = $('spi'); if (!svg || !S) return; svg.innerHTML = '';
+  const W = 520, G = spiralGeo(W, 34), c = G.c; svg.setAttribute('viewBox', `0 0 ${W} ${W}`);
+  for (const v of [100, 1e3, 1e4, 1e5]) { const r = G.rad(Math.log10(v)); el('circle', { cx: c, cy: c, r, fill: 'none', stroke: 'var(--line)', 'stroke-width': 1 }, svg); el('text', { x: c + 4, y: c - r - 3, 'font-size': 12, fill: 'var(--mute)' }, svg, money(v)); }
+  el('line', { x1: c, y1: c - G.r0, x2: c, y2: c - G.R - 6, stroke: 'var(--acc2)', 'stroke-width': 1, 'stroke-dasharray': '3 4' }, svg);
+  el('text', { x: c, y: c - G.R - 12, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600, fill: 'var(--acc2)' }, svg, TT('Halving day'));
+  [['1 year', 0.25], ['2 years', 0.5], ['3 years', 0.75]].forEach(([lb, t]) => { const ang = G.angOf(t), x = c + (G.R + 8) * Math.cos(ang), y = c + (G.R + 18) * Math.sin(ang) + 4; el('text', { x, y, 'text-anchor': t === 0.5 ? 'middle' : t < 0.5 ? 'start' : 'end', 'font-size': 12, fill: 'var(--mute)' }, svg, TT(lb)); });
+  const paths = G.laps.map((L) => { const pth = el('path', { d: 'M' + L.pts.map(([x, y]) => x.toFixed(1) + ',' + y.toFixed(1)).join('L'), fill: 'none', stroke: SPCOL[L.k - 1], 'stroke-width': L.k === 4 ? 2.6 : 1.8, 'stroke-linejoin': 'round' }, svg); el('title', {}, pth, TT(`Cycle from the ${L.yr} halving`)); return pth; });
+  G.laps.forEach((L) => { const g = el('circle', { cx: L.pkPt[0], cy: L.pkPt[1], r: 4, fill: SPCOL[L.k - 1], stroke: 'var(--bg)', 'stroke-width': 1.5 }, svg); el('title', {}, g, TT(`Peak of the ${L.yr} cycle`) + ': ' + money(Math.pow(10, S.at(L.pk))) + ', ' + fmtDate(M.isoOf(L.pk))); });
+  const [tx, ty] = G.today; el('circle', { cx: tx, cy: ty, r: 7, fill: 'var(--acc)', stroke: 'var(--bg)', 'stroke-width': 2 }, svg);
+  el('text', { x: tx + (tx > c ? 10 : -10), y: ty + 4, 'text-anchor': tx > c ? 'start' : 'end', 'font-size': 13, 'font-weight': 700, fill: 'var(--acc2)' }, svg, money(Math.pow(10, S.at(G.end))));
+  $('spileg').innerHTML = G.laps.map((L) => `<span><i style="background:${SPCOL[L.k - 1]};height:3px"></i>${esc(TT(`Cycle from the ${L.yr} halving`))}</span>`).join('');
+  SPIRAL = paths;
+}
+function spiralPlay() {
+  const ps = SPIRAL || []; if (!ps.length || typeof ps[0].getTotalLength !== 'function' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const lens = ps.map((p) => p.getTotalLength()), tot = lens.reduce((a, b) => a + b, 0), dur = 7000, t0 = performance.now();
+  ps.forEach((p, i) => { p.style.strokeDasharray = lens[i]; p.style.strokeDashoffset = lens[i]; });
+  const step = (now) => { let left = (now - t0) / dur * tot; ps.forEach((p, i) => { p.style.strokeDashoffset = lens[i] - Math.max(0, Math.min(lens[i], left)); left -= lens[i]; }); if (now - t0 < dur) requestAnimationFrame(step); else ps.forEach((p) => { p.style.strokeDasharray = ''; p.style.strokeDashoffset = ''; }); };
+  requestAnimationFrame(step); tk('spiral-play');
+}
+function spiralCard() {
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const g = c.getContext('2d'), F = 'Archivo, system-ui, sans-serif';
+  g.fillStyle = '#111'; g.fillRect(0, 0, 1080, 1350); g.fillStyle = '#f7931a'; g.fillRect(0, 0, 1080, 14);
+  g.fillStyle = '#f4f4f4'; g.font = `800 64px ${F}`; g.fillText(TT('The halving spiral'), 64, 120);
+  g.fillStyle = '#b9b9b9'; g.font = `400 32px ${F}`; cardText(g, TT('One lap for each four-year cycle; further out means a higher price'), 64, 172, 952, 40);
+  const G = spiralGeo(860, 40), ox = 110, oy = 250;
+  g.strokeStyle = '#2b2b2b'; g.lineWidth = 2; for (const v of [100, 1e3, 1e4, 1e5]) { const r = G.rad(Math.log10(v)); g.beginPath(); g.arc(ox + G.c, oy + G.c, r, 0, 2 * Math.PI); g.stroke(); g.fillStyle = '#8a8a8a'; g.font = `400 22px ${F}`; g.fillText(money(v), ox + G.c + 6, oy + G.c - r - 6); }
+  G.laps.forEach((L) => { g.strokeStyle = SPHEX[L.k - 1]; g.lineWidth = L.k === 4 ? 5 : 3.5; g.lineJoin = 'round'; g.beginPath(); L.pts.forEach(([x, y], i) => i ? g.lineTo(ox + x, oy + y) : g.moveTo(ox + x, oy + y)); g.stroke(); });
+  const [tx, ty] = G.today; g.fillStyle = '#f7931a'; g.beginPath(); g.arc(ox + tx, oy + ty, 12, 0, 2 * Math.PI); g.fill();
+  g.font = `800 34px ${F}`; g.textAlign = tx > G.c ? 'left' : 'right'; g.fillText(money(Math.pow(10, S.at(G.end))), ox + tx + (tx > G.c ? 20 : -20), oy + ty + 12); g.textAlign = 'left';
+  G.laps.forEach((L, i) => { const x = 64 + i * 250; g.fillStyle = SPHEX[L.k - 1]; g.fillRect(x, 1158, 40, 6); g.fillStyle = '#d6d6d6'; g.font = `400 26px ${F}`; g.fillText(L.yr, x + 52, 1168); });
+  g.fillStyle = '#f7931a'; g.font = `700 30px ${F}`; g.fillText('bitcoin.kheai.com', 64, 1290); g.fillStyle = '#8a8a8a'; g.font = `400 24px ${F}`; g.textAlign = 'right'; g.fillText(TT('Not financial advice'), 1016, 1290); g.textAlign = 'left';
+  return c;
+}
+if ($('tipcopy')) $('tipcopy').addEventListener('click', async () => { tk('tip-copy'); const a = $('tipaddr').textContent; try { await navigator.clipboard.writeText(a); $('tipok').textContent = ' ' + TT('Copied'); } catch (e) { $('tipok').textContent = ' ' + a; } setTimeout(() => { $('tipok').textContent = ''; }, 2500); });
+if ($('tiplink')) $('tiplink').addEventListener('click', () => tk('tip-open'));
+if ($('mailform')) $('mailform').addEventListener('submit', () => tk('mail-subscribe'));
+$('spiplay').addEventListener('click', () => { if (!SPIRAL) drawSpiral(); spiralPlay(); });
+$('spishare').addEventListener('click', () => { shareCard('spiral').catch(() => {}); });
 const DRAWN = new Set();
 function drawTab(t) { if (!S || DRAWN.has(t) || !TABDRAW[t]) return; DRAWN.add(t); TABDRAW[t](); }
 // ----- Start here, for a first visit -----

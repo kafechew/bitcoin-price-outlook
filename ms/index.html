@@ -43,6 +43,12 @@ a{color:var(--acc2)}
 header{background:#111;color:#f4f4f4;border-top:6px solid var(--acc)}
 header .wrap{padding-top:22px;padding-bottom:20px}
 h1{font-family:Archivo;font-stretch:112%;font-weight:800;font-size:clamp(28px,5vw,48px);line-height:1.05;margin:0 0 12px}
+.spwrap{max-width:560px;margin:8px auto}.spwrap svg{width:100%;height:auto;display:block}
+.extras{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:8px 0 18px}
+.extras:not(:has(.xbox:not([hidden]))){display:none}
+.xbox{border:2px solid var(--line);padding:12px 14px}.xbox h2{margin:0 0 6px;font-size:20px}.xbox label{display:block;font-size:14px;color:var(--mute)}.xbox p{margin:0 0 8px}
+.mailrow{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 6px}.mailrow input{flex:1 1 180px;min-height:44px;padding:6px 10px;font:inherit;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.tiprow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.tiprow img{background:#fff;padding:6px}.tiprow code{word-break:break-all}
 .upd{color:var(--mute,#8a8a8a);font-size:13px;margin:-2px 0 6px}
 .sharerow{flex-basis:100%;font-size:14px;margin:2px 0 0;color:var(--mute,#8a8a8a)}
 .sharerow a{color:inherit;text-decoration:underline;text-underline-offset:2px;padding:6px 2px;display:inline-block}
@@ -512,6 +518,14 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     </div>
   </section>
 
+  <section id="spiral" data-tab="y">
+    <h2>Lingkaran halving</h2>
+    <p class="sub">Setiap pusingan ialah satu kitaran halving empat tahun. Ia bermula di bahagian atas pada hari halving dan bergerak mengikut arah jam, dan semakin jauh dari pusat, semakin tinggi harganya (pada skala log). Hari ini ialah titik oren.</p>
+    <div class="spwrap"><svg id="spi" role="img" aria-label="Harga bitcoin dilukis sebagai lingkaran, satu pusingan bagi setiap kitaran halving"></svg></div>
+    <div class="legend" id="spileg"></div>
+    <p><button type="button" id="spiplay">▶ Mainkan lingkaran</button> <button type="button" id="spishare">Kongsi gambar</button></p>
+  </section>
+
   <section id="events" data-tab="y">
     <h2>Peristiwa yang menggerakkan harga</h2>
     <p class="sub" id="evsub"></p>
@@ -696,6 +710,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     <h3>Peristiwa manakah yang paling menggerakkan harga bitcoin?</h3>
     <ul><li><b data-noi18n>FBI shuts Silk Road</b> (2 Okt 2013): harga naik 95% selepas 30 hari.</li><li><b data-noi18n>Chain split from v0.8.0 bug</b> (12 Mac 2013): harga naik 87% selepas 30 hari.</li><li><b data-noi18n>US FinCEN guidance</b> (18 Mac 2013): harga naik 81% selepas 30 hari.</li><li><b data-noi18n>Bitcoin Cash fork, SegWit</b> (1 Ogo 2017): harga naik 74% selepas 30 hari.</li><li><b data-noi18n>PayPal adds bitcoin</b> (21 Okt 2020): harga naik 45% selepas 30 hari.</li><li><b data-noi18n>2017 peak as futures launch</b> (17 Dis 2017): harga turun 41% selepas 30 hari.</li></ul>
     <!--/snap:faq-->
+    <p><a href="q/">Lagi soalan, dijawab dengan angka minggu ini</a></p>
   </section>
 </main>
 <div class="sr" id="srlive" aria-live="polite"></div>
@@ -721,16 +736,36 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
   <p class="bigfoot"><span id="bigclock"></span> · bitcoin.kheai.com · <span id="bigsrc"></span> · Bukan nasihat kewangan</p>
 </div>
 <footer class="wrap">
+  <div class="extras" id="extras">
+    <div id="mailbox" class="xbox" hidden>
+      <h2 class="sm">Dapatkan tinjauan hari Ahad melalui e-mel</h2>
+      <p>Satu e-mel ringkas setiap Ahad dengan ramalan baharu dan berita minggu itu. Tiada yang lain, dan satu klik untuk berhenti langgan.</p>
+      <form id="mailform" method="post" target="_blank" action="">
+        <label for="mailin">Alamat e-mel</label>
+        <span class="mailrow"><input type="email" name="email" id="mailin" required autocomplete="email" placeholder="you@example.com"><button type="submit">Langgan</button></span>
+      </form>
+      <small>Buttondown menghantar e-mel ini. Anda akan menerima mesej untuk pengesahan terlebih dahulu.</small>
+    </div>
+    <div id="tipbox" class="xbox" hidden>
+      <h2 class="sm">Tip dalam sats</h2>
+      <p>Aplikasi ini percuma dan akan kekal percuma, tanpa iklan. Jika ia membantu anda, tip Lightning yang kecil membantu ia terus berjalan.</p>
+      <div class="tiprow"><img id="tipqr" src="" alt="Kod QR untuk alamat Lightning" width="132" height="132"><span><code id="tipaddr" data-noi18n></code><br><button type="button" id="tipcopy">Salin alamat</button> <a id="tiplink" href="">Buka dalam dompet Lightning</a><span id="tipok" role="status"></span></span></div>
+    </div>
+    <div id="showcase" class="xbox" hidden>
+      <h2 class="sm">Dibina oleh kheai</h2>
+      <p>kheai membantu perniagaan ditemui di Google dan dalam jawapan AI, serta membina aplikasi data seperti ini. Ada projek dalam fikiran? <a id="showlink" href="">Hubungi kami</a></p>
+    </div>
+  </div>
   <p><b>Ini bukan nasihat kewangan.</b> Model-model ini menggambarkan corak masa lalu. Bitcoin baru melalui empat halving, jadi setiap corak kitaran bergantung pada tiga atau empat contoh, dan berita boleh menggerakkan harga jauh di luar mana-mana julat di sini. Jangan pertaruhkan wang yang anda tidak mampu kehilangan.</p>
   <p>Harga: harga tutup harian dalam dolar AS, 18 Jul 2010 hingga 23 Mei 2026 daripada <a href="https://github.com/coinmetrics/data">arkib data percuma Coin Metrics</a> (CC BY-NC 4.0), kemudian <a href="https://github.com/ff137/bitstamp-btcusd-minute-data">data minit Bitstamp</a>, dikemas kini setiap minggu. Jika boleh, halaman ini menambah harga langsung hari ini daripada <a href="https://www.coingecko.com/">CoinGecko</a> atau <a href="https://www.coinbase.com/">Coinbase</a>. Peristiwa: setiap satu dipautkan ke sumbernya. Tarikh halving seterusnya ialah anggaran berdasarkan ketinggian blok. <span id="status"></span></p>
-  <p><a href="learn.html">Bitcoin dalam 5 minit</a> · <a href="prediction-2027.html">Ramalan untuk 2027</a> · <a href="prediction-2028.html">Ramalan untuk 2028</a> · <a href="halving/">Halving seterusnya</a> · <a href="event/">Semua peristiwa</a> · <a href="week/">Rumusan mingguan</a> · <a href="how-it-was-made.html">Bagaimana ini dibuat</a> · <a href="privacy.html">Privasi</a></p>
+  <p><a href="learn.html">Bitcoin dalam 5 minit</a> · <a href="prediction-2027.html">Ramalan untuk 2027</a> · <a href="prediction-2028.html">Ramalan untuk 2028</a> · <a href="q/">Soalan dijawab</a> · <a href="halving/">Halving seterusnya</a> · <a href="event/">Semua peristiwa</a> · <a href="week/">Rumusan mingguan</a> · <a href="how-it-was-made.html">Bagaimana ini dibuat</a> · <a href="privacy.html">Privasi</a></p>
   <p id="countnote" hidden>Lawatan dikira dengan GoatCounter, tanpa kuki atau data peribadi.</p>
 </footer>
 
 <script src="../models.js"></script>
 <script src="../count.js" defer></script>
 <script src="../i18n.js"></script>
-<script src="../app.js?v=6aa4fe380b"></script>
+<script src="../app.js?v=036366e756"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

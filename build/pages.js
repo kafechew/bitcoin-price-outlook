@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path');
 
 module.exports = function build(c) {
-  const { BT, R, S, M, P, EV, RMI, LAST, cyc, past, cur, lowFall, now, p, asof, b365, measured, weeks, I18, fmt, usd, rm, pc, esc, SITE, missing } = c;
+  const { CFG = {}, BT, R, S, M, P, EV, RMI, LAST, cyc, past, cur, lowFall, now, p, asof, b365, measured, weeks, I18, fmt, usd, rm, pc, esc, SITE, missing } = c;
   const LANGS = ['en', 'ms', 'zh'], HTML_LANG = { en: 'en', ms: 'ms', zh: 'zh-Hans' };
   const DICT = { ms: JSON.parse(fs.readFileSync(path.join(R, 'lang/ms.json'), 'utf8')), zh: JSON.parse(fs.readFileSync(path.join(R, 'lang/zh.json'), 'utf8')) };
   const T = (l, s) => {
@@ -30,8 +30,9 @@ module.exports = function build(c) {
     if (meta.published) o.datePublished = meta.published;
     if (meta.about) o.about = meta.about;
     if (meta.image) o.image = meta.image;
+    const extra = meta.faq ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: HTML_LANG[l], mainEntity: [{ '@type': 'Question', name: meta.faq[0], acceptedAnswer: { '@type': 'Answer', text: meta.faq[1] } }] }] : [];
     const crumbs = [{ '@type': 'ListItem', position: 1, name: T(l, 'Bitcoin price outlook'), item: base(l) }].concat(meta.crumb ? [{ '@type': 'ListItem', position: 2, name: meta.crumb[0], item: base(l) + meta.crumb[1] }] : []).concat([{ '@type': 'ListItem', position: meta.crumb ? 3 : 2, name: title.split(' | ')[0], item: base(l) + rel }]);
-    return `<script type="application/ld+json">${JSON.stringify([o, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs }]).replace(/</g, '\\u003c')}</script>`;
+    return `<script type="application/ld+json">${JSON.stringify([o, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs }].concat(extra)).replace(/</g, '\\u003c')}</script>`;
   };
   const shareRow = (l, title, url) => { const t = encodeURIComponent(title.split(' | ')[0]), u = encodeURIComponent(url), tu = encodeURIComponent(title.split(' | ')[0] + ' ' + url);
     return `<p class="wrap share">${esc(T(l, 'Share'))}: <a href="https://wa.me/?text=${tu}" rel="noopener" target="_blank">WhatsApp</a> \u00b7 <a href="https://t.me/share/url?url=${u}&amp;text=${t}" rel="noopener" target="_blank">Telegram</a> \u00b7 <a href="https://x.com/intent/post?text=${t}&amp;url=${u}" rel="noopener" target="_blank">X</a> \u00b7 <a href="https://www.facebook.com/sharer/sharer.php?u=${u}" rel="noopener" target="_blank">Facebook</a></p>`; };
@@ -71,6 +72,7 @@ header a{color:#ffb257}
 h1{font-size:clamp(26px,4.5vw,38px);line-height:1.15;margin:8px 0}
 h2{font-size:22px;margin:28px 0 8px}
 .figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin:16px 0}
+.ans{font-size:19px;font-weight:600;line-height:1.4}
 .figs div{background:var(--bg);padding:10px 12px}.figs b{display:block;font-size:24px;line-height:1.2}.figs span{font-size:14px;color:var(--mute)}
 a{color:var(--acc2)}
 a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -93,7 +95,7 @@ ${body}
   // the top bar and the footer, shared by every page
   const langLinks = (l, rel) => `<span class="lang">${LANGS.filter((x) => x !== l).map((x) => `<a href="${base(x)}${rel}" hreflang="${HTML_LANG[x]}" lang="${HTML_LANG[x]}">${{ en: 'English', ms: 'Bahasa Melayu', zh: '中文' }[x]}</a>`).join(' \u00b7 ')}</span>`;
   const top = (l, rel, extra = '') => `${langLinks(l, rel)}<a href="${base(l)}">\u2190 ${esc(T(l, 'Bitcoin price outlook'))}</a>${extra}`;
-  const foot = (l, lead) => `<footer class="wrap">${lead ? esc(T(l, lead)) + ' ' : ''}${esc(T(l, 'Nothing here is financial advice.'))}<br><a href="${base(l)}learn.html">${esc(T(l, 'Bitcoin in 5 minutes'))}</a> \u00b7 <a href="${base(l)}prediction-2027.html">${esc(T(l, 'Prediction for 2027'))}</a> \u00b7 <a href="${base(l)}prediction-2028.html">${esc(T(l, 'Prediction for 2028'))}</a> \u00b7 <a href="${base(l)}halving/">${esc(T(l, 'Next halving'))}</a> \u00b7 <a href="${base(l)}event/">${esc(T(l, 'All events'))}</a> \u00b7 <a href="${base(l)}week/">${esc(T(l, 'Weekly recaps'))}</a> \u00b7 <a href="${base(l)}how-it-was-made.html">${esc(T(l, 'How this was made'))}</a> \u00b7 <a href="${base(l)}privacy.html">${esc(T(l, 'Privacy'))}</a>${l === 'en' ? '' : `<br>${esc(T(l, 'This translation was made with AI and has not been checked by a native speaker.'))}`}</footer>`;
+  const foot = (l, lead) => `<footer class="wrap">${lead ? esc(T(l, lead)) + ' ' : ''}${esc(T(l, 'Nothing here is financial advice.'))}<br><a href="${base(l)}learn.html">${esc(T(l, 'Bitcoin in 5 minutes'))}</a> \u00b7 <a href="${base(l)}prediction-2027.html">${esc(T(l, 'Prediction for 2027'))}</a> \u00b7 <a href="${base(l)}prediction-2028.html">${esc(T(l, 'Prediction for 2028'))}</a> \u00b7 <a href="${base(l)}q/">${esc(T(l, 'Questions answered'))}</a> \u00b7 <a href="${base(l)}halving/">${esc(T(l, 'Next halving'))}</a> \u00b7 <a href="${base(l)}event/">${esc(T(l, 'All events'))}</a> \u00b7 <a href="${base(l)}week/">${esc(T(l, 'Weekly recaps'))}</a> \u00b7 <a href="${base(l)}how-it-was-made.html">${esc(T(l, 'How this was made'))}</a> \u00b7 <a href="${base(l)}privacy.html">${esc(T(l, 'Privacy'))}</a>${l === 'en' ? '' : `<br>${esc(T(l, 'This translation was made with AI and has not been checked by a native speaker.'))}`}</footer>`;
   const fig = (b, t) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`;
   const cat = (l, k) => T(l, { adoption: 'adoption', 'hack/failure': 'hack or failure', 'leverage/liquidation': 'leverage and liquidations', macro: 'the wider economy', 'market structure': 'market structure', policy: 'policy', regulation: 'regulation' }[k] || k);
 
@@ -262,9 +264,9 @@ ${foot(l, 'Prices are daily closes in US dollars from Coin Metrics and Bitstamp,
 <h2>${esc(T(l, 'How the forecast works'))}</h2>
 <p>${esc(T(l, `Three simple models are blended: a long-run power-law trend, the paths of earlier halving cycles shrunk toward each other, and the spread of the last four years of moves. A backtest made a forecast from the 1st of every month since 2016 using only prices known then. At one year, ${pc(b365.bl.coverage)} of the blend's ranges held the real price, but its typical miss on the middle was ${Math.round(b365.bl.medianMissPct)}%. A forecast diary saves each week's forecast so the real record builds up over time.`))}</p>
 <h2>${esc(T(l, 'What makes it findable'))}</h2>
-<ul>${li('The forecast, the figures and the answers are written into the HTML each week, so tools that don\u2019t run scripts can read them.')}${li('Every page comes in English, Malay and Chinese, each at its own address and linked to the others, with its own link preview picture.')}${li('A questions section answers what people search for, with the answer in the first sentence.')}${li(`Each of the ${EVS.length} events has its own page, there is a page for the next halving and a short guide for newcomers, and a recap page is added every week.`)}${li('A sitemap lists every page, and a feed carries the weekly outlook.')}${li('Visitors can share a picture or a short replay video of bitcoin since 2010.')}</ul>
+<ul>${li('The forecast, the figures and the answers are written into the HTML each week, so tools that don\u2019t run scripts can read them.')}${li('Every page comes in English, Malay and Chinese, each at its own address and linked to the others, with its own link preview picture.')}${li('A questions section answers what people search for, with the answer in the first sentence.')}${li(`Each of the ${EVS.length} events has its own page, there is a page for the next halving and a short guide for newcomers, and a recap page is added every week.`)}${li('A sitemap lists every page, and a feed carries the weekly outlook.')}${li('Visitors can share a picture or a short replay video of bitcoin since 2010.')}${li('Question pages answer what people search for, such as whether bitcoin will be above $100,000 at the end of 2027, with this week\u2019s figures in the first sentence.')}${li('Each page has structured data, its own share picture and one-tap share links, and Bing hears about changed pages within minutes through IndexNow.')}${li('An llms.txt file lists the main pages for AI tools, and the questions carry question-and-answer markup; both cost little, though neither has a confirmed effect on rankings.')}</ul>${CFG.SHOW ? `<h2>${esc(T(l, 'Built by kheai'))}</h2><p>${esc(T(l, 'kheai helps businesses get found on Google and in AI answers, and builds data apps like this one. Have a project in mind?'))} <a href="${esc(CFG.SHOW)}">${esc(T(l, 'Get in touch'))}</a></p>` : ''}
 <h2>${esc(T(l, 'What was left out on purpose'))}</h2>
-<p>${esc(T(l, 'No llms.txt file and no FAQ markup, because neither has a confirmed effect on search or AI answers. No promise of rankings, since nobody outside a search engine can promise that. No ads, tips or referral links.'))}</p>
+<p>${esc(T(l, 'No promise of rankings, since nobody outside a search engine can promise that. No ads and no referral links.'))}${CFG.LN ? ' ' + esc(T(l, 'Tips in sats are welcome but never needed.')) : ''}</p>
 <h2>${esc(T(l, 'Where the data comes from'))}</h2>
 <p>${esc(T(l, 'Daily closes from the Coin Metrics free data archive (CC BY-NC 4.0) to May 2026, then Bitstamp minute data, refreshed every Sunday. Live prices from CoinGecko or Coinbase, network data from mempool.space, exchange rates from the European Central Bank through Frankfurter. Each event links to its own source.'))}</p>
 <p><a href="https://kheai.com/"><b>${esc(T(l, 'See kheai.com'))}</b></a> \u00b7 <a href="https://kheai.com/blog/what-is-visibility-engineering">${esc(T(l, 'What is visibility engineering?'))}</a></p>
@@ -275,10 +277,30 @@ ${foot(l, 'Bitcoin has had only four halvings, so every pattern rests on a handf
   const privacyPage = (l) => {
     const rel = 'privacy.html', li = (s) => `<li>${esc(T(l, s))}</li>`;
     const body = `<header><div class="wrap">${top(l, rel)}<h1>${esc(T(l, 'Privacy'))}</h1><p>${esc(T(l, 'This site has no accounts and no sign-up. What you type stays in your browser.'))}</p></div></header>
-<main class="wrap"><ul>${li('Your language, your guesses in the game, your price alerts, the buys in My stack, your saved day, your best quiz score and whether you\u2019ve seen the Start here cards are kept in your browser\u2019s local storage, on your own device only. Clearing the site\u2019s data removes them.')}${li('Your browser fetches live data straight from CoinGecko or Coinbase (price), mempool.space (blocks and fees) and Frankfurter or ExchangeRate-API (exchange rates). Like any website, those services can see that a request came from your device.')}${li('Visit counts use GoatCounter when switched on, which counts visits without cookies or personal data.')}${li('Share pictures, videos and sounds are made on your device and only go where you send them.')}${li('The site shows no ads.')}</ul></main>
+<main class="wrap"><ul>${li('Your language, your guesses in the game, your price alerts, the buys in My stack, your saved day, your best quiz score and whether you\u2019ve seen the Start here cards are kept in your browser\u2019s local storage, on your own device only. Clearing the site\u2019s data removes them.')}${li('Your browser fetches live data straight from CoinGecko or Coinbase (price), mempool.space (blocks and fees) and Frankfurter or ExchangeRate-API (exchange rates). Like any website, those services can see that a request came from your device.')}${li('Visit counts use GoatCounter when switched on, which counts visits without cookies or personal data.')}${li('Share pictures, videos and sounds are made on your device and only go where you send them.')}${CFG.BD ? li('If you sign up for the Sunday email, your email address goes to Buttondown, which sends the emails; each one has a link to leave.') : ''}${CFG.LN ? li('A Lightning tip goes from your wallet to the Lightning address shown; this site never sees your wallet.') : ''}${li('The site shows no ads.')}</ul></main>
 ${foot(l, '')}`;
     return page(l, T(l, 'Privacy') + ' | ' + T(l, 'Bitcoin price outlook'), T(l, 'This site has no accounts and no sign-up. What you type stays in your browser.'), rel, body);
   };
+
+
+  // ----- question pages (build/questions.js) and their list -----
+  const QS = require(path.join(R, 'build/questions.js'))({ T, page, top, foot, fig, sgn, ptsFor, base, esc, usd, rm, pc, fmt, FD, M, S, P, LAST, p, asof, cyc, past, cur, RMI });
+  const qPage = (l, q) => {
+    const rel = `q/${q.slug}.html`, title = q.title(l), ans = q.answer(l);
+    const others = QS.filter((x) => x !== q).map((x) => `<li><a href="${base(l)}q/${x.slug}.html">${esc(x.title(l))}</a></li>`).join('');
+    const body = `<header><div class="wrap">${top(l, rel)}<h1>${esc(title)}</h1><p class="ans">${esc(ans)}</p></div></header>
+<main class="wrap">
+${q.body(l)}
+<p><a href="${base(l)}">${esc(T(l, 'See the live forecast and change the horizon'))}</a></p>
+<h2>${esc(T(l, 'More questions'))}</h2>
+<ul>${others}</ul>
+</main>
+${foot(l, 'Prices are daily closes in US dollars from Coin Metrics and Bitstamp, updated every Sunday. Past patterns are not promises.')}`;
+    return page(l, title + ' | ' + T(l, 'Bitcoin price outlook'), ans, rel, body, { type: 'Article', crumb: [T(l, 'Bitcoin questions'), 'q/'], faq: [title, ans], og: { name: `q/${q.slug}`, kicker: T(l, q.kicker), title, ...q.og(l) } });
+  };
+  const qIndex = (l) => page(l, T(l, 'Bitcoin questions, answered with figures') + ' | ' + T(l, 'Bitcoin price outlook'), T(l, 'Short answers to what people ask about bitcoin\u2019s price, from 16 years of daily prices, updated every Sunday.'), 'q/', `<header><div class="wrap">${top(l, 'q/')}<h1>${esc(T(l, 'Bitcoin questions, answered with figures'))}</h1><p>${esc(T(l, 'Short answers to what people ask about bitcoin\u2019s price, from 16 years of daily prices, updated every Sunday.'))}</p></div></header>
+<main class="wrap"><ul>${QS.map((x) => `<li><a href="${base(l)}q/${x.slug}.html">${esc(x.title(l))}</a><br><small>${esc(x.answer(l))}</small></li>`).join('')}</ul></main>
+${foot(l, 'Past patterns are not promises.')}`, { crumb: null });
 
   // ----- write everything -----
   let recapsEn = [];
@@ -302,8 +324,10 @@ ${foot(l, 'Past patterns are not promises.')}`));
     out(l, 'prediction-2028.html', predPage(l, 2028));
     out(l, 'how-it-was-made.html', howPage(l));
     out(l, 'privacy.html', privacyPage(l));
+    QS.forEach((q) => out(l, `q/${q.slug}.html`, qPage(l, q)));
+    out(l, 'q/index.html', qIndex(l));
   }
-  pages.push('week/', ...weeks.map((w) => `week/${w.made}.html`), 'event/', ...EVS.map((e) => `event/${e.slug}.html`), 'halving/', 'learn.html', 'prediction-2027.html', 'prediction-2028.html', 'how-it-was-made.html', 'privacy.html');
+  pages.push('week/', ...weeks.map((w) => `week/${w.made}.html`), 'event/', ...EVS.map((e) => `event/${e.slug}.html`), 'halving/', 'learn.html', 'prediction-2027.html', 'prediction-2028.html', 'how-it-was-made.html', 'privacy.html', 'q/', ...QS.map((q) => `q/${q.slug}.html`));
   fs.writeFileSync(path.join(R, 'data/og_pages.json'), JSON.stringify(OGS));
-  return { recaps: recapsEn, pages, EVS };
+  return { recaps: recapsEn, pages, EVS, QS: QS.map((q) => ({ rel: `q/${q.slug}.html`, title: q.title('en'), answer: q.answer('en') })) };
 };

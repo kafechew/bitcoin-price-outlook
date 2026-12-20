@@ -74,10 +74,49 @@ const wk = (r) => ({ made: r[0], close: +r[1], l3: +r[2], m3: +r[3], h3: +r[4], 
 const weeks = allDiary.map(wk).filter((w) => M.dayOf(w.made) <= LAST);
 const missing = {};
 // the standalone pages in English, Malay and Chinese (recaps, events, halving, learn, how it was made, privacy)
-const PG = require(path.join(R, 'build/pages.js'))({ BT, R, S, M, P, EV, RMI, LAST, cyc, past, cur, lowFall, now, p, asof, b365, measured, weeks, I18, fmt, usd, rm, pc, esc, SITE, missing });
+// the parts that need one of Kai's own accounts, switched on in site.json (each stays hidden while its value is empty)
+const CFG = (() => { try { return JSON.parse(rd('site.json')); } catch (e) { return {}; } })();
+const BD = /^[A-Za-z0-9_-]{1,64}$/.test(CFG.buttondown || '') ? CFG.buttondown : '';
+const LN = /^[a-z0-9._+-]{1,64}@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(CFG.lightning || '') ? CFG.lightning.toLowerCase() : '';
+const SHOW = CFG.showcase === true && /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[\w\-./?=&#%]*)?$/i.test(CFG.showcaseLink || '') ? CFG.showcaseLink : '';
+if (CFG.buttondown && !BD) console.log('site.json: buttondown should be a Buttondown username (letters, digits, _ or -); the email box stays off');
+if (CFG.lightning && !LN) console.log('site.json: lightning should be a Lightning address like name@example.com; the tip jar stays off');
+if (CFG.showcase === true && !SHOW) console.log('site.json: showcaseLink should be an https link; the kheai panel stays off');
+const PG = require(path.join(R, 'build/pages.js'))({ CFG: { BD, LN, SHOW }, BT, R, S, M, P, EV, RMI, LAST, cyc, past, cur, lowFall, now, p, asof, b365, measured, weeks, I18, fmt, usd, rm, pc, esc, SITE, missing });
+// llms.txt: a short plain-text map of the site for AI tools, with this week's answers
+fs.writeFileSync(path.join(R, 'llms.txt'), `# Bitcoin price outlook
+
+> An open forecast of where bitcoin's price may be in a year, from daily closes since July 2010, the four halving cycles and ${PG.EVS.length} dated market events. Updated every Sunday. It shows its own track record. It is a study of past patterns, not financial advice. Pages come in English, Malay (/ms/) and Chinese (/zh/).
+
+As of the close on ${asof}: bitcoin was ${usd(p)}. ${answer.replace(/<[^>]+>/g, '')}
+
+## Main pages
+
+- [The app](${SITE}): the forecast, odds for any price and date, the halving cycles, bottom signals, events and tools
+- [Bitcoin price prediction for 2027](${SITE}prediction-2027.html)
+- [Bitcoin price prediction for 2028](${SITE}prediction-2028.html)
+- [Next halving](${SITE}halving/): expected around April 2028 at block 1,050,000
+- [Bitcoin in 5 minutes](${SITE}learn.html): a plain guide for newcomers
+- [All events](${SITE}event/): ${PG.EVS.length} events with the price 30 and 90 days later
+- [Weekly recaps](${SITE}week/)
+- [How it was made](${SITE}how-it-was-made.html): the models and the backtest
+
+## Questions
+
+` + PG.QS.map((q) => `- [${q.title}](${SITE}${q.rel}): ${q.answer}`).join('\n') + `
+
+## Data
+
+- [Daily closes in US dollars](${SITE}data/btc_daily.csv): Coin Metrics to May 2026 (CC BY-NC 4.0), Bitstamp after that; for non-commercial use
+- [Weekly feed](${SITE}feed.xml)
+`);
 const recaps = PG.recaps.map((r) => ({ file: r.rel, title: r.title }));
 // the latest four in the app's Tools tab
 idx = put(idx, 'recaps', recaps.slice(-4).reverse().map((r) => `<li><a href="${SITE}${r.file}" data-noi18n>${esc(r.title)}</a></li>`).join(''));
+idx = idx.replace(/<div id="mailbox" class="xbox"( hidden)?>/, `<div id="mailbox" class="xbox"${BD ? '' : ' hidden'}>`).replace(/<form id="mailform" method="post" target="_blank" action="[^"]*">/, `<form id="mailform" method="post" target="_blank" action="${BD ? 'https://buttondown.com/api/emails/embed-subscribe/' + BD : ''}">`)
+  .replace(/<div id="tipbox" class="xbox"( hidden)?>/, `<div id="tipbox" class="xbox"${LN ? '' : ' hidden'}>`).replace(/<img id="tipqr" src="[^"]*"/, `<img id="tipqr" src="${LN ? 'tipqr.svg' : ''}"`).replace(/<code id="tipaddr" data-noi18n>[^<]*<\/code>/, `<code id="tipaddr" data-noi18n>${esc(LN)}</code>`).replace(/<a id="tiplink" href="[^"]*">/, `<a id="tiplink" href="${LN ? 'lightning:' + LN : ''}">`)
+  .replace(/<div id="showcase" class="xbox"( hidden)?>/, `<div id="showcase" class="xbox"${SHOW ? '' : ' hidden'}>`).replace(/<a id="showlink" href="[^"]*">/, `<a id="showlink" href="${esc(SHOW)}">`);
+fs.writeFileSync(path.join(R, 'data/site_on.json'), JSON.stringify({ lightning: LN }));
 const stamp = M.isoOf(LAST).replace(/-/g, '');
 // cache-bust the page script so a new index.html never runs an old app.js
 const appv = require('crypto').createHash('sha1').update(rd('app.js')).digest('hex').slice(0, 10);
@@ -102,7 +141,7 @@ for (const [l, cfg] of Object.entries(LANGS)) {
     } else { out += inSkip || keep ? part : trText(part); keep = false; }
   }
   out = out.replace('<html lang="en">', `<html lang="${cfg.html}" data-root="../" data-pagelang="${l}">`)
-    .replace(/(href|src)="(manifest\.webmanifest|icon-192\.png|apple-touch-icon\.png|story\.html|models\.js|i18n\.js|embed\.html|feed\.xml|count\.js|sunday\.ics|app\.js\?v=[0-9a-f]+)"/g, '$1="../$2"')
+    .replace(/(href|src)="(manifest\.webmanifest|icon-192\.png|apple-touch-icon\.png|story\.html|models\.js|i18n\.js|embed\.html|feed\.xml|count\.js|sunday\.ics|tipqr\.svg|app\.js\?v=[0-9a-f]+)"/g, '$1="../$2"')
     .replace(`<link rel="canonical" href="${SITE}">`, `<link rel="canonical" href="${SITE}${l}/">`)
     .replace(/og\.png\?v=/g, `og-${l}.png?v=`)
     .replace(`<meta property="og:url" content="${SITE}">`, `<meta property="og:url" content="${SITE}${l}/">`)

@@ -43,6 +43,12 @@ a{color:var(--acc2)}
 header{background:#111;color:#f4f4f4;border-top:6px solid var(--acc)}
 header .wrap{padding-top:22px;padding-bottom:20px}
 h1{font-family:Archivo;font-stretch:112%;font-weight:800;font-size:clamp(28px,5vw,48px);line-height:1.05;margin:0 0 12px}
+.spwrap{max-width:560px;margin:8px auto}.spwrap svg{width:100%;height:auto;display:block}
+.extras{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:8px 0 18px}
+.extras:not(:has(.xbox:not([hidden]))){display:none}
+.xbox{border:2px solid var(--line);padding:12px 14px}.xbox h2{margin:0 0 6px;font-size:20px}.xbox label{display:block;font-size:14px;color:var(--mute)}.xbox p{margin:0 0 8px}
+.mailrow{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 6px}.mailrow input{flex:1 1 180px;min-height:44px;padding:6px 10px;font:inherit;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.tiprow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.tiprow img{background:#fff;padding:6px}.tiprow code{word-break:break-all}
 .upd{color:var(--mute,#8a8a8a);font-size:13px;margin:-2px 0 6px}
 .sharerow{flex-basis:100%;font-size:14px;margin:2px 0 0;color:var(--mute,#8a8a8a)}
 .sharerow a{color:inherit;text-decoration:underline;text-underline-offset:2px;padding:6px 2px;display:inline-block}
@@ -512,6 +518,14 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     </div>
   </section>
 
+  <section id="spiral" data-tab="y">
+    <h2>减半螺旋图</h2>
+    <p class="sub">每一圈是一个四年减半周期。从减半当天的顶部开始顺时针绕行，离中心越远，价格越高（对数刻度）。橙色圆点是今天。</p>
+    <div class="spwrap"><svg id="spi" role="img" aria-label="以螺旋图呈现的比特币价格，每个减半周期一圈"></svg></div>
+    <div class="legend" id="spileg"></div>
+    <p><button type="button" id="spiplay">▶ 播放螺旋图</button> <button type="button" id="spishare">分享图片</button></p>
+  </section>
+
   <section id="events" data-tab="y">
     <h2>影响价格的事件</h2>
     <p class="sub" id="evsub"></p>
@@ -696,6 +710,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     <h3>哪些事件对比特币价格影响最大？</h3>
     <ul><li><b data-noi18n>FBI shuts Silk Road</b> （2013年10月2日）：30天后价格上涨95%。</li><li><b data-noi18n>Chain split from v0.8.0 bug</b> （2013年3月12日）：30天后价格上涨87%。</li><li><b data-noi18n>US FinCEN guidance</b> （2013年3月18日）：30天后价格上涨81%。</li><li><b data-noi18n>Bitcoin Cash fork, SegWit</b> （2017年8月1日）：30天后价格上涨74%。</li><li><b data-noi18n>PayPal adds bitcoin</b> （2020年10月21日）：30天后价格上涨45%。</li><li><b data-noi18n>2017 peak as futures launch</b> （2017年12月17日）：30天后价格下跌41%。</li></ul>
     <!--/snap:faq-->
+    <p><a href="q/">更多问题，用本周数字作答</a></p>
   </section>
 </main>
 <div class="sr" id="srlive" aria-live="polite"></div>
@@ -721,16 +736,36 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
   <p class="bigfoot"><span id="bigclock"></span> · bitcoin.kheai.com · <span id="bigsrc"></span> · 不构成投资建议</p>
 </div>
 <footer class="wrap">
+  <div class="extras" id="extras">
+    <div id="mailbox" class="xbox" hidden>
+      <h2 class="sm">通过邮件接收周日展望</h2>
+      <p>每周日一封简短邮件，包含最新预测和本周新闻。没有其他内容，一键即可退订。</p>
+      <form id="mailform" method="post" target="_blank" action="">
+        <label for="mailin">邮箱地址</label>
+        <span class="mailrow"><input type="email" name="email" id="mailin" required autocomplete="email" placeholder="you@example.com"><button type="submit">订阅</button></span>
+      </form>
+      <small>邮件由Buttondown发送。你会先收到一封确认邮件。</small>
+    </div>
+    <div id="tipbox" class="xbox" hidden>
+      <h2 class="sm">用聪打赏</h2>
+      <p>本应用免费，并将一直免费，没有广告。如果它帮到了你，一点Lightning打赏能让它继续运作。</p>
+      <div class="tiprow"><img id="tipqr" src="" alt="Lightning地址的二维码" width="132" height="132"><span><code id="tipaddr" data-noi18n></code><br><button type="button" id="tipcopy">复制地址</button> <a id="tiplink" href="">在Lightning钱包中打开</a><span id="tipok" role="status"></span></span></div>
+    </div>
+    <div id="showcase" class="xbox" hidden>
+      <h2 class="sm">由kheai打造</h2>
+      <p>kheai帮助企业在Google和AI回答中被找到，也开发像这样的数据应用。有项目想法吗？ <a id="showlink" href="">联系我们</a></p>
+    </div>
+  </div>
   <p><b>这不是财务建议。</b> 这些模型描述的是过去的规律。比特币只经历过四次减半，因此每个周期规律都只基于三四个例子，而新闻可能使价格远远超出这里的任何区间。不要拿你承受不起损失的钱去冒险。</p>
   <p>价格：以美元计的每日收盘价，2010年7月18日至2026年5月23日来自 <a href="https://github.com/coinmetrics/data">Coin Metrics免费数据档案</a> （CC BY-NC 4.0），之后来自 <a href="https://github.com/ff137/bitstamp-btcusd-minute-data">Bitstamp分钟数据</a>，每周更新。在可行时，本页会加入来自 <a href="https://www.coingecko.com/">CoinGecko</a> 或 <a href="https://www.coinbase.com/">Coinbase</a>的今日实时价格。事件：每个都附有来源链接。下次减半日期是根据区块高度估算的。 <span id="status"></span></p>
-  <p><a href="learn.html">5分钟了解比特币</a> · <a href="prediction-2027.html">2027年预测</a> · <a href="prediction-2028.html">2028年预测</a> · <a href="halving/">下次减半</a> · <a href="event/">全部事件</a> · <a href="week/">每周回顾</a> · <a href="how-it-was-made.html">制作过程</a> · <a href="privacy.html">隐私</a></p>
+  <p><a href="learn.html">5分钟了解比特币</a> · <a href="prediction-2027.html">2027年预测</a> · <a href="prediction-2028.html">2028年预测</a> · <a href="q/">问题解答</a> · <a href="halving/">下次减半</a> · <a href="event/">全部事件</a> · <a href="week/">每周回顾</a> · <a href="how-it-was-made.html">制作过程</a> · <a href="privacy.html">隐私</a></p>
   <p id="countnote" hidden>访问量由GoatCounter统计，不使用Cookie，也不收集个人数据。</p>
 </footer>
 
 <script src="../models.js"></script>
 <script src="../count.js" defer></script>
 <script src="../i18n.js"></script>
-<script src="../app.js?v=6aa4fe380b"></script>
+<script src="../app.js?v=036366e756"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

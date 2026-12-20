@@ -168,3 +168,20 @@ if os.path.exists(spec_path):
             continue
         open(out, 'wb').write(data); drawn += 1
     print('page pictures: %d drawn, %d unchanged' % (drawn, same))
+
+# ----- the tip jar's QR code, only when site.json has a Lightning address (snapshot.js writes data/site_on.json) -----
+try:
+    on = json.load(open(os.path.join(ROOT, 'data', 'site_on.json'), encoding='utf-8'))
+except Exception:
+    on = {}
+if on.get('lightning'):
+    try:
+        import qrcode, qrcode.image.svg
+        img = qrcode.make('lightning:' + on['lightning'], image_factory=qrcode.image.svg.SvgPathImage, border=2, box_size=10)
+        buf = io.BytesIO(); img.save(buf)
+        out = os.path.join(ROOT, 'tipqr.svg')
+        if not os.path.exists(out) or open(out, 'rb').read() != buf.getvalue():
+            open(out, 'wb').write(buf.getvalue())
+        print('tipqr.svg: lightning:' + on['lightning'])
+    except ImportError:
+        print('tipqr.svg: kept as it was (pip install qrcode to redraw it)')
