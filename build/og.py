@@ -65,6 +65,9 @@ def fdate(iso):
 
 for LANG in ('en', 'ms', 'zh'):
     T = TEXTS[LANG]
+    if LANG == 'zh' and not any(os.path.exists(f) for f in ZH):
+        print('og.py: no Chinese font found, so og-zh.png was left as it was')
+        continue
     W, H = 1200, 630
     ORANGE, INK, MUTE, BG = (247, 147, 26), (244, 244, 244), (170, 170, 170), (17, 17, 17)
     im = Image.new('RGB', (W, H), BG)
