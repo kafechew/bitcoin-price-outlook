@@ -1,7 +1,7 @@
 {
   "_about": "Switches for the parts of the site that need one of Kai's own accounts. build/snapshot.js reads this file. Leave a value empty to keep that part switched off.",
   "buttondown": "",
-  "lightning": "",
-  "showcase": false,
-  "showcaseLink": ""
+  "lightning": "kheai@coinos.io",
+  "showcase": true,
+  "showcaseLink": "https://kheai.com/"
 }
