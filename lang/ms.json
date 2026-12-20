@@ -91,7 +91,7 @@
 "Fee to get in fast": "Yuran untuk masuk cepat",
 "{0} sat/vB": "{0} sat/vB",
 "A simple payment costs about {0}; within an hour about {1}": "Bayaran ringkas berharga kira-kira {0}; dalam masa sejam kira-kira {1}",
-"Next halving": "Halving seterusnya",
+"Next halving": "Separuh seterusnya",
 "{0} blocks": "{0} blok",
 "About {0}, when the reward drops to {1} BTC": "Kira-kira {0}, apabila ganjaran turun kepada {1} BTC",
 "Mining power": "Kuasa perlombongan",
@@ -952,5 +952,9 @@
 "Pitch follows the price; a high ping is a halving": "Nada mengikut harga; bunyi ping tinggi ialah separuh",
 "You’re offline, so this shows the prices saved on this device, to {0}. Live prices and network data come back when you reconnect.": "Anda di luar talian, jadi ini menunjukkan harga yang disimpan pada peranti ini, hingga {0}. Harga langsung dan data rangkaian akan kembali apabila anda bersambung semula.",
 "Skip to the forecast": "Langkau ke ramalan",
-"Bitcoin in 5 minutes": "Bitcoin dalam 5 minit"
+"Bitcoin in 5 minutes": "Bitcoin dalam 5 minit",
+"Daily closes to {0}; today's price is live from CoinGecko.": "Harga tutup harian hingga {0}; harga hari ini secara langsung daripada CoinGecko.",
+"Daily closes to {0}; today's price is live from CoinGecko, with the {1} days in between drawn as a straight line.": "Harga tutup harian hingga {0}; harga hari ini secara langsung daripada CoinGecko, dengan {1} hari di antaranya dilukis sebagai garis lurus.",
+"Daily closes to {0}; today's price is live from Coinbase.": "Harga tutup harian hingga {0}; harga hari ini secara langsung daripada Coinbase.",
+"Daily closes to {0}; today's price is live from Coinbase, with the {1} days in between drawn as a straight line.": "Harga tutup harian hingga {0}; harga hari ini secara langsung daripada Coinbase, dengan {1} hari di antaranya dilukis sebagai garis lurus."
 }

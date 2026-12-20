@@ -952,5 +952,9 @@
 "Pitch follows the price; a high ping is a halving": "音调跟随价格；高音提示代表减半",
 "You’re offline, so this shows the prices saved on this device, to {0}. Live prices and network data come back when you reconnect.": "你目前离线，所以这里显示的是这台设备上保存的价格，截至{0}。重新联网后，实时价格和网络数据会恢复。",
 "Skip to the forecast": "跳到预测",
-"Bitcoin in 5 minutes": "5分钟了解比特币"
+"Bitcoin in 5 minutes": "5分钟了解比特币",
+"Daily closes to {0}; today's price is live from CoinGecko.": "每日收盘价截至{0}；今日价格实时取自 CoinGecko。",
+"Daily closes to {0}; today's price is live from CoinGecko, with the {1} days in between drawn as a straight line.": "每日收盘价截至{0}；今日价格实时取自 CoinGecko，中间的 {1} 天以直线连接。",
+"Daily closes to {0}; today's price is live from Coinbase.": "每日收盘价截至{0}；今日价格实时取自 Coinbase。",
+"Daily closes to {0}; today's price is live from Coinbase, with the {1} days in between drawn as a straight line.": "每日收盘价截至{0}；今日价格实时取自 Coinbase，中间的 {1} 天以直线连接。"
 }
