@@ -108,7 +108,7 @@ for (const [l, cfg] of Object.entries(LANGS)) {
     .replace(`<meta property="og:url" content="${SITE}">`, `<meta property="og:url" content="${SITE}${l}/">`)
     .replace(/<meta (name="description"|property="og:title"|property="og:description") content="([^"]*)">/g, (m, a, v) => { const o = tr(v.replace(/&amp;/g, '&')); return o == null ? m : `<meta ${a} content="${esc(o)}">`; })
     .replace(/<small id="langnote" hidden data-noi18n><\/small>/, `<small id="langnote" data-noi18n>${esc(cfg.note)}</small>`);
-  out = put(out, 'ld', ldFor(out, l));
+  out = put(out, 'ld', ldFor(out, l)).replace(/(id="sh(?:wa|tg|x|fb)" data-noi18n href="[^"]*?)https%3A%2F%2Fbitcoin\.kheai\.com%2F/g, `$1https%3A%2F%2Fbitcoin.kheai.com%2F${l}%2F`);
   fs.mkdirSync(path.join(R, l), { recursive: true }); fs.writeFileSync(path.join(R, l, 'index.html'), out);
 }
 // sitemap and snapshot data for the preview image
