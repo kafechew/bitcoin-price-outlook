@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the Bitcoin price outlook was made | Bitcoin price outlook</title>
+<meta name="description" content="A small case study in building a forecast site that people, search engines and AI tools can all read.">
+<link rel="canonical" href="https://bitcoin.kheai.com/how-it-was-made.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How the Bitcoin price outlook was made | Bitcoin price outlook">
+<meta property="og:description" content="A small case study in building a forecast site that people, search engines and AI tools can all read.">
+<meta property="og:url" content="https://bitcoin.kheai.com/how-it-was-made.html">
+<meta property="og:image" content="https://bitcoin.kheai.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Bitcoin price outlook, weekly" href="https://bitcoin.kheai.com/feed.xml">
+<link rel="icon" href="https://bitcoin.kheai.com/icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f1f1f1);--mute:light-dark(#5f5f5f,#a3a3a3);--line:light-dark(#e2e2e2,#2b2b2b);--acc:#f7931a;--acc2:light-dark(#b85f00,#ffb257)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#111;color:#f4f4f4;border-top:6px solid var(--acc)}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header .wrap{padding:22px 20px}
+header a{color:#ffb257}
+h1{font-size:clamp(26px,4.5vw,38px);line-height:1.15;margin:8px 0}
+h2{font-size:22px;margin:28px 0 8px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin:16px 0}
+.figs div{background:var(--bg);padding:10px 12px}.figs b{display:block;font-size:24px;line-height:1.2}.figs span{font-size:14px;color:var(--mute)}
+a{color:var(--acc2)}
+li{margin:6px 0}
+footer{color:var(--mute);font-size:14px;padding:28px 0 40px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="https://bitcoin.kheai.com/">← Bitcoin price outlook</a><h1>How the Bitcoin price outlook was made</h1><p>A small case study in building a forecast site that people, search engines and AI tools can all read.</p></div></header>
+<main class="wrap">
+<h2>What it is</h2>
+<p>An open forecast of where bitcoin may be in a year, built from 16 years of daily prices, the four halving cycles and 50 dated events. It shows its own track record, so visitors can see how wide the misses are. It is a study of past patterns, not financial advice, with no ads and no buying links.</p>
+<h2>How the forecast works</h2>
+<p>Three simple models are blended: a long-run power-law trend, the paths of earlier halving cycles shrunk toward each other, and the spread of the last four years of moves. A backtest made a forecast from the 1st of every month since 2016 using only prices known then. At one year, 93% of the blend's ranges held the real price, but its typical miss on the middle was 57%. A forecast diary saves each week's forecast so the real record builds up over time.</p>
+<h2>What makes it findable</h2>
+<ul>
+<li>The forecast, the figures and the answers are written into the HTML each week, so tools that don't run scripts can read them.</li>
+<li>Malay and Chinese have their own pages at /ms/ and /zh/, linked to the English one, each with its own link preview picture.</li>
+<li>A questions section answers what people search for, with the answer in the first sentence.</li>
+<li>Each of the 50 events has its own page, there is a page for the next halving, and a short recap page is added every week.</li>
+<li>A sitemap lists every page, and a feed carries the weekly outlook.</li>
+<li>Visitors can share a picture or a short replay video of bitcoin since 2010.</li>
+</ul>
+<h2>What was left out on purpose</h2>
+<p>No llms.txt file and no FAQ markup, because neither has a confirmed effect on search or AI answers. No promise of rankings, since nobody outside a search engine can promise that. No ads, tips or referral links.</p>
+<h2>Where the data comes from</h2>
+<p>Daily closes from the Coin Metrics free data archive (CC BY-NC 4.0) to May 2026, then Bitstamp minute data, refreshed every Sunday. Live prices from CoinGecko or Coinbase, network data from mempool.space, exchange rates from the European Central Bank through Frankfurter. Each event links to its own source.</p>
+<p><a href="https://kheai.com/"><b>See kheai.com</b></a> · <a href="https://kheai.com/blog/what-is-visibility-engineering">What is visibility engineering?</a></p>
+</main>
+<footer class="wrap">Nothing here is financial advice. Bitcoin has had only four halvings, so every pattern rests on a handful of examples. <a href="https://bitcoin.kheai.com/privacy.html">Privacy</a></footer>
+<script src="https://bitcoin.kheai.com/count.js" defer></script>
+</body>
+</html>

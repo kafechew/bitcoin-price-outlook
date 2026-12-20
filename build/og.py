@@ -13,7 +13,17 @@ except ImportError:
 d = json.load(open(os.path.join(ROOT, 'data', 'snapshot.json')))
 
 
+ZH = ['/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc', '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc', '/System/Library/Fonts/PingFang.ttc', 'C:/Windows/Fonts/msyh.ttc']
+LANG = 'en'
+
+
 def font(bold, size):
+    if LANG == 'zh':
+        for p in ZH:
+            try:
+                return ImageFont.truetype(p, size)
+            except OSError:
+                pass
     for name in (['DejaVuSans-Bold.ttf', 'Arial Bold.ttf', 'arialbd.ttf'] if bold else ['DejaVuSans.ttf', 'Arial.ttf', 'arial.ttf']):
         for base in ('/usr/share/fonts/truetype/dejavu', '/Library/Fonts', '/System/Library/Fonts/Supplemental', 'C:/Windows/Fonts', ''):
             p = os.path.join(base, name) if base else name
@@ -24,44 +34,71 @@ def font(bold, size):
     return ImageFont.load_default()
 
 
+def fit(bold, size, text, maxw=570):
+    while size > 18:
+        f = font(bold, size)
+        if ImageDraw.Draw(Image.new('RGB', (1, 1))).textlength(text, font=f) <= maxw:
+            return f
+        size -= 2
+    return font(bold, size)
+
+
 def usd(v):
     return '$' + format(int(round(v)), ',')
 
 
-W, H = 1200, 630
-ORANGE, INK, MUTE, BG = (247, 147, 26), (244, 244, 244), (170, 170, 170), (17, 17, 17)
-im = Image.new('RGB', (W, H), BG)
-g = ImageDraw.Draw(im, 'RGBA')
-g.rectangle([0, 0, W, 10], fill=ORANGE)
-g.text((56, 44), 'Bitcoin price outlook', font=font(True, 46), fill=INK)
-g.text((56, 104), 'Close on ' + d['asofText'], font=font(False, 26), fill=MUTE)
-g.text((56, 150), usd(d['price']), font=font(True, 84), fill=ORANGE)
-g.text((56, 252), '%d%% below the %s record' % (d['fall'], usd(d['ath'])), font=font(False, 28), fill=INK)
-g.text((56, 318), 'Most likely in a year', font=font(True, 30), fill=INK)
-g.text((56, 360), '%s to %s' % (usd(d['lo']), usd(d['hi'])), font=font(True, 44), fill=ORANGE)
-g.text((56, 418), 'middle ' + usd(d['mid']), font=font(False, 28), fill=INK)
-g.text((56, 482), 'Day %d after the April 2024 halving' % d['day'], font=font(False, 26), fill=MUTE)
-g.text((56, 520), 'About %d days to the next one' % d['toNext'], font=font(False, 26), fill=MUTE)
-g.text((56, 572), 'bitcoin.kheai.com', font=font(True, 26), fill=ORANGE)
+MS_MON = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis']
+EN_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+TEXTS = {
+    'en': {'title': 'Bitcoin price outlook', 'close': 'Close on %s', 'below': '%d%% below the %s record', 'likely': 'Most likely in a year', 'range': '%s to %s', 'mid': 'middle %s', 'day': 'Day %d after the April 2024 halving', 'next': 'About %d days to the next one'},
+    'ms': {'title': 'Unjuran harga bitcoin', 'close': 'Harga tutup %s', 'below': '%d%% di bawah rekod %s', 'likely': 'Paling mungkin dalam setahun', 'range': '%s hingga %s', 'mid': 'tengah %s', 'day': 'Hari ke-%d selepas separuh April 2024', 'next': 'Kira-kira %d hari ke separuh seterusnya'},
+    'zh': {'title': '比特币价格展望', 'close': '%s收盘价', 'below': '比 %s 的纪录低 %d%%', 'likely': '一年后最可能的区间', 'range': '%s 至 %s', 'mid': '中间值 %s', 'day': '2024年4月减半后第 %d 天', 'next': '距下次减半约 %d 天'},
+}
 
-# chart: closes since 2020 and the one-year range
-hist, fan = d['hist'], d['fan']
-x0, x1, y0, y1 = 640, 1160, 60, 560
-d0, dN = hist[0][0], fan[-1][0]
-lo = min(min(v for _, v in hist), min(f[1] for f in fan))
-hi = max(max(v for _, v in hist), max(f[3] for f in fan))
-X = lambda day: x0 + (day - d0) / (dN - d0) * (x1 - x0)
-Y = lambda v: y1 - (v - lo) / (hi - lo) * (y1 - y0)
-last = hist[-1]
-band = [(X(last[0]), Y(last[1]))] + [(X(f[0]), Y(f[3])) for f in fan] + [(X(f[0]), Y(f[1])) for f in reversed(fan)]
-g.polygon(band, fill=ORANGE + (60,))
-g.line([(X(a), Y(v)) for a, v in hist], fill=INK, width=3, joint='curve')
-g.line([(X(last[0]), Y(last[1]))] + [(X(f[0]), Y(f[2])) for f in fan], fill=ORANGE, width=4)
-for yr in range(2020, 2029, 2):
-    from datetime import date
-    day = (date(yr, 1, 1) - date(2009, 1, 3)).days
-    if d0 <= day <= dN:
-        g.text((X(day) - 26, y1 + 14), str(yr), font=font(False, 20), fill=MUTE)
 
-im.save(os.path.join(ROOT, 'og.png'), optimize=True)
-print('og.png: %s, 1-year range %s to %s' % (d['asofText'], usd(d['lo']), usd(d['hi'])))
+def fdate(iso):
+    y, m, dd = int(iso[:4]), int(iso[5:7]), int(iso[8:10])
+    if LANG == 'zh':
+        return '%d年%d月%d日' % (y, m, dd)
+    return '%d %s %d' % (dd, (MS_MON if LANG == 'ms' else EN_MON)[m - 1], y)
+
+
+for LANG in ('en', 'ms', 'zh'):
+    T = TEXTS[LANG]
+    W, H = 1200, 630
+    ORANGE, INK, MUTE, BG = (247, 147, 26), (244, 244, 244), (170, 170, 170), (17, 17, 17)
+    im = Image.new('RGB', (W, H), BG)
+    g = ImageDraw.Draw(im, 'RGBA')
+    g.rectangle([0, 0, W, 10], fill=ORANGE)
+    g.text((56, 44), T['title'], font=fit(True, 46, T['title']), fill=INK)
+    g.text((56, 104), T['close'] % fdate(d['asof']), font=font(False, 26), fill=MUTE)
+    g.text((56, 150), usd(d['price']), font=font(True, 84), fill=ORANGE)
+    g.text((56, 252), (T['below'] % (usd(d['ath']), d['fall']) if LANG == 'zh' else T['below'] % (d['fall'], usd(d['ath']))), font=font(False, 28), fill=INK)
+    g.text((56, 318), T['likely'], font=font(True, 30), fill=INK)
+    g.text((56, 360), T['range'] % (usd(d['lo']), usd(d['hi'])), font=fit(True, 44, T['range'] % (usd(d['lo']), usd(d['hi']))), fill=ORANGE)
+    g.text((56, 418), T['mid'] % usd(d['mid']), font=font(False, 28), fill=INK)
+    g.text((56, 482), T['day'] % d['day'], font=font(False, 26), fill=MUTE)
+    g.text((56, 520), T['next'] % d['toNext'], font=font(False, 26), fill=MUTE)
+    g.text((56, 572), 'bitcoin.kheai.com', font=font(True, 26), fill=ORANGE)
+
+    # chart: closes since 2020 and the one-year range
+    hist, fan = d['hist'], d['fan']
+    x0, x1, y0, y1 = 640, 1160, 60, 560
+    d0, dN = hist[0][0], fan[-1][0]
+    lo = min(min(v for _, v in hist), min(f[1] for f in fan))
+    hi = max(max(v for _, v in hist), max(f[3] for f in fan))
+    X = lambda day: x0 + (day - d0) / (dN - d0) * (x1 - x0)
+    Y = lambda v: y1 - (v - lo) / (hi - lo) * (y1 - y0)
+    last = hist[-1]
+    band = [(X(last[0]), Y(last[1]))] + [(X(f[0]), Y(f[3])) for f in fan] + [(X(f[0]), Y(f[1])) for f in reversed(fan)]
+    g.polygon(band, fill=ORANGE + (60,))
+    g.line([(X(a), Y(v)) for a, v in hist], fill=INK, width=3, joint='curve')
+    g.line([(X(last[0]), Y(last[1]))] + [(X(f[0]), Y(f[2])) for f in fan], fill=ORANGE, width=4)
+    for yr in range(2020, 2029, 2):
+        from datetime import date
+        day = (date(yr, 1, 1) - date(2009, 1, 3)).days
+        if d0 <= day <= dN:
+            g.text((X(day) - 26, y1 + 14), str(yr), font=font(False, 20), fill=MUTE)
+
+    im.save(os.path.join(ROOT, 'og.png' if LANG == 'en' else 'og-%s.png' % LANG), optimize=True)
+print('og.png, og-ms.png, og-zh.png: %s, 1-year range %s to %s' % (d['asofText'], usd(d['lo']), usd(d['hi'])))

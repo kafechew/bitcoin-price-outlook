@@ -339,7 +339,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     <div class="chartbox"><svg id="main" role="img" aria-label="Bitcoin price history with forecast"></svg><div class="tip" id="tip"></div>
       <div class="replay" id="replaybox" hidden><svg id="rsvg" aria-hidden="true"></svg><div class="rcap" aria-live="polite"><b id="ryear"></b> <span id="rprice"></span> <small id="rath"></small><p id="rev"></p></div></div></div>
     <div class="zoomctl"><button type="button" id="zin">Zoom in</button><button type="button" id="zout">Zoom out</button><button type="button" id="zreset" hidden>Show the whole range</button><small id="zhint">Drag across the chart to zoom in, or pinch with two fingers on a phone. Double-tap to go back.</small></div>
-    <button type="button" id="replay" class="replaybtn" aria-pressed="false">▶ Replay history</button>
+    <button type="button" id="replay" class="replaybtn" aria-pressed="false">▶ Replay history</button> <button type="button" id="vidbtn" class="replaybtn">Make a replay video to share</button> <small id="vidnote" role="status"></small>
     <div class="legend">
       <span><i style="background:var(--ink);height:3px"></i>Price</span>
       <span><i style="background:var(--acc);height:3px"></i>Forecast middle</span>
@@ -432,7 +432,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
       <div><div class="kpis" id="supk"></div></div>
     </div>
     <p class="note" id="supnote"></p>
-    <button type="button" id="halvcal">Add the halving to my calendar</button>
+    <button type="button" id="halvcal">Add the halving to my calendar</button> <a href="halving/">What happened after each halving</a>
   </section>
   <section id="pools" data-tab="l">
     <h2 id="poolTitle">Who mines bitcoin</h2>
@@ -712,6 +712,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
 <footer class="wrap">
   <p><b>This is not financial advice.</b> These models describe past patterns. Bitcoin has only had four halvings, so every cycle pattern rests on three or four examples, and news can move the price far outside any range here. Do not risk money you cannot afford to lose.</p>
   <p>Prices: daily closes in US dollars, 18 Jul 2010 to 23 May 2026 from the <a href="https://github.com/coinmetrics/data">Coin Metrics free data archive</a> (CC BY-NC 4.0), then <a href="https://github.com/ff137/bitstamp-btcusd-minute-data">Bitstamp minute data</a>, refreshed weekly. Where it can, the page adds today's live price from <a href="https://www.coingecko.com/">CoinGecko</a> or <a href="https://www.coinbase.com/">Coinbase</a>. Events: each links to its source. The next halving date is an estimate from block height. <span id="status"></span></p>
+  <p><a href="halving/">Next halving</a> · <a href="event/">All events</a> · <a href="week/">Weekly recaps</a> · <a href="how-it-was-made.html">How this was made</a> · <a href="privacy.html">Privacy</a></p>
   <p id="countnote" hidden>Visits are counted with GoatCounter, without cookies or personal data.</p>
 </footer>
 
@@ -1058,12 +1059,13 @@ function cycleTable() {
   $('cycTitle').textContent = `Day ${now} after the 2024 halving: earlier cycles had bottomed by day ${Math.max(...lows)}`;
 }
 
+const evSlug = (e) => e.date + '-' + e.title.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/, '');
 function eventsTable() {
   const cat = $('cat').value;
   const list = EVENTS.filter((e) => !cat || e.cat === cat).slice().reverse();
   const shown = evAll ? list : list.slice(0, 5);
   const mv = (m, lbl) => `<span class="${m == null ? '' : m >= 0 ? 'up' : 'dn'}">${m == null ? 'not yet' : pct(m)}</span><small>${lbl}</small>`;
-  $('evtab').innerHTML = shown.map((e) => `<li><div class="d">${esc(fmtDate(e.date))} · ${money(e.p0)}</div><div><a href="${esc(e.src)}" target="_blank" rel="noopener">${esc(e.title)}</a><span class="tag">${esc(e.cat)}</span><div class="n">${esc(e.note)}</div></div><div class="mv">${mv(e.m30, '30 days')}</div><div class="mv">${mv(e.m90, '90 days')}</div></li>`).join('');
+  $('evtab').innerHTML = shown.map((e) => `<li><div class="d">${esc(fmtDate(e.date))} · ${money(e.p0)}</div><div><a href="${ROOT}event/${evSlug(e)}.html">${esc(e.title)}</a><span class="tag">${esc(e.cat)}</span><div class="n">${esc(e.note)} <a href="${esc(e.src)}" target="_blank" rel="noopener">Source</a></div></div><div class="mv">${mv(e.m30, '30 days')}</div><div class="mv">${mv(e.m90, '90 days')}</div></li>`).join('');
   drawEventPaths();
   const b = $('evmore'); b.hidden = list.length <= 5; b.textContent = evAll ? 'Show the latest 5' : `Show all ${list.length} events`;
 }
@@ -1648,6 +1650,76 @@ function outlookCard() {
 
 // ----- History replay: 2010 to today on the main chart -----
 let RP = null;
+// ----- Replay video: bitcoin since 2010 as a short vertical clip to share -----
+let VID = false;
+function vidFrame(g, t, D) {
+  const W = 720, H = 1280, prog = Math.min(1, t / D.grow), i = Math.max(1, Math.floor(prog * (D.xs.length - 1))), cur = D.xs[i];
+  g.fillStyle = '#0b0b0b'; g.fillRect(0, 0, W, H); g.fillStyle = '#f7931a'; g.fillRect(0, 0, W, 12);
+  g.textBaseline = 'alphabetic'; g.fillStyle = '#f1f1f1'; g.font = '800 46px system-ui, sans-serif'; g.fillText(TT('Bitcoin since 2010'), 48, 100);
+  const day = cur.d, y = new Date(M.GENESIS + day * M.DAY).getUTCFullYear();
+  g.fillStyle = '#a3a3a3'; g.font = '600 30px system-ui, sans-serif'; g.fillText(fmtDate(M.isoOf(day)), 48, 150);
+  g.fillStyle = '#f7931a'; g.font = '800 110px system-ui, sans-serif'; g.fillText(money(Math.pow(10, cur.v)), 44, 270);
+  // chart
+  const L = 48, R = 40, T = 340, B = 1010, x = (d) => L + (d - D.d0) / (D.d1 - D.d0) * (W - L - R), yy = (v) => T + (D.hi - v) / (D.hi - D.lo) * (B - T);
+  g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 1; g.fillStyle = '#777'; g.font = '500 22px system-ui, sans-serif';
+  for (let e = Math.ceil(D.lo); e <= D.hi; e++) { const v = e; g.beginPath(); g.moveTo(L, yy(v)); g.lineTo(W - R, yy(v)); g.stroke(); g.fillText(tickLabel(v + Math.log10(CUR.rate)), L + 4, yy(v) - 6); }
+  M.HALVINGS.slice(1, 5).forEach((h) => { if (h.day > day) return; g.strokeStyle = 'rgba(247,147,26,.55)'; g.setLineDash([6, 8]); g.beginPath(); g.moveTo(x(h.day), T); g.lineTo(x(h.day), B); g.stroke(); g.setLineDash([]); g.fillStyle = '#ffb257'; g.font = '600 20px system-ui, sans-serif'; g.fillText(h.date.slice(0, 4), x(h.day) + 6, B - 12); });
+  g.strokeStyle = '#f1f1f1'; g.lineWidth = 3; g.lineJoin = 'round'; g.beginPath(); for (let k = 0; k <= i; k++) { const p = D.xs[k]; if (k) g.lineTo(x(p.d), yy(p.v)); else g.moveTo(x(p.d), yy(p.v)); } g.stroke();
+  g.fillStyle = '#f7931a'; g.beginPath(); g.arc(x(day), yy(cur.v), 9, 0, 7); g.fill();
+  // the latest event so far, as a caption
+  const ev = D.ev.filter((e) => e.d <= day && e.d > day - 150).pop();
+  g.font = '600 28px system-ui, sans-serif'; g.fillStyle = '#cfcfcf';
+  if (ev && prog < 1) { const txt = TT(ev.title); let line = '', ly = 1075; for (const w of txt.split(' ')) { if (g.measureText(line + w).width > W - 96) { g.fillText(line, 48, ly); line = ''; ly += 36; } line += w + ' '; } g.fillText(line, 48, ly); }
+  if (prog >= 1) {
+    const a = Math.min(1, (t - D.grow) / 0.6); g.globalAlpha = a;
+    g.fillStyle = 'rgba(247,147,26,.28)'; g.fillRect(W - R - 34, yy(D.fc.hi), 34, yy(D.fc.lo) - yy(D.fc.hi));
+    g.fillStyle = '#f1f1f1'; g.font = '700 30px system-ui, sans-serif'; g.fillText(TT('Most likely in a year'), 48, 1070);
+    g.fillStyle = '#f7931a'; g.font = '800 44px system-ui, sans-serif'; g.fillText(`${money(Math.pow(10, D.fc.lo))} \u2013 ${money(Math.pow(10, D.fc.hi))}`, 48, 1124);
+    g.globalAlpha = 1;
+  }
+  g.fillStyle = '#f7931a'; g.font = '700 30px system-ui, sans-serif'; g.fillText('bitcoin.kheai.com', 48, 1210);
+  g.fillStyle = '#8a8a8a'; g.font = '500 22px system-ui, sans-serif'; g.fillText(TT('Not financial advice'), 48, 1248);
+}
+async function replayVideo() {
+  if (!S || VID) return; VID = true; tk('replay-video');
+  const btn = $('vidbtn'), note = $('vidnote'); btn.disabled = true;
+  try {
+    const xs = []; for (let d = S.day0; d < LAST; d += 3) xs.push({ d, v: S.at(d) }); xs.push({ d: LAST, v: S.at(LAST) });
+    const fc = fc1(); let lo = Infinity, hi = -Infinity; for (const p of xs) { lo = Math.min(lo, p.v); hi = Math.max(hi, p.v); } hi = Math.max(hi, fc.hi);
+    const D = { xs, d0: S.day0, d1: LAST + 20, lo: lo - 0.1, hi: hi + 0.1, grow: 9, hold: 2.6, fc, ev: EVENTS.map((e) => ({ title: e.title, d: M.dayOf(e.date) })).sort((a, b) => a.d - b.d) };
+    const c = document.createElement('canvas'); c.width = 720; c.height = 1280; const g = c.getContext('2d');
+    const can = typeof MediaRecorder !== 'undefined' && c.captureStream;
+    const type = can ? (['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find((t) => { try { return MediaRecorder.isTypeSupported(t); } catch (e) { return false; } }) || '') : '';
+    let blob = null, ext = 'png';
+    if (can) {
+      let rec = null; try { rec = new MediaRecorder(c.captureStream(30), type ? { mimeType: type, videoBitsPerSecond: 2500000 } : {}); } catch (e) { rec = null; }
+      if (rec) {
+        const chunks = []; rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+        const stopped = new Promise((r) => { rec.onstop = r; });
+        vidFrame(g, 0, D); rec.start(250);
+        const total = D.grow + D.hold, t0 = performance.now();
+        await new Promise((res) => { const step = () => { const t = (performance.now() - t0) / 1000; vidFrame(g, Math.min(t, total), D); note.textContent = `Recording the video, ${Math.max(0, Math.ceil(total - t))} s left.`; if (t < total) requestAnimationFrame(step); else res(); }; requestAnimationFrame(step); });
+        rec.stop(); await stopped;
+        const mt = (rec.mimeType || type || 'video/webm').split(';')[0];
+        if (chunks.length) { blob = new Blob(chunks, { type: mt }); ext = mt.includes('mp4') ? 'mp4' : 'webm'; }
+      }
+    }
+    if (!blob) { vidFrame(g, D.grow + D.hold, D); blob = await new Promise((r) => c.toBlob(r, 'image/png')); ext = 'png'; }
+    note.textContent = ext === 'png' ? 'This browser can\u2019t record video, so here\u2019s the picture instead.' : 'Video ready.';
+    vidShow(blob, ext);
+  } finally { btn.disabled = false; VID = false; }
+}
+function vidShow(blob, ext) {
+  const name = ext === 'png' ? 'bitcoin-since-2010.png' : `bitcoin-since-2010.${ext}`, file = new File([blob], name, { type: blob.type }), u = URL.createObjectURL(blob), framed = window.top !== window;
+  const canShare = !!(navigator.canShare && navigator.canShare({ files: [file] }));
+  const ov = document.createElement('div'); ov.className = 'picov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Replay video');
+  ov.innerHTML = `<div>${ext === 'png' ? `<img alt="Bitcoin since 2010" src="${u}">` : `<video src="${u}" controls playsinline loop muted autoplay style="width:100%;display:block;background:#000"></video>`}<p>${ext === 'png' ? 'This browser can\u2019t record video, so here\u2019s the picture instead.' : 'About 12 seconds of bitcoin since 2010, ready for Reels, TikTok or WhatsApp.'}</p>${canShare ? '<button type="button" data-a="share">Share</button> ' : ''}${framed ? '' : `<a class="btnlink" href="${u}" download="${name}">${ext === 'png' ? 'Save picture' : 'Save video'}</a> `}<button type="button" data-a="close">Close</button></div>`;
+  const back = $('vidbtn'), close = () => { ov.remove(); URL.revokeObjectURL(u); back.focus(); };
+  ov.querySelector('[data-a="close"]').onclick = close; ov.addEventListener('click', (e) => { if (e.target === ov) close(); }); ov.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  const sb = ov.querySelector('[data-a="share"]'); if (sb) sb.onclick = async () => { tk('share-video'); try { await navigator.share({ files: [file], title: TT('Bitcoin since 2010') }); } catch (e) {} };
+  document.body.appendChild(ov); (sb || ov.querySelector('a') || ov.querySelector('button')).focus();
+}
+
 function replayStop() { if (!RP) return; cancelAnimationFrame(RP.raf); RP = null; $('replaybox').hidden = true; $('replay').setAttribute('aria-pressed', 'false'); $('replay').textContent = '\u25b6 Replay history'; }
 function replayStart() {
   tk('replay');
@@ -2276,6 +2348,7 @@ $('toc').addEventListener('click', (e) => { const b = e.target.closest('button[d
 $('summary').addEventListener('click', (e) => { const b = e.target.closest('button[data-go]'); if (b) go(b.dataset.go); });
 document.querySelector('nav.jump').addEventListener('click', (e) => { const t = e.target.closest('button[data-t]'); if (t) { setTab(t.dataset.t, false, true); return; } const b = e.target.closest('button[data-go]'); if (b) { setTab(TABOF[b.dataset.go] || 'o', false, true); } if (b) $(b.dataset.go).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
 $('replay').addEventListener('click', () => replayStart());
+$('vidbtn').addEventListener('click', replayVideo);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && RP) replayStop(); });
 $('daysmore').addEventListener('click', () => { DAYS_ALL = !DAYS_ALL; drawDays(); });
 $('vsy').addEventListener('change', () => drawVS());
