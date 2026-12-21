@@ -1,0 +1,23 @@
+name: Weekly US data from FRED
+on:
+  schedule:
+    - cron: '17 12 * * 6'   # Saturdays 12:17 UTC, the day before the Sunday refresh
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the US series
+        run: bash build/fred.sh
+      - name: Save them if anything changed
+        run: |
+          git add data/us
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Weekly US data from FRED"
+          git pull --rebase origin main && git push origin HEAD:main
