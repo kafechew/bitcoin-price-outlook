@@ -1254,7 +1254,7 @@ async function askRun() {
   const X = await askLoad(); if (!X) { box.innerHTML = `<li>${esc(TT('The answers could not be loaded. Try again in a moment.'))}</li>`; return; }
   const toks = askTok(q); if (!toks.length) { box.innerHTML = ''; return; }
   const idf = Object.fromEntries(toks.map((t) => [t, Math.log(1 + X.length / (1 + X.filter((x) => x.tt.includes(t) || x.dd.includes(t)).length))]));
-  const hits = X.map((x) => { let s = 0, any = 0; for (const t of toks) { const inT = x.tt.includes(t), inD = x.dd.includes(t); if (inT || inD) any++; s += (inT ? 3 : inD ? 1 : 0) * idf[t]; } return { x, s: s * (any / toks.length) }; }).filter((h) => h.s > 0).sort((a, b) => b.s - a.s).slice(0, 3);
+  const hits = X.map((x) => { let s = 0, any = 0; for (const t of toks) { const inT = x.tt.includes(t), inD = x.dd.includes(t); if (inT || inD) any++; s += (inT ? 3 : inD ? 1 : 0) * idf[t]; } return { x, s: s * (any / toks.length) }; }).filter((h) => h.s > 0).sort((a, b) => b.s - a.s).filter((h, i, all) => i === 0 || h.s >= all[0].s * 0.5).slice(0, 3);
   box.innerHTML = hits.length ? hits.map(({ x }) => `<li data-noi18n><a href="${esc(x.u)}">${esc(x.t)}</a><span>${esc(x.d)}</span></li>`).join('') : `<li>${esc(TT('No ready answer for that yet. Try other words, or see all the questions answered.'))} <a href="${ROOT}q/">${esc(TT('Questions answered'))}</a></li>`;
 }
 $('askq').addEventListener('input', () => { clearTimeout(askT); askT = setTimeout(askRun, 160); });
