@@ -82,6 +82,7 @@ const SHOW = CFG.showcase === true && /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[\w\-
 if (CFG.buttondown && !BD) console.log('site.json: buttondown should be a Buttondown username (letters, digits, _ or -); the email box stays off');
 if (CFG.lightning && !LN) console.log('site.json: lightning should be a Lightning address like name@example.com; the tip jar stays off');
 if (CFG.showcase === true && !SHOW) console.log('site.json: showcaseLink should be an https link; the kheai panel stays off');
+const USD = require(path.join(R, 'build/us.js'))(R);   // data/us.json from the weekly FRED download, if there is one
 const PG = require(path.join(R, 'build/pages.js'))({ CFG: { BD, LN, SHOW }, BT, R, S, M, P, EV, RMI, LAST, cyc, past, cur, lowFall, now, p, asof, b365, measured, weeks, I18, fmt, usd, rm, pc, esc, SITE, missing });
 // llms.txt: a short plain-text map of the site for AI tools, with this week's answers
 fs.writeFileSync(path.join(R, 'llms.txt'), `# Bitcoin price outlook
@@ -180,4 +181,4 @@ fs.writeFileSync(path.join(R, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"
 </item>
 `; }).join('') + '</channel>\n</rss>\n');
 const miss = Object.keys(missing); if (process.env.MISSJSON) fs.writeFileSync(process.env.MISSJSON, JSON.stringify(miss, null, 1));
-console.log(`snapshot: close ${asof}, ${usd(p)}; 1y ${Q(f1.lo)}-${Q(f1.hi)}; story ${SC.CH.length} chapters; pages en, ms, zh; sitemap ${today}` + (miss.length ? `\nnot yet translated (shown in English on the ms and zh pages): ${miss.length}\n  ` + miss.slice(0, 40).join('\n  ') : ''));
+console.log((USD ? `us data: ${Object.entries(USD.last).map(([k, v]) => k + ' ' + (v || 'none')).join(', ')}\n` : 'us data: none yet\n') + `snapshot: close ${asof}, ${usd(p)}; 1y ${Q(f1.lo)}-${Q(f1.hi)}; story ${SC.CH.length} chapters; pages en, ms, zh; sitemap ${today}` + (miss.length ? `\nnot yet translated (shown in English on the ms and zh pages): ${miss.length}\n  ` + miss.slice(0, 40).join('\n  ') : ''));

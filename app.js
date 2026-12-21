@@ -710,11 +710,11 @@ function drawDiary() {
 }
 
 // ----- Phone screens: Outlook, Odds, History, Tools -----
-const TABOF = { spiral: 'y', today: 'o', forecast: 'o', live: 'l', game: 'l', alerts: 'l', nasi: 't', vs: 't', days: 'y', odds: 'd', cycles: 'y', signals: 'y', events: 'y', months: 'y', dcasec: 't', record: 'o', diary: 'o', faq: 't', draw: 'd', supply: 'l', plist: 't', myday: 'y', embedsec: 't', conv: 'l', pools: 'l', quiz: 'y', recaps: 't' };
+const TABOF = { usecon: 'y', weather: 'o', spiral: 'y', today: 'o', forecast: 'o', live: 'l', game: 'l', alerts: 'l', nasi: 't', vs: 't', days: 'y', odds: 'd', cycles: 'y', signals: 'y', events: 'y', months: 'y', dcasec: 't', record: 'o', diary: 'o', faq: 't', draw: 'd', supply: 'l', plist: 't', myday: 'y', embedsec: 't', conv: 'l', pools: 'l', quiz: 'y', recaps: 't' };
 function go(id) { setTab(TABOF[id] || 'o', false, true); $(id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
 let tab = 'o';
 const tk = (n) => { try { if (window.trackEvent) window.trackEvent(n); } catch (e) {} };
-const TOC = { o: [['today', 'Today'], ['forecast', 'Forecast'], ['record', 'Track record']], l: [['live', 'Network'], ['alerts', 'Price alert'], ['game', 'Beat the model'], ['conv', 'Converter'], ['supply', '21 million'], ['pools', 'Who mines']], d: [['odds', 'Target odds'], ['draw', 'Draw a path']], y: [['cycles', 'Halving cycles'], ['spiral', 'Halving spiral'], ['signals', 'Bottom signals'], ['events', 'Events'], ['months', 'Month patterns'], ['days', 'Daily moves'], ['myday', 'Your day'], ['quiz', 'Quiz']], t: [['nasi', 'Nasi lemak'], ['plist', 'Prices in bitcoin'], ['vs', 'Against gold and shares'], ['dcasec', 'Buy calculator'], ['stack', 'My stack'], ['goal', 'Goal planner'], ['recaps', 'Weekly recaps'], ['embedsec', 'Put it on your site'], ['faq', 'Questions']] };
+const TOC = { o: [['today', 'Today'], ['forecast', 'Forecast'], ['record', 'Track record'], ['weather', 'Macro weather']], l: [['live', 'Network'], ['alerts', 'Price alert'], ['game', 'Beat the model'], ['conv', 'Converter'], ['supply', '21 million'], ['pools', 'Who mines']], d: [['odds', 'Target odds'], ['draw', 'Draw a path']], y: [['cycles', 'Halving cycles'], ['spiral', 'Halving spiral'], ['usecon', 'US economy'], ['signals', 'Bottom signals'], ['events', 'Events'], ['months', 'Month patterns'], ['days', 'Daily moves'], ['myday', 'Your day'], ['quiz', 'Quiz']], t: [['nasi', 'Nasi lemak'], ['plist', 'Prices in bitcoin'], ['vs', 'Against gold and shares'], ['dcasec', 'Buy calculator'], ['stack', 'My stack'], ['goal', 'Goal planner'], ['recaps', 'Weekly recaps'], ['embedsec', 'Put it on your site'], ['faq', 'Questions']] };
 function drawToc() { const items = (TOC[tab] || []).filter(([id]) => document.getElementById(id)); $('toc').innerHTML = items.length > 2 ? '<small>On this screen</small>' + items.map(([id, l]) => `<button type="button" data-go="${id}">${esc(l)}</button>`).join('') : ''; }
 function setTab(t, scroll, push) { if (!/^[oldyt]$/.test(t)) return; const moved = t !== tab; tab = t; document.body.dataset.tab = t; for (const b of document.querySelectorAll('nav.jump button[data-t]')) { if (b.dataset.t === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); } drawToc(); drawTab(t); if (moved) tk('screen-' + ({ o: 'outlook', l: 'live', d: 'odds', y: 'history', t: 'tools' })[t]); for (const b of document.querySelectorAll('#tabbar button')) { const on = b.dataset.t === t; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; } if (scroll) scrollTo(0, 0); if (push && moved && S) { try { history.pushState(null, '', '#' + viewHash()); return; } catch (e) {} } saveHash(); }
 
@@ -1519,7 +1519,7 @@ const TABDRAW = {
   o: () => { backtestTable(); drawDiary(); },
   l: () => { drawGame(); drawAlerts(); if (NET.ok) drawNet(); drawSupply(); drawConv(); drawPools(); },
   d: () => { drawPath(); drawScore(); },
-  y: () => { drawCycles(); drawSpiral(); cycleTable(); eventsTable(); drawDrawdown(); drawSignals(); drawMonths(); drawDays(); drawMyDay(); drawQuiz(); },
+  y: () => { drawCycles(); drawSpiral(); drawUS(); cycleTable(); eventsTable(); drawDrawdown(); drawSignals(); drawMonths(); drawDays(); drawMyDay(); drawQuiz(); },
   t: () => { drawNasi(); drawPlist(); drawVS(); drawDCA(); drawStack(); drawGoal(); drawEmbed(); },
 };
 
@@ -1574,6 +1574,82 @@ if ($('tiplink')) $('tiplink').addEventListener('click', () => tk('tip-open'));
 if ($('mailform')) $('mailform').addEventListener('submit', () => tk('mail-subscribe'));
 $('spiplay').addEventListener('click', () => { if (!SPIRAL) drawSpiral(); spiralPlay(); });
 $('spishare').addEventListener('click', () => { shareCard('spiral').catch(() => {}); });
+
+// ----- Bitcoin and the US economy, and the macro weather card (data/us.json from build/us.js, figures from FRED) -----
+let US = null, USK = 'rates';
+const median = (a) => { if (!a.length) return null; const b = a.slice().sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
+function usPrep(u) {   // derived monthly columns
+  const n = u.months.length, chg = (a, k, rel) => a.map((v, i) => (i >= k && v != null && a[i - k] != null ? (rel ? v / a[i - k] - 1 : v - a[i - k]) : null));
+  u.m2y = chg(u.m2, 12, true); u.cpiy = chg(u.cpi, 12, true); u.ff6 = chg(u.ff, 6).map((v) => (v == null ? null : Math.round(v * 100) / 100)); u.un6 = chg(u.un, 6).map((v) => (v == null ? null : Math.round(v * 10) / 10)); u.usd6 = chg(u.usd, 6, true);
+  u.fwd = u.btc.map((v, i) => (i + 12 < n ? u.btc[i + 12] / v - 1 : null)); u.btcy = chg(u.btc, 12, true);
+  u.fac = u.philly.map((v, i) => (v != null && u.empire[i] != null ? (v + u.empire[i]) / 2 : null));
+  const lastCpi = u.cpi.reduce((a, v) => (v != null ? v : a), null); u.real = u.btc.map((v, i) => (u.cpi[i] != null ? v * lastCpi / u.cpi[i] : null));
+  return u;
+}
+function usCase(pred) {   // bitcoin's next-12-month change in past months where pred(i) held: median, months, separate stretches
+  const u = US, r = []; let runs = 0, prev = false;
+  const i0 = Math.max(0, u.months.indexOf('2014-01'));
+  for (let i = i0; i < u.months.length; i++) { const ok = !!pred(i); if (ok && u.fwd[i] != null) { r.push(u.fwd[i]); if (!prev) runs++; } prev = ok && u.fwd[i] != null; }
+  return { med: median(r), n: r.length, runs };
+}
+const usMonth = (k) => fmtDate(k + '-15').replace(/^\d+ /, '');
+function corr(a, b) { const x = [], y = []; a.forEach((v, i) => { if (v != null && b[i] != null) { x.push(v); y.push(b[i]); } }); const n = x.length; if (n < 24) return null; const mx = x.reduce((p, q) => p + q) / n, my = y.reduce((p, q) => p + q) / n; let sxy = 0, sxx = 0, syy = 0; for (let i = 0; i < n; i++) { sxy += (x[i] - mx) * (y[i] - my); sxx += (x[i] - mx) ** 2; syy += (y[i] - my) ** 2; } return sxy / Math.sqrt(sxx * syy); }
+const stx = (c) => `${c.n} months, ${c.runs} ${c.runs === 1 ? 'stretch' : 'stretches'}`;
+const caseTxt = (c) => c.n ? TT(`bitcoin's next year: median ${pct(c.med)}, from ${c.n} months in ${c.runs} separate ${c.runs === 1 ? 'stretch' : 'stretches'}`) : TT('no past months like this since 2014');
+function drawUS() {
+  if (!US) return; const u = US, svg = $('uschart'); svg.innerHTML = '';
+  const W = 640, H = 300, L = 54, Rr = 54, T = 14, B = 28, i0 = u.months.indexOf('2013-01'), n = u.months.length;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const SER = { rates: [['ff', 'Fed funds rate', 'var(--blue)', 1], ['m2y', 'Money supply (M2), yearly change', 'var(--gold)', 100]], surveys: [['philly', 'Philadelphia Fed factory survey', 'var(--blue)', 1], ['empire', 'New York Fed factory survey', 'var(--gold)', 1]], infl: [['cpiy', 'US inflation (CPI), yearly change', 'var(--blue)', 100]], usd: [['usd', 'Broad US dollar index', 'var(--blue)', 1]] }[USK];
+  const xs = (i) => L + (i - i0) / (n - 1 - i0) * (W - L - Rr);
+  const bl = []; for (let i = i0; i < n; i++) bl.push(Math.log10(u.btc[i])); if (USK === 'infl') for (let i = i0; i < n; i++) if (u.real[i]) bl.push(Math.log10(u.real[i]));
+  const bMin = Math.floor(Math.min(...bl)), bMax = Math.ceil(Math.max(...bl)), yb = (v) => H - B - (Math.log10(v) - bMin) / (bMax - bMin) * (H - B - T);
+  const rv = []; for (const [k, , , f] of SER) for (let i = i0; i < n; i++) if (u[k][i] != null) rv.push(u[k][i] * f);
+  if (!rv.length) { svg.innerHTML = ''; $('usleg').innerHTML = ''; $('uskpi').innerHTML = ''; $('usnote').textContent = TT('These figures haven\u2019t downloaded yet. They should appear after the next weekly update.'); return; } let rMin = Math.min(...rv), rMax = Math.max(...rv); const pad = (rMax - rMin) * 0.08 || 1; rMin -= pad; rMax += pad; const yr = (v) => H - B - (v - rMin) / (rMax - rMin) * (H - B - T);
+  for (let e = bMin; e <= bMax; e++) { const y = yb(Math.pow(10, e)); el('line', { x1: L, x2: W - Rr, y1: y, y2: y, stroke: 'var(--line)' }, svg); el('text', { x: L - 6, y: y + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--acc2)' }, svg, money(Math.pow(10, e))); }
+  for (let k = 0; k <= 4; k++) { const v = rMin + (rMax - rMin) * k / 4; el('text', { x: W - Rr + 6, y: yr(v) + 4, 'font-size': 11, fill: 'var(--mute)' }, svg, (Math.abs(v) >= 100 ? Math.round(v) : v.toFixed(1)) + (SER[0][3] === 100 || USK === 'rates' ? '%' : '')); }
+  if (rMin < 0 && rMax > 0) el('line', { x1: L, x2: W - Rr, y1: yr(0), y2: yr(0), stroke: 'var(--mute)', 'stroke-dasharray': '2 4' }, svg);
+  for (let y = 2014; y <= +u.months[n - 1].slice(0, 4); y += 2) { const i = u.months.indexOf(y + '-01'); if (i > 0) el('text', { x: xs(i), y: H - 8, 'text-anchor': 'middle', 'font-size': 11, fill: 'var(--mute)' }, svg, String(y)); }
+  const line = (vals, f, y, attrs) => { let d = ''; for (let i = i0; i < n; i++) { const v = vals[i]; if (v == null) { continue; } d += (d ? 'L' : 'M') + xs(i).toFixed(1) + ',' + y(v * f).toFixed(1); } if (d) el('path', { d, fill: 'none', ...attrs }, svg); };
+  for (const [k, , c, f] of SER) line(u[k], f, yr, { stroke: c, 'stroke-width': 2 });
+  line(u.btc, 1, yb, { stroke: 'var(--acc)', 'stroke-width': 2.5 });
+  if (USK === 'infl') line(u.real, 1, yb, { stroke: 'var(--acc)', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+  $('usleg').innerHTML = [`<span><i style="background:var(--acc);height:3px"></i>${esc(TT('Bitcoin, month-end price'))}</span>`].concat(USK === 'infl' ? [`<span><i style="background:var(--acc);height:2px;opacity:.6"></i>${esc(TT('Bitcoin in today\u2019s dollars'))}</span>`] : []).concat(SER.map(([, lb, c]) => `<span><i style="background:${c};height:3px"></i>${esc(TT(lb))}</span>`)).join('');
+  const kp = (b, t) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`;
+  let K = [], note = '';
+  if (USK === 'rates') { const fall = usCase((i) => u.ff6[i] != null && u.ff6[i] <= -0.25), rise = usCase((i) => u.ff6[i] != null && u.ff6[i] >= 0.25), fast = usCase((i) => u.m2y[i] != null && u.m2y[i] > 0.06), slow = usCase((i) => u.m2y[i] != null && u.m2y[i] < 0.03);
+    K = [kp(fall.n ? pct(fall.med) : '–', TT(`next year, median, after the Fed rate fell over six months (${stx(fall)})`)), kp(rise.n ? pct(rise.med) : '–', TT(`after it rose (${stx(rise)})`)), kp(fast.n ? pct(fast.med) : '–', TT(`when money supply grew over 6% a year (${stx(fast)})`)), kp(slow.n ? pct(slow.med) : '–', TT(`when it grew under 3% (${stx(slow)})`))];
+    note = TT('Since 2013 there have been only a few rate cycles, so each figure rests on a handful of separate stretches. The money supply figure comes out a few weeks after the month ends.'); }
+  if (USK === 'surveys') { const up = usCase((i) => u.philly[i] != null && u.empire[i] != null && u.philly[i] > 0 && u.empire[i] > 0), dn = usCase((i) => u.philly[i] != null && u.empire[i] != null && u.philly[i] < 0 && u.empire[i] < 0), c = corr(u.fac, u.btcy);
+    K = [kp(up.n ? pct(up.med) : '–', TT(`next year, median, when both surveys were above zero (${stx(up)})`)), kp(dn.n ? pct(dn.med) : '–', TT(`when both were below zero (${stx(dn)})`)), kp(c == null ? '–' : c.toFixed(2), TT('how closely the surveys moved with bitcoin\u2019s yearly change (1 = in step, 0 = no link)'))];
+    note = TT('Above zero means more factories in that region reported business getting better than worse. These two regional surveys stand in for the national PMI, which is not free to republish.'); }
+  if (USK === 'infl') { let rec = i0, rr = i0; for (let i = i0; i < n; i++) { if (u.btc[i] > u.btc[rec]) rec = i; if (u.real[i] != null && u.real[i] > (u.real[rr] || 0)) rr = i; } const c = corr(u.cpiy, u.btcy);
+    K = [kp(money(u.real[rr]), TT(`highest month-end price in today\u2019s dollars, ${usMonth(u.months[rr])}`)), kp(money(u.btc[rec]), TT(`highest month-end price in the dollars of the day, ${usMonth(u.months[rec])}`)), kp(c == null ? '–' : c.toFixed(2), TT('how closely bitcoin\u2019s yearly change moved with US inflation (1 = in step, 0 = no link)'))];
+    note = TT('If bitcoin reliably rose with prices, that last figure would be well above zero. Prices are adjusted with the US consumer price index.'); }
+  if (USK === 'usd') { const dn = usCase((i) => u.usd6[i] != null && u.usd6[i] <= -0.02), upc = usCase((i) => u.usd6[i] != null && u.usd6[i] >= 0.02), c = corr(u.usd.map((v, i) => (i >= 12 && v != null && u.usd[i - 12] != null ? v / u.usd[i - 12] - 1 : null)), u.btcy);
+    K = [kp(dn.n ? pct(dn.med) : '–', TT(`next year, median, after the dollar fell 2% or more over six months (${stx(dn)})`)), kp(upc.n ? pct(upc.med) : '–', TT(`after it rose 2% or more (${stx(upc)})`)), kp(c == null ? '–' : c.toFixed(2), TT('how closely the dollar\u2019s yearly change moved with bitcoin\u2019s (1 = in step, \u22121 = opposite)'))];
+    note = TT('The broad dollar index compares the dollar with the currencies of the main US trading partners. The link with bitcoin has come and gone over the years.'); }
+  $('uskpi').innerHTML = K.join(''); $('usnote').innerHTML = `<span>${esc(note)}</span> <span>${esc(TT('Overlapping months share the same moves, so the real number of examples is the count of stretches.'))}</span>`;
+}
+function drawWeather() {
+  if (!US) return; const u = US, n = u.months.length, at = (a) => { for (let i = n - 1; i >= 0; i--) if (a[i] != null) return i; return -1; };
+  const rows = [];
+  { const i = at(u.ff6); if (i >= 0) { const v = u.ff6[i], st = v <= -0.25 ? 'falling' : v >= 0.25 ? 'rising' : 'flat', c = usCase((j) => u.ff6[j] != null && (st === 'falling' ? u.ff6[j] <= -0.25 : st === 'rising' ? u.ff6[j] >= 0.25 : Math.abs(u.ff6[j]) < 0.25)); rows.push([TT(`Fed interest rate: ${st}`), TT(`${u.ff[i].toFixed(2)}% in ${usMonth(u.months[i])}, ${v >= 0 ? 'up' : 'down'} ${Math.abs(v).toFixed(2)} points in six months`), c]); } }
+  { const i = at(u.m2y); if (i >= 0) { const v = u.m2y[i], st = v > 0.06 ? 'growing fast' : v < 0.03 ? 'growing slowly' : 'growing steadily', c = usCase((j) => u.m2y[j] != null && (v > 0.06 ? u.m2y[j] > 0.06 : v < 0.03 ? u.m2y[j] < 0.03 : u.m2y[j] >= 0.03 && u.m2y[j] <= 0.06)); rows.push([TT(`Money supply: ${st}`), TT(`${pct(v)} over the year to ${usMonth(u.months[i])}`), c]); } }
+  { const i = at(u.usd6); if (i >= 0) { const v = u.usd6[i], st = v <= -0.02 ? 'weakening' : v >= 0.02 ? 'strengthening' : 'steady', c = usCase((j) => u.usd6[j] != null && (st === 'weakening' ? u.usd6[j] <= -0.02 : st === 'strengthening' ? u.usd6[j] >= 0.02 : Math.abs(u.usd6[j]) < 0.02)); rows.push([TT(`US dollar: ${st}`), TT(`${pct(v)} over the six months to ${usMonth(u.months[i])}`), c]); } }
+  { const i = at(u.un6); if (i >= 0) { const v = u.un6[i], st = v >= 0.3 ? 'rising' : v <= -0.3 ? 'falling' : 'steady', c = usCase((j) => u.un6[j] != null && (st === 'rising' ? u.un6[j] >= 0.3 : st === 'falling' ? u.un6[j] <= -0.3 : Math.abs(u.un6[j]) < 0.3)); rows.push([TT(`Unemployment: ${st}`), TT(`${u.un[i].toFixed(1)}% in ${usMonth(u.months[i])}, ${v >= 0 ? 'up' : 'down'} ${Math.abs(v).toFixed(1)} points in six months`), c]); } }
+  { const i = at(u.fac); if (i >= 0) { const v = u.fac[i], st = v > 0 ? 'growing' : 'shrinking', c = usCase((j) => u.fac[j] != null && (v > 0 ? u.fac[j] > 0 : u.fac[j] <= 0)); rows.push([TT(`Factories: ${st}`), TT(`Philadelphia and New York Fed surveys average ${v.toFixed(1)} in ${usMonth(u.months[i])}`), c]); } }
+  if (!rows.length) return;
+  $('wxlist').innerHTML = rows.map(([h, d, c]) => `<li><b>${esc(h)}</b><span>${esc(d)}</span><span>${esc(caseTxt(c))}</span></li>`).join('');
+  $('wxnote').textContent = TT('Each reading uses the latest month published. The past months counted start in 2014, so each line rests on a few separate stretches. Updated every Saturday.');
+  $('weather').hidden = false;
+}
+async function loadUS() {
+  try { const r = await fetch(ROOT + 'data/us.json', { cache: 'no-cache' }); if (!r.ok) return; US = usPrep(await r.json()); } catch (e) { return; }
+  $('usecon').hidden = false; drawWeather(); if (DRAWN.has('y')) drawUS();
+  $('ussrc').innerHTML = `<span>${esc(TT('Sources, via FRED (Federal Reserve Bank of St. Louis):'))}</span> <span data-noi18n>Board of Governors of the Federal Reserve System; US Bureau of Labor Statistics;</span> <span>${esc(TT('Federal Reserve Bank of Philadelphia, Manufacturing Business Outlook Survey; Federal Reserve Bank of New York, Empire State Manufacturing Survey.'))}</span>`;
+}
+for (const b of document.querySelectorAll('#usseg button')) b.addEventListener('click', () => { USK = b.dataset.u; for (const x of document.querySelectorAll('#usseg button')) x.setAttribute('aria-pressed', String(x === b)); drawUS(); tk('us-' + USK); });
 const DRAWN = new Set();
 function drawTab(t) { if (!S || DRAWN.has(t) || !TABDRAW[t]) return; DRAWN.add(t); TABDRAW[t](); }
 // ----- Start here, for a first visit -----
@@ -1660,7 +1736,7 @@ async function load() {
   st.asOf = LAST; readHash(); if (wantCur) { setCurrency(wantCur, false); if (!gotT) $('target').value = Math.round(100000 * CUR.rate / 100) * 100; if (!gotP) $('damt').value = Math.round(100 * CUR.rate); } if (st.asOf < M.dayOf('2016-01-01') || st.asOf > LAST) st.asOf = LAST; a.value = st.asOf;
   if (location.hash.startsWith('#v-') && (st.asOf !== LAST || Math.round(st.damp * 100) !== 60)) document.querySelector('details.more').open = true;
   try { const m = JSON.parse(localStorage.getItem(MDKEY)); if (m && m.iso) { $('mdate').value = m.iso; $('mwhat').value = m.what || ''; } } catch (e) {}
-  drawAll(); chartKeys(); startInit(); if (wantBig) bigOpen(); if (wantSec) secGo(wantSec); offlineNote(); addEventListener('online', offlineNote); addEventListener('offline', offlineNote);
+  drawAll(); chartKeys(); startInit(); loadUS(); if (wantBig) bigOpen(); if (wantSec) secGo(wantSec); offlineNote(); addEventListener('online', offlineNote); addEventListener('offline', offlineNote);
   if ('IntersectionObserver' in window) new IntersectionObserver((en) => { if (en.some((x) => x.isIntersecting)) startNet(); }).observe($('live')); else startNet();
   new ResizeObserver(() => { drawNasi(); }).observe($('nasichart'));
   new ResizeObserver(() => { drawPath(); }).observe($('drawsvg')); new ResizeObserver(() => { drawSupply(); }).observe($('supsvg')); new ResizeObserver(() => { drawPlist(); }).observe($('plchart'));
