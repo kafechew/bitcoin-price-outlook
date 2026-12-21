@@ -42,7 +42,7 @@ module.exports = function years(h) {
 <h2>${esc(T(l, 'Place in the halving cycle'))}</h2>
 <p>${esc(cycleLine(l, x))}</p>
 <h2>${esc(T(l, 'Month by month'))}</h2>
-<div style="overflow-x:auto"><table><thead><tr><th>${esc(T(l, 'Month'))}</th><th>${esc(T(l, 'Close'))}</th><th>${esc(T(l, 'Change'))}</th></tr></thead><tbody>${x.months.map((mo) => `<tr><td>${esc(MW(l, mo.m))}</td><td>${esc(usd(mo.close))}</td><td>${esc(sgn(mo.chg))}</td></tr>`).join('')}</tbody></table></div>
+<div style="overflow-x:auto"><table><thead><tr><th>${esc(T(l, 'Month'))}</th><th>${esc(T(l, 'Month-end close'))}</th><th>${esc(T(l, 'Change'))}</th></tr></thead><tbody>${x.months.map((mo) => `<tr><td>${esc(MW(l, mo.m))}</td><td>${esc(usd(mo.close))}</td><td>${esc(sgn(mo.chg))}</td></tr>`).join('')}</tbody></table></div>
 ${x.evs.length ? `<h2>${esc(T(l, `Events in ${x.y}`))}</h2><ul>${x.evs.map((e) => `<li><a href="${base(l)}event/${e.slug}.html">${esc(T(l, e.title))}</a> (${esc(FD(l, e.d))})</li>`).join('')}</ul>` : ''}
 <p>${prev ? `<a href="${base(l)}year/${prev.y}.html">\u2190 ${prev.y}</a> \u00b7 ` : ''}<a href="${base(l)}year/">${esc(T(l, 'All years'))}</a>${next ? ` \u00b7 <a href="${base(l)}year/${next.y}.html">${next.y} \u2192</a>` : ''} \u00b7 <a href="${base(l)}">${esc(T(l, 'See the live forecast and change the horizon'))}</a></p>
 </main>
