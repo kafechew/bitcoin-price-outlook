@@ -200,7 +200,7 @@ function offlineNote() { const n = $('offnote'); if (!n) return; n.hidden = navi
 
 // ----- Big screen for a TV or spare monitor -----
 let BIG = null;
-const wantBig = location.hash === '#big', wantSec = /^#[a-z]+$/.test(location.hash) && location.hash !== '#big' ? location.hash.slice(1) : null;
+const HASH0 = location.hash, wantBig = location.hash === '#big', wantSec = /^#[a-z]+$/.test(location.hash) && location.hash !== '#big' ? location.hash.slice(1) : null;
 function bigOpen() {
   if (!S || BIG) return; tk('big-screen'); const b = $('big'); b.hidden = false; document.body.classList.add('noscroll');
   try { if (b.requestFullscreen && !document.fullscreenElement) b.requestFullscreen().catch(() => {}); } catch (e) {}
@@ -1011,7 +1011,7 @@ function addAlert() {
 // ----- Language switch -----
 const I18 = window.BTCI18N; let LANG = 'en', DICT = null, MO = null;
 const LNOTE = { ms: 'Terjemahan ini dibuat dengan AI dan belum disemak oleh penutur asli. Sesetengah nota panjang masih dalam bahasa Inggeris.', zh: '此翻译由AI完成，尚待母语人士审阅。部分较长的说明仍为英文。' };
-function tr(s) { const { key, vals } = I18.template(s); const t = DICT && DICT[key]; return t == null ? null : I18.tidy(t.replace(/\{(\d+)\}/g, (_, i) => vals[+i] == null ? '' : I18.loc(vals[+i], LANG)), LANG); }
+function tr(s) { const { key, vals } = I18.template(s); const t = DICT && DICT[key]; return t == null ? null : I18.tidy(t.replace(/\{(\d+)\}/g, (m, i, at, str) => vals[+i] == null ? '' : I18.loc(/\S/.test(str.charAt(at + m.length)) ? vals[+i].replace(/,$/, '') : vals[+i], LANG)), LANG); }
 function trNode(n) {
   if (n.nodeType === 3) { const p = n.parentNode, raw = n.textContent; if (!p || p.nodeName === 'SCRIPT' || p.nodeName === 'STYLE' || !/[A-Za-z]{2}/.test(raw)) return; const out = tr(raw); if (out != null && out !== raw.trim()) n.textContent = raw.match(/^\s*/)[0] + out + raw.match(/\s*$/)[0]; return; }
   if (n.nodeType !== 1 || n.hasAttribute('data-noi18n')) return;
@@ -1232,6 +1232,30 @@ function drawTab(t) {
   DRAWN.add(t); TABDRAW[t]();
 }
 // ----- Start here, for a first visit -----
+// ----- Simple view: the price, the forecast and three plain sentences. On for a first visit, off once a visitor has used
+// the app before or arrived on a link to one part; the choice is kept on this device, and ?view=simple or ?view=full sets it.
+const VKEY = 'btc-view';
+function drawPlain() {
+  const p = Math.pow(10, S.at(LAST)), f = gAt(365);
+  $('plain1').textContent = LIVE && LAST > CLOSE ? `One bitcoin is about ${money(p)} right now.` : `One bitcoin closed at ${money(p)} on ${fmtDate(M.isoOf(LAST))}.`;
+  $('plain2').textContent = `Going by past patterns, a year from then it is most likely between ${money(Math.pow(10, f.lo))} and ${money(Math.pow(10, f.hi))}, with ${money(Math.pow(10, f.mid))} in the middle.`;
+  $('plain3').textContent = 'About one time in five the real price lands outside that range, and news can move it anywhere. This is a study of past prices, not financial advice.';
+}
+function setView(on, save) {
+  document.body.classList.toggle('simple', on);
+  const b = $('viewbtn'); b.setAttribute('aria-pressed', String(on)); b.textContent = TT(on ? 'Show everything' : 'Simple view');
+  if (on) { if (tab !== 'o') setTab('o', false, false); drawPlain(); }
+  if (save) try { localStorage.setItem(VKEY, on ? 'simple' : 'full'); } catch (e) {}
+  if (!on && save) dispatchEvent(new Event('resize'));
+}
+function viewInit() {
+  let v = null, used = false;
+  try { v = localStorage.getItem(VKEY); for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^btc-/.test(k) && k !== VKEY) used = true; } } catch (e) {}
+  const q = /[?&]view=(simple|full)\b/.exec(location.search); if (q) v = q[1];
+  setView(v ? v === 'simple' : !used && !HASH0, false);
+}
+$('viewbtn').addEventListener('click', () => setView(!document.body.classList.contains('simple'), true));
+$('plainall').addEventListener('click', () => { setView(false, true); $('content').scrollIntoView(); });
 const SKEY = 'btc-seen-start';
 function startInit() { let seen = false; try { seen = !!localStorage.getItem(SKEY); } catch (e) {} if (!seen) $('start').hidden = false; }
 function startDone() { $('start').hidden = true; try { localStorage.setItem(SKEY, '1'); } catch (e) {} }
@@ -1267,7 +1291,7 @@ function halvingIcs() {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/calendar' })); a.download = 'bitcoin-halving-2028.ics'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); tk('calendar-halving');
 }
 
-function drawAll() { drawToc(); presets(); headline(); render(); drawSummary(); staleNote(); statusNote(); DRAWN.clear(); drawTab(tab); }
+function drawAll() { drawToc(); presets(); headline(); render(); drawSummary(); staleNote(); statusNote(); if (document.body.classList.contains('simple')) drawPlain(); DRAWN.clear(); drawTab(tab); }
 function statusNote() { $('status').textContent = LIVE ? `Daily closes to ${fmtDate(M.isoOf(CLOSE))}; today's price is live from ${LIVE.src}${LAST - CLOSE > 1 ? `, with the ${LAST - CLOSE - 1} days in between drawn as a straight line` : ''}.` : `Daily closes to ${fmtDate(M.isoOf(CLOSE))}.`; }
 function staleNote() {
   const today = M.dayOf(new Date().toISOString().slice(0, 10)), age = today - CLOSE, el2 = $('stale');
@@ -1314,7 +1338,7 @@ async function load() {
   st.h = $('h').value; st.m = $('m').value; st.z = $('z').value; st.damp = +$('damp').value;
   st.asOf = LAST; readHash(); if (wantCur) { setCurrency(wantCur, false); if (!gotT) $('target').value = Math.round(100000 * CUR.rate / 100) * 100; if (!gotP) $('damt').value = Math.round(100 * CUR.rate); } if (st.asOf < M.dayOf('2016-01-01') || st.asOf > LAST) st.asOf = LAST; a.value = st.asOf;
   if (location.hash.startsWith('#v-') && (st.asOf !== LAST || Math.round(st.damp * 100) !== 60)) document.querySelector('details.more').open = true;
-  drawAll(); chartKeys(); startInit(); loadUS(); const idle = window.requestIdleCallback || ((f) => setTimeout(f, 2500)); idle(() => loadMore().catch(() => {})); if (wantBig) bigOpen(); if (wantSec) secGo(wantSec); offlineNote(); addEventListener('online', offlineNote); addEventListener('offline', offlineNote);
+  drawAll(); chartKeys(); startInit(); viewInit(); loadUS(); const idle = window.requestIdleCallback || ((f) => setTimeout(f, 2500)); idle(() => loadMore().catch(() => {})); if (wantBig) bigOpen(); if (wantSec) secGo(wantSec); offlineNote(); addEventListener('online', offlineNote); addEventListener('offline', offlineNote);
   if ('IntersectionObserver' in window) new IntersectionObserver((en) => { if (en.some((x) => x.isIntersecting)) startNet(); }).observe($('live')); else startNet();
   new ResizeObserver(() => { if (DRAWN.has('t')) drawNasi(); }).observe($('nasichart'));
   new ResizeObserver(() => { if (DRAWN.has('d')) drawPath(); }).observe($('drawsvg')); new ResizeObserver(() => { if (DRAWN.has('l')) drawSupply(); }).observe($('supsvg')); new ResizeObserver(() => { if (DRAWN.has('t')) drawPlist(); }).observe($('plchart'));

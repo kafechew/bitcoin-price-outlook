@@ -111,6 +111,11 @@ import io
 spec_path = os.path.join(ROOT, 'data', 'og_pages.json')
 if os.path.exists(spec_path):
     specs = json.load(open(spec_path, encoding='utf-8'))
+    # the Chinese font has no minus sign (U+2212), so Chinese pictures use a plain hyphen
+    for sp in specs:
+        if sp.get('lang') == 'zh':
+            for k, v in list(sp.items()):
+                if isinstance(v, str): sp[k] = v.replace('\u2212', '-')
     have_zh = any(os.path.exists(f) for f in ZH)
     drawn = same = 0
 

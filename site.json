@@ -1,8 +1,10 @@
 {
-  "_about": "Switches for the parts of the site that need one of Kai's own accounts. build/snapshot.js reads this file. Leave a value empty to keep that part switched off.",
+  "_about": "Switches for the parts of the site that need one of Kai's own accounts. build/snapshot.js reads this file. Leave a value empty to keep that part switched off. referrals: exchange name as in data/exchange_fees.json, mapped to a referral link; telegramPost: true once Kai has seen the first post.",
   "buttondown": "",
   "lightning": "kheai@coinos.io",
   "showcase": true,
   "showcaseLink": "https://kheai.com/",
-  "liveApi": ""
+  "liveApi": "",
+  "telegramPost": false,
+  "referrals": {}
 }

@@ -1,0 +1,13 @@
+{
+ "_about": "Fees to buy bitcoin with ringgit on the digital asset exchanges registered with the Securities Commission Malaysia, read by hand from each exchange's own fee page. Check them again before changing the date. build/fees.js turns this into fees.html. Percentages are of the amount traded; null means the exchange does not publish it where it could be read.",
+ "checked": "2026-12-21",
+ "scList": "https://www.sc.com.my/regulation/guidelines/recognizedmarkets/list-of-registered-digital-asset-exchanges",
+ "scListDate": "20 July 2026",
+ "exchanges": [
+  { "name": "Hata", "operator": "HATA Digital Sdn Bhd", "site": "https://hata.io/", "taker": 0.40, "maker": 0.00, "tier": "RM0 to RM10,000 a month", "instant": 1.0, "depositMyr": "a convenience fee for FPX and e-wallets, amount not published", "withdrawMyr": "fees apply, amount not published", "withdrawBtc": "a network fee that varies", "source": "https://hata.io/en/my/fees/", "source2": "https://hata.io/en/my/trade/", "pageDate": "21 Jan 2026" },
+  { "name": "Luno", "operator": "Luno Malaysia Sdn. Bhd.", "site": "https://www.luno.com/", "taker": 0.60, "maker": 0.35, "tier": "RM0 to RM5,000 a month", "instant": 2.0, "depositMyr": "free by FPX or Touch 'n Go, RM1 under RM100", "withdrawMyr": "RM0.10", "withdrawBtc": "a fee that varies, shown before you send", "source": "https://guide.luno.com/hc/en-gb/articles/14581451031709-Luno-fees-and-limits-in-Malaysia", "pageDate": "22 Oct 2026" },
+  { "name": "KDX (Kinetic DAX)", "operator": "Kinetic DAX Sdn Bhd", "site": "https://kdx.com.my/", "taker": 0.60, "maker": 0.10, "tier": "RM0 to RM50,000 a month", "instant": null, "depositMyr": "free", "withdrawMyr": null, "withdrawBtc": "0.1%, at least 0.00025 BTC", "source": "https://support.kdx.com.my/hc/en-us/articles/33949666537623-Fees-and-Limits", "pageDate": null },
+  { "name": "SINEGY", "operator": "SINEGY DAX Sdn Bhd", "site": "https://sinegy.com/", "taker": 0.25, "maker": 0.00, "tier": "under RM100,000 a month", "instant": null, "depositMyr": "RM2.50 by FPX, free by bank transfer", "withdrawMyr": "free", "withdrawBtc": "0.00003 BTC", "source": "https://sinegyexchange.zendesk.com/hc/en-us/articles/40042127399449-Trading-Fees-Volume-Discount", "source2": "https://sinegyexchange.zendesk.com/hc/en-us/articles/39992518273049-Deposit-and-Withdrawal-Fees", "pageDate": "12 Aug 2025" },
+  { "name": "MX Global", "operator": "MX Global Sdn Bhd", "site": "https://mxglobal.com.my/", "taker": null, "maker": null, "tier": null, "instant": null, "depositMyr": null, "withdrawMyr": null, "withdrawBtc": null, "source": null, "pageDate": null }
+ ]
+}

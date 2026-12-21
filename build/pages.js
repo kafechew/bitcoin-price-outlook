@@ -12,7 +12,7 @@ module.exports = function build(c) {
     if (l === 'en') return s;
     const { key, vals } = I18.template(s), t = DICT[l][key];
     if (t == null) { if (/[A-Za-z]{3}/.test(key)) missing[key] = 1; return s; }
-    return I18.tidy(t.replace(/\{(\d+)\}/g, (_, i) => vals[+i] == null ? '' : I18.loc(vals[+i], l)), l).replace(/,\s*([,，。])/g, '$1');
+    return I18.tidy(t.replace(/\{(\d+)\}/g, (m, i, at, str) => vals[+i] == null ? '' : I18.loc(/\S/.test(str.charAt(at + m.length)) ? vals[+i].replace(/,$/, '') : vals[+i], l)), l).replace(/,\s*([,，。])/g, '$1');
   };
   const base = (l) => SITE + (l === 'en' ? '' : l + '/');
   const out = (l, rel, html) => { const f = path.join(R, l === 'en' ? '' : l, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); };
@@ -96,7 +96,8 @@ ${body}
   // the top bar and the footer, shared by every page
   const langLinks = (l, rel) => `<span class="lang">${LANGS.filter((x) => x !== l).map((x) => `<a href="${base(x)}${rel}" hreflang="${HTML_LANG[x]}" lang="${HTML_LANG[x]}">${{ en: 'English', ms: 'Bahasa Melayu', zh: '中文' }[x]}</a>`).join(' \u00b7 ')}</span>`;
   const top = (l, rel, extra = '') => `${langLinks(l, rel)}<a href="${base(l)}">\u2190 ${esc(T(l, 'Bitcoin price outlook'))}</a>${extra}`;
-  const foot = (l, lead) => `<footer class="wrap">${lead ? esc(T(l, lead)) + ' ' : ''}${esc(T(l, 'Nothing here is financial advice.'))}<br><a href="${base(l)}learn.html">${esc(T(l, 'Bitcoin in 5 minutes'))}</a> \u00b7 <a href="${base(l)}prediction-2027.html">${esc(T(l, 'Prediction for 2027'))}</a> \u00b7 <a href="${base(l)}prediction-2028.html">${esc(T(l, 'Prediction for 2028'))}</a> \u00b7 <a href="${base(l)}q/">${esc(T(l, 'Questions answered'))}</a> \u00b7 <a href="${base(l)}year/">${esc(T(l, 'Year by year'))}</a> \u00b7 <a href="${base(l)}myth/">${esc(T(l, 'Myth checks'))}</a> \u00b7 <a href="${base(l)}halving/">${esc(T(l, 'Next halving'))}</a> \u00b7 <a href="${base(l)}event/">${esc(T(l, 'All events'))}</a> \u00b7 <a href="${base(l)}week/">${esc(T(l, 'Weekly recaps'))}</a> \u00b7 <a href="${base(l)}how-it-was-made.html">${esc(T(l, 'How this was made'))}</a> \u00b7 <a href="${SITE}api/">API</a> \u00b7 <a href="${base(l)}privacy.html">${esc(T(l, 'Privacy'))}</a>${l === 'en' ? '' : `<br>${esc(T(l, 'This translation was made with AI and has not been checked by a native speaker.'))}`}</footer>`;
+  const WY = Math.max(2026, +M.isoOf(LAST - 20).slice(0, 4));
+  const foot = (l, lead) => `<footer class="wrap">${lead ? esc(T(l, lead)) + ' ' : ''}${esc(T(l, 'Nothing here is financial advice.'))}<br><a href="${base(l)}learn.html">${esc(T(l, 'Bitcoin in 5 minutes'))}</a> \u00b7 <a href="${base(l)}prediction-2027.html">${esc(T(l, 'Prediction for 2027'))}</a> \u00b7 <a href="${base(l)}prediction-2028.html">${esc(T(l, 'Prediction for 2028'))}</a> \u00b7 <a href="${base(l)}q/">${esc(T(l, 'Questions answered'))}</a> \u00b7 <a href="${base(l)}year/">${esc(T(l, 'Year by year'))}</a> \u00b7 <a href="${base(l)}myth/">${esc(T(l, 'Myth checks'))}</a> \u00b7 <a href="${base(l)}glossary/">${esc(T(l, 'Glossary'))}</a> \u00b7 <a href="${base(l)}fees.html">${esc(T(l, 'Fees to buy in Malaysia'))}</a> \u00b7 <a href="${base(l)}wrapped/${WY}.html">${esc(T(l, `Bitcoin ${WY} wrapped`))}</a> \u00b7 <a href="${base(l)}halving/">${esc(T(l, 'Next halving'))}</a> \u00b7 <a href="${base(l)}event/">${esc(T(l, 'All events'))}</a> \u00b7 <a href="${base(l)}week/">${esc(T(l, 'Weekly recaps'))}</a> \u00b7 <a href="${base(l)}how-it-was-made.html">${esc(T(l, 'How this was made'))}</a> \u00b7 <a href="${SITE}api/">API</a> \u00b7 <a href="${base(l)}privacy.html">${esc(T(l, 'Privacy'))}</a>${l === 'en' ? '' : `<br>${esc(T(l, 'This translation was made with AI and has not been checked by a native speaker.'))}`}</footer>`;
   const fig = (b, t) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`;
   const cat = (l, k) => T(l, { adoption: 'adoption', 'hack/failure': 'hack or failure', 'leverage/liquidation': 'leverage and liquidations', macro: 'the wider economy', 'market structure': 'market structure', policy: 'policy', regulation: 'regulation' }[k] || k);
 
@@ -288,6 +289,15 @@ ${foot(l, '')}`;
   // ----- year pages (build/years.js) -----
   const YR = require(path.join(R, 'build/years.js'))({ T, page, top, foot, fig, sgn, ptsFor, base, esc, usd, rm, pc, fmt, FD, M, S, P, LAST, asof, EVS, RMI });
 
+  // ----- Bitcoin Wrapped, the year-end recap (build/wrapped.js) -----
+  const WR = require(path.join(R, 'build/wrapped.js'))({ T, page, top, foot, sgn, ptsFor, base, esc, usd, pc, fmt, FD, M, S, P, LAST, asof, EVS, RMI });
+
+  // ----- glossary (build/glossary.js) -----
+  const GL = require(path.join(R, 'build/glossary.js'))({ T, page, top, foot, fig, sgn, base, esc, usd, rm, pc, fmt, M, S, P, LAST, asof, RMI, R });
+
+  // ----- exchange fees in Malaysia (build/fees.js) -----
+  const FE = require(path.join(R, 'build/fees.js'))({ T, page, top, foot, fig, base, esc, M, R, CFG });
+
   // ----- myth checks (build/myths.js) -----
   const MY = require(path.join(R, 'build/myths.js'))({ T, fig, sgn, ptsFor, esc, usd, pc, fmt, FD, M, S, P, LAST, asof, past, cur, USD });
   const mythPage = (l, x) => {
@@ -382,9 +392,13 @@ ${foot(l, 'Past patterns are not promises.')}`));
     out(l, 'year/index.html', YR.index(l));
     MY.forEach((x) => out(l, `myth/${x.slug}.html`, mythPage(l, x)));
     out(l, 'myth/index.html', mythIndex(l));
+    out(l, 'fees.html', FE.pageOf(l));
+    GL.G.forEach((g) => out(l, `glossary/${g.s}.html`, GL.pageOf(l, g)));
+    out(l, 'glossary/index.html', GL.index(l));
+    WR.W.forEach((w) => { out(l, `wrapped/${w.y}.html`, WR.pageOf(l, w)); w.C.forEach((c, i) => out(l, `wrapped/${w.y}-${c.id}.html`, WR.cardPage(l, w, c, i))); });
   }
   out('en', 'api/index.html', apiPage().replace(/<link rel="alternate" hreflang="(ms|zh-Hans|x-default)"[^>]*>\n?/g, '').replace(/<span class="lang">[\s\S]*?<\/span>/, ''));
-  pages.push('week/', ...weeks.map((w) => `week/${w.made}.html`), 'event/', ...EVS.map((e) => `event/${e.slug}.html`), 'halving/', 'learn.html', 'prediction-2027.html', 'prediction-2028.html', 'how-it-was-made.html', 'privacy.html', 'q/', ...QS.map((q) => `q/${q.slug}.html`), 'year/', ...YR.Y.map((x) => `year/${x.y}.html`), 'myth/', ...MY.map((x) => `myth/${x.slug}.html`));
+  pages.push('week/', ...weeks.map((w) => `week/${w.made}.html`), 'event/', ...EVS.map((e) => `event/${e.slug}.html`), 'halving/', 'learn.html', 'prediction-2027.html', 'prediction-2028.html', 'how-it-was-made.html', 'privacy.html', 'q/', ...QS.map((q) => `q/${q.slug}.html`), 'year/', ...YR.Y.map((x) => `year/${x.y}.html`), 'myth/', ...MY.map((x) => `myth/${x.slug}.html`), ...WR.rels(), 'fees.html', 'glossary/', ...GL.G.map((g) => `glossary/${g.s}.html`));
   fs.writeFileSync(path.join(R, 'data/og_pages.json'), JSON.stringify(OGS));
   return { recaps: recapsEn, pages, EVS, QS: QS.map((q) => ({ rel: `q/${q.slug}.html`, title: q.title('en'), answer: q.answer('en') })) };
 };

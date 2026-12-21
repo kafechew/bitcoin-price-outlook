@@ -143,3 +143,11 @@ python3 -I build/rmindex.py /tmp/fx.csv /tmp/gold.csv /tmp/cpi.csv /tmp/sp500.cs
 Once a year, when DOSM publishes a new average nasi lemak price, add it to `ANCHORS` in `build/rmindex.py`.
 
 To add an event, add a line to `data/events.csv` and regenerate `data/events.json` (fields: date, title, note, cat, dir, src).
+
+## Round 22 (21 Dec 2026)
+- **Bitcoin Wrapped** (build/wrapped.js): wrapped/<year>.html, a swipeable year recap in 10 cards, plus one page per card (wrapped/<year>-<card>.html) with its own share picture. Built for every year from 2026; reads "so far" until 31 December's close.
+- **Simple view** (app.js, viewInit): first-time visitors see the price, the forecast chart and three plain sentences; "Show everything" switches back and is remembered. ?view=simple or ?view=full sets it.
+- **Glossary** (build/glossary.js): 31 terms under glossary/, with live figures where the data allows.
+- **Fees to buy in Malaysia** (build/fees.js, data/exchange_fees.json): published fees on the exchanges registered with the Securities Commission, read by hand; re-check before changing "checked". Referral links appear only if site.json "referrals" maps an exchange name to an https link, with a paid-link notice.
+- **Telegram** (build/telegram.py, .github/workflows/telegram.yml): posts data/telegram.json to a channel once a week, only with site.json "telegramPost": true and the secrets TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID.
+- Translations: a number's trailing comma is dropped when the translated sentence carries on without a space after it (fixes "2009，年" in Chinese). Chinese share pictures use a hyphen for the minus sign.

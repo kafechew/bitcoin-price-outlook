@@ -104,6 +104,11 @@ svg{display:block;width:100%;font-family:Archivo,system-ui,sans-serif}
 @media(max-width:760px){.bigg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 body.noscroll{overflow:hidden}
 .bigbtn{margin-top:8px}
+.plain{display:none}
+body.simple .plain{display:block;font-size:19px;line-height:1.5}
+body.simple .plain p{margin:8px 0}
+body.simple .find,body.simple #toc,body.simple #start,body.simple #today,body.simple #record,body.simple #weather,body.simple #tabbar,body.simple nav.jump,body.simple #sharerow,body.simple #shareimg,body.simple .storylink,body.simple #figs .fig:nth-child(n+3),body.simple #lead,body.simple #forecast .ctl label:nth-child(n+2),body.simple #forecast .zoomctl,body.simple #forecast .replaybtn,body.simple #forecast .note,body.simple #forecast .scroll,body.simple #forecast details.more,body.simple #forecast .legend span:nth-child(n+4){display:none!important}
+
 .stk{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}.stk td,.stk th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}.stk td:first-child,.stk th:first-child{text-align:left}.stk button{min-height:32px;padding:2px 10px;font-size:13px}
 .zoomctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.zoomctl small{color:var(--mute)}
 #cyc{height:clamp(280px,40vw,440px)}
@@ -291,7 +296,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     <div class="figs" id="figs"><!--snap:figs--><div class="fig"><b class="acc">$47,044</b><span>Close on 19 Dec 2026</span></div><div class="fig"><b>−62%</b><span>Below the $124,824 record of 6 Oct 2025</span></div><div class="fig"><b>Day 973</b><span>Since the 20 Apr 2024 halving</span></div><div class="fig"><b>478 days</b><span>To the next halving, about Apr 2028</span></div><div class="fig"><b>$148,110</b><span>Long-run trend; the price is further below it than on 99% of past days</span></div><!--/snap:figs--></div>
     <div class="tools">
       <span class="seg" role="group" aria-label="Currency"><button type="button" id="cUSD" aria-pressed="true">US$</button><button type="button" id="cMYR" aria-pressed="false">RM</button><select id="cMore" aria-label="Other currency"><option value="">More</option><option value="SGD">S$ SGD</option><option value="IDR">Rp IDR</option><option value="THB">฿ THB</option><option value="PHP">₱ PHP</option></select></span>
-      <button type="button" id="share">Copy link</button><button type="button" id="shareimg">Share picture</button><a class="storylink" href="story.html">The story so far</a><span class="seg" role="group" aria-label="Language" id="langseg" data-noi18n><button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" data-lang="ms" aria-pressed="false" lang="ms">BM</button><button type="button" data-lang="zh" aria-pressed="false" lang="zh">中文</button></span><span id="copied" role="status"></span>
+      <button type="button" id="viewbtn" aria-pressed="false">Simple view</button><button type="button" id="share">Copy link</button><button type="button" id="shareimg">Share picture</button><a class="storylink" href="story.html">The story so far</a><a class="storylink" href="wrapped/2026.html">Bitcoin 2026 wrapped</a><span class="seg" role="group" aria-label="Language" id="langseg" data-noi18n><button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" data-lang="ms" aria-pressed="false" lang="ms">BM</button><button type="button" data-lang="zh" aria-pressed="false" lang="zh">中文</button></span><span id="copied" role="status"></span>
       <p class="sharerow" id="sharerow">Share<span data-noi18n>: <a id="shwa" data-noi18n href="https://wa.me/?text=Bitcoin%20price%20outlook%20https%3A%2F%2Fbitcoin.kheai.com%2F" rel="noopener" target="_blank">WhatsApp</a> · <a id="shtg" data-noi18n href="https://t.me/share/url?url=https%3A%2F%2Fbitcoin.kheai.com%2F&amp;text=Bitcoin%20price%20outlook" rel="noopener" target="_blank">Telegram</a> · <a id="shx" data-noi18n href="https://x.com/intent/post?text=Bitcoin%20price%20outlook&amp;url=https%3A%2F%2Fbitcoin.kheai.com%2F" rel="noopener" target="_blank">X</a> · <a id="shfb" data-noi18n href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbitcoin.kheai.com%2F" rel="noopener" target="_blank">Facebook</a></span></p>
       <small id="langnote" hidden data-noi18n></small>
       <small id="fxnote"></small>
@@ -319,6 +324,11 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
       <div><b>3. The fun parts</b><span>Try one of these:</span><p><button type="button" data-go="quiz">Quiz</button> <button type="button" data-go="draw">Draw a path</button> <button type="button" data-go="myday">Your day</button></p></div>
     </div>
     <button type="button" id="startclose">Got it</button>
+  </section>
+  <section id="plain" class="plain" aria-labelledby="plainT">
+    <h2 id="plainT">In plain words</h2>
+    <p id="plain1"></p><p id="plain2"></p><p id="plain3"></p>
+    <p><button type="button" id="plainall">Show everything</button> <a href="learn.html">Bitcoin in 5 minutes</a></p>
   </section>
   <div class="find"><input type="search" id="find" placeholder="Find: halving, nasi, quiz…" aria-label="Find a section" autocomplete="off"><div id="findres" class="findres" hidden></div></div>
   <nav class="toc" id="toc" aria-label="On this screen"></nav>
@@ -789,14 +799,14 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
   </div>
   <p><b>This is not financial advice.</b> These models describe past patterns. Bitcoin has only had four halvings, so every cycle pattern rests on three or four examples, and news can move the price far outside any range here. Do not risk money you cannot afford to lose.</p>
   <p>Prices: daily closes in US dollars, 18 Jul 2010 to 23 May 2026 from the <a href="https://github.com/coinmetrics/data">Coin Metrics free data archive</a> (CC BY-NC 4.0), then <a href="https://github.com/ff137/bitstamp-btcusd-minute-data">Bitstamp minute data</a>, refreshed weekly. Where it can, the page adds today's live price from <a href="https://www.coingecko.com/">CoinGecko</a> or <a href="https://www.coinbase.com/">Coinbase</a>. Events: each links to its source. The next halving date is an estimate from block height. <span id="status"></span></p>
-  <p><a href="learn.html">Bitcoin in 5 minutes</a> · <a href="prediction-2027.html">Prediction for 2027</a> · <a href="prediction-2028.html">Prediction for 2028</a> · <a href="q/">Questions answered</a> · <a href="year/">Year by year</a> · <a href="myth/">Myth checks</a> · <a href="halving/">Next halving</a> · <a href="event/">All events</a> · <a href="week/">Weekly recaps</a> · <a href="how-it-was-made.html">How this was made</a> · <a href="api/">API</a> · <a href="privacy.html">Privacy</a></p>
+  <p><a href="learn.html">Bitcoin in 5 minutes</a> · <a href="prediction-2027.html">Prediction for 2027</a> · <a href="prediction-2028.html">Prediction for 2028</a> · <a href="q/">Questions answered</a> · <a href="year/">Year by year</a> · <a href="myth/">Myth checks</a> · <a href="glossary/">Glossary</a> · <a href="fees.html">Fees to buy in Malaysia</a> · <a href="wrapped/2026.html">Bitcoin 2026 wrapped</a> · <a href="halving/">Next halving</a> · <a href="event/">All events</a> · <a href="week/">Weekly recaps</a> · <a href="how-it-was-made.html">How this was made</a> · <a href="api/">API</a> · <a href="privacy.html">Privacy</a></p>
   <p id="countnote" hidden>Visits are counted with GoatCounter, without cookies or personal data.</p>
 </footer>
 
 <script src="models.js"></script>
 <script src="count.js" defer></script>
 <script src="i18n.js"></script>
-<script src="app.js?v=6441e8a699"></script>
+<script src="app.js?v=b79bd6d37e"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

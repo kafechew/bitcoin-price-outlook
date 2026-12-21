@@ -104,6 +104,11 @@ svg{display:block;width:100%;font-family:Archivo,system-ui,sans-serif}
 @media(max-width:760px){.bigg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 body.noscroll{overflow:hidden}
 .bigbtn{margin-top:8px}
+.plain{display:none}
+body.simple .plain{display:block;font-size:19px;line-height:1.5}
+body.simple .plain p{margin:8px 0}
+body.simple .find,body.simple #toc,body.simple #start,body.simple #today,body.simple #record,body.simple #weather,body.simple #tabbar,body.simple nav.jump,body.simple #sharerow,body.simple #shareimg,body.simple .storylink,body.simple #figs .fig:nth-child(n+3),body.simple #lead,body.simple #forecast .ctl label:nth-child(n+2),body.simple #forecast .zoomctl,body.simple #forecast .replaybtn,body.simple #forecast .note,body.simple #forecast .scroll,body.simple #forecast details.more,body.simple #forecast .legend span:nth-child(n+4){display:none!important}
+
 .stk{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}.stk td,.stk th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}.stk td:first-child,.stk th:first-child{text-align:left}.stk button{min-height:32px;padding:2px 10px;font-size:13px}
 .zoomctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.zoomctl small{color:var(--mute)}
 #cyc{height:clamp(280px,40vw,440px)}
@@ -291,7 +296,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     <div class="figs" id="figs"><!--snap:figs--><div class="fig"><b class="acc">$47,044</b><span>Harga tutup pada 19 Dis 2026</span></div><div class="fig"><b>−62%</b><span>Di bawah rekod $124,824, iaitu 6 Okt 2025</span></div><div class="fig"><b>Hari 973</b><span>Sejak halving 20 Apr 2024</span></div><div class="fig"><b>478 hari</b><span>Ke halving seterusnya, kira-kira Apr 2028</span></div><div class="fig"><b>$148,110</b><span>Trend jangka panjang; harga kini lebih jauh di bawahnya berbanding pada 99% daripada hari-hari lalu</span></div><!--/snap:figs--></div>
     <div class="tools">
       <span class="seg" role="group" aria-label="Mata wang"><button type="button" id="cUSD" aria-pressed="true">US$</button><button type="button" id="cMYR" aria-pressed="false">RM</button><select id="cMore" aria-label="Mata wang lain"><option value="">Lagi</option><option value="SGD">S$ SGD</option><option value="IDR">Rp IDR</option><option value="THB">฿ THB</option><option value="PHP">₱ PHP</option></select></span>
-      <button type="button" id="share">Salin pautan</button><button type="button" id="shareimg">Kongsi gambar</button><a class="storylink" href="../story.html">Kisah setakat ini</a><span class="seg" role="group" aria-label="Language" id="langseg" data-noi18n><button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" data-lang="ms" aria-pressed="false" lang="ms">BM</button><button type="button" data-lang="zh" aria-pressed="false" lang="zh">中文</button></span><span id="copied" role="status"></span>
+      <button type="button" id="viewbtn" aria-pressed="false">Paparan ringkas</button><button type="button" id="share">Salin pautan</button><button type="button" id="shareimg">Kongsi gambar</button><a class="storylink" href="../story.html">Kisah setakat ini</a><a class="storylink" href="wrapped/2026.html">Rumusan bitcoin 2026</a><span class="seg" role="group" aria-label="Language" id="langseg" data-noi18n><button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" data-lang="ms" aria-pressed="false" lang="ms">BM</button><button type="button" data-lang="zh" aria-pressed="false" lang="zh">中文</button></span><span id="copied" role="status"></span>
       <p class="sharerow" id="sharerow">Kongsi<span data-noi18n>: <a id="shwa" data-noi18n href="https://wa.me/?text=Bitcoin%20price%20outlook%20https%3A%2F%2Fbitcoin.kheai.com%2Fms%2F" rel="noopener" target="_blank">WhatsApp</a> · <a id="shtg" data-noi18n href="https://t.me/share/url?url=https%3A%2F%2Fbitcoin.kheai.com%2Fms%2F&amp;text=Bitcoin%20price%20outlook" rel="noopener" target="_blank">Telegram</a> · <a id="shx" data-noi18n href="https://x.com/intent/post?text=Bitcoin%20price%20outlook&amp;url=https%3A%2F%2Fbitcoin.kheai.com%2Fms%2F" rel="noopener" target="_blank">X</a> · <a id="shfb" data-noi18n href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbitcoin.kheai.com%2Fms%2F" rel="noopener" target="_blank">Facebook</a></span></p>
       <small id="langnote" data-noi18n>Terjemahan ini dibuat dengan AI dan belum disemak oleh penutur asli. Sesetengah nota panjang masih dalam bahasa Inggeris.</small>
       <small id="fxnote"></small>
@@ -319,6 +324,11 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
       <div><b>3. Bahagian yang menyeronokkan</b><span>Cuba salah satu:</span><p><button type="button" data-go="quiz">Kuiz</button> <button type="button" data-go="draw">Lukis laluan</button> <button type="button" data-go="myday">Hari anda</button></p></div>
     </div>
     <button type="button" id="startclose">Faham</button>
+  </section>
+  <section id="plain" class="plain" aria-labelledby="plainT">
+    <h2 id="plainT">Dalam bahasa mudah</h2>
+    <p id="plain1"></p><p id="plain2"></p><p id="plain3"></p>
+    <p><button type="button" id="plainall">Tunjuk semua</button> <a href="learn.html">Bitcoin dalam 5 minit</a></p>
   </section>
   <div class="find"><input type="search" id="find" placeholder="Cari: halving, nasi, kuiz…" aria-label="Cari bahagian" autocomplete="off"><div id="findres" class="findres" hidden></div></div>
   <nav class="toc" id="toc" aria-label="Di skrin ini"></nav>
@@ -789,14 +799,14 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
   </div>
   <p><b>Ini bukan nasihat kewangan.</b> Model-model ini menggambarkan corak masa lalu. Bitcoin baru melalui empat halving, jadi setiap corak kitaran bergantung pada tiga atau empat contoh, dan berita boleh menggerakkan harga jauh di luar mana-mana julat di sini. Jangan pertaruhkan wang yang anda tidak mampu kehilangan.</p>
   <p>Harga: harga tutup harian dalam dolar AS, 18 Jul 2010 hingga 23 Mei 2026 daripada <a href="https://github.com/coinmetrics/data">arkib data percuma Coin Metrics</a> (CC BY-NC 4.0), kemudian <a href="https://github.com/ff137/bitstamp-btcusd-minute-data">data minit Bitstamp</a>, dikemas kini setiap minggu. Jika boleh, halaman ini menambah harga langsung hari ini daripada <a href="https://www.coingecko.com/">CoinGecko</a> atau <a href="https://www.coinbase.com/">Coinbase</a>. Peristiwa: setiap satu dipautkan ke sumbernya. Tarikh halving seterusnya ialah anggaran berdasarkan ketinggian blok. <span id="status"></span></p>
-  <p><a href="learn.html">Bitcoin dalam 5 minit</a> · <a href="prediction-2027.html">Ramalan untuk 2027</a> · <a href="prediction-2028.html">Ramalan untuk 2028</a> · <a href="q/">Soalan dijawab</a> · <a href="year/">Tahun demi tahun</a> · <a href="myth/">Semakan mitos</a> · <a href="halving/">Halving seterusnya</a> · <a href="event/">Semua peristiwa</a> · <a href="week/">Rumusan mingguan</a> · <a href="how-it-was-made.html">Bagaimana ini dibuat</a> · <a href="api/">API</a> · <a href="privacy.html">Privasi</a></p>
+  <p><a href="learn.html">Bitcoin dalam 5 minit</a> · <a href="prediction-2027.html">Ramalan untuk 2027</a> · <a href="prediction-2028.html">Ramalan untuk 2028</a> · <a href="q/">Soalan dijawab</a> · <a href="year/">Tahun demi tahun</a> · <a href="myth/">Semakan mitos</a> · <a href="glossary/">Glosari</a> · <a href="fees.html">Yuran membeli di Malaysia</a> · <a href="wrapped/2026.html">Rumusan bitcoin 2026</a> · <a href="halving/">Halving seterusnya</a> · <a href="event/">Semua peristiwa</a> · <a href="week/">Rumusan mingguan</a> · <a href="how-it-was-made.html">Bagaimana ini dibuat</a> · <a href="api/">API</a> · <a href="privacy.html">Privasi</a></p>
   <p id="countnote" hidden>Lawatan dikira dengan GoatCounter, tanpa kuki atau data peribadi.</p>
 </footer>
 
 <script src="../models.js"></script>
 <script src="../count.js" defer></script>
 <script src="../i18n.js"></script>
-<script src="../app.js?v=6441e8a699"></script>
+<script src="../app.js?v=b79bd6d37e"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

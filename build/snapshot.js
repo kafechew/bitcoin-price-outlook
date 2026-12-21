@@ -49,6 +49,7 @@ const faq = `<h2>Questions people ask</h2>\n    <p class="sub">Answers use the d
 // write into the pages
 function put(html, name, content) { const re = new RegExp(`(<!--snap:${name}-->)[\\s\\S]*?(<!--/snap:${name}-->)`); if (!re.test(html)) throw new Error('marker missing: ' + name); return html.replace(re, (m, a, b) => a + content + b); }
 let idx = rd('index.html');
+{ const wy = Math.max(2026, +M.isoOf(LAST - 20).slice(0, 4)); idx = idx.replace(/wrapped\/\d{4}\.html">Bitcoin \d{4} wrapped/g, `wrapped/${wy}.html">Bitcoin ${wy} wrapped`); }
 idx = put(idx, 'answer', answer); idx = put(idx, 'lead', esc(lead)); idx = put(idx, 'figs', figs); idx = put(idx, 'faq', '\n    ' + faq + '    '); idx = put(idx, 'upd', esc(`Updated ${fmt(LAST)}`));
 // structured data for the app page: the site, who makes it, the app, the price data and the questions (read back from the page so each language gets its own words)
 const unesc = (t) => t.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
@@ -79,12 +80,13 @@ const CFG = (() => { try { return JSON.parse(rd('site.json')); } catch (e) { ret
 const BD = /^[A-Za-z0-9_-]{1,64}$/.test(CFG.buttondown || '') ? CFG.buttondown : '';
 const LN = /^[a-z0-9._+-]{1,64}@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(CFG.lightning || '') ? CFG.lightning.toLowerCase() : '';
 const SHOW = CFG.showcase === true && /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[\w\-./?=&#%]*)?$/i.test(CFG.showcaseLink || '') ? CFG.showcaseLink : '';
+const REF = {}; for (const [k, v] of Object.entries(CFG.referrals || {})) { if (/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[^\s"<>]*)?$/i.test(String(v))) REF[k] = v; else console.log(`site.json: referral link for ${k} should start with https://; left out`); }
 if (CFG.buttondown && !BD) console.log('site.json: buttondown should be a Buttondown username (letters, digits, _ or -); the email box stays off');
 if (CFG.lightning && !LN) console.log('site.json: lightning should be a Lightning address like name@example.com; the tip jar stays off');
 if (CFG.showcase === true && !SHOW) console.log('site.json: showcaseLink should be an https link; the kheai panel stays off');
 const USD = require(path.join(R, 'build/us.js'))(R);   // data/us.json from the weekly FRED download, if there is one
 const LIVE = /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}$/i.test(CFG.liveApi || '') ? CFG.liveApi : '';
-const PG = require(path.join(R, 'build/pages.js'))({ CFG: { BD, LN, SHOW, LIVE }, USD, BT, R, S, M, P, EV, RMI, LAST, cyc, past, cur, lowFall, now, p, asof, b365, measured, weeks, I18, fmt, usd, rm, pc, esc, SITE, missing });
+const PG = require(path.join(R, 'build/pages.js'))({ CFG: { BD, LN, SHOW, LIVE, REF }, USD, BT, R, S, M, P, EV, RMI, LAST, cyc, past, cur, lowFall, now, p, asof, b365, measured, weeks, I18, fmt, usd, rm, pc, esc, SITE, missing });
 require(path.join(R, 'build/api.js'))({ R, S, M, P, LAST, EV: PG.EVS, SITE });
 // llms.txt: a short plain-text map of the site for AI tools, with this week's answers
 fs.writeFileSync(path.join(R, 'llms.txt'), `# Bitcoin price outlook
@@ -103,6 +105,11 @@ As of the close on ${asof}: bitcoin was ${usd(p)}. ${answer.replace(/<[^>]+>/g, 
 - [All events](${SITE}event/): ${PG.EVS.length} events with the price 30 and 90 days later
 - [Weekly recaps](${SITE}week/)
 - [How it was made](${SITE}how-it-was-made.html): the models and the backtest
+- [Year by year](${SITE}year/): start, end, high, low and worst fall for every year since 2010
+- [Myth checks](${SITE}myth/): common claims tested against the data
+- [Glossary](${SITE}glossary/): bitcoin terms in plain words, with live figures
+- [Fees to buy bitcoin in Malaysia](${SITE}fees.html): published fees on the exchanges registered with the Securities Commission
+- [Bitcoin ${Math.max(2026, +M.isoOf(LAST - 20).slice(0, 4))} wrapped](${SITE}wrapped/${Math.max(2026, +M.isoOf(LAST - 20).slice(0, 4))}.html): the year in shareable cards
 
 ## Questions
 
@@ -172,6 +179,9 @@ const hist = []; for (let d = M.dayOf('2020-01-01'); d <= LAST; d += 3) hist.pus
 fs.writeFileSync(path.join(R, 'data/snapshot.json'), JSON.stringify({ asof: M.isoOf(LAST), asofText: asof, price: Math.round(p), ath: Math.round(P(ath)), fall: Math.round((1 - p / P(ath)) * 100), lo: Math.round(Math.pow(10, f1.lo)), mid: Math.round(Math.pow(10, f1.mid)), hi: Math.round(Math.pow(10, f1.hi)), day: now, toNext, sats: Math.round(sats), fx: +fxNow.toFixed(4), hist, fan }));
 // weekly feed from the forecast diary, newest first
 const diary = rd('data/diary.csv').trim().split('\n').slice(1).map((l) => l.split(',')).filter((r) => r.length >= 8).reverse().slice(0, 52);
+// the weekly Telegram post, which .github/workflows/telegram.yml sends once site.json has "telegramPost": true
+if (diary.length) { const [made, close, , , , l1, m1, h1] = diary[0], d = M.dayOf(made), wk = P(d) / P(d - 7) - 1;
+  fs.writeFileSync(path.join(R, 'data/telegram.json'), JSON.stringify({ made, photo: `${SITE}og/en/week/${made}.png`, text: `Bitcoin, week to ${fmt(d)}: ${usd(+close)}, ${wk >= 0 ? '+' : '\u2212'}${pc(Math.abs(wk))} on the week.\nMost likely in a year: ${usd(+l1)} to ${usd(+h1)}, middle ${usd(+m1)}.\nThe real price lands outside this range about one time in five. Not financial advice.\n${SITE}week/${made}.html` }, null, 1) + '\n'); }
 const x = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const rfc = (iso) => new Date(iso + 'T12:00:00Z').toUTCString();
 fs.writeFileSync(path.join(R, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>

@@ -104,6 +104,11 @@ svg{display:block;width:100%;font-family:Archivo,system-ui,sans-serif}
 @media(max-width:760px){.bigg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 body.noscroll{overflow:hidden}
 .bigbtn{margin-top:8px}
+.plain{display:none}
+body.simple .plain{display:block;font-size:19px;line-height:1.5}
+body.simple .plain p{margin:8px 0}
+body.simple .find,body.simple #toc,body.simple #start,body.simple #today,body.simple #record,body.simple #weather,body.simple #tabbar,body.simple nav.jump,body.simple #sharerow,body.simple #shareimg,body.simple .storylink,body.simple #figs .fig:nth-child(n+3),body.simple #lead,body.simple #forecast .ctl label:nth-child(n+2),body.simple #forecast .zoomctl,body.simple #forecast .replaybtn,body.simple #forecast .note,body.simple #forecast .scroll,body.simple #forecast details.more,body.simple #forecast .legend span:nth-child(n+4){display:none!important}
+
 .stk{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}.stk td,.stk th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}.stk td:first-child,.stk th:first-child{text-align:left}.stk button{min-height:32px;padding:2px 10px;font-size:13px}
 .zoomctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.zoomctl small{color:var(--mute)}
 #cyc{height:clamp(280px,40vw,440px)}
@@ -291,7 +296,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     <div class="figs" id="figs"><!--snap:figs--><div class="fig"><b class="acc">$47,044</b><span>2026年12月19日收盘价</span></div><div class="fig"><b>−62%</b><span>低于2025年10月6日创下的纪录$124,824</span></div><div class="fig"><b>第973天</b><span>自2024年4月20日减半以来</span></div><div class="fig"><b>478天</b><span>距下次减半约2028年4月</span></div><div class="fig"><b>$148,110</b><span>长期趋势；目前价格低于趋势的幅度超过过去99%的日子</span></div><!--/snap:figs--></div>
     <div class="tools">
       <span class="seg" role="group" aria-label="货币"><button type="button" id="cUSD" aria-pressed="true">US$</button><button type="button" id="cMYR" aria-pressed="false">RM</button><select id="cMore" aria-label="其他货币"><option value="">更多</option><option value="SGD">S$ SGD</option><option value="IDR">Rp IDR</option><option value="THB">฿ THB</option><option value="PHP">₱ PHP</option></select></span>
-      <button type="button" id="share">复制链接</button><button type="button" id="shareimg">分享图片</button><a class="storylink" href="../story.html">至今的故事</a><span class="seg" role="group" aria-label="Language" id="langseg" data-noi18n><button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" data-lang="ms" aria-pressed="false" lang="ms">BM</button><button type="button" data-lang="zh" aria-pressed="false" lang="zh">中文</button></span><span id="copied" role="status"></span>
+      <button type="button" id="viewbtn" aria-pressed="false">简洁视图</button><button type="button" id="share">复制链接</button><button type="button" id="shareimg">分享图片</button><a class="storylink" href="../story.html">至今的故事</a><a class="storylink" href="wrapped/2026.html">比特币2026年度回顾</a><span class="seg" role="group" aria-label="Language" id="langseg" data-noi18n><button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" data-lang="ms" aria-pressed="false" lang="ms">BM</button><button type="button" data-lang="zh" aria-pressed="false" lang="zh">中文</button></span><span id="copied" role="status"></span>
       <p class="sharerow" id="sharerow">分享<span data-noi18n>: <a id="shwa" data-noi18n href="https://wa.me/?text=Bitcoin%20price%20outlook%20https%3A%2F%2Fbitcoin.kheai.com%2Fzh%2F" rel="noopener" target="_blank">WhatsApp</a> · <a id="shtg" data-noi18n href="https://t.me/share/url?url=https%3A%2F%2Fbitcoin.kheai.com%2Fzh%2F&amp;text=Bitcoin%20price%20outlook" rel="noopener" target="_blank">Telegram</a> · <a id="shx" data-noi18n href="https://x.com/intent/post?text=Bitcoin%20price%20outlook&amp;url=https%3A%2F%2Fbitcoin.kheai.com%2Fzh%2F" rel="noopener" target="_blank">X</a> · <a id="shfb" data-noi18n href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbitcoin.kheai.com%2Fzh%2F" rel="noopener" target="_blank">Facebook</a></span></p>
       <small id="langnote" data-noi18n>此翻译由AI完成，尚待母语人士审阅。部分较长的说明仍为英文。</small>
       <small id="fxnote"></small>
@@ -319,6 +324,11 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
       <div><b>3. 好玩的部分</b><span>试试这些：</span><p><button type="button" data-go="quiz">测验</button> <button type="button" data-go="draw">画走势</button> <button type="button" data-go="myday">你的日子</button></p></div>
     </div>
     <button type="button" id="startclose">知道了</button>
+  </section>
+  <section id="plain" class="plain" aria-labelledby="plainT">
+    <h2 id="plainT">简单来说</h2>
+    <p id="plain1"></p><p id="plain2"></p><p id="plain3"></p>
+    <p><button type="button" id="plainall">显示全部</button> <a href="learn.html">5分钟了解比特币</a></p>
   </section>
   <div class="find"><input type="search" id="find" placeholder="搜索：减半、椰浆饭、测验…" aria-label="查找栏目" autocomplete="off"><div id="findres" class="findres" hidden></div></div>
   <nav class="toc" id="toc" aria-label="本页内容"></nav>
@@ -789,14 +799,14 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
   </div>
   <p><b>这不是财务建议。</b> 这些模型描述的是过去的规律。比特币只经历过四次减半，因此每个周期规律都只基于三四个例子，而新闻可能使价格远远超出这里的任何区间。不要拿你承受不起损失的钱去冒险。</p>
   <p>价格：以美元计的每日收盘价，2010年7月18日至2026年5月23日来自 <a href="https://github.com/coinmetrics/data">Coin Metrics免费数据档案</a> （CC BY-NC 4.0），之后来自 <a href="https://github.com/ff137/bitstamp-btcusd-minute-data">Bitstamp分钟数据</a>，每周更新。在可行时，本页会加入来自 <a href="https://www.coingecko.com/">CoinGecko</a> 或 <a href="https://www.coinbase.com/">Coinbase</a>的今日实时价格。事件：每个都附有来源链接。下次减半日期是根据区块高度估算的。 <span id="status"></span></p>
-  <p><a href="learn.html">5分钟了解比特币</a> · <a href="prediction-2027.html">2027年预测</a> · <a href="prediction-2028.html">2028年预测</a> · <a href="q/">问题解答</a> · <a href="year/">逐年回顾</a> · <a href="myth/">迷思检验</a> · <a href="halving/">下次减半</a> · <a href="event/">全部事件</a> · <a href="week/">每周回顾</a> · <a href="how-it-was-made.html">制作过程</a> · <a href="api/">API</a> · <a href="privacy.html">隐私</a></p>
+  <p><a href="learn.html">5分钟了解比特币</a> · <a href="prediction-2027.html">2027年预测</a> · <a href="prediction-2028.html">2028年预测</a> · <a href="q/">问题解答</a> · <a href="year/">逐年回顾</a> · <a href="myth/">迷思检验</a> · <a href="glossary/">词汇表</a> · <a href="fees.html">在马来西亚购买的费用</a> · <a href="wrapped/2026.html">比特币2026年度回顾</a> · <a href="halving/">下次减半</a> · <a href="event/">全部事件</a> · <a href="week/">每周回顾</a> · <a href="how-it-was-made.html">制作过程</a> · <a href="api/">API</a> · <a href="privacy.html">隐私</a></p>
   <p id="countnote" hidden>访问量由GoatCounter统计，不使用Cookie，也不收集个人数据。</p>
 </footer>
 
 <script src="../models.js"></script>
 <script src="../count.js" defer></script>
 <script src="../i18n.js"></script>
-<script src="../app.js?v=6441e8a699"></script>
+<script src="../app.js?v=b79bd6d37e"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
