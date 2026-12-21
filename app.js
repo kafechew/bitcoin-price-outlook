@@ -1,5 +1,5 @@
 // The page's script: charts, models, live data and tools. Loaded by index.html, ms/index.html and zh/index.html.
-{
+// (No wrapping block: app-more.js shares these globals.)
 const $ = (i) => document.getElementById(i);
 const NS = 'http://www.w3.org/2000/svg';
 const M = window.BTCM;
@@ -511,41 +511,6 @@ function drawEventPaths() {
   svg.onpointerleave = () => { tip.style.display = 'none'; };
 }
 
-// ----- Regular-buy calculator (looks back only) -----
-function drawDCA() {
-  const amt = +$('damt').value, start = $('dstart').value, freq = +$('dfreq').value, svg = $('dca');
-  svg.replaceChildren();
-  if (!(amt > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(start)) { $('dcak').innerHTML = ''; $('dcanote').textContent = 'Enter an amount and a start date.'; return; }
-  let d0 = Math.max(M.dayOf(start), S.day0); if (d0 > LAST - 7) { $('dcak').innerHTML = ''; $('dcanote').textContent = `Pick a start date before ${fmtDate(M.isoOf(LAST - 7))}.`; return; }
-  const usd = amt / CUR.rate, buys = [];
-  if (freq === 30) { const dt = new Date(M.isoOf(d0) + 'T00:00:00Z'); for (let i = 0; ; i++) { const t = new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth() + i, Math.min(dt.getUTCDate(), 28))); const d = M.dayOf(t.toISOString().slice(0, 10)); if (d > LAST) break; buys.push(d); } }
-  else for (let d = d0; d <= LAST; d += 7) buys.push(d);
-  let btc = 0, put = 0; const pts = [];
-  const P = (d) => Math.pow(10, S.at(d));
-  let bi = 0;
-  for (let d = buys[0]; d <= LAST; d += Math.max(1, Math.floor((LAST - buys[0]) / 400))) { while (bi < buys.length && buys[bi] <= d) { btc += usd / P(buys[bi]); put += usd; bi++; } pts.push([d, put, btc * P(d)]); }
-  while (bi < buys.length) { btc += usd / P(buys[bi]); put += usd; bi++; }
-  pts.push([LAST, put, btc * P(LAST)]);
-  const worth = btc * P(LAST), lump = put / P(buys[0]) * P(LAST), avg = put / btc;
-  $('dcak').innerHTML = [[money(put), `put in over ${buys.length} buys`], [money(worth), `worth on ${fmtDate(M.isoOf(LAST))}`], [pct(worth / put - 1), `gain or loss; average buy price ${money(avg)}`], [money(lump), `if the same ${money(put)} went in on ${fmtDate(M.isoOf(buys[0]))}`]].map(([b, t], i) => `<div><b class="${i === 2 ? (worth >= put ? 'up' : 'dn') : ''}">${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
-  $('dcanote').textContent = `Uses daily closes and ignores fees and spreads.${CUR.code !== 'USD' ? ` Amounts in ${CURS[CUR.code].name} are turned into US dollars at today\u2019s rate for every buy, not the rate on the day.` : ''} Past results don't show what comes next.`;
-  const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
-  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  const top = Math.max(...pts.map((p) => Math.max(p[1], p[2]))) * 1.08, L = 58, R = 14, T = 12, B = 28;
-  const x = (d) => L + (d - pts[0][0]) / Math.max(1, LAST - pts[0][0]) * (W - L - R), y = (v) => T + (1 - v / top) * (H - T - B);
-  const stepv = (() => { const raw = top * CUR.rate / 4, e = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 5, 10].map((m) => m * e).find((m) => m >= raw) / CUR.rate; })();
-  for (let v = 0; v <= top; v += stepv) { el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: 'var(--line)' }, svg); el('text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mute)' }, svg, (v === 0 ? CUR.sym + '0' : tickLabel(Math.log10(v * CUR.rate)))); }
-  const y0 = new Date(M.GENESIS + pts[0][0] * M.DAY).getUTCFullYear(), y1 = new Date(M.GENESIS + LAST * M.DAY).getUTCFullYear(), ev = Math.max(1, Math.ceil((y1 - y0) / (W / 70)));
-  for (let yr = y0 + 1; yr <= y1; yr += ev) { const d = M.dayOf(yr + '-01-01'); el('text', { x: x(d), y: H - 8, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--mute)' }, svg, yr); }
-  el('polyline', { points: pts.map((p) => `${x(p[0])},${y(p[1])}`).join(' '), fill: 'none', stroke: 'var(--mute)', 'stroke-width': 2, 'stroke-dasharray': '5 4' }, svg);
-  el('polyline', { points: pts.map((p) => `${x(p[0])},${y(p[2])}`).join(' '), fill: 'none', stroke: 'var(--acc)', 'stroke-width': 2.5 }, svg);
-  el('text', { x: W - R, y: y(pts[pts.length - 1][2]) - 8, 'text-anchor': 'end', 'font-size': 13, 'font-weight': 700, fill: 'var(--acc2)' }, svg, 'Worth');
-  el('text', { x: W - R, y: y(pts[pts.length - 1][1]) + 16, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mute)' }, svg, 'Put in');
-  const tip = $('tip5');
-  svg.onpointermove = svg.onpointerdown = (e) => { const r = svg.getBoundingClientRect(), px = e.clientX - r.left, d = pts[0][0] + (px - L) / (W - L - R) * (LAST - pts[0][0]); let best = pts[0]; for (const p of pts) if (Math.abs(p[0] - d) < Math.abs(best[0] - d)) best = p; tip.innerHTML = `<b>${esc(fmtDate(M.isoOf(best[0])))}</b><br>Put in ${money(best[1])}<br>Worth ${money(best[2])}`; tip.style.display = 'block'; tip.style.left = Math.min(Math.max(0, px + 12), r.width - tip.offsetWidth) + 'px'; tip.style.top = '8px'; };
-  svg.onpointerleave = () => { tip.style.display = 'none'; };
-}
-
 // ----- Bottom signals: readings that showed at each past cycle low -----
 let SIG = null;
 function sigData() {
@@ -645,56 +610,6 @@ function fallOdds() {
   $('fallnote').textContent = txt;
 }
 
-// ----- Month patterns -----
-let MON = null;
-const MNAME = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-function monthData() {
-  if (MON && MON.last === LAST) return MON;
-  const iso = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-  const endOf = (y, m) => M.dayOf(new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10)); // m is 1-based
-  const by = Array.from({ length: 12 }, () => []); let cur = null;
-  for (let y = 2011; ; y++) { let stop = false; for (let m = 1; m <= 12; m++) {
-    const prev = m === 1 ? endOf(y - 1, 12) : endOf(y, m - 1), end = endOf(y, m);
-    if (prev >= CLOSE) { stop = true; break; }
-    if (end > CLOSE) { cur = { m: m - 1, y, r: Math.pow(10, S.at(LAST) - S.at(prev)) - 1, to: LAST }; stop = true; break; }
-    by[m - 1].push({ y, r: Math.pow(10, S.at(end) - S.at(prev)) - 1 });
-  } if (stop) break; }
-  const med = (a) => M.quantile(a.map((o) => o.r).sort((p, q) => p - q), 0.5);
-  const stats = by.map((a) => ({ n: a.length, up: a.filter((o) => o.r > 0).length, med: med(a), list: a }));
-  // How often random shuffles give a spread this wide between the best and worst month
-  let seed = 7; const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
-  const pool = by.flat().map((o) => o.r), sizes = by.map((a) => a.length), obs = Math.max(...stats.map((s) => s.med)) - Math.min(...stats.map((s) => s.med));
-  let ge = 0; const R = 1000;
-  for (let it = 0; it < R; it++) { const a = pool.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } let k = 0, mx = -Infinity, mn = Infinity; for (const n of sizes) { const g = a.slice(k, k + n).sort((p, q) => p - q); k += n; const md = M.quantile(g, 0.5); mx = Math.max(mx, md); mn = Math.min(mn, md); } if (mx - mn >= obs) ge++; }
-  MON = { last: LAST, stats, cur, pval: ge / R, iso };
-  return MON;
-}
-function drawMonths() {
-  const D = monthData(), st2 = D.stats;
-  const best = st2.reduce((a, b, i) => b.med > st2[a].med ? i : a, 0), worst = st2.reduce((a, b, i) => b.med < st2[a].med ? i : a, 0);
-  $('monTitle').textContent = `${MNAME[best]} has been the strongest month, ${MNAME[worst]} the weakest`;
-  const cm = D.cur ? D.cur.m : (new Date().getUTCMonth()), nm = (cm + 1) % 12, line = (i) => `${MNAME[i]} has been up in ${st2[i].up} of ${st2[i].n} years, with a middle change of ${pct(st2[i].med)}.`;
-  $('monv').textContent = `${line(cm)} ${line(nm)}${D.cur ? ` ${MNAME[D.cur.m]} ${D.cur.y} so far: ${pct(D.cur.r)}.` : ''}`;
-  $('monnote').textContent = `A gap this wide between the best and worst months turned up in ${Math.round(D.pval * 100)}% of random shuffles of the same monthly moves, so it ${D.pval >= 0.1 ? 'may well be chance' : 'is unlikely to be pure chance, though where each year sat in the halving cycle may explain much of it'}. Where the cycle stands has mattered far more than the calendar.`;
-  const svg = $('mon'); svg.replaceChildren();
-  const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
-  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  const L = 44, R = 8, T = 12, B = 28, top = 0.6, bot = -0.4, bw = (W - L - R) / 12;
-  const y = (v) => T + (top - Math.max(bot, Math.min(top, v))) / (top - bot) * (H - T - B);
-  for (const v of [-0.4, -0.2, 0, 0.2, 0.4, 0.6]) { el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: v === 0 ? 'var(--mute)' : 'var(--line)' }, svg); el('text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mute)' }, svg, pct(v)); }
-  st2.forEach((s, i) => {
-    const cx = L + bw * (i + 0.5);
-    if (i === cm) el('rect', { x: L + bw * i + 1, y: T, width: bw - 2, height: H - T - B, fill: 'var(--soft)' }, svg);
-    el('rect', { x: cx - bw * 0.3, y: Math.min(y(0), y(s.med)), width: bw * 0.6, height: Math.abs(y(s.med) - y(0)) || 1, fill: s.med >= 0 ? 'var(--up)' : 'var(--dn)', 'fill-opacity': 0.85 }, svg);
-    for (const o of s.list) el('circle', { cx: cx + ((o.y * 37) % 9 - 4) * bw / 30, cy: y(o.r), r: 2.4, fill: 'var(--ink)', 'fill-opacity': 0.35 }, svg);
-    el('text', { x: cx, y: H - 8, 'text-anchor': 'middle', 'font-size': 12, fill: i === cm ? 'var(--ink)' : 'var(--mute)', 'font-weight': i === cm ? 700 : 400 }, svg, W < 520 ? MNAME[i][0] : MNAME[i].slice(0, 3));
-  });
-  if (D.cur) el('circle', { cx: L + bw * (D.cur.m + 0.5), cy: y(D.cur.r), r: 5, fill: 'var(--acc)', stroke: 'var(--bg)', 'stroke-width': 2 }, svg);
-  const tip = $('tip7');
-  svg.onpointermove = svg.onpointerdown = (e) => { const r = svg.getBoundingClientRect(), px = e.clientX - r.left, i = Math.max(0, Math.min(11, Math.floor((px - L) / bw))), s = st2[i]; const srt = s.list.slice().sort((a, b) => b.r - a.r); tip.innerHTML = `<b>${MNAME[i]}</b><br>Up in ${s.up} of ${s.n} years<br>Middle ${pct(s.med)}<br>Best ${pct(srt[0].r)} (${srt[0].y}), worst ${pct(srt[srt.length - 1].r)} (${srt[srt.length - 1].y})`; tip.style.display = 'block'; tip.style.left = Math.min(Math.max(0, px + 12), r.width - tip.offsetWidth) + 'px'; tip.style.top = '8px'; };
-  svg.onpointerleave = () => { tip.style.display = 'none'; };
-}
-
 // ----- Forecast diary: forecasts saved by each weekly refresh -----
 let DIARY = [];
 function drawDiary() {
@@ -710,11 +625,11 @@ function drawDiary() {
 }
 
 // ----- Phone screens: Outlook, Odds, History, Tools -----
-const TABOF = { usecon: 'y', weather: 'o', spiral: 'y', today: 'o', forecast: 'o', live: 'l', game: 'l', alerts: 'l', nasi: 't', vs: 't', days: 'y', odds: 'd', cycles: 'y', signals: 'y', events: 'y', months: 'y', dcasec: 't', record: 'o', diary: 'o', faq: 't', draw: 'd', supply: 'l', plist: 't', myday: 'y', embedsec: 't', conv: 'l', pools: 'l', quiz: 'y', recaps: 't' };
+const TABOF = { mining: 'y', usecon: 'y', weather: 'o', spiral: 'y', today: 'o', forecast: 'o', live: 'l', game: 'l', alerts: 'l', nasi: 't', vs: 't', days: 'y', odds: 'd', cycles: 'y', signals: 'y', events: 'y', months: 'y', dcasec: 't', record: 'o', diary: 'o', faq: 't', draw: 'd', supply: 'l', plist: 't', myday: 'y', embedsec: 't', conv: 'l', pools: 'l', quiz: 'y', recaps: 't' };
 function go(id) { setTab(TABOF[id] || 'o', false, true); $(id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
 let tab = 'o';
 const tk = (n) => { try { if (window.trackEvent) window.trackEvent(n); } catch (e) {} };
-const TOC = { o: [['today', 'Today'], ['forecast', 'Forecast'], ['record', 'Track record'], ['weather', 'Macro weather']], l: [['live', 'Network'], ['alerts', 'Price alert'], ['game', 'Beat the model'], ['conv', 'Converter'], ['supply', '21 million'], ['pools', 'Who mines']], d: [['odds', 'Target odds'], ['draw', 'Draw a path']], y: [['cycles', 'Halving cycles'], ['spiral', 'Halving spiral'], ['usecon', 'US economy'], ['signals', 'Bottom signals'], ['events', 'Events'], ['months', 'Month patterns'], ['days', 'Daily moves'], ['myday', 'Your day'], ['quiz', 'Quiz']], t: [['nasi', 'Nasi lemak'], ['plist', 'Prices in bitcoin'], ['vs', 'Against gold and shares'], ['dcasec', 'Buy calculator'], ['stack', 'My stack'], ['goal', 'Goal planner'], ['recaps', 'Weekly recaps'], ['embedsec', 'Put it on your site'], ['faq', 'Questions']] };
+const TOC = { o: [['today', 'Today'], ['forecast', 'Forecast'], ['record', 'Track record'], ['weather', 'Macro weather']], l: [['live', 'Network'], ['alerts', 'Price alert'], ['game', 'Beat the model'], ['conv', 'Converter'], ['supply', '21 million'], ['pools', 'Who mines']], d: [['odds', 'Target odds'], ['draw', 'Draw a path']], y: [['cycles', 'Halving cycles'], ['spiral', 'Halving spiral'], ['usecon', 'US economy'], ['mining', 'Mining'], ['signals', 'Bottom signals'], ['events', 'Events'], ['months', 'Month patterns'], ['days', 'Daily moves'], ['myday', 'Your day'], ['quiz', 'Quiz']], t: [['nasi', 'Nasi lemak'], ['plist', 'Prices in bitcoin'], ['vs', 'Against gold and shares'], ['dcasec', 'Buy calculator'], ['stack', 'My stack'], ['goal', 'Goal planner'], ['recaps', 'Weekly recaps'], ['embedsec', 'Put it on your site'], ['faq', 'Questions']] };
 function drawToc() { const items = (TOC[tab] || []).filter(([id]) => document.getElementById(id)); $('toc').innerHTML = items.length > 2 ? '<small>On this screen</small>' + items.map(([id, l]) => `<button type="button" data-go="${id}">${esc(l)}</button>`).join('') : ''; }
 function setTab(t, scroll, push) { if (!/^[oldyt]$/.test(t)) return; const moved = t !== tab; tab = t; document.body.dataset.tab = t; for (const b of document.querySelectorAll('nav.jump button[data-t]')) { if (b.dataset.t === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); } drawToc(); drawTab(t); if (moved) tk('screen-' + ({ o: 'outlook', l: 'live', d: 'odds', y: 'history', t: 'tools' })[t]); for (const b of document.querySelectorAll('#tabbar button')) { const on = b.dataset.t === t; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; } if (scroll) scrollTo(0, 0); if (push && moved && S) { try { history.pushState(null, '', '#' + viewHash()); return; } catch (e) {} } saveHash(); }
 
@@ -766,7 +681,7 @@ async function netPoll() {
   drawNet();
 }
 function startNet() {
-  if (netStarted) return; netStarted = true; netPoll(); poolPoll(); setInterval(() => { if (!document.hidden) poolPoll(); }, 600000);
+  if (netStarted) return; netStarted = true; netPoll(); loadMore().then(() => { poolPoll(); setInterval(() => { if (!document.hidden) poolPoll(); }, 600000); }).catch(() => {});
   setInterval(() => { if (!document.hidden) netPoll(); }, 60000);
   setInterval(() => { if (NET.ok && !document.hidden) netClock(); }, 1000);
   try { const ws = new WebSocket('wss://mempool.space/api/v1/ws'); ws.onopen = () => ws.send(JSON.stringify({ action: 'want', data: ['blocks'] })); ws.onmessage = (m) => { try { const j = JSON.parse(m.data); if (j.block && NET.tip != null && j.block.height > NET.tip) netPoll(); } catch (e) {} }; } catch (e) {}
@@ -1061,72 +976,6 @@ function replayStart() {
   RP.raf = requestAnimationFrame(frame);
 }
 
-// ----- Daily moves heatmap -----
-let DAYS_ALL = false;
-function dayMoves() { const out = new Map(); for (let d = Math.max(S.day0 + 1, M.dayOf('2013-01-01')); d <= CLOSE; d++) out.set(d, Math.pow(10, S.at(d) - S.at(d - 1)) - 1); return out; }
-function drawDays() {
-  const svg = $('dayschart'); svg.replaceChildren(); const W = svg.clientWidth; if (!W) return;
-  const mv = dayMoves(), lastY = +M.isoOf(CLOSE).slice(0, 4), years = []; for (let y = lastY; y >= (DAYS_ALL ? 2013 : lastY - 2); y--) years.push(y);
-  const LBL = 40, cs = Math.max(4, Math.min(16, Math.floor((W - LBL) / 53))), gap = cs > 6 ? 1.5 : 1, blockH = 7 * cs + 22, H = years.length * blockH;
-  svg.style.height = H + 'px'; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  const cells = [];
-  years.forEach((yr, bi) => {
-    const top = bi * blockH + 16, jan1 = M.dayOf(yr + '-01-01'), wd0 = new Date(M.GENESIS + jan1 * M.DAY).getUTCDay();
-    el('text', { x: 0, y: top + 3.5 * cs + 4, 'font-size': 13, 'font-weight': 700, fill: 'var(--ink)' }, svg, yr);
-    const g = el('g', {}, svg);
-    for (let d = jan1; d <= Math.min(CLOSE, M.dayOf(yr + '-12-31')); d++) {
-      const v = mv.get(d); if (v == null) continue; const i = d - jan1 + wd0, c = Math.floor(i / 7), r = i % 7, a = Math.min(1, 0.18 + Math.abs(v) / 0.08 * 0.82);
-      const cx = LBL + c * cs, cy = top + r * cs; cells.push([cx, cy, d, v]);
-      el('rect', { x: cx, y: cy, width: cs - gap, height: cs - gap, fill: Math.abs(v) < 0.0005 ? 'var(--line)' : v > 0 ? 'var(--up)' : 'var(--dn)', 'fill-opacity': Math.abs(v) < 0.0005 ? 1 : a.toFixed(2) }, g);
-    }
-    for (let m = 0; m < 12; m += (cs < 8 ? 3 : 1)) { const dm = M.dayOf(`${yr}-${String(m + 1).padStart(2, '0')}-01`), c = Math.floor((dm - jan1 + wd0) / 7); el('text', { x: LBL + c * cs, y: top - 4, 'font-size': 11, fill: 'var(--mute)' }, svg, new Date(Date.UTC(2000, m, 1)).toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' })); }
-  });
-  const tip = $('tip9');
-  svg.onpointermove = svg.onpointerdown = (e) => { const r = svg.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top; const hit = cells.find(([cx, cy]) => px >= cx && px < cx + cs && py >= cy && py < cy + cs); if (!hit) { tip.style.display = 'none'; return; } tip.innerHTML = `<b>${esc(fmtDate(M.isoOf(hit[2])))}</b><br>${pct(hit[3])} · ${money(Math.pow(10, S.at(hit[2])))}`; tip.style.display = 'block'; tip.style.left = Math.min(Math.max(0, px + 12), r.width - tip.offsetWidth) + 'px'; tip.style.top = Math.max(0, py - 50) + 'px'; };
-  svg.onpointerleave = () => { tip.style.display = 'none'; };
-  const all = [...mv.entries()], up = all.filter(([, v]) => v > 0).length, best = all.reduce((a, b) => b[1] > a[1] ? b : a), worst = all.reduce((a, b) => b[1] < a[1] ? b : a), big = all.filter(([, v]) => Math.abs(v) >= 0.1).length;
-  const bigLast = all.filter(([d, v]) => Math.abs(v) >= 0.1 && d > CLOSE - 1461).length;
-  $('daysk').innerHTML = [[`${Math.round(up / all.length * 100)}%`, `of days since 2013 closed higher`], [pct(best[1]), `best day, ${fmtDate(M.isoOf(best[0]))}`], [pct(worst[1]), `worst day, ${fmtDate(M.isoOf(worst[0]))}`], [`${big} days`, `moved 10% or more, ${bigLast} of them in the last four years`]].map(([b, t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
-  $('daysmore').textContent = DAYS_ALL ? 'Show the last 3 years' : 'Show every year since 2013';
-}
-
-// ----- RM1,000 in bitcoin, gold, US shares or cash -----
-const VSC = { btc: 'var(--acc)', gold: 'var(--gold)', sp: 'var(--blue)', cash: 'var(--mute)', real: 'var(--mute)' };
-function vsData(y0) {
-  const fx = (ym) => RMI.fx[ym] || RMI.fx[RMI.fxLast], cpiY = (y) => RMI.cpi[String(Math.min(y, +RMI.cpiLast))];
-  const months = []; for (let y = y0; y <= +M.isoOf(LAST).slice(0, 4); y++) for (let m = 1; m <= 12; m++) { const ym = `${y}-${String(m).padStart(2, '0')}`; if (M.dayOf(ym + '-01') > CLOSE) break; months.push(ym); }
-  const val = { btc: (ym) => Math.pow(10, S.at(M.dayOf(ym + '-01'))) * fx(ym), gold: (ym) => RMI.gold[ym] && RMI.gold[ym] * fx(ym), sp: (ym) => RMI.sp[ym] && RMI.sp[ym] * fx(ym), cash: () => 1, real: (ym) => cpiY(y0) / cpiY(+ym.slice(0, 4)) };
-  const now = { btc: Math.pow(10, S.at(LAST)) * FX.rate, gold: RMI.gold[RMI.goldLast] * FX.rate, sp: RMI.sp[RMI.spLast] * FX.rate, cash: 1, real: cpiY(y0) / cpiY(9999) };
-  const base = {}; for (const k in val) base[k] = val[k](months[0]);
-  const series = {}; for (const k in val) { series[k] = months.map((ym) => { const v = val[k](ym); return v ? [M.dayOf(ym + '-01'), 1000 * (k === 'real' ? v : v / base[k])] : null; }).filter(Boolean); series[k].push([LAST, 1000 * (k === 'real' ? now.real : now[k] / base[k])]); }
-  return series;
-}
-function drawVS() {
-  if (!RMI || !RMI.sp) { $('vsnote').textContent = 'The comparison data couldn\u2019t be loaded.'; return; }
-  const sel = $('vsy'), thisYear = +M.isoOf(LAST).slice(0, 4); if (!sel.options.length) { for (let y = 2013; y < thisYear; y++) sel.add(new Option(y, y)); sel.value = '2018'; }
-  const y0 = +sel.value, ser = vsData(y0), NAMES = { btc: 'Bitcoin', gold: 'Gold', sp: 'US shares (S&P 500)', cash: 'Cash', real: 'Cash, after price rises' };
-  const endv = (k) => 'RM' + Math.round(ser[k][ser[k].length - 1][1]).toLocaleString('en-US');
-  $('vsTitle').textContent = `RM1,000 in bitcoin from 1 January ${y0} is worth ${endv('btc')} today, against ${endv('sp')} in US shares and ${endv('gold')} in gold`;
-  const svg = $('vschart'); svg.replaceChildren(); const W = svg.clientWidth, H = svg.clientHeight;
-  if (W) {
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); const L = 58, R = W < 520 ? 62 : 150, T = 14, B = 26, d0 = ser.btc[0][0], d1 = LAST;
-    let lo = Infinity, hi = -Infinity; for (const k in ser) for (const [, v] of ser[k]) { lo = Math.min(lo, Math.log10(v)); hi = Math.max(hi, Math.log10(v)); } lo -= 0.05; hi += 0.05;
-    const x = (d) => L + (d - d0) / (d1 - d0) * (W - L - R), y = (v) => T + (hi - Math.log10(v)) / (hi - lo) * (H - T - B);
-    niceTicks(lo, hi).forEach((v) => { el('line', { x1: L, x2: W - R, y1: y(Math.pow(10, v)), y2: y(Math.pow(10, v)), stroke: 'var(--line)' }, svg); const p = Number(Math.pow(10, v).toPrecision(2)); el('text', { x: L - 6, y: y(Math.pow(10, v)) + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mute)' }, svg, 'RM' + (p >= 1e6 ? p / 1e6 + 'M' : p >= 1000 ? p / 1000 + 'k' : p)); });
-    for (let yr = y0 + 1; yr <= thisYear; yr += Math.max(1, Math.ceil((thisYear - y0) / (W / 70)))) el('text', { x: x(M.dayOf(yr + '-01-01')), y: H - 8, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--mute)' }, svg, yr);
-    const ends = [];
-    for (const k of ['real', 'cash', 'gold', 'sp', 'btc']) { el('polyline', { points: ser[k].map(([d, v]) => `${x(d).toFixed(1)},${y(v).toFixed(1)}`).join(' '), fill: 'none', stroke: VSC[k], 'stroke-width': k === 'btc' ? 2.6 : 2, 'stroke-dasharray': k === 'real' ? '5 4' : null }, svg); const v = ser[k][ser[k].length - 1][1]; ends.push([k, y(v), v]); }
-    ends.sort((a, b) => a[1] - b[1]); for (let i = 1; i < ends.length; i++) if (ends[i][1] - ends[i - 1][1] < 15) ends[i][1] = ends[i - 1][1] + 15;
-    for (const [k, yy, v] of ends) el('text', { x: W - R + 6, y: yy + 4, 'font-size': 12, 'font-weight': k === 'btc' ? 700 : 400, fill: VSC[k] === 'var(--mute)' ? 'var(--mute)' : VSC[k] }, svg, W < 520 ? { btc: 'BTC', gold: 'Gold', sp: 'S&P', cash: 'Cash', real: 'Real' }[k] : `${NAMES[k].replace(' (S&P 500)', '').replace(', after price rises', ' (real)')} RM${Math.round(v).toLocaleString('en-US')}`);
-    const tip = $('tip10');
-    svg.onpointermove = svg.onpointerdown = (e) => { const r = svg.getBoundingClientRect(), px = e.clientX - r.left, d = d0 + (px - L) / (W - L - R) * (d1 - d0); if (d < d0 || d > d1) { tip.style.display = 'none'; return; } const at = (k) => { const s = ser[k]; let best = s[0]; for (const p of s) if (Math.abs(p[0] - d) < Math.abs(best[0] - d)) best = p; return best; }; const b = at('btc'); tip.innerHTML = `<b>${esc(fmtDate(M.isoOf(b[0])))}</b>` + ['btc', 'sp', 'gold', 'real'].map((k) => `<br>${esc(NAMES[k])}: RM${Math.round(at(k)[1]).toLocaleString('en-US')}`).join(''); tip.style.display = 'block'; tip.style.left = Math.min(Math.max(0, px + 12), r.width - tip.offsetWidth) + 'px'; tip.style.top = '8px'; };
-    svg.onpointerleave = () => { tip.style.display = 'none'; };
-  }
-  const dd = (s) => { let pk = 0, worst = 0; for (const [, v] of s) { pk = Math.max(pk, v); worst = Math.min(worst, v / pk - 1); } return worst; };
-  $('vstab').innerHTML = '<thead><tr><th>Kept as</th><th>Worth today</th><th>Change</th><th>Worst fall along the way</th></tr></thead><tbody>' + ['btc', 'sp', 'gold', 'cash', 'real'].map((k) => { const v = ser[k][ser[k].length - 1][1]; return `<tr${k === 'btc' ? ' class="hl"' : ''}><td><i class="sw" style="background:${VSC[k]}"></i>${esc(NAMES[k])}</td><td>RM${Math.round(v).toLocaleString('en-US')}</td><td>${pct(v / 1000 - 1)}</td><td>${k === 'cash' || k === 'real' ? '\u2013' : pct(dd(ser[k]))}</td></tr>`; }).join('') + '</tbody>';
-  $('vsnote').textContent = `Everything is in ringgit at the monthly average rate, so a weaker ringgit lifts all three. Bitcoin uses the close on the 1st of each month; gold and the S&P 500 use monthly averages (gold to ${fmtDate(RMI.goldLast + '-01').replace(/^1 /, '')}), and the last point uses today's prices where known. The S&P 500 line leaves out dividends, which would add about 1 to 2% a year. "Cash, after price rises" is what RM1,000 still buys, from Malaysia's consumer prices (World Bank, to ${RMI.cpiLast}). The KLCI and fixed deposits are left out because no free data with a clear licence could be found. Worst falls are measured month to month, so daily dips were deeper. Past results don't show what comes next.`;
-}
-
 // ----- Price alerts while the page is open -----
 const AKEY = 'btc-alerts-v1';
 let ALERTS = (() => { try { return JSON.parse(localStorage.getItem(AKEY)) || []; } catch (e) { return []; } })(), aTimer = 0;
@@ -1262,93 +1111,6 @@ function extendWithLive(rows, live) {
 function measureEvents() {
   EVENTS.forEach((e) => { const d = M.dayOf(e.date), v = S.at(d); e.p0 = Math.pow(10, v); const a = S.at(d + 30), b = S.at(d + 90); e.m30 = isNaN(a) || d + 30 > CLOSE ? null : Math.pow(10, a - v) - 1; e.m90 = isNaN(b) || d + 90 > CLOSE ? null : Math.pow(10, b - v) - 1; });
 }
-// ----- Draw your own path -----
-const DR = { pts: null, past: [], drawing: false };
-function drawGeo() {
-  const svg = $('drawsvg'), W = svg.clientWidth || 600, H = svg.clientHeight || 340, P0 = S.at(LAST);
-  const d0 = LAST - 365, d1 = LAST + 365, L = 54, R = 10, T = 12, B = 26;
-  let lo = P0 - 0.62, hi = P0 + 0.62; for (let d = d0; d <= LAST; d += 3) { lo = Math.min(lo, S.at(d) - 0.05); hi = Math.max(hi, S.at(d) + 0.05); }
-  const X = (d) => L + (d - d0) / (d1 - d0) * (W - L - R), Y = (v) => T + (hi - v) / (hi - lo) * (H - T - B);
-  return { svg, W, H, L, R, T, B, d0, d1, lo, hi, X, Y, P0, ix: (px) => d0 + (px - L) / (W - L - R) * (d1 - d0), iy: (py) => hi - (py - T) / (H - T - B) * (hi - lo) };
-}
-const DSTEP = 5, DN = 73; // a point every 5 days, 365 days ahead
-function drawPath() {
-  const g = drawGeo(), { svg, W, H, L, R, T, B, X, Y } = g; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.replaceChildren();
-  el('rect', { x: X(LAST), y: T, width: W - R - X(LAST), height: H - T - B, fill: 'var(--acc)', 'fill-opacity': DR.pts ? 0.03 : 0.07 }, svg);
-  for (const t of niceTicks(g.lo, g.hi)) { el('line', { x1: L, x2: W - R, y1: Y(t), y2: Y(t), stroke: 'var(--line)' }, svg); el('text', { x: L - 6, y: Y(t) + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mute)' }, svg, tickLabel(t)); }
-  for (let y = +M.isoOf(g.d0).slice(0, 4) + 1; y <= +M.isoOf(g.d1).slice(0, 4); y++) { const x = X(M.dayOf(y + '-01-01')); el('text', { x, y: H - 8, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--mute)' }, svg, String(y)); }
-  // blend 80% range, faint
-  const fan = []; for (let k = 10; k <= 365; k += 10) fan.push([LAST + k, M.forecast(S, LAST, k, st.damp).bl.at]);
-  el('path', { d: `M${X(LAST)},${Y(g.P0)}` + fan.map(([d, a]) => `L${X(d)},${Y(a.hi)}`).join('') + fan.slice().reverse().map(([d, a]) => `L${X(d)},${Y(a.lo)}`).join('') + 'Z', fill: 'var(--band)', 'fill-opacity': 0.6 }, svg);
-  let hp = ''; for (let d = g.d0; d <= LAST; d += 2) hp += (hp ? 'L' : 'M') + X(d) + ',' + Y(S.at(d)); el('path', { d: hp, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2 }, svg);
-  DR.past.forEach((p, i) => { el('path', { d: `M${X(LAST)},${Y(g.P0)}` + p.path.map((v, k) => `L${X(LAST + (k + 1) * DSTEP)},${Y(g.P0 + v)}`).join(''), fill: 'none', stroke: 'var(--mute)', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }, svg); const k = p.path.length - 1; el('text', { x: X(LAST + (k + 1) * DSTEP) - 4, y: Y(g.P0 + p.path[k]) - 5, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--mute)' }, svg, String(+M.isoOf(p.s).slice(0, 4))); });
-  if (DR.pts) { let d = `M${X(LAST)},${Y(g.P0)}`; DR.pts.forEach((v, k) => { if (v != null) d += `L${X(LAST + (k + 1) * DSTEP)},${Y(g.P0 + v)}`; }); el('path', { d, fill: 'none', stroke: 'var(--acc)', 'stroke-width': 4, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg); }
-  el('circle', { cx: X(LAST), cy: Y(g.P0), r: 6, fill: 'var(--acc)' }, svg);
-  el('text', { x: X(LAST) + 8, y: T + 14, 'font-size': 12, fill: 'var(--mute)' }, svg, DR.pts ? '' : 'Draw here \u2192');
-}
-function drawSet(px, py, start) {
-  const g = drawGeo(), k = Math.round((g.ix(px) - LAST) / DSTEP) - 1; if (k < 0 || k >= DN) return;
-  const v = Math.max(g.lo, Math.min(g.hi, g.iy(py))) - g.P0;
-  if (!DR.pts) DR.pts = Array(DN).fill(null);
-  if (start) { let n = 0; while (n < DN && DR.pts[n] != null) n++; DR.lastK = Math.min(n, k + 1) - 1; DR.lastV = DR.lastK < 0 ? 0 : DR.pts[DR.lastK]; if (DR.lastK === k) { DR.lastK = k - 1; DR.lastV = k > 0 ? DR.pts[k - 1] : 0; } }
-  if (k === DR.lastK) { DR.pts[k] = v; DR.lastV = v; return; }
-  const a = DR.lastK, va = DR.lastV, step = k > a ? 1 : -1;
-  for (let i = a + step; i !== k; i += step) if (i >= 0) DR.pts[i] = va + (v - va) * (i - a) / (k - a);
-  DR.pts[k] = v; DR.lastK = k; DR.lastV = v;
-}
-function drawPreset(kind) {
-  DR.pts = Array.from({ length: DN }, (_, k) => { const t = (k + 1) / DN; return kind === 'up' ? Math.log10(2) * t : kind === 'down' ? Math.log10(0.5) * t : kind === 'v' ? (t < 0.4 ? Math.log10(0.7) * t / 0.4 : Math.log10(0.7) + (Math.log10(1.25) - Math.log10(0.7)) * (t - 0.4) / 0.6) : 0; });
-  drawScore();
-}
-function drawScore() {
-  const pts = DR.pts; if (!pts) { DR.past = []; $('drawk').hidden = true; $('sharedraw').hidden = true; $('drawv').textContent = 'Start at today\'s price and drag to the right.'; $('drawnote').textContent = ''; drawPath(); return; }
-  let n = 0; while (n < DN && pts[n] != null) n++;
-  if (n < 6) { $('drawv').textContent = 'Keep going: draw at least a month ahead.'; drawPath(); return; }
-  const path = pts.slice(0, n), h = n * DSTEP, end = path[n - 1], P0 = S.at(LAST), endP = Math.pow(10, P0 + end);
-  let worst = 0; for (const v of path) worst = Math.min(worst, v);
-  // compare with every stretch of the same length since 2013
-  const res = []; let sameEnd = 0, deep = 0, tot = 0;
-  for (let s = M.dayOf('2013-01-01'); s + h <= CLOSE; s++) {
-    const b = S.at(s); let e2 = 0, w = 0;
-    for (let k = 0; k < n; k++) { const v = S.at(s + (k + 1) * DSTEP) - b; e2 += (v - path[k]) * (v - path[k]); if (v < w) w = v; }
-    const ve = S.at(s + h) - b; tot++; if (end >= 0 ? ve >= end : ve <= end) sameEnd++; if (w <= worst) deep++;
-    res.push([Math.sqrt(e2 / n), s]);
-  }
-  res.sort((a, b) => a[0] - b[0]); const pick = [];
-  for (const [e, s] of res) { if (pick.every((p) => Math.abs(p.s - s) > 90)) pick.push({ s, e }); if (pick.length === 3) break; }
-  DR.past = pick.map((p) => ({ ...p, path: Array.from({ length: n }, (_, k) => S.at(p.s + (k + 1) * DSTEP) - S.at(p.s)) }));
-  const o = M.odds(S, LAST, h, endP, st.damp), P = (x) => x < 0.01 ? 'under 1%' : x > 0.99 ? 'over 99%' : Math.round(x * 100) + '%';
-  const pc = (v) => Math.round(Math.abs(Math.pow(10, v) - 1) * 100) + '%', endIso = M.isoOf(LAST + h);
-  const share = tot ? sameEnd / tot : 0, best = pick[0];
-  $('drawk').hidden = false;
-  $('drawk').innerHTML = [[money(endP), `your price on ${fmtDate(endIso)}, ${end >= 0 ? 'up' : 'down'} ${pc(end)}`], [P(end >= 0 ? o.bl : 1 - o.bl), `the blend's chance of a close ${end >= 0 ? 'at or above' : 'at or below'} that`], [P(share), `of ${h}-day stretches since 2013 ended ${end >= 0 ? 'up' : 'down'} at least that much`], [worst < -0.004 ? '\u2212' + pc(worst) : 'none', worst < -0.004 ? `deepest fall on your path; ${P(tot ? deep / tot : 0)} of past stretches fell this far` : 'your path never dips below today']].map(([b, t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
-  $('drawv').textContent = best ? `Your path looks most like the ${h} days from ${fmtDate(M.isoOf(best.s))}, when bitcoin went from ${money(Math.pow(10, S.at(best.s)))} to ${money(Math.pow(10, S.at(best.s + h)))}. The dashed lines are the three closest stretches since 2013.` : '';
-  $('drawnote').textContent = `Odds come from the blend model; history counts every starting day since 1 Jan 2013, so neighbouring stretches overlap. Past moves are not a promise.`;
-  $('sharedraw').hidden = false; drawPath();
-}
-function drawEvents() {
-  const svg = $('drawsvg'), pos = (e) => { const r = svg.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-  svg.addEventListener('pointerdown', (e) => { const [x, y] = pos(e), g = drawGeo(); if (g.ix(x) < LAST - 60) return; DR.drawing = true; DR.past = []; if (g.ix(x) < LAST + DSTEP * 3) DR.pts = null; try { svg.setPointerCapture(e.pointerId); } catch (er) {} drawSet(Math.max(x, g.X(LAST + DSTEP)), y, true); drawPath(); e.preventDefault(); });
-  svg.addEventListener('pointermove', (e) => { if (!DR.drawing) return; const [x, y] = pos(e); drawSet(x, y); drawPath(); });
-  const end = () => { if (!DR.drawing) return; DR.drawing = false; drawScore(); tk('draw-path'); }; svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
-  $('drawpre').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'drawclear') { DR.pts = null; drawScore(); } else drawPreset(b.dataset.p); });
-}
-function drawCard() {
-  const c = document.createElement('canvas'); c.width = 1080; c.height = 1080; const g = c.getContext('2d'), F = 'Archivo, system-ui, sans-serif';
-  g.fillStyle = '#111'; g.fillRect(0, 0, 1080, 1080); g.fillStyle = '#f7931a'; g.fillRect(0, 0, 1080, 14);
-  g.fillStyle = '#f4f4f4'; g.font = `800 60px ${F}`; g.fillText(TT('My bitcoin path'), 64, 120);
-  let n = 0; while (n < DN && DR.pts[n] != null) n++; const h = n * DSTEP, endP = Math.pow(10, S.at(LAST) + DR.pts[n - 1]);
-  g.fillStyle = '#b9b9b9'; g.font = `400 32px ${F}`; cardText(g, TT(`From ${money(Math.pow(10, S.at(LAST)))} today to ${money(endP)} on ${fmtDate(M.isoOf(LAST + h))}`), 64, 172, 950, 40);
-  const x0 = 64, x1 = 1016, y0 = 250, y1 = 820, d0 = LAST - 365, d1 = LAST + 365; let lo = Infinity, hi = -Infinity;
-  for (let d = d0; d <= LAST; d += 2) { lo = Math.min(lo, S.at(d)); hi = Math.max(hi, S.at(d)); } for (const v of DR.pts.slice(0, n)) { lo = Math.min(lo, S.at(LAST) + v); hi = Math.max(hi, S.at(LAST) + v); }
-  lo -= 0.05; hi += 0.05; const X = (d) => x0 + (d - d0) / (d1 - d0) * (x1 - x0), Y = (v) => y1 - (v - lo) / (hi - lo) * (y1 - y0);
-  g.strokeStyle = '#f4f4f4'; g.lineWidth = 4; g.beginPath(); for (let d = d0; d <= LAST; d += 2) d === d0 ? g.moveTo(X(d), Y(S.at(d))) : g.lineTo(X(d), Y(S.at(d))); g.stroke();
-  g.strokeStyle = '#8a8a8a'; g.lineWidth = 2; g.setLineDash([10, 8]); for (const p of DR.past) { g.beginPath(); g.moveTo(X(LAST), Y(S.at(LAST))); p.path.forEach((v, k) => g.lineTo(X(LAST + (k + 1) * DSTEP), Y(S.at(LAST) + v))); g.stroke(); } g.setLineDash([]);
-  g.strokeStyle = '#f7931a'; g.lineWidth = 8; g.lineJoin = 'round'; g.beginPath(); g.moveTo(X(LAST), Y(S.at(LAST))); DR.pts.slice(0, n).forEach((v, k) => g.lineTo(X(LAST + (k + 1) * DSTEP), Y(S.at(LAST) + v))); g.stroke();
-  g.fillStyle = '#d6d6d6'; g.font = `400 34px ${F}`; cardText(g, TT('Can you draw a better one?'), 64, 900, 950, 42);
-  cardFoot(g, F, 1080); return c;
-}
-
 // ----- The supply clock -----
 const HALF_BLOCK = 1050000, MAX_SUPPLY = 20999999.9769;
 function tipNow() { if (NET.ok && NET.tip) return { h: NET.tip, live: true, ts: NET.blocks[0] ? NET.blocks[0].timestamp * 1000 : Date.now() }; const est = 840000 + Math.floor((Date.now() - 1713571767000) / 600000); return { h: est, live: false, ts: Date.now() }; }
@@ -1371,209 +1133,6 @@ function hTick() {
   $('hclock').textContent = `${dd} days ${p2(hh)}:${p2(mm)}:${p2(ss)}`;
   $('hclocks').textContent = `${left.toLocaleString('en-US')} blocks to go, to block 1,050,000 around ${new Date(at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}. The reward then drops from 3.125 to 1.5625 BTC.`;
 }
-
-// ----- Malaysian prices in bitcoin -----
-const PLIST = {
-  pay: { name: 'Median monthly pay', short: 'A month\u2019s median pay', v: { 2011: 1500, 2012: 1566, 2013: 1700, 2014: 1800, 2015: 1942, 2016: 2000, 2017: 2160, 2018: 2308, 2019: 2442, 2020: 2076, 2021: 2256, 2022: 2429, 2023: 2602, 2024: 2793, 2025: 2940 }, src: 'DOSM Salaries & Wages Survey, median for Malaysian citizens (2020 to 2022 as revised)' },
-  myvi: { name: 'Perodua Myvi', short: 'The cheapest new Myvi', v: { 2011: 43900, 2014: 40650, 2015: 39515, 2016: 39515, 2017: 44300, 2018: 41808, 2020: 41292, 2021: 45700, 2022: 45700, 2023: 46500, 2026: 46500 }, src: 'cheapest version, on the road without insurance, from The Star (2011) and paultan.org price lists' },
-  teh: { name: 'Teh tarik', short: 'A glass of teh tarik', v: { 2018: 1.55, 2019: 1.59, 2020: 1.61, 2023: 2.05, 2024: 2.16, 2025: 2.17 }, src: 'DOSM average prices, one month in each year' },
-  house: { name: 'KL terrace house', short: 'An average KL terrace house', v: { 2015: 759051, 2018: 864465, 2024: 937267 }, src: 'NAPIC average prices for Kuala Lumpur (late 2015, early 2018 and mid 2024)' },
-};
-function btcRM(y) { // average bitcoin price in ringgit over a year (this year: up to the last close)
-  const fxs = Object.entries(RMI.fx).filter(([k]) => k.startsWith(y + '-')).map(([, v]) => v), fx = fxs.length ? fxs.reduce((a, b) => a + b) / fxs.length : FX.rate;
-  let s = 0, n = 0; for (let d = Math.max(S.day0, M.dayOf(y + '-01-01')); d <= Math.min(LAST, M.dayOf(y + '-12-31')); d++) { s += Math.pow(10, S.at(d)); n++; } return n ? s / n * fx : NaN;
-}
-const btcAmt = (b) => b >= 100 ? Math.round(b).toLocaleString('en-US') + ' BTC' : b >= 1 ? (+b.toPrecision(3)).toLocaleString('en-US') + ' BTC' : b >= 0.01 ? (+b.toPrecision(2)) + ' BTC' : Math.round(b * 1e8).toLocaleString('en-US') + ' sats';
-function drawPlist() {
-  if (!RMI) { $('plnote').textContent = 'The ringgit price data couldn\u2019t be loaded.'; return; }
-  const nowRM = Math.pow(10, S.at(LAST)) * FX.rate, rm = (v) => 'RM' + (v >= 100 ? Math.round(v).toLocaleString('en-US') : v.toFixed(2));
-  const rows = Object.entries(PLIST).map(([k, it]) => { const ys = Object.keys(it.v).map(Number), y0 = ys[0], yl = ys[ys.length - 1]; return { k, it, y0, yl, then: it.v[y0] / btcRM(y0), now: it.v[yl] / nowRM }; });
-  $('pltab').innerHTML = '<thead><tr><th>Item</th><th>Latest price</th><th>In bitcoin today</th><th>Earliest year here</th></tr></thead><tbody>' + rows.map((r) => `<tr><td>${esc(r.it.name)}</td><td>${rm(r.it.v[r.yl])} (${r.yl})</td><td><b>${btcAmt(r.now)}</b></td><td>${btcAmt(r.then)} in ${r.y0}</td></tr>`).join('') + '</tbody>';
-  const pay = rows[0]; $('plTitle').textContent = `A month's median pay in Malaysia is ${btcAmt(pay.now)} today; in ${pay.y0} it was ${btcAmt(pay.then)}`;
-  const it = PLIST[$('plsel').value], thisYear = +M.isoOf(LAST).slice(0, 4), pts = Object.entries(it.v).filter(([y]) => +y < thisYear).map(([y, v]) => [String(y), v, v / btcRM(+y)]);
-  const latest = Object.values(it.v).pop(); pts.push([TT('Today'), latest, latest / nowRM]);
-  const svg = $('plchart'); svg.replaceChildren(); const W = svg.clientWidth, H = svg.clientHeight;
-  if (W) {
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); const L = 62, R = 8, T = 14, B = 26, vals = pts.map((p) => Math.log10(p[2] * 1e8)), lo = Math.floor(Math.min(...vals)), hi = Math.ceil(Math.max(...vals));
-    const y = (v) => T + (hi - v) / (hi - lo || 1) * (H - T - B), bw = (W - L - R) / pts.length;
-    for (let e = lo; e <= hi; e++) { el('line', { x1: L, x2: W - R, y1: y(e), y2: y(e), stroke: 'var(--line)' }, svg); el('text', { x: L - 6, y: y(e) + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--mute)' }, svg, btcAmt(Math.pow(10, e) / 1e8).replace(' sats', ' sat').replace(/^(\d+),000,000 sat$/, '$1M sat').replace(/^(\d+),000 sat$/, '$1k sat')); }
-    pts.forEach(([lab, v, b], i) => { const x0 = L + bw * i, last = i === pts.length - 1, top = y(Math.log10(b * 1e8)); el('rect', { x: x0 + bw * 0.18, y: top, width: bw * 0.64, height: H - B - top, fill: last ? 'var(--acc)' : 'var(--ink)', 'fill-opacity': last ? 1 : 0.55 }, svg); el('text', { x: x0 + bw / 2, y: H - 8, 'text-anchor': 'middle', 'font-size': 11, fill: 'var(--mute)' }, svg, last ? lab : (W > 520 || pts.length < 8 ? lab : "'" + lab.slice(2))); });
-    const tip = $('tip10');
-    svg.onpointermove = svg.onpointerdown = (e) => { const r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(pts.length - 1, Math.floor((e.clientX - r.left - L) / bw))), [lab, v, b] = pts[i]; tip.innerHTML = `<b>${esc(lab)}</b><br>${esc(rm(v))}<br>${esc(btcAmt(b))}`; tip.style.display = 'block'; tip.style.left = Math.min(r.width - 120, Math.max(0, e.clientX - r.left + 12)) + 'px'; tip.style.top = '10px'; };
-    svg.onpointerleave = () => { tip.style.display = 'none'; };
-  }
-  $('plnote').innerHTML = `<span>${esc(it.name)}</span>: <span>${esc(it.src)}</span>. <span>Bitcoin is that year's average closing price in ringgit; "Today" uses the latest price and the latest published item price. Years with no published price are left out rather than guessed.</span>`;
-}
-
-// ----- Bitcoin on your day -----
-const MDKEY = 'btc-myday';
-function drawMyDay() {
-  const iso = $('mdate').value, what = $('mwhat').value.trim(), out = $('mdv'), k = $('mdk'), ev = $('mdev');
-  try { localStorage.setItem(MDKEY, JSON.stringify({ iso, what })); } catch (e) {}
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) { k.innerHTML = ''; ev.innerHTML = ''; out.textContent = 'Pick a date to begin.'; $('sharemd').hidden = true; return; }
-  const d = M.dayOf(iso);
-  if (d < S.day0) { k.innerHTML = ''; ev.innerHTML = ''; $('sharemd').hidden = true; out.textContent = `The first daily price on record is from ${fmtDate(M.isoOf(S.day0))}, at ${money(Math.pow(10, S.at(S.day0)))}. Before that bitcoin had no market price; the network started on 3 Jan 2009.`; return; }
-  if (d > LAST) { k.innerHTML = ''; ev.innerHTML = ''; $('sharemd').hidden = true; out.textContent = 'Pick a day up to today.'; return; }
-  const p = Math.pow(10, S.at(d)), now = Math.pow(10, S.at(LAST)), mult = now / p;
-  let rec = S.day0; for (let x = S.day0; x <= d; x++) if (S.at(x) > S.at(rec)) rec = x;
-  const below = 1 - p / Math.pow(10, S.at(rec)), hv = M.HALVINGS.filter((x) => x.day <= d && !x.estimate).pop(), hi = M.HALVINGS.indexOf(hv);
-  const ym = iso.slice(0, 7), fx0 = RMI ? (RMI.fx[ym] || RMI.fx[RMI.fxLast]) : FX.rate, rm100 = 100 / (p * fx0) * now * FX.rate;
-  const label = what || fmtDate(iso);
-  k.innerHTML = [[money(p), `bitcoin's close on ${fmtDate(iso)}`], [mult >= 1 ? `${mult >= 10 ? Math.round(mult).toLocaleString('en-US') : mult.toFixed(1)}x` : `\u2212${Math.round((1 - mult) * 100)}%`, `from then to today's ${money(now)}`], [`RM${Math.round(rm100).toLocaleString('en-US')}`, 'what RM100 of bitcoin bought that day is worth now'], [below < 0.005 ? 'A record' : `\u2212${Math.round(below * 100)}%`, below < 0.005 ? 'that day was at or near its highest close so far' : `below the record of ${money(Math.pow(10, S.at(rec)))} at the time`]].map(([b, s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
-  out.innerHTML = `<b data-noi18n>${esc(label)}</b> <span>${esc(hi > 0 ? `Day ${(d - hv.day).toLocaleString('en-US')} after the ${hv.date.slice(0, 4)} halving, when each block paid ${hv.reward} BTC.` : 'Before the first halving, when each block paid 50 BTC.')}</span>`;
-  const near = EVENTS.map((e) => ({ e, gap: M.dayOf(e.date) - d })).filter((x) => Math.abs(x.gap) <= 60).sort((a, b) => Math.abs(a.gap) - Math.abs(b.gap)).slice(0, 3);
-  ev.innerHTML = near.length ? near.map(({ e, gap }) => `<li><b>${esc(I18.locDate(fmtDate(e.date), LANG))}</b>: <b data-noi18n>${esc(e.title)}</b><small><span>${gap === 0 ? 'That same day.' : `${Math.abs(gap)} days ${gap < 0 ? 'before' : 'after'}.`}</span> <span data-noi18n>${esc(e.note || '')}</span></small></li>`).join('') : `<li><small>No event from the app's list falls within two months of that day.</small></li>`;
-  $('sharemd').hidden = false; MD = { iso, what, p, now, mult, rm100 };
-}
-let MD = null;
-function mdCard() {
-  const c = document.createElement('canvas'); c.width = 1080; c.height = 1080; const g = c.getContext('2d'), F = 'Archivo, system-ui, sans-serif';
-  g.fillStyle = '#111'; g.fillRect(0, 0, 1080, 1080); g.fillStyle = '#f7931a'; g.fillRect(0, 0, 1080, 14);
-  g.fillStyle = '#f4f4f4'; g.font = `800 56px ${F}`; cardText(g, MD.what ? MD.what : TT('Bitcoin on my day'), 64, 120, 950, 64);
-  g.fillStyle = '#b9b9b9'; g.font = `400 34px ${F}`; g.fillText(I18.locDate(fmtDate(MD.iso), LANG), 64, 200);
-  g.fillStyle = '#d6d6d6'; g.font = `400 40px ${F}`; g.fillText(TT('One bitcoin cost'), 64, 320);
-  g.fillStyle = '#f7931a'; g.font = `800 130px ${F}`; g.fillText(money(MD.p), 64, 450);
-  g.fillStyle = '#d6d6d6'; g.font = `400 40px ${F}`; g.fillText(TT('Today it is'), 64, 570);
-  g.fillStyle = '#f4f4f4'; g.font = `800 96px ${F}`; g.fillText(money(MD.now), 64, 675);
-  g.fillStyle = '#d6d6d6'; g.font = `400 38px ${F}`; cardText(g, TT(`RM100 of bitcoin from that day would be worth RM${Math.round(MD.rm100).toLocaleString('en-US')} now.`), 64, 800, 950, 46);
-  cardFoot(g, F, 1080); return c;
-}
-
-// ----- Put it on your site -----
-function drawEmbed() {
-  const src = (CANPAGES ? location.origin + '/' : 'https://bitcoin.kheai.com/') + 'embed.html' + (LANG !== 'en' ? '?lang=' + LANG : '');
-  $('embedcode').textContent = `<iframe src="${src}" width="340" height="210" style="border:0;max-width:100%" title="Bitcoin price outlook" loading="lazy"></iframe>`;
-  if (CANPAGES && LANG !== 'en' && !$('embedprev').src.includes('lang=')) $('embedprev').src = ROOT + 'embed.html?lang=' + LANG;
-}
-
-// ----- Sats converter -----
-let CV = 'RM';
-function convPrice() { return Math.pow(10, S.at(LAST)); }
-function drawConv(from) {
-  if (from) CV = from;
-  const P = convPrice(), fx = FX.rate, ids = { RM: 'cvRM', USD: 'cvUSD', SAT: 'cvSAT', BTC: 'cvBTC' }, v = +$(ids[CV]).value;
-  if (!$(ids[CV]).value) { $('cvRM').value = '10'; CV = 'RM'; return drawConv(); }
-  const btc = !(v >= 0) ? NaN : CV === 'RM' ? v / fx / P : CV === 'USD' ? v / P : CV === 'SAT' ? v / 1e8 : v;
-  const out = { RM: +(btc * P * fx).toFixed(2), USD: +(btc * P).toFixed(2), SAT: Math.round(btc * 1e8), BTC: +btc.toFixed(8) };
-  for (const [k, id] of Object.entries(ids)) if (k !== CV && isFinite(btc)) $(id).value = out[k];
-  $('cvnote').textContent = `${LIVE ? `Live price ${money(P)}` : `Last daily close ${money(P)}`} and ${fx.toFixed(4)} ringgit per US dollar. One sat is a hundred-millionth of a bitcoin, about RM${(P * fx / 1e8).toFixed(5)} now.`;
-}
-
-// ----- Who mines bitcoin -----
-let POOLS = null, poolsAt = 0;
-async function poolPoll() { if (Date.now() - poolsAt < 600000 && POOLS) return; try { POOLS = await jget('/v1/mining/pools/1w'); poolsAt = Date.now(); } catch (e) { POOLS = POOLS || null; } drawPools(); }
-function drawPools() {
-  if (!POOLS || !POOLS.pools) { $('poolnote').textContent = netStarted ? 'The mining data couldn\u2019t be reached just now. It comes straight from mempool.space, and some networks and the Claude page block it.' : 'Loading the last week\u2019s blocks…'; return; }
-  const tot = POOLS.blockCount || POOLS.pools.reduce((a, p) => a + p.blockCount, 0), ps = POOLS.pools.slice().sort((a, b) => b.blockCount - a.blockCount);
-  const top = ps.slice(0, 8), rest = ps.slice(8).reduce((a, p) => a + p.blockCount, 0), max = top[0].blockCount, pc = (n) => Math.round(n / tot * 100);
-  $('poolTitle').innerHTML = `<span data-noi18n>${esc(top[0].name)}</span> <span>found ${pc(top[0].blockCount)}% of last week's blocks</span>`;
-  $('poolbars').innerHTML = top.concat(rest ? [{ name: 'Others', blockCount: rest }] : []).map((p) => `<div><b data-noi18n>${esc(p.name === 'Others' ? '' : p.name)}</b>${p.name === 'Others' ? '<b>Others</b>' : ''}<i style="width:${Math.max(2, p.blockCount / max * 100)}%"></i><span>${pc(p.blockCount)}% \u00b7 ${p.blockCount} blocks</span></div>`).join('').replace(/<b data-noi18n><\/b>/g, '');
-  const two = pc(top[0].blockCount + (top[1] ? top[1].blockCount : 0));
-  $('poolnote').textContent = `${tot.toLocaleString('en-US')} blocks in the last 7 days, live from mempool.space. The two biggest pools found ${two}% of them. Pools only coordinate the work; each miner can switch pools at any time.`;
-}
-
-// ----- Bitcoin history quiz -----
-const QKEY = 'btc-quiz-best';
-let QZ = null;
-const rnd = (n) => Math.floor(Math.random() * n), pickOne = (a) => a[rnd(a.length)], shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-function quizMake() {
-  const qs = [], d0 = M.dayOf('2013-01-01'), evs = EVENTS.filter((e) => M.dayOf(e.date) <= CLOSE), meas = EVENTS.filter((e) => e.m30 != null && Math.abs(e.m30) > 0.05);
-  const priceQ = () => { const d = d0 + rnd(CLOSE - d0), p = Math.pow(10, S.at(d)), f = pickOne([3, 4, 5, 8]), opts = shuffle([p, p * f, p / f]), r = (v) => money(Number(v.toPrecision(2))); return { q: `About what did one bitcoin cost on ${fmtDate(M.isoOf(d))}?`, o: opts.map(r), a: opts.indexOf(p), ex: `It closed at ${money(p)} that day.` }; };
-  const hlQ = () => { let a, b; do { a = d0 + rnd(CLOSE - d0); b = d0 + rnd(CLOSE - d0); } while (Math.abs(a - b) < 180 || Math.abs(S.at(a) - S.at(b)) < 0.03); const o = [fmtDate(M.isoOf(a)), fmtDate(M.isoOf(b))]; return { q: 'On which day did bitcoin close higher?', o, a: S.at(a) > S.at(b) ? 0 : 1, ex: `${o[0]}: ${money(Math.pow(10, S.at(a)))}. ${o[1]}: ${money(Math.pow(10, S.at(b)))}.` }; };
-  const firstQ = () => { let a, b; do { a = pickOne(evs); b = pickOne(evs); } while (a === b || Math.abs(M.dayOf(a.date) - M.dayOf(b.date)) < 60); return { q: 'Which came first?', o: [a.title, b.title], ev: true, a: a.date < b.date ? 0 : 1, ex: `${a.title}: ${fmtDate(a.date)}. ${b.title}: ${fmtDate(b.date)}.`, exev: true }; };
-  const afterQ = () => { const e = pickOne(meas); return { q: `30 days after this event, was bitcoin higher or lower?`, sub: e.title, subd: fmtDate(e.date), o: ['Higher', 'Lower'], a: e.m30 > 0 ? 0 : 1, ex: `It was ${e.m30 > 0 ? 'up' : 'down'} ${Math.round(Math.abs(e.m30) * 100)}% 30 days later.` }; };
-  const kinds = shuffle([hlQ, hlQ, hlQ, firstQ, firstQ, afterQ, afterQ, afterQ, priceQ, priceQ]);
-  for (const k of kinds) qs.push(k());
-  QZ = { qs, i: 0, score: 0, answered: null };
-}
-function drawQuiz() {
-  const box = $('quizbox'); if (!QZ) { const best = +localStorage.getItem(QKEY) || 0; box.innerHTML = `<p class="q">Ten questions, about two minutes.</p>${best ? `<p><small>Your best so far: ${best} of 10.</small></p>` : ''}<button type="button" id="qstart">Start the quiz</button>`; return; }
-  if (QZ.i >= QZ.qs.length) {
-    let best = 0; try { best = Math.max(+localStorage.getItem(QKEY) || 0, QZ.score); localStorage.setItem(QKEY, best); } catch (e) {}
-    const msg = QZ.score >= 9 ? 'You know your bitcoin history.' : QZ.score >= 6 ? 'A solid score.' : 'Bitcoin history is full of surprises.';
-    box.innerHTML = `<p class="big">${QZ.score} of 10</p><p class="q">${esc(msg)}</p><p><small>Your best so far: ${best} of 10.</small></p><div class="opts"><button type="button" id="qagain">New questions</button><button type="button" id="sharequiz">Share my score</button></div>`; return;
-  }
-  const q = QZ.qs[QZ.i], ans = QZ.answered;
-  box.innerHTML = `<small>Question ${QZ.i + 1} of 10 \u00b7 Score ${QZ.score}</small><p class="q">${esc(q.q)}</p>${q.sub ? `<p><b data-noi18n>${esc(q.sub)}</b> <small>${esc(q.subd)}</small></p>` : ''}<div class="opts">${q.o.map((o, k) => `<button type="button" data-k="${k}"${q.ev ? ' data-noi18n' : ''}${ans != null ? ` disabled class="${k === q.a ? 'right' : k === ans ? 'wrong' : ''}"` : ''}>${esc(o)}</button>`).join('')}</div>${ans != null ? `<p class="ex"${q.exev ? ' data-noi18n' : ''}><b>${ans === q.a ? 'Right.' : 'Not quite.'}</b> ${esc(q.ex)}</p><button type="button" id="qnext">${QZ.i === 9 ? 'See my score' : 'Next question'}</button>` : ''}`;
-  const nb = $('qnext'); if (nb) nb.focus();
-}
-function quizClick(e) {
-  const b = e.target.closest('button'); if (!b) return;
-  if (b.id === 'qstart' || b.id === 'qagain') { tk('quiz-start'); quizMake(); drawQuiz(); const f = $('quizbox').querySelector('.opts button'); if (f) f.focus(); return; }
-  if (b.id === 'qnext') { QZ.i++; if (QZ.i >= QZ.qs.length) tk('quiz-finish'); QZ.answered = null; drawQuiz(); const f = $('quizbox').querySelector('.opts button, #qagain'); if (f) f.focus(); return; }
-  if (b.id === 'sharequiz') { shareCard('quiz').catch(() => {}); return; }
-  if (b.dataset.k != null && QZ && QZ.answered == null) { QZ.answered = +b.dataset.k; if (QZ.answered === QZ.qs[QZ.i].a) QZ.score++; drawQuiz(); }
-}
-function quizCard() {
-  const c = document.createElement('canvas'); c.width = 1080; c.height = 1080; const g = c.getContext('2d'), F = 'Archivo, system-ui, sans-serif';
-  g.fillStyle = '#111'; g.fillRect(0, 0, 1080, 1080); g.fillStyle = '#f7931a'; g.fillRect(0, 0, 1080, 14);
-  g.fillStyle = '#f4f4f4'; g.font = `800 60px ${F}`; g.fillText(TT('Bitcoin history quiz'), 64, 120);
-  g.fillStyle = '#d6d6d6'; g.font = `400 40px ${F}`; g.fillText(TT('I scored'), 64, 300);
-  g.fillStyle = '#f7931a'; g.font = `800 220px ${F}`; g.fillText(`${QZ.score}/10`, 64, 520);
-  g.fillStyle = '#d6d6d6'; g.font = `400 40px ${F}`; cardText(g, TT('Ten questions on 16 years of bitcoin prices and news. Can you beat me?'), 64, 650, 950, 50);
-  cardFoot(g, F, 1080); return c;
-}
-
-// Each screen is drawn when it is first opened, and again after the data changes, so a first visit does less work.
-const TABDRAW = {
-  o: () => { backtestTable(); drawDiary(); },
-  l: () => { drawGame(); drawAlerts(); if (NET.ok) drawNet(); drawSupply(); drawConv(); drawPools(); },
-  d: () => { drawPath(); drawScore(); },
-  y: () => { drawCycles(); drawSpiral(); drawUS(); cycleTable(); eventsTable(); drawDrawdown(); drawSignals(); drawMonths(); drawDays(); drawMyDay(); drawQuiz(); },
-  t: () => { drawNasi(); drawPlist(); drawVS(); drawDCA(); drawStack(); drawGoal(); drawEmbed(); },
-};
-
-// ----- the halving spiral: one lap per four-year cycle, price on a log scale from the centre -----
-const SPCOL = ['var(--mute)', 'var(--blue)', 'var(--gold)', 'var(--acc)'], SPHEX = ['#9a9a9a', '#6ea8ff', '#e2bb4d', '#f7931a'];
-let SPIRAL = null;
-function spiralGeo(W, pad) {   // laps of [x, y] points, peaks and today, for a square of side W
-  const c = W / 2, R = W / 2 - pad, r0 = R * 0.1, L0 = 1, L1 = 5.4, H = M.HALVINGS, end = S.day0 + S.n - 1;
-  const rad = (lv) => r0 + (Math.max(lv, L0) - L0) / (L1 - L0) * (R - r0);
-  const pt = (d) => { const k = M.cycleOf(d), a = H[k], b = H[k + 1] || { day: a.day + 1460 }; const ang = -Math.PI / 2 + 2 * Math.PI * (d - a.day) / (b.day - a.day), r = rad(S.at(d)); return [c + r * Math.cos(ang), c + r * Math.sin(ang)]; };
-  const laps = [];
-  for (let k = 1; k <= 4; k++) { const a = H[k].day, b = Math.min(end, (H[k + 1] || { day: end + 1 }).day - 1); if (a > end) break; const pts = []; let pk = a; for (let d = a; d <= b; d += 2) pts.push(pt(d)); for (let d = a; d <= Math.min(b, a + 800); d++) if (S.at(d) > S.at(pk)) pk = d; laps.push({ k, yr: H[k].date.slice(0, 4), pts, pk, pkPt: pt(pk) }); }
-  return { c, R, r0, rad, laps, end, today: pt(end), angOf: (t) => -Math.PI / 2 + 2 * Math.PI * t };
-}
-function drawSpiral() {
-  const svg = $('spi'); if (!svg || !S) return; svg.innerHTML = '';
-  const W = 520, G = spiralGeo(W, 34), c = G.c; svg.setAttribute('viewBox', `0 0 ${W} ${W}`);
-  for (const v of [100, 1e3, 1e4, 1e5]) { const r = G.rad(Math.log10(v)); el('circle', { cx: c, cy: c, r, fill: 'none', stroke: 'var(--line)', 'stroke-width': 1 }, svg); el('text', { x: c + 4, y: c - r - 3, 'font-size': 12, fill: 'var(--mute)' }, svg, money(v)); }
-  el('line', { x1: c, y1: c - G.r0, x2: c, y2: c - G.R - 6, stroke: 'var(--acc2)', 'stroke-width': 1, 'stroke-dasharray': '3 4' }, svg);
-  el('text', { x: c, y: c - G.R - 12, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600, fill: 'var(--acc2)' }, svg, TT('Halving day'));
-  [['1 year', 0.25], ['2 years', 0.5], ['3 years', 0.75]].forEach(([lb, t]) => { const ang = G.angOf(t), x = t === 0.5 ? c : t < 0.5 ? W - 2 : 2, y = c + (G.R + 18) * Math.sin(ang) + 4; el('text', { x, y: t === 0.5 ? y : c - 8, 'text-anchor': t === 0.5 ? 'middle' : t < 0.5 ? 'end' : 'start', 'font-size': 12, fill: 'var(--mute)' }, svg, TT(lb)); });
-  const paths = G.laps.map((L) => { const pth = el('path', { d: 'M' + L.pts.map(([x, y]) => x.toFixed(1) + ',' + y.toFixed(1)).join('L'), fill: 'none', stroke: SPCOL[L.k - 1], 'stroke-width': L.k === 4 ? 2.6 : 1.8, 'stroke-linejoin': 'round' }, svg); el('title', {}, pth, TT(`Cycle from the ${L.yr} halving`)); return pth; });
-  G.laps.forEach((L) => { const g = el('circle', { cx: L.pkPt[0], cy: L.pkPt[1], r: 4, fill: SPCOL[L.k - 1], stroke: 'var(--bg)', 'stroke-width': 1.5 }, svg); el('title', {}, g, TT(`Peak of the ${L.yr} cycle`) + ': ' + money(Math.pow(10, S.at(L.pk))) + ', ' + fmtDate(M.isoOf(L.pk))); });
-  const [tx, ty] = G.today; el('circle', { cx: tx, cy: ty, r: 7, fill: 'var(--acc)', stroke: 'var(--bg)', 'stroke-width': 2 }, svg);
-  el('text', { x: tx + (tx > c ? 10 : -10), y: ty + 4, 'text-anchor': tx > c ? 'start' : 'end', 'font-size': 13, 'font-weight': 700, fill: 'var(--acc2)' }, svg, money(Math.pow(10, S.at(G.end))));
-  $('spileg').innerHTML = G.laps.map((L) => `<span><i style="background:${SPCOL[L.k - 1]};height:3px"></i>${esc(TT(`Cycle from the ${L.yr} halving`))}</span>`).join('');
-  SPIRAL = paths;
-}
-function spiralPlay() {
-  const ps = SPIRAL || []; if (!ps.length || typeof ps[0].getTotalLength !== 'function' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const lens = ps.map((p) => p.getTotalLength()), tot = lens.reduce((a, b) => a + b, 0), dur = 7000, t0 = performance.now();
-  ps.forEach((p, i) => { p.style.strokeDasharray = lens[i]; p.style.strokeDashoffset = lens[i]; });
-  const step = (now) => { let left = (now - t0) / dur * tot; ps.forEach((p, i) => { p.style.strokeDashoffset = lens[i] - Math.max(0, Math.min(lens[i], left)); left -= lens[i]; }); if (now - t0 < dur) requestAnimationFrame(step); else ps.forEach((p) => { p.style.strokeDasharray = ''; p.style.strokeDashoffset = ''; }); };
-  requestAnimationFrame(step); tk('spiral-play');
-}
-function spiralCard() {
-  const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const g = c.getContext('2d'), F = 'Archivo, system-ui, sans-serif';
-  g.fillStyle = '#111'; g.fillRect(0, 0, 1080, 1350); g.fillStyle = '#f7931a'; g.fillRect(0, 0, 1080, 14);
-  g.fillStyle = '#f4f4f4'; g.font = `800 64px ${F}`; g.fillText(TT('The halving spiral'), 64, 120);
-  g.fillStyle = '#b9b9b9'; g.font = `400 32px ${F}`; cardText(g, TT('One lap for each four-year cycle; further out means a higher price'), 64, 172, 952, 40);
-  const G = spiralGeo(860, 40), ox = 110, oy = 250;
-  g.strokeStyle = '#2b2b2b'; g.lineWidth = 2; for (const v of [100, 1e3, 1e4, 1e5]) { const r = G.rad(Math.log10(v)); g.beginPath(); g.arc(ox + G.c, oy + G.c, r, 0, 2 * Math.PI); g.stroke(); g.fillStyle = '#8a8a8a'; g.font = `400 22px ${F}`; g.fillText(money(v), ox + G.c + 6, oy + G.c - r - 6); }
-  G.laps.forEach((L) => { g.strokeStyle = SPHEX[L.k - 1]; g.lineWidth = L.k === 4 ? 5 : 3.5; g.lineJoin = 'round'; g.beginPath(); L.pts.forEach(([x, y], i) => i ? g.lineTo(ox + x, oy + y) : g.moveTo(ox + x, oy + y)); g.stroke(); });
-  const [tx, ty] = G.today; g.fillStyle = '#f7931a'; g.beginPath(); g.arc(ox + tx, oy + ty, 12, 0, 2 * Math.PI); g.fill();
-  g.font = `800 34px ${F}`; g.textAlign = tx > G.c ? 'left' : 'right'; g.fillText(money(Math.pow(10, S.at(G.end))), ox + tx + (tx > G.c ? 20 : -20), oy + ty + 12); g.textAlign = 'left';
-  G.laps.forEach((L, i) => { const x = 64 + i * 250; g.fillStyle = SPHEX[L.k - 1]; g.fillRect(x, 1158, 40, 6); g.fillStyle = '#d6d6d6'; g.font = `400 26px ${F}`; g.fillText(L.yr, x + 52, 1168); });
-  g.fillStyle = '#f7931a'; g.font = `700 30px ${F}`; g.fillText('bitcoin.kheai.com', 64, 1290); g.fillStyle = '#8a8a8a'; g.font = `400 24px ${F}`; g.textAlign = 'right'; g.fillText(TT('Not financial advice'), 1016, 1290); g.textAlign = 'left';
-  return c;
-}
-if ($('tipcopy')) $('tipcopy').addEventListener('click', async () => { tk('tip-copy'); const a = $('tipaddr').textContent; try { await navigator.clipboard.writeText(a); $('tipok').textContent = ' ' + TT('Copied'); } catch (e) { $('tipok').textContent = ' ' + a; } setTimeout(() => { $('tipok').textContent = ''; }, 2500); });
-if ($('tiplink')) $('tiplink').addEventListener('click', () => tk('tip-open'));
-if ($('mailform')) $('mailform').addEventListener('submit', () => tk('mail-subscribe'));
-$('spiplay').addEventListener('click', () => { if (!SPIRAL) drawSpiral(); spiralPlay(); });
-$('spishare').addEventListener('click', () => { shareCard('spiral').catch(() => {}); });
 
 // ----- Bitcoin and the US economy, and the macro weather card (data/us.json from build/us.js, figures from FRED) -----
 let US = null, USK = 'rates';
@@ -1650,8 +1209,28 @@ async function loadUS() {
   $('ussrc').innerHTML = `<span>${esc(TT('Sources, via FRED (Federal Reserve Bank of St. Louis):'))}</span> <span data-noi18n>Board of Governors of the Federal Reserve System; US Bureau of Labor Statistics;</span> <span>${esc(TT('Federal Reserve Bank of Philadelphia, Manufacturing Business Outlook Survey; Federal Reserve Bank of New York, Empire State Manufacturing Survey.'))}</span>`;
 }
 for (const b of document.querySelectorAll('#usseg button')) b.addEventListener('click', () => { USK = b.dataset.u; for (const x of document.querySelectorAll('#usseg button')) x.setAttribute('aria-pressed', String(x === b)); drawUS(); tk('us-' + USK); });
+
+// ----- Screens drawn when first opened -----
+const TABDRAW = {
+  o: () => { backtestTable(); drawDiary(); },
+  l: () => { drawGame(); drawAlerts(); if (NET.ok) drawNet(); drawSupply(); drawConv(); drawPools(); },
+  d: () => { drawPath(); drawScore(); },
+  y: () => { drawCycles(); drawSpiral(); drawUS(); drawMining(); cycleTable(); eventsTable(); drawDrawdown(); drawSignals(); drawMonths(); drawDays(); drawMyDay(); drawQuiz(); },
+  t: () => { drawNasi(); drawPlist(); drawVS(); drawDCA(); drawStack(); drawGoal(); drawEmbed(); },
+};
 const DRAWN = new Set();
-function drawTab(t) { if (!S || DRAWN.has(t) || !TABDRAW[t]) return; DRAWN.add(t); TABDRAW[t](); }
+// The code for the other screens lives in app-more.js and loads the first time one of them opens, or once the page is idle.
+let MOREP = null;
+function loadMore() {
+  if (window.MORE_OK) return Promise.resolve();
+  if (!MOREP) MOREP = new Promise((res, rej) => { const s = document.createElement('script'), v = (document.querySelector('meta[name="more-v"]') || {}).content || ''; s.src = ROOT + 'app-more.js' + (v ? '?v=' + v : ''); s.onload = () => (window.MORE_OK ? res() : rej(new Error('app-more'))); s.onerror = () => { MOREP = null; rej(new Error('app-more')); }; document.head.appendChild(s); });
+  return MOREP;
+}
+function drawTab(t) {
+  if (!S || DRAWN.has(t) || !TABDRAW[t]) return;
+  if (t !== 'o' && !window.MORE_OK) { loadMore().then(() => drawTab(t)).catch(() => {}); return; }
+  DRAWN.add(t); TABDRAW[t]();
+}
 // ----- Start here, for a first visit -----
 const SKEY = 'btc-seen-start';
 function startInit() { let seen = false; try { seen = !!localStorage.getItem(SKEY); } catch (e) {} if (!seen) $('start').hidden = false; }
@@ -1735,22 +1314,21 @@ async function load() {
   st.h = $('h').value; st.m = $('m').value; st.z = $('z').value; st.damp = +$('damp').value;
   st.asOf = LAST; readHash(); if (wantCur) { setCurrency(wantCur, false); if (!gotT) $('target').value = Math.round(100000 * CUR.rate / 100) * 100; if (!gotP) $('damt').value = Math.round(100 * CUR.rate); } if (st.asOf < M.dayOf('2016-01-01') || st.asOf > LAST) st.asOf = LAST; a.value = st.asOf;
   if (location.hash.startsWith('#v-') && (st.asOf !== LAST || Math.round(st.damp * 100) !== 60)) document.querySelector('details.more').open = true;
-  try { const m = JSON.parse(localStorage.getItem(MDKEY)); if (m && m.iso) { $('mdate').value = m.iso; $('mwhat').value = m.what || ''; } } catch (e) {}
-  drawAll(); chartKeys(); startInit(); loadUS(); if (wantBig) bigOpen(); if (wantSec) secGo(wantSec); offlineNote(); addEventListener('online', offlineNote); addEventListener('offline', offlineNote);
+  drawAll(); chartKeys(); startInit(); loadUS(); const idle = window.requestIdleCallback || ((f) => setTimeout(f, 2500)); idle(() => loadMore().catch(() => {})); if (wantBig) bigOpen(); if (wantSec) secGo(wantSec); offlineNote(); addEventListener('online', offlineNote); addEventListener('offline', offlineNote);
   if ('IntersectionObserver' in window) new IntersectionObserver((en) => { if (en.some((x) => x.isIntersecting)) startNet(); }).observe($('live')); else startNet();
-  new ResizeObserver(() => { drawNasi(); }).observe($('nasichart'));
-  new ResizeObserver(() => { drawPath(); }).observe($('drawsvg')); new ResizeObserver(() => { drawSupply(); }).observe($('supsvg')); new ResizeObserver(() => { drawPlist(); }).observe($('plchart'));
-  new ResizeObserver(() => { drawVS(); }).observe($('vschart'));
-  let dW = 0; new ResizeObserver(() => { const w = $('dayschart').clientWidth; if (w !== dW) { dW = w; drawDays(); } }).observe($('dayschart'));
+  new ResizeObserver(() => { if (DRAWN.has('t')) drawNasi(); }).observe($('nasichart'));
+  new ResizeObserver(() => { if (DRAWN.has('d')) drawPath(); }).observe($('drawsvg')); new ResizeObserver(() => { if (DRAWN.has('l')) drawSupply(); }).observe($('supsvg')); new ResizeObserver(() => { if (DRAWN.has('t')) drawPlist(); }).observe($('plchart'));
+  new ResizeObserver(() => { if (DRAWN.has('t')) drawVS(); }).observe($('vschart'));
+  let dW = 0; new ResizeObserver(() => { const w = $('dayschart').clientWidth; if (w !== dW && DRAWN.has('y')) { dW = w; drawDays(); } }).observe($('dayschart'));
   if (PAGELANG !== 'en') setLang(PAGELANG, true); else if (!CANPAGES && wantLang) setLang(wantLang, true);
   liveP.then(([live, fx]) => applyLive(live, fx)).catch(() => {});
   new ResizeObserver(() => { drawMain(); }).observe($('main'));
-  new ResizeObserver(() => { drawCycles(); }).observe($('cyc'));
-  new ResizeObserver(() => { drawDrawdown(); }).observe($('dd'));
+  new ResizeObserver(() => { if (DRAWN.has('y')) drawCycles(); }).observe($('cyc'));
+  new ResizeObserver(() => { if (DRAWN.has('y')) drawDrawdown(); }).observe($('dd'));
   new ResizeObserver(() => { drawEventPaths(); }).observe($('evpath'));
-  new ResizeObserver(() => { drawDCA(); }).observe($('dca'));
-  new ResizeObserver(() => { drawSignals(); }).observe($('wma'));
-  new ResizeObserver(() => { drawMonths(); }).observe($('mon'));
+  new ResizeObserver(() => { if (DRAWN.has('t')) drawDCA(); }).observe($('dca'));
+  new ResizeObserver(() => { if (DRAWN.has('y')) drawSignals(); }).observe($('wma'));
+  new ResizeObserver(() => { if (DRAWN.has('y')) drawMonths(); }).observe($('mon'));
 }
 
 $('h').addEventListener('change', (e) => { st.h = e.target.value; ZOOM = null; render(); });
@@ -1774,7 +1352,7 @@ addEventListener('claude:export', (e) => e.detail.setRows('#evtab', EVENTS.slice
 $('cUSD').addEventListener('click', () => { setCurrency('USD', true); saveHash(); });
 $('cMYR').addEventListener('click', () => { setCurrency('MYR', true); saveHash(); });
 $('cMore').addEventListener('change', (e) => { setCurrency(e.target.value || 'USD', true); saveHash(); });
-for (const id of ['damt', 'dstart', 'dfreq']) { $(id).addEventListener('input', drawDCA); $(id).addEventListener('change', () => { drawDCA(); saveHash(); }); }
+for (const id of ['damt', 'dstart', 'dfreq']) { $(id).addEventListener('input', () => drawDCA()); $(id).addEventListener('change', () => { drawDCA(); saveHash(); }); }
 $('evmore').addEventListener('click', () => { evAll = !evAll; eventsTable(); });
 $('cat').addEventListener('change', () => { evAll = false; });
 $('tabbar').addEventListener('click', (e) => { const b = e.target.closest('button[data-t]'); if (b) setTab(b.dataset.t, true, true); });
@@ -1797,7 +1375,6 @@ $('shareimg').addEventListener('click', () => { shareCard('outlook').catch(() =>
 $('sharenasi').addEventListener('click', () => { if (NASI) shareCard('nasi').catch(() => {}); });
 $('shareguess').addEventListener('click', () => { shareCard('guess').catch(() => {}); });
 $('plate').addEventListener('input', () => drawNasi());
-drawEvents();
 $('start').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.go) { tk('start-' + b.dataset.go); startDone(); go(b.dataset.go); } else if (b.id === 'startclose') { tk('start-close'); startDone(); } });
 $('find').addEventListener('input', findRun);
 $('find').addEventListener('keydown', (e) => { if ($('findres').hidden) return; const n = findHits.length; if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); findSel = (findSel + (e.key === 'ArrowDown' ? 1 : n - 1)) % Math.max(1, n); $('findres').querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === findSel)); } else if (e.key === 'Enter') { e.preventDefault(); findGo(findSel); } else if (e.key === 'Escape') { $('findres').hidden = true; } });
@@ -1807,7 +1384,7 @@ $('halvcal').addEventListener('click', halvingIcs);
 $('sundaycal').addEventListener('click', () => tk('calendar-sunday'));
 for (const [id, k] of [['cvRM', 'RM'], ['cvUSD', 'USD'], ['cvSAT', 'SAT'], ['cvBTC', 'BTC']]) $(id).addEventListener('input', () => { if ($(id).value !== '') drawConv(k); });
 $('conv').addEventListener('change', () => tk('converter'), { once: true });
-$('quizbox').addEventListener('click', quizClick);
+$('quizbox').addEventListener('click', (e) => quizClick(e));
 $('plsel').addEventListener('change', () => drawPlist());
 $('mdate').addEventListener('change', () => { drawMyDay(); tk('your-day'); }); $('mwhat').addEventListener('input', () => drawMyDay());
 $('sharedraw').addEventListener('click', () => { shareCard('draw').catch(() => {}); });
@@ -1831,4 +1408,3 @@ const onNav = () => { if (S && location.hash.startsWith('#v-') && location.hash 
 addEventListener('hashchange', onNav); addEventListener('popstate', onNav);
 if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude\.(ai|site)|claudeusercontent/.test(location.hostname)) { try { navigator.serviceWorker.register(ROOT + 'sw.js', { scope: ROOT || './' }).catch(() => {}); } catch (e) {} }
 load().catch((err) => { $('answer').textContent = 'The price data could not be loaded. Try reloading the page.'; console.error(err); });
-}

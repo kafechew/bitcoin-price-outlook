@@ -2,7 +2,7 @@
 // figures, in English, Malay and Chinese, under q/. Called by build/pages.js, which passes its helpers.
 // Every sentence goes through T() so lang/ms.json and lang/zh.json can translate it; numbers become {0}, {1}...
 module.exports = function questions(h) {
-  const { T, page, top, foot, fig, sgn, ptsFor, base, esc, usd, rm, pc, fmt, FD, M, S, P, LAST, p, asof, cyc, past, cur, RMI } = h;
+  const { T, page, top, foot, fig, sgn, ptsFor, base, esc, usd, rm, pc, fmt, FD, M, S, P, LAST, p, asof, cyc, past, cur, RMI, FX } = h;
   const yrEnd = (Y) => M.dayOf(`${Y}-12-31`) - LAST;
   let athD = S.day0; for (let x = S.day0; x <= LAST; x++) if (S.at(x) > S.at(athD)) athD = x;
   const ath = P(athD);
@@ -135,6 +135,25 @@ ${why(l)}`,
 <p><a href="${base(l)}halving/">${esc(T(l, 'Next halving'))}</a></p>
 ${why(l)}`,
       og: (l) => ({ big: mult(now4.x), bigLabel: T(l, '2024 cycle peak against halving-day price'), line: T(l, `earlier cycles: ${mult(Math.min(...px))} to ${mult(Math.max(...px))}`), chart: ptsFor(M.dayOf('2012-01-01'), LAST, null) }) });
+  }
+
+
+  // 10-13) one bitcoin in other Southeast Asian currencies, from the ECB's monthly rates (data/fx_monthly.json)
+  for (const [code, sym, name, slug, per] of [['SGD', 'S$', 'Singapore dollars', 'bitcoin-price-in-singapore-dollars', 1], ['IDR', 'Rp', 'Indonesian rupiah', 'bitcoin-price-in-rupiah', 1000], ['THB', '\u0e3f', 'Thai baht', 'bitcoin-price-in-baht', 1], ['PHP', '\u20b1', 'Philippine pesos', 'bitcoin-price-in-pesos', 1]]) {
+    const tab = FX && FX.perUsd && FX.perUsd[code]; if (!tab) continue;
+    const ks = Object.keys(tab).sort(), lastK = ks[ks.length - 1], rate = tab[lastK], at = (d) => tab[M.isoOf(d).slice(0, 7)];
+    const money = (v) => sym + Math.round(v).toLocaleString('en-US'), unit = per === 1 ? `${sym}1` : `${sym}${per.toLocaleString('en-US')}`;
+    const ys = []; for (let y = 2011; y <= +M.isoOf(LAST).slice(0, 4); y++) { const d = M.dayOf(`${y}-01-01`); if (d <= LAST && at(d)) ys.push({ y, v: P(d) * at(d) }); }
+    const satsFor = Math.round(per * 1e8 / (p * rate));
+    Q.push({ slug, kicker: 'Bitcoin question',
+      title: (l) => T(l, `How much is one bitcoin in ${name}?`),
+      answer: (l) => T(l, `About ${money(p * rate)} at the close on ${asof}, using ${rate.toLocaleString('en-US', { maximumFractionDigits: rate < 100 ? 3 : 0 })} ${code} to the US dollar.`) + ' ' + T(l, `${unit} buys about ${satsFor.toLocaleString('en-US')} sats.`),
+      body: (l) => `<div class="figs">${fig(money(p * rate), T(l, `one bitcoin, ${asof}`))}${fig(usd(p), T(l, 'in US dollars'))}${fig(String(rate.toLocaleString('en-US', { maximumFractionDigits: rate < 100 ? 3 : 0 })), T(l, `${code} to one US dollar, monthly average`))}${fig(T(l, `${satsFor.toLocaleString('en-US')} sats`), T(l, `for ${unit}`))}</div>
+<h2>${esc(T(l, `One bitcoin in ${name} on 1 January`))}</h2>
+<div style="overflow-x:auto"><table><thead><tr><th>${esc(T(l, 'Year'))}</th><th>${esc(T(l, 'Price'))}</th></tr></thead><tbody>${ys.slice().reverse().map((x) => `<tr><td>${x.y}</td><td>${esc(money(x.v))}</td></tr>`).join('')}</tbody></table></div>
+<p>${esc(T(l, 'Prices are daily closes in US dollars turned into the local currency at that month\u2019s average rate, from the European Central Bank\u2019s euro reference rates.'))}</p>
+${why(l)}`,
+      og: (l) => ({ big: money(p * rate), bigLabel: T(l, `one bitcoin, ${asof}`), line: T(l, `${usd(p)} at ${rate.toLocaleString('en-US', { maximumFractionDigits: rate < 100 ? 2 : 0 })} ${code} to the dollar`), chart: ptsFor(LAST - 2 * 365, LAST, LAST) }) });
   }
 
   return Q;

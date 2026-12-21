@@ -310,7 +310,8 @@ ${foot(l, 'Prices are daily closes in US dollars from Coin Metrics and Bitstamp,
 <main class="wrap"><ul>${MY.map((x) => `<li><a href="${base(l)}myth/${x.slug}.html">${esc(T(l, x.claim))}</a>: <b>${esc(T(l, { yes: 'True so far', mostly: 'Mostly true', mixed: 'Partly true', no: 'Not supported by the data' }[x.v]))}</b></li>`).join('')}</ul></main>
 ${foot(l, 'Past patterns are not promises.')}`, { crumb: null }); };
   // ----- question pages (build/questions.js) and their list -----
-  const QS = require(path.join(R, 'build/questions.js'))({ T, page, top, foot, fig, sgn, ptsFor, base, esc, usd, rm, pc, fmt, FD, M, S, P, LAST, p, asof, cyc, past, cur, RMI });
+  const FX = (() => { try { return JSON.parse(fs.readFileSync(path.join(R, 'data/fx_monthly.json'), 'utf8')); } catch (e) { return null; } })();
+  const QS = require(path.join(R, 'build/questions.js'))({ T, page, top, foot, fig, sgn, ptsFor, base, esc, usd, rm, pc, fmt, FD, M, S, P, LAST, p, asof, cyc, past, cur, RMI, FX });
   const qPage = (l, q) => {
     const rel = `q/${q.slug}.html`, title = q.title(l), ans = q.answer(l);
     const others = QS.filter((x) => x !== q).map((x) => `<li><a href="${base(l)}q/${x.slug}.html">${esc(x.title(l))}</a></li>`).join('');

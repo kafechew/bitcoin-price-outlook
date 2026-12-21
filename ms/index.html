@@ -6,6 +6,7 @@
 <title>Ramalan harga bitcoin daripada kitaran halving | Tinjauan harga bitcoin</title>
 <meta name="claude:search" content="An interactive Bitcoin price forecast built from daily prices since 2010, the four halving cycles and 50 dated market events. It opens with a plain one-line forecast and a chart, then lets you pick a horizon and model, check the odds of reaching a target price by a date, and move a time machine back to test the models against what really happened. Includes a cycle overlay chart, an event list, the models' track record and a link to share any view. Also shows prices in US dollars or Malaysian ringgit, a where-are-we gauge comparing this fall with past bear markets, the average path after each kind of event, and a regular-buy calculator, bottom signals such as the 200-week average, odds of a further fall, month-of-year patterns, a weekly forecast diary, phone tabs, a 30-second summary at the top and tap-to-explain notes for terms. Also a live bitcoin network screen (blocks, fees, mining power, halving countdown from mempool.space), a weekly guess-the-price game against the model, a nasi lemak index, bitcoin against gold, US shares and cash in ringgit, a daily-moves calendar, a history replay, in-page price alerts, English, Malay and Chinese text, a share picture of today's outlook, and a scrolling story of bitcoin since 2010.">
 <meta name="theme-color" content="#111111">
+<meta name="more-v" content="de67eaa113">
 <meta name="description" content="Di mana bitcoin mungkin berada dalam setahun, daripada 16 tahun harga harian, empat kitaran halving dan 50 peristiwa pasaran, dengan kebarangkalian, paparan rangkaian langsung dan rekod prestasi yang jujur. Dalam dolar AS dan ringgit.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bitcoin price outlook">
@@ -45,7 +46,7 @@ header .wrap{padding-top:22px;padding-bottom:20px}
 h1{font-family:Archivo;font-stretch:112%;font-weight:800;font-size:clamp(28px,5vw,48px);line-height:1.05;margin:0 0 12px}
 .wx{list-style:none;padding:0;margin:10px 0;display:grid;gap:2px;background:var(--line);border:2px solid var(--line)}.wx li{background:var(--bg);padding:10px 12px}.wx b{display:block;font-size:17px}.wx span{display:block;color:var(--mute);font-size:14px}
 .useg{display:inline-flex;flex-wrap:wrap;margin:6px 0 4px}.useg button{border-width:2px;margin:0 -2px -2px 0}.useg button[aria-pressed=true]{background:var(--acc);color:#111;border-color:var(--acc)}
-#uschart{width:100%;height:auto;display:block}
+#uschart,#minechart{width:100%;height:auto;display:block}
 .spwrap{max-width:560px;margin:8px auto}.spwrap svg{width:100%;height:auto;display:block}
 .extras{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:8px 0 18px}
 .extras:not(:has(.xbox:not([hidden]))){display:none}
@@ -547,6 +548,15 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     <p class="note" id="ussrc"></p>
   </section>
 
+  <section id="mining" data-tab="y" hidden>
+    <h2>Gambaran perlombongan</h2>
+    <p class="sub">Harga bitcoin (oren, skala kiri) dan jumlah kuasa pengkomputeran pelombongnya (biru, skala kanan, dalam exahash sesaat), sejak 2014. Tempoh berlorek ialah &quot;tekanan pelombong&quot;: apabila kuasa perlombongan 30 hari terakhir jatuh di bawah 60 hari terakhir, selalunya kerana pelombong mematikan mesin yang tidak lagi menguntungkan.</p>
+    <div class="chartbox"><svg id="minechart" role="img" aria-label="Harga bitcoin dan kuasa perlombongan sejak 2014,, dengan tempoh tekanan pelombong dilorek"></svg></div>
+    <div class="legend" id="mineleg"></div>
+    <div class="kpis" id="minekpi"></div>
+    <p class="note" id="minenote"></p>
+  </section>
+
   <section id="events" data-tab="y">
     <h2>Peristiwa yang menggerakkan harga</h2>
     <p class="sub" id="evsub"></p>
@@ -779,14 +789,14 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
   </div>
   <p><b>Ini bukan nasihat kewangan.</b> Model-model ini menggambarkan corak masa lalu. Bitcoin baru melalui empat halving, jadi setiap corak kitaran bergantung pada tiga atau empat contoh, dan berita boleh menggerakkan harga jauh di luar mana-mana julat di sini. Jangan pertaruhkan wang yang anda tidak mampu kehilangan.</p>
   <p>Harga: harga tutup harian dalam dolar AS, 18 Jul 2010 hingga 23 Mei 2026 daripada <a href="https://github.com/coinmetrics/data">arkib data percuma Coin Metrics</a> (CC BY-NC 4.0), kemudian <a href="https://github.com/ff137/bitstamp-btcusd-minute-data">data minit Bitstamp</a>, dikemas kini setiap minggu. Jika boleh, halaman ini menambah harga langsung hari ini daripada <a href="https://www.coingecko.com/">CoinGecko</a> atau <a href="https://www.coinbase.com/">Coinbase</a>. Peristiwa: setiap satu dipautkan ke sumbernya. Tarikh halving seterusnya ialah anggaran berdasarkan ketinggian blok. <span id="status"></span></p>
-  <p><a href="learn.html">Bitcoin dalam 5 minit</a> · <a href="prediction-2027.html">Ramalan untuk 2027</a> · <a href="prediction-2028.html">Ramalan untuk 2028</a> · <a href="q/">Soalan dijawab</a> · <a href="year/">Year by year</a> · <a href="myth/">Myth checks</a> · <a href="halving/">Halving seterusnya</a> · <a href="event/">Semua peristiwa</a> · <a href="week/">Rumusan mingguan</a> · <a href="how-it-was-made.html">Bagaimana ini dibuat</a> · <a href="api/">API</a> · <a href="privacy.html">Privasi</a></p>
+  <p><a href="learn.html">Bitcoin dalam 5 minit</a> · <a href="prediction-2027.html">Ramalan untuk 2027</a> · <a href="prediction-2028.html">Ramalan untuk 2028</a> · <a href="q/">Soalan dijawab</a> · <a href="year/">Tahun demi tahun</a> · <a href="myth/">Semakan mitos</a> · <a href="halving/">Halving seterusnya</a> · <a href="event/">Semua peristiwa</a> · <a href="week/">Rumusan mingguan</a> · <a href="how-it-was-made.html">Bagaimana ini dibuat</a> · <a href="api/">API</a> · <a href="privacy.html">Privasi</a></p>
   <p id="countnote" hidden>Lawatan dikira dengan GoatCounter, tanpa kuki atau data peribadi.</p>
 </footer>
 
 <script src="../models.js"></script>
 <script src="../count.js" defer></script>
 <script src="../i18n.js"></script>
-<script src="../app.js?v=2e50080e73"></script>
+<script src="../app.js?v=6441e8a699"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

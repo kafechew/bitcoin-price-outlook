@@ -131,6 +131,8 @@ const stamp = M.isoOf(LAST).replace(/-/g, '');
 // cache-bust the page script so a new index.html never runs an old app.js
 const appv = require('crypto').createHash('sha1').update(rd('app.js')).digest('hex').slice(0, 10);
 idx = idx.replace(/app\.js\?v=[0-9a-f]+/, `app.js?v=${appv}`);
+const morev = require('crypto').createHash('sha1').update(rd('app-more.js')).digest('hex').slice(0, 10);
+idx = idx.replace(/<meta name="more-v" content="[0-9a-f]*">/, `<meta name="more-v" content="${morev}">`);
 idx = idx.replace(/og\.png(\?v=\d+)?"/g, `og.png?v=${stamp}"`);
 fs.writeFileSync(path.join(R, 'index.html'), idx);
 let st = rd('story.html'); st = put(st, 'steps', SC.build(S, LAST, EV).html); st = st.replace(/og\.png(\?v=\d+)?"/g, `og.png?v=${stamp}"`); fs.writeFileSync(path.join(R, 'story.html'), st);
