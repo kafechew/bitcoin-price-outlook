@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path');
 
 module.exports = function build(c) {
-  const { CFG = {}, BT, R, S, M, P, EV, RMI, LAST, cyc, past, cur, lowFall, now, p, asof, b365, measured, weeks, I18, fmt, usd, rm, pc, esc, SITE, missing } = c;
+  const { CFG = {}, USD = null, BT, R, S, M, P, EV, RMI, LAST, cyc, past, cur, lowFall, now, p, asof, b365, measured, weeks, I18, fmt, usd, rm, pc, esc, SITE, missing } = c;
   const LANGS = ['en', 'ms', 'zh'], HTML_LANG = { en: 'en', ms: 'ms', zh: 'zh-Hans' };
   const DICT = { ms: JSON.parse(fs.readFileSync(path.join(R, 'lang/ms.json'), 'utf8')), zh: JSON.parse(fs.readFileSync(path.join(R, 'lang/zh.json'), 'utf8')) };
   const T = (l, s) => {
@@ -73,6 +73,7 @@ h1{font-size:clamp(26px,4.5vw,38px);line-height:1.15;margin:8px 0}
 h2{font-size:22px;margin:28px 0 8px}
 .figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin:16px 0}
 .ans{font-size:19px;font-weight:600;line-height:1.4}
+.verdict{display:inline-block;font-weight:700;padding:4px 10px;border:2px solid var(--acc);margin:6px 0 0}
 .figs div{background:var(--bg);padding:10px 12px}.figs b{display:block;font-size:24px;line-height:1.2}.figs span{font-size:14px;color:var(--mute)}
 a{color:var(--acc2)}
 a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -95,7 +96,7 @@ ${body}
   // the top bar and the footer, shared by every page
   const langLinks = (l, rel) => `<span class="lang">${LANGS.filter((x) => x !== l).map((x) => `<a href="${base(x)}${rel}" hreflang="${HTML_LANG[x]}" lang="${HTML_LANG[x]}">${{ en: 'English', ms: 'Bahasa Melayu', zh: '中文' }[x]}</a>`).join(' \u00b7 ')}</span>`;
   const top = (l, rel, extra = '') => `${langLinks(l, rel)}<a href="${base(l)}">\u2190 ${esc(T(l, 'Bitcoin price outlook'))}</a>${extra}`;
-  const foot = (l, lead) => `<footer class="wrap">${lead ? esc(T(l, lead)) + ' ' : ''}${esc(T(l, 'Nothing here is financial advice.'))}<br><a href="${base(l)}learn.html">${esc(T(l, 'Bitcoin in 5 minutes'))}</a> \u00b7 <a href="${base(l)}prediction-2027.html">${esc(T(l, 'Prediction for 2027'))}</a> \u00b7 <a href="${base(l)}prediction-2028.html">${esc(T(l, 'Prediction for 2028'))}</a> \u00b7 <a href="${base(l)}q/">${esc(T(l, 'Questions answered'))}</a> \u00b7 <a href="${base(l)}halving/">${esc(T(l, 'Next halving'))}</a> \u00b7 <a href="${base(l)}event/">${esc(T(l, 'All events'))}</a> \u00b7 <a href="${base(l)}week/">${esc(T(l, 'Weekly recaps'))}</a> \u00b7 <a href="${base(l)}how-it-was-made.html">${esc(T(l, 'How this was made'))}</a> \u00b7 <a href="${SITE}api/">API</a> \u00b7 <a href="${base(l)}privacy.html">${esc(T(l, 'Privacy'))}</a>${l === 'en' ? '' : `<br>${esc(T(l, 'This translation was made with AI and has not been checked by a native speaker.'))}`}</footer>`;
+  const foot = (l, lead) => `<footer class="wrap">${lead ? esc(T(l, lead)) + ' ' : ''}${esc(T(l, 'Nothing here is financial advice.'))}<br><a href="${base(l)}learn.html">${esc(T(l, 'Bitcoin in 5 minutes'))}</a> \u00b7 <a href="${base(l)}prediction-2027.html">${esc(T(l, 'Prediction for 2027'))}</a> \u00b7 <a href="${base(l)}prediction-2028.html">${esc(T(l, 'Prediction for 2028'))}</a> \u00b7 <a href="${base(l)}q/">${esc(T(l, 'Questions answered'))}</a> \u00b7 <a href="${base(l)}year/">${esc(T(l, 'Year by year'))}</a> \u00b7 <a href="${base(l)}myth/">${esc(T(l, 'Myth checks'))}</a> \u00b7 <a href="${base(l)}halving/">${esc(T(l, 'Next halving'))}</a> \u00b7 <a href="${base(l)}event/">${esc(T(l, 'All events'))}</a> \u00b7 <a href="${base(l)}week/">${esc(T(l, 'Weekly recaps'))}</a> \u00b7 <a href="${base(l)}how-it-was-made.html">${esc(T(l, 'How this was made'))}</a> \u00b7 <a href="${SITE}api/">API</a> \u00b7 <a href="${base(l)}privacy.html">${esc(T(l, 'Privacy'))}</a>${l === 'en' ? '' : `<br>${esc(T(l, 'This translation was made with AI and has not been checked by a native speaker.'))}`}</footer>`;
   const fig = (b, t) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`;
   const cat = (l, k) => T(l, { adoption: 'adoption', 'hack/failure': 'hack or failure', 'leverage/liquidation': 'leverage and liquidations', macro: 'the wider economy', 'market structure': 'market structure', policy: 'policy', regulation: 'regulation' }[k] || k);
 
@@ -283,6 +284,31 @@ ${foot(l, '')}`;
   };
 
 
+
+  // ----- year pages (build/years.js) -----
+  const YR = require(path.join(R, 'build/years.js'))({ T, page, top, foot, fig, sgn, ptsFor, base, esc, usd, rm, pc, fmt, FD, M, S, P, LAST, asof, EVS, RMI });
+
+  // ----- myth checks (build/myths.js) -----
+  const MY = require(path.join(R, 'build/myths.js'))({ T, fig, sgn, ptsFor, esc, usd, pc, fmt, FD, M, S, P, LAST, asof, past, cur, USD });
+  const mythPage = (l, x) => {
+    const rel = `myth/${x.slug}.html`, claim = T(l, x.claim), verdict = T(l, { yes: 'True so far', mostly: 'Mostly true', mixed: 'Partly true', no: 'Not supported by the data' }[x.v]), ans = x.answer(l);
+    const others = MY.filter((y) => y !== x).map((y) => `<li><a href="${base(l)}myth/${y.slug}.html">${esc(T(l, y.claim))}</a></li>`).join('');
+    const t = T(l, 'Myth check') + ': ' + claim;
+    const body = `<header><div class="wrap">${top(l, rel)}<h1>${esc(t)}</h1><p class="verdict v-${x.v}">${esc(T(l, 'Verdict'))}: ${esc(verdict)}</p><p class="ans">${esc(ans)}</p></div></header>
+<main class="wrap">
+${x.body(l)}
+<h2>${esc(T(l, 'Why no one can know'))}</h2>
+<p>${esc(T(l, 'Bitcoin has had only four halvings, so every pattern here rests on a handful of examples, and news can push the price far outside any range. The figures update every Sunday as new prices come in. Nothing here is financial advice.'))}</p>
+<h2>${esc(T(l, 'More myth checks'))}</h2>
+<ul>${others}</ul>
+</main>
+${foot(l, 'Prices are daily closes in US dollars from Coin Metrics and Bitstamp, updated every Sunday. Past patterns are not promises.')}`;
+    return page(l, t + ' | ' + T(l, 'Bitcoin price outlook'), verdict + '. ' + ans, rel, body, { type: 'Article', crumb: [T(l, 'Myth checks'), 'myth/'], faq: [claim + '?', verdict + '. ' + ans], og: { name: `myth/${x.slug}`, kicker: T(l, 'Myth check') + ' \u00b7 ' + verdict, title: claim, line: T(l, `checked against daily closes to ${asof}`), ...x.og(l) } });
+  };
+  const mythIndex = (l) => { const t = T(l, 'Bitcoin myth checks'), d = T(l, 'Common claims about bitcoin\u2019s price, tested against every daily close since 2010 and checked again every Sunday.');
+    return page(l, t + ' | ' + T(l, 'Bitcoin price outlook'), d, 'myth/', `<header><div class="wrap">${top(l, 'myth/')}<h1>${esc(t)}</h1><p>${esc(d)}</p></div></header>
+<main class="wrap"><ul>${MY.map((x) => `<li><a href="${base(l)}myth/${x.slug}.html">${esc(T(l, x.claim))}</a>: <b>${esc(T(l, { yes: 'True so far', mostly: 'Mostly true', mixed: 'Partly true', no: 'Not supported by the data' }[x.v]))}</b></li>`).join('')}</ul></main>
+${foot(l, 'Past patterns are not promises.')}`, { crumb: null }); };
   // ----- question pages (build/questions.js) and their list -----
   const QS = require(path.join(R, 'build/questions.js'))({ T, page, top, foot, fig, sgn, ptsFor, base, esc, usd, rm, pc, fmt, FD, M, S, P, LAST, p, asof, cyc, past, cur, RMI });
   const qPage = (l, q) => {
@@ -351,9 +377,13 @@ ${foot(l, 'Past patterns are not promises.')}`));
     out(l, 'privacy.html', privacyPage(l));
     QS.forEach((q) => out(l, `q/${q.slug}.html`, qPage(l, q)));
     out(l, 'q/index.html', qIndex(l));
+    YR.Y.forEach((x, i) => out(l, `year/${x.y}.html`, YR.pageOf(l, x, i)));
+    out(l, 'year/index.html', YR.index(l));
+    MY.forEach((x) => out(l, `myth/${x.slug}.html`, mythPage(l, x)));
+    out(l, 'myth/index.html', mythIndex(l));
   }
   out('en', 'api/index.html', apiPage().replace(/<link rel="alternate" hreflang="(ms|zh-Hans|x-default)"[^>]*>\n?/g, '').replace(/<span class="lang">[\s\S]*?<\/span>/, ''));
-  pages.push('week/', ...weeks.map((w) => `week/${w.made}.html`), 'event/', ...EVS.map((e) => `event/${e.slug}.html`), 'halving/', 'learn.html', 'prediction-2027.html', 'prediction-2028.html', 'how-it-was-made.html', 'privacy.html', 'q/', ...QS.map((q) => `q/${q.slug}.html`));
+  pages.push('week/', ...weeks.map((w) => `week/${w.made}.html`), 'event/', ...EVS.map((e) => `event/${e.slug}.html`), 'halving/', 'learn.html', 'prediction-2027.html', 'prediction-2028.html', 'how-it-was-made.html', 'privacy.html', 'q/', ...QS.map((q) => `q/${q.slug}.html`), 'year/', ...YR.Y.map((x) => `year/${x.y}.html`), 'myth/', ...MY.map((x) => `myth/${x.slug}.html`));
   fs.writeFileSync(path.join(R, 'data/og_pages.json'), JSON.stringify(OGS));
   return { recaps: recapsEn, pages, EVS, QS: QS.map((q) => ({ rel: `q/${q.slug}.html`, title: q.title('en'), answer: q.answer('en') })) };
 };

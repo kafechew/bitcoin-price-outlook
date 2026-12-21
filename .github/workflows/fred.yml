@@ -1,4 +1,4 @@
-name: Weekly US data from FRED
+name: Weekly US data from FRED and exchange rates from the ECB
 on:
   schedule:
     - cron: '17 12 * * 6'   # Saturdays 12:17 UTC, the day before the Sunday refresh
@@ -11,13 +11,18 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - name: Download the ECB exchange rates
+        run: |
+          curl -fsSL --retry 3 --max-time 90 "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip" -o /tmp/ecb.zip \
+            && unzip -o -q /tmp/ecb.zip -d /tmp/ecb && python3 -I build/ecb.py /tmp/ecb/eurofxref-hist.csv \
+            || echo "ecb: not updated, kept the old file"
       - name: Download the US series
         run: bash build/fred.sh
       - name: Rebuild the app's monthly table
         run: node -e "require('./build/us.js')(process.cwd())"
       - name: Save them if anything changed
         run: |
-          git add data/us data/us.json
+          git add -A data/us data/us.json; [ -f data/fx_monthly.json ] && git add data/fx_monthly.json
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

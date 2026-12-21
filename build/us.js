@@ -7,7 +7,7 @@ module.exports = function us(R) {
   const read = (id) => { const f = path.join(dir, id + '.csv'); if (!fs.existsSync(f)) return null; const m = {}, n = {};
     for (const line of fs.readFileSync(f, 'utf8').trim().split('\n').slice(1)) { const [d, v] = line.split(','); const x = parseFloat(v); if (!d || isNaN(x)) continue; const k = d.slice(0, 7); m[k] = (m[k] || 0) + x; n[k] = (n[k] || 0) + 1; }
     for (const k in m) m[k] /= n[k]; return m; };   // monthly average (daily series become monthly)
-  const S = { m2: read('M2SL'), ff: read('FEDFUNDS'), cpi: read('CPIAUCSL'), un: read('UNRATE'), usd: read('DTWEXBGS'), philly: read('GACDFSA066MSFRBPHI'), empire: read('GACDINA066MSFRBNY') };
+  const S = { m2: read('M2SL'), ff: read('FEDFUNDS'), cpi: read('CPIAUCSL'), un: read('UNRATE'), usd: read('DTWEXBGS'), philly: read('GACDFSA066MSFRBPHI'), empire: read('GACDISA066MSFRBNY') };
   if (!Object.values(S).some(Boolean)) return null;
   const btc = {}; for (const line of fs.readFileSync(path.join(R, 'data/btc_daily.csv'), 'utf8').trim().split('\n').slice(1)) { const [d, v] = line.split(','); btc[d.slice(0, 7)] = +v; }   // last close of each month
   const months = Object.keys(btc).sort(), last = {};
