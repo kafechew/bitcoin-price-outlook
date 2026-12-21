@@ -3,5 +3,6 @@
   "buttondown": "",
   "lightning": "kheai@coinos.io",
   "showcase": true,
-  "showcaseLink": "https://kheai.com/"
+  "showcaseLink": "https://kheai.com/",
+  "liveApi": ""
 }

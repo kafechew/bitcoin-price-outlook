@@ -83,7 +83,9 @@ if (CFG.buttondown && !BD) console.log('site.json: buttondown should be a Button
 if (CFG.lightning && !LN) console.log('site.json: lightning should be a Lightning address like name@example.com; the tip jar stays off');
 if (CFG.showcase === true && !SHOW) console.log('site.json: showcaseLink should be an https link; the kheai panel stays off');
 const USD = require(path.join(R, 'build/us.js'))(R);   // data/us.json from the weekly FRED download, if there is one
-const PG = require(path.join(R, 'build/pages.js'))({ CFG: { BD, LN, SHOW }, BT, R, S, M, P, EV, RMI, LAST, cyc, past, cur, lowFall, now, p, asof, b365, measured, weeks, I18, fmt, usd, rm, pc, esc, SITE, missing });
+const LIVE = /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}$/i.test(CFG.liveApi || '') ? CFG.liveApi : '';
+const PG = require(path.join(R, 'build/pages.js'))({ CFG: { BD, LN, SHOW, LIVE }, BT, R, S, M, P, EV, RMI, LAST, cyc, past, cur, lowFall, now, p, asof, b365, measured, weeks, I18, fmt, usd, rm, pc, esc, SITE, missing });
+require(path.join(R, 'build/api.js'))({ R, S, M, P, LAST, EV: PG.EVS, SITE });
 // llms.txt: a short plain-text map of the site for AI tools, with this week's answers
 fs.writeFileSync(path.join(R, 'llms.txt'), `# Bitcoin price outlook
 
@@ -106,6 +108,13 @@ As of the close on ${asof}: bitcoin was ${usd(p)}. ${answer.replace(/<[^>]+>/g, 
 
 ` + PG.QS.map((q) => `- [${q.title}](${SITE}${q.rel}): ${q.answer}`).join('\n') + `
 
+## API
+
+- [API docs](${SITE}api/): free read-only JSON, rebuilt every Sunday
+- [latest.json](${SITE}api/v1/latest.json): price, record, halving countdown and the forecast at 3, 6, 12 and 24 months
+- [odds.json](${SITE}api/v1/odds.json): chance of closing above round prices at quarter ends
+- [OpenAPI description](${SITE}api/v1/openapi.json)
+` + (LIVE ? `- [Live odds](${LIVE}/odds?price=100000&date=2027-12-31): the chance for any price and date\n- MCP server (Streamable HTTP): ${LIVE}/mcp\n` : '') + `
 ## Data
 
 - [Daily closes in US dollars](${SITE}data/btc_daily.csv): Coin Metrics to May 2026 (CC BY-NC 4.0), Bitstamp after that; for non-commercial use
@@ -155,7 +164,7 @@ for (const [l, cfg] of Object.entries(LANGS)) {
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(R, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
   ['', 'ms/', 'zh/'].map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod>${['', 'ms/', 'zh/'].map((h, i) => `<xhtml:link rel="alternate" hreflang="${['en', 'ms', 'zh-Hans'][i]}" href="${SITE}${h}"/>`).join('')}</url>\n`).join('') +
-  `  <url><loc>${SITE}story.html</loc><lastmod>${today}</lastmod></url>\n` + PG.pages.map((u) => `  <url><loc>${SITE}${u}</loc>${['', 'ms/', 'zh/'].map((h, k) => `<xhtml:link rel="alternate" hreflang="${['en', 'ms', 'zh-Hans'][k]}" href="${SITE}${h}${u}"/>`).join('')}</url>\n` + ['ms/', 'zh/'].map((h) => `  <url><loc>${SITE}${h}${u}</loc></url>\n`).join('')).join('') + '</urlset>\n');
+  `  <url><loc>${SITE}story.html</loc><lastmod>${today}</lastmod></url>\n  <url><loc>${SITE}api/</loc><lastmod>${today}</lastmod></url>\n` + PG.pages.map((u) => `  <url><loc>${SITE}${u}</loc>${['', 'ms/', 'zh/'].map((h, k) => `<xhtml:link rel="alternate" hreflang="${['en', 'ms', 'zh-Hans'][k]}" href="${SITE}${h}${u}"/>`).join('')}</url>\n` + ['ms/', 'zh/'].map((h) => `  <url><loc>${SITE}${h}${u}</loc></url>\n`).join('')).join('') + '</urlset>\n');
 const fan = []; for (let k = 10; k <= 365; k += 10) { const a = M.forecast(S, LAST, k, 0.6).bl.at; fan.push([LAST + k, a.lo, a.mid, a.hi]); }
 const hist = []; for (let d = M.dayOf('2020-01-01'); d <= LAST; d += 3) hist.push([d, S.at(d)]);
 fs.writeFileSync(path.join(R, 'data/snapshot.json'), JSON.stringify({ asof: M.isoOf(LAST), asofText: asof, price: Math.round(p), ath: Math.round(P(ath)), fall: Math.round((1 - p / P(ath)) * 100), lo: Math.round(Math.pow(10, f1.lo)), mid: Math.round(Math.pow(10, f1.mid)), hi: Math.round(Math.pow(10, f1.hi)), day: now, toNext, sats: Math.round(sats), fx: +fxNow.toFixed(4), hist, fan }));

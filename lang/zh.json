@@ -1184,5 +1184,6 @@
 "Bitcoin's next year: median {0} from {1} months in {2} separate stretch": "比特币未来一年：中位数{0}，来自{2}段独立时期中的{1}个月",
 "Bitcoin's next year: median {0} from {1} months in {2} separate stretches": "比特币未来一年：中位数{0}，来自{2}段独立时期中的{1}个月",
 "Bitcoin's next year: median {0}, from {1} months in {2} separate stretches": "比特币未来一年：中位数{0}，来自{2}段独立时期中的{1}个月",
-"Bitcoin's next year: median {0}, from {1} months in {2} separate stretch": "比特币未来一年：中位数{0}，来自{2}段独立时期中的{1}个月"
+"Bitcoin's next year: median {0}, from {1} months in {2} separate stretch": "比特币未来一年：中位数{0}，来自{2}段独立时期中的{1}个月",
+"API": "API"
 }

@@ -95,7 +95,7 @@ ${body}
   // the top bar and the footer, shared by every page
   const langLinks = (l, rel) => `<span class="lang">${LANGS.filter((x) => x !== l).map((x) => `<a href="${base(x)}${rel}" hreflang="${HTML_LANG[x]}" lang="${HTML_LANG[x]}">${{ en: 'English', ms: 'Bahasa Melayu', zh: '中文' }[x]}</a>`).join(' \u00b7 ')}</span>`;
   const top = (l, rel, extra = '') => `${langLinks(l, rel)}<a href="${base(l)}">\u2190 ${esc(T(l, 'Bitcoin price outlook'))}</a>${extra}`;
-  const foot = (l, lead) => `<footer class="wrap">${lead ? esc(T(l, lead)) + ' ' : ''}${esc(T(l, 'Nothing here is financial advice.'))}<br><a href="${base(l)}learn.html">${esc(T(l, 'Bitcoin in 5 minutes'))}</a> \u00b7 <a href="${base(l)}prediction-2027.html">${esc(T(l, 'Prediction for 2027'))}</a> \u00b7 <a href="${base(l)}prediction-2028.html">${esc(T(l, 'Prediction for 2028'))}</a> \u00b7 <a href="${base(l)}q/">${esc(T(l, 'Questions answered'))}</a> \u00b7 <a href="${base(l)}halving/">${esc(T(l, 'Next halving'))}</a> \u00b7 <a href="${base(l)}event/">${esc(T(l, 'All events'))}</a> \u00b7 <a href="${base(l)}week/">${esc(T(l, 'Weekly recaps'))}</a> \u00b7 <a href="${base(l)}how-it-was-made.html">${esc(T(l, 'How this was made'))}</a> \u00b7 <a href="${base(l)}privacy.html">${esc(T(l, 'Privacy'))}</a>${l === 'en' ? '' : `<br>${esc(T(l, 'This translation was made with AI and has not been checked by a native speaker.'))}`}</footer>`;
+  const foot = (l, lead) => `<footer class="wrap">${lead ? esc(T(l, lead)) + ' ' : ''}${esc(T(l, 'Nothing here is financial advice.'))}<br><a href="${base(l)}learn.html">${esc(T(l, 'Bitcoin in 5 minutes'))}</a> \u00b7 <a href="${base(l)}prediction-2027.html">${esc(T(l, 'Prediction for 2027'))}</a> \u00b7 <a href="${base(l)}prediction-2028.html">${esc(T(l, 'Prediction for 2028'))}</a> \u00b7 <a href="${base(l)}q/">${esc(T(l, 'Questions answered'))}</a> \u00b7 <a href="${base(l)}halving/">${esc(T(l, 'Next halving'))}</a> \u00b7 <a href="${base(l)}event/">${esc(T(l, 'All events'))}</a> \u00b7 <a href="${base(l)}week/">${esc(T(l, 'Weekly recaps'))}</a> \u00b7 <a href="${base(l)}how-it-was-made.html">${esc(T(l, 'How this was made'))}</a> \u00b7 <a href="${SITE}api/">API</a> \u00b7 <a href="${base(l)}privacy.html">${esc(T(l, 'Privacy'))}</a>${l === 'en' ? '' : `<br>${esc(T(l, 'This translation was made with AI and has not been checked by a native speaker.'))}`}</footer>`;
   const fig = (b, t) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`;
   const cat = (l, k) => T(l, { adoption: 'adoption', 'hack/failure': 'hack or failure', 'leverage/liquidation': 'leverage and liquidations', macro: 'the wider economy', 'market structure': 'market structure', policy: 'policy', regulation: 'regulation' }[k] || k);
 
@@ -302,6 +302,31 @@ ${foot(l, 'Prices are daily closes in US dollars from Coin Metrics and Bitstamp,
 <main class="wrap"><ul>${QS.map((x) => `<li><a href="${base(l)}q/${x.slug}.html">${esc(x.title(l))}</a><br><small>${esc(x.answer(l))}</small></li>`).join('')}</ul></main>
 ${foot(l, 'Past patterns are not promises.')}`, { crumb: null });
 
+
+  // ----- the API docs page (English only, like most developer docs) -----
+  const apiPage = () => {
+    const l = 'en', rel = 'api/', A = SITE + 'api/v1/', code = (t) => `<pre><code>${esc(t)}</code></pre>`;
+    const live = CFG.LIVE || '';
+    const body = `<header><div class="wrap">${top(l, rel)}<h1>Bitcoin price outlook API</h1><p class="ans">Free, read-only JSON with the same figures as the app, rebuilt every Sunday. No key and no sign-up.</p></div></header>
+<main class="wrap">
+<h2>Files</h2>
+<ul><li><a href="${A}latest.json">latest.json</a>: the last daily close, the record, the halving countdown and the forecast at 3, 6, 12 and 24 months from each of the three models and their blend.</li>
+<li><a href="${A}odds.json">odds.json</a>: the chance of closing above round prices from $20,000 to $300,000 at each of the next nine quarter ends.</li>
+<li><a href="${A}forecast.json">forecast.json</a>: the blend forecast week by week for two years, as an 80% range and its middle.</li>
+<li><a href="${A}events.json">events.json</a>: ${EVS.length} dated market events with the price 30 and 90 days later.</li>
+<li><a href="${SITE}data/btc_daily.csv">btc_daily.csv</a>: one close a day since 18 July 2010.</li>
+<li><a href="${A}openapi.json">openapi.json</a>: an OpenAPI 3.1 description of the files.</li></ul>
+<h2>Example</h2>
+${code(`curl ${A}latest.json`)}
+<p>Every file starts with a <code>meta</code> block giving the date of the last close it uses. Prices are in US dollars, and chances are between 0 and 1.</p>
+${live ? `<h2>Live odds and MCP</h2>
+<p>For any price and date, ask the live API: <code>${esc(live)}/odds?price=100000&amp;date=2027-12-31</code>. AI apps that speak the Model Context Protocol can connect to <code>${esc(live)}/mcp</code>, which offers the outlook, the odds for any price and date, the halving countdown and the events.</p>` : ''}
+<h2>Terms</h2>
+<p>Use it freely, and link to bitcoin.kheai.com where you show the figures. The daily prices to May 2026 come from Coin Metrics under CC BY-NC 4.0, so the data is for non-commercial use. These are ranges from a study of past patterns, not predictions anyone can rely on, and nothing here is financial advice. Files can change shape between versions; this is version 1.</p>
+</main>
+${foot(l, 'Prices are daily closes in US dollars from Coin Metrics and Bitstamp, updated every Sunday. Past patterns are not promises.')}`;
+    return page(l, 'Bitcoin price outlook API | Bitcoin price outlook', 'Free, read-only JSON with the bitcoin forecast, odds for round prices, the halving countdown and dated events, rebuilt every Sunday.', rel, body, { type: 'WebPage' });
+  };
   // ----- write everything -----
   let recapsEn = [];
   for (const l of LANGS) {
@@ -327,6 +352,7 @@ ${foot(l, 'Past patterns are not promises.')}`));
     QS.forEach((q) => out(l, `q/${q.slug}.html`, qPage(l, q)));
     out(l, 'q/index.html', qIndex(l));
   }
+  out('en', 'api/index.html', apiPage().replace(/<link rel="alternate" hreflang="(ms|zh-Hans|x-default)"[^>]*>\n?/g, '').replace(/<span class="lang">[\s\S]*?<\/span>/, ''));
   pages.push('week/', ...weeks.map((w) => `week/${w.made}.html`), 'event/', ...EVS.map((e) => `event/${e.slug}.html`), 'halving/', 'learn.html', 'prediction-2027.html', 'prediction-2028.html', 'how-it-was-made.html', 'privacy.html', 'q/', ...QS.map((q) => `q/${q.slug}.html`));
   fs.writeFileSync(path.join(R, 'data/og_pages.json'), JSON.stringify(OGS));
   return { recaps: recapsEn, pages, EVS, QS: QS.map((q) => ({ rel: `q/${q.slug}.html`, title: q.title('en'), answer: q.answer('en') })) };

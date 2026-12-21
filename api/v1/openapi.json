@@ -1,0 +1,74 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Bitcoin price outlook API",
+  "version": "1.0.0",
+  "description": "Free, read-only JSON from bitcoin.kheai.com, rebuilt every Sunday from daily closes since 2010. A study of past patterns from daily closes since July 2010, the halving cycles and market events. Not financial advice. Ranges are 80% ranges: the real price has landed outside them about one time in five.",
+  "contact": {
+   "url": "https://kheai.com/"
+  }
+ },
+ "servers": [
+  {
+   "url": "https://bitcoin.kheai.com/api/v1"
+  }
+ ],
+ "paths": {
+  "/latest.json": {
+   "get": {
+    "summary": "Price, record, halving countdown and the forecast at 3, 6, 12 and 24 months",
+    "operationId": "latest",
+    "responses": {
+     "200": {
+      "description": "JSON",
+      "content": {
+       "application/json": {}
+      }
+     }
+    }
+   }
+  },
+  "/odds.json": {
+   "get": {
+    "summary": "Chance of closing above round prices at quarter ends",
+    "operationId": "odds",
+    "responses": {
+     "200": {
+      "description": "JSON",
+      "content": {
+       "application/json": {}
+      }
+     }
+    }
+   }
+  },
+  "/forecast.json": {
+   "get": {
+    "summary": "The blend forecast week by week for two years",
+    "operationId": "forecast",
+    "responses": {
+     "200": {
+      "description": "JSON",
+      "content": {
+       "application/json": {}
+      }
+     }
+    }
+   }
+  },
+  "/events.json": {
+   "get": {
+    "summary": "Dated events with the price 30 and 90 days later",
+    "operationId": "events",
+    "responses": {
+     "200": {
+      "description": "JSON",
+      "content": {
+       "application/json": {}
+      }
+     }
+    }
+   }
+  }
+ }
+}

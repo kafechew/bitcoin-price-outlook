@@ -27,6 +27,13 @@ As of the close on 19 Dec 2026: bitcoin was $47,044. Most likely in a year: $33,
 - [What would RM1,000 in bitcoin be worth today?](https://bitcoin.kheai.com/q/rm1000-in-bitcoin.html): RM1,000 of bitcoin bought a year earlier was worth about RM542 at the close on 19 Dec 2026; bought four years earlier, about RM2,699. Every one of these buys was worth less than RM1,000 at some point along the way.
 - [Is bitcoin’s four-year cycle still working?](https://bitcoin.kheai.com/q/is-the-bitcoin-four-year-cycle-still-working.html): Partly. The 2024 cycle peaked 534 days after its halving, against 371 to 546 days before; its peak was 1.9x the halving-day price, against 7.9x to 92x. So the timing held better than the size.
 
+## API
+
+- [API docs](https://bitcoin.kheai.com/api/): free read-only JSON, rebuilt every Sunday
+- [latest.json](https://bitcoin.kheai.com/api/v1/latest.json): price, record, halving countdown and the forecast at 3, 6, 12 and 24 months
+- [odds.json](https://bitcoin.kheai.com/api/v1/odds.json): chance of closing above round prices at quarter ends
+- [OpenAPI description](https://bitcoin.kheai.com/api/v1/openapi.json)
+
 ## Data
 
 - [Daily closes in US dollars](https://bitcoin.kheai.com/data/btc_daily.csv): Coin Metrics to May 2026 (CC BY-NC 4.0), Bitstamp after that; for non-commercial use

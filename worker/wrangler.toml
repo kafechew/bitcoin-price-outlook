@@ -1,0 +1,10 @@
+# Cloudflare Worker for the live odds API and MCP server. See worker/README.md.
+name = "bitcoin-outlook-api"
+main = "index.js"
+compatibility_date = "2025-06-01"
+
+[vars]
+SITE = "https://bitcoin.kheai.com/"
+
+# For a custom domain such as mcp.kheai.com (only when kheai.com's DNS is in Cloudflare), uncomment:
+# routes = [{ pattern = "mcp.kheai.com", custom_domain = true }]
