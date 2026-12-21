@@ -60,7 +60,7 @@ module.exports = function wrapped(h) {
 .card .sh{font-size:15px}
 </style>`;
   const spark = (pts) => { if (!pts || !pts.pts || pts.pts.length < 2) return '';
-    const X = (v) => (v * 600).toFixed(1), Y = (v) => (100 - v * 92 - 4).toFixed(1), m = pts.mark;
+    const X = (v) => (8 + v * 584).toFixed(1), Y = (v) => (100 - v * 92 - 4).toFixed(1), m = pts.mark;
     return `<svg viewBox="0 0 600 104" preserveAspectRatio="none" aria-hidden="true"><path d="M${pts.pts.map((p) => X(p[0]) + ' ' + Y(p[1])).join('L')}" fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke"/>${m ? `<circle cx="${X(m[0])}" cy="${Y(m[1])}" r="6" fill="#f7931a"/>` : ''}</svg>`; };
   const cardHtml = (l, w, c, i, solo) => {
     const url = `${base(l)}wrapped/${w.y}-${c.id}.html`;
