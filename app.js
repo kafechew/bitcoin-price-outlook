@@ -1595,7 +1595,7 @@ function usCase(pred) {   // bitcoin's next-12-month change in past months where
 const usMonth = (k) => fmtDate(k + '-15').replace(/^\d+ /, '');
 function corr(a, b) { const x = [], y = []; a.forEach((v, i) => { if (v != null && b[i] != null) { x.push(v); y.push(b[i]); } }); const n = x.length; if (n < 24) return null; const mx = x.reduce((p, q) => p + q) / n, my = y.reduce((p, q) => p + q) / n; let sxy = 0, sxx = 0, syy = 0; for (let i = 0; i < n; i++) { sxy += (x[i] - mx) * (y[i] - my); sxx += (x[i] - mx) ** 2; syy += (y[i] - my) ** 2; } return sxy / Math.sqrt(sxx * syy); }
 const stx = (c) => `${c.n} months, ${c.runs} ${c.runs === 1 ? 'stretch' : 'stretches'}`;
-const caseTxt = (c) => c.n ? TT(`bitcoin's next year: median ${pct(c.med)}, from ${c.n} months in ${c.runs} separate ${c.runs === 1 ? 'stretch' : 'stretches'}`) : TT('no past months like this since 2014');
+const caseTxt = (c) => c.n ? TT(`Bitcoin's next year: median ${pct(c.med)}, from ${c.n} months in ${c.runs} separate ${c.runs === 1 ? 'stretch' : 'stretches'}`) : TT('no past months like this since 2014');
 function drawUS() {
   if (!US) return; const u = US, svg = $('uschart'); svg.innerHTML = '';
   const W = 640, H = 300, L = 54, Rr = 54, T = 14, B = 28, i0 = u.months.indexOf('2013-01'), n = u.months.length;

@@ -30,7 +30,11 @@ for j, sid in enumerate(head[1:], start=1):
 PY
 }
 tmp="$(mktemp)"
-for id in M2SL FEDFUNDS CPIAUCSL UNRATE DTWEXBGS GACDFSA066MSFRBPHI GACDINA066MSFRBNY; do
+# FRED tends to answer only the first few requests of a run, so series with no file yet go first, then the oldest files.
+order="$(for id in M2SL FEDFUNDS CPIAUCSL UNRATE DTWEXBGS GACDFSA066MSFRBPHI GACDINA066MSFRBNY; do
+  f="data/us/${id}.csv"; if [ -f "$f" ]; then echo "$(git log -1 --format=%ct -- "$f" 2>/dev/null || echo 0) $id"; else echo "0 $id"; fi
+done | sort -n | cut -d' ' -f2)"
+for id in $order; do
   if get "$id" "$tmp"; then split "$tmp"; else echo "fred: ${id} not updated, kept the old file"; fi
   sleep 45
 done

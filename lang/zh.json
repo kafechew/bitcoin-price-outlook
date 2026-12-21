@@ -1180,5 +1180,9 @@
 "bitcoin's next year: median {0}, from {1} months in {2} separate stretches": "比特币未来一年：中位数{0}，来自{2}段独立时期中的{1}个月",
 "bitcoin's next year: median {0}, from {1} months in {2} separate stretch": "比特币未来一年：中位数{0}，来自{2}段独立时期中的{1}个月",
 "{0} in {1}, up {2} points in six months": "{1}为{0}，六个月内上升{2}个百分点",
-"{0} in {1}, down {2} points in six months": "{1}为{0}，六个月内下降{2}个百分点"
+"{0} in {1}, down {2} points in six months": "{1}为{0}，六个月内下降{2}个百分点",
+"Bitcoin's next year: median {0} from {1} months in {2} separate stretch": "比特币未来一年：中位数{0}，来自{2}段独立时期中的{1}个月",
+"Bitcoin's next year: median {0} from {1} months in {2} separate stretches": "比特币未来一年：中位数{0}，来自{2}段独立时期中的{1}个月",
+"Bitcoin's next year: median {0}, from {1} months in {2} separate stretches": "比特币未来一年：中位数{0}，来自{2}段独立时期中的{1}个月",
+"Bitcoin's next year: median {0}, from {1} months in {2} separate stretch": "比特币未来一年：中位数{0}，来自{2}段独立时期中的{1}个月"
 }
