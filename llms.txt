@@ -26,6 +26,10 @@ As of the close on 19 Dec 2026: bitcoin was $47,044. Most likely in a year: $33,
 - [How much is one bitcoin in ringgit?](https://bitcoin.kheai.com/q/bitcoin-price-in-ringgit.html): About RM195,438 at the close on 19 Dec 2026, using 4.15 ringgit to the US dollar. The app shows today’s live price in ringgit with its RM button.
 - [What would RM1,000 in bitcoin be worth today?](https://bitcoin.kheai.com/q/rm1000-in-bitcoin.html): RM1,000 of bitcoin bought a year earlier was worth about RM542 at the close on 19 Dec 2026; bought four years earlier, about RM2,699. Every one of these buys was worth less than RM1,000 at some point along the way.
 - [Is bitcoin’s four-year cycle still working?](https://bitcoin.kheai.com/q/is-the-bitcoin-four-year-cycle-still-working.html): Partly. The 2024 cycle peaked 534 days after its halving, against 371 to 546 days before; its peak was 1.9x the halving-day price, against 7.9x to 92x. So the timing held better than the size.
+- [How much is one bitcoin in Singapore dollars?](https://bitcoin.kheai.com/q/bitcoin-price-in-singapore-dollars.html): About S$60,987 at the close on 19 Dec 2026, using 1.296 SGD to the US dollar. S$1 buys about 1,640 sats.
+- [How much is one bitcoin in Indonesian rupiah?](https://bitcoin.kheai.com/q/bitcoin-price-in-rupiah.html): About Rp865,663,765 at the close on 19 Dec 2026, using 18,401 IDR to the US dollar. Rp1,000 buys about 116 sats.
+- [How much is one bitcoin in Thai baht?](https://bitcoin.kheai.com/q/bitcoin-price-in-baht.html): About ฿1,597,606 at the close on 19 Dec 2026, using 33.96 THB to the US dollar. ฿1 buys about 63 sats.
+- [How much is one bitcoin in Philippine pesos?](https://bitcoin.kheai.com/q/bitcoin-price-in-pesos.html): About ₱3,014,325 at the close on 19 Dec 2026, using 64.075 PHP to the US dollar. ₱1 buys about 33 sats.
 
 ## API
 

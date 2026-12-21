@@ -142,7 +142,7 @@ ${why(l)}`,
   for (const [code, sym, name, slug, per] of [['SGD', 'S$', 'Singapore dollars', 'bitcoin-price-in-singapore-dollars', 1], ['IDR', 'Rp', 'Indonesian rupiah', 'bitcoin-price-in-rupiah', 1000], ['THB', '\u0e3f', 'Thai baht', 'bitcoin-price-in-baht', 1], ['PHP', '\u20b1', 'Philippine pesos', 'bitcoin-price-in-pesos', 1]]) {
     const tab = FX && FX.perUsd && FX.perUsd[code]; if (!tab) continue;
     const ks = Object.keys(tab).sort(), lastK = ks[ks.length - 1], rate = tab[lastK], at = (d) => tab[M.isoOf(d).slice(0, 7)];
-    const money = (v) => sym + Math.round(v).toLocaleString('en-US'), unit = per === 1 ? `${sym}1` : `${sym}${per.toLocaleString('en-US')}`;
+    const money = (v) => sym + (v < 10 ? v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : Math.round(v).toLocaleString('en-US')), unit = per === 1 ? `${sym}1` : `${sym}${per.toLocaleString('en-US')}`;
     const ys = []; for (let y = 2011; y <= +M.isoOf(LAST).slice(0, 4); y++) { const d = M.dayOf(`${y}-01-01`); if (d <= LAST && at(d)) ys.push({ y, v: P(d) * at(d) }); }
     const satsFor = Math.round(per * 1e8 / (p * rate));
     Q.push({ slug, kicker: 'Bitcoin question',
