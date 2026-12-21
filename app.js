@@ -1232,6 +1232,33 @@ function drawTab(t) {
   DRAWN.add(t); TABDRAW[t]();
 }
 // ----- Start here, for a first visit -----
+// ----- Ask a question: matches what a visitor types against every answer page on the site (data/ask-<lang>.json,
+// written each Sunday by build/pages.js). Plain word matching in the browser, so it only finds answers already written.
+let ASKX = null, askT = 0;
+const ASKSTOP = new Set('a an and are as at be bitcoin btc by can do does for from how i in is it its me my of on or the to was what when where which who why will with would ke ada apa apakah bila boleh dan dari di ini itu yang untuk akan dengan pada berapa mengapa bagaimana'.split(' '));
+function askTok(s) {
+  s = s.toLowerCase().normalize('NFKC');
+  const out = (s.match(/[a-z0-9$%,.]+/g) || []).map((w) => w.replace(/[,.]+$/, '')).filter((w) => w.length > 1 && !ASKSTOP.has(w)).map((w) => w.replace(/^\$/, ''));
+  const han = s.replace(/[^\u4e00-\u9fff]/g, ''); for (let i = 0; i < han.length - 1; i++) out.push(han.slice(i, i + 2));
+  return out.filter((w) => !/^(比特|特币)$/.test(w));
+}
+async function askLoad() {
+  if (ASKX) return ASKX;
+  try { const r = await fetch(ROOT + `data/ask-${LANG}.json`, { cache: 'no-cache' }); if (!r.ok) return null; ASKX = (await r.json()).map((x) => ({ ...x, tt: x.t.toLowerCase(), dd: (x.d + ' ' + (x.k || '')).toLowerCase() })); ASKX.lang = LANG; } catch (e) { return null; }
+  return ASKX;
+}
+async function askRun() {
+  const q = $('askq').value.trim(), box = $('askres');
+  if (q.length < 2) { box.innerHTML = ''; return; }
+  if (ASKX && ASKX.lang !== LANG) ASKX = null;
+  const X = await askLoad(); if (!X) { box.innerHTML = `<li>${esc(TT('The answers could not be loaded. Try again in a moment.'))}</li>`; return; }
+  const toks = askTok(q); if (!toks.length) { box.innerHTML = ''; return; }
+  const idf = Object.fromEntries(toks.map((t) => [t, Math.log(1 + X.length / (1 + X.filter((x) => x.tt.includes(t) || x.dd.includes(t)).length))]));
+  const hits = X.map((x) => { let s = 0, any = 0; for (const t of toks) { const inT = x.tt.includes(t), inD = x.dd.includes(t); if (inT || inD) any++; s += (inT ? 3 : inD ? 1 : 0) * idf[t]; } return { x, s: s * (any / toks.length) }; }).filter((h) => h.s > 0).sort((a, b) => b.s - a.s).slice(0, 3);
+  box.innerHTML = hits.length ? hits.map(({ x }) => `<li data-noi18n><a href="${esc(x.u)}">${esc(x.t)}</a><span>${esc(x.d)}</span></li>`).join('') : `<li>${esc(TT('No ready answer for that yet. Try other words, or see all the questions answered.'))} <a href="${ROOT}q/">${esc(TT('Questions answered'))}</a></li>`;
+}
+$('askq').addEventListener('input', () => { clearTimeout(askT); askT = setTimeout(askRun, 160); });
+$('askq').addEventListener('focus', () => { askLoad(); }, { once: true });
 // ----- Simple view: the price, the forecast and three plain sentences. On for a first visit, off once a visitor has used
 // the app before or arrived on a link to one part; the choice is kept on this device, and ?view=simple or ?view=full sets it.
 const VKEY = 'btc-view';

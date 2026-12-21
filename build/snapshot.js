@@ -48,7 +48,16 @@ const faq = `<h2>Questions people ask</h2>\n    <p class="sub">Answers use the d
   QA.map(([q, a]) => `    <h3>${esc(q)}</h3>\n` + (a.length > 2 && q.startsWith('Which') ? `    <ul>${a.map(([t, x]) => `<li><b data-noi18n>${esc(t)}</b> ${esc(x)}</li>`).join('')}</ul>\n` : a.map((x) => `    <p>${esc(x)}</p>\n`).join(''))).join('');
 // write into the pages
 function put(html, name, content) { const re = new RegExp(`(<!--snap:${name}-->)[\\s\\S]*?(<!--/snap:${name}-->)`); if (!re.test(html)) throw new Error('marker missing: ' + name); return html.replace(re, (m, a, b) => a + content + b); }
+const CFG0 = (() => { try { return JSON.parse(rd('site.json')); } catch (e) { return {}; } })();
 let idx = rd('index.html');
+// search-engine ownership tags, switched on in site.json (googleVerify, bingVerify): the code each tool shows for its HTML tag
+{ const tok = (v) => /^[A-Za-z0-9_-]{10,100}$/.test(v || '') ? v : '';
+  const g = tok(CFG0.googleVerify), b = tok(CFG0.bingVerify);
+  if (CFG0.googleVerify && !g) console.log('site.json: googleVerify should be only the code from the content="..." part of Google\'s tag; left out');
+  if (CFG0.bingVerify && !b) console.log('site.json: bingVerify should be only the code from the content="..." part of Bing\'s tag; left out');
+  idx = idx.replace(/\n<meta name="(google-site-verification|msvalidate\.01)" content="[^"]*">/g, '');
+  const tags = (g ? `\n<meta name="google-site-verification" content="${g}">` : '') + (b ? `\n<meta name="msvalidate.01" content="${b}">` : '');
+  if (tags) idx = idx.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + tags); }
 { const wy = Math.max(2026, +M.isoOf(LAST - 20).slice(0, 4)); idx = idx.replace(/wrapped\/\d{4}\.html">Bitcoin \d{4} wrapped/g, `wrapped/${wy}.html">Bitcoin ${wy} wrapped`); }
 idx = put(idx, 'answer', answer); idx = put(idx, 'lead', esc(lead)); idx = put(idx, 'figs', figs); idx = put(idx, 'faq', '\n    ' + faq + '    '); idx = put(idx, 'upd', esc(`Updated ${fmt(LAST)}`));
 // structured data for the app page: the site, who makes it, the app, the price data and the questions (read back from the page so each language gets its own words)
@@ -107,6 +116,8 @@ As of the close on ${asof}: bitcoin was ${usd(p)}. ${answer.replace(/<[^>]+>/g, 
 - [How it was made](${SITE}how-it-was-made.html): the models and the backtest
 - [Year by year](${SITE}year/): start, end, high, low and worst fall for every year since 2010
 - [Myth checks](${SITE}myth/): common claims tested against the data
+- [Famous predictions, scored](${SITE}calls/): well-known bitcoin price calls checked against what happened
+- [Bitcoin vs EPF, ASB and fixed deposits](${SITE}savings.html): RM1,000 in each, year by year since 2014
 - [Glossary](${SITE}glossary/): bitcoin terms in plain words, with live figures
 - [Fees to buy bitcoin in Malaysia](${SITE}fees.html): published fees on the exchanges registered with the Securities Commission
 - [Bitcoin ${Math.max(2026, +M.isoOf(LAST - 20).slice(0, 4))} wrapped](${SITE}wrapped/${Math.max(2026, +M.isoOf(LAST - 20).slice(0, 4))}.html): the year in shareable cards

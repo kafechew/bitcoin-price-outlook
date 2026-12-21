@@ -151,3 +151,10 @@ To add an event, add a line to `data/events.csv` and regenerate `data/events.jso
 - **Fees to buy in Malaysia** (build/fees.js, data/exchange_fees.json): published fees on the exchanges registered with the Securities Commission, read by hand; re-check before changing "checked". Referral links appear only if site.json "referrals" maps an exchange name to an https link, with a paid-link notice.
 - **Telegram** (build/telegram.py, .github/workflows/telegram.yml): posts data/telegram.json to a channel once a week, only with site.json "telegramPost": true and the secrets TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID.
 - Translations: a number's trailing comma is dropped when the translated sentence carries on without a space after it (fixes "2009，年" in Chinese). Chinese share pictures use a hyphen for the minus sign.
+
+## Round 23 (21 Dec 2026)
+- **Prediction tracker** (build/calls.js, data/calls.json): calls/, 20 famous dated calls scored against daily closes, each beside the app's own range from the same day. Add a call only with a dated source you have read; describe it in your own words.
+- **Bitcoin vs Malaysian savings** (build/savings.js, data/my_savings.json): savings.html. Add each year's EPF dividend (about February), ASB payout (late December) and the December 12-month FD rate when they come out.
+- **Search tools**: site.json googleVerify and bingVerify take only the code from each tool's HTML tag; snapshot.js puts the tags on the home page.
+- **Weekly short video** (build/video.py, .github/workflows/video.yml): video/week.mp4, its poster and video/index.html, made after each Sunday refresh.
+- **Ask box** (app.js askRun): matches a question against data/ask-<lang>.json, which build/pages.js writes from every answer page's title and description, plus a page's own `ask` keywords.

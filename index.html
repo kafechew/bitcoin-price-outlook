@@ -234,6 +234,8 @@ nav.jump button[aria-current=page]{box-shadow:inset 0 -3px 0 var(--acc)}
 .sgrid>button,.sgrid>div{text-align:left;display:flex;flex-direction:column;gap:4px;padding:10px 12px;border:1.5px solid var(--line);background:var(--bg);min-height:0}
 .sgrid span{font-size:14px;color:var(--mute);font-weight:400}.sgrid p{margin:4px 0 0;display:flex;flex-wrap:wrap;gap:6px}.sgrid p button{min-height:36px;font-size:14px}
 @media(max-width:700px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+.ask input{width:100%;max-width:560px;box-sizing:border-box;font-size:17px;padding:10px 12px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0}
+.askres{list-style:none;padding:0;margin:8px 0 0;max-width:640px}.askres li{border-bottom:1px solid var(--line);padding:8px 0}.askres a{font-weight:700}.askres span{display:block;color:var(--mute);font-size:15px;margin-top:2px}
 .find{position:relative;margin:14px 0 0;max-width:420px}
 .find input{width:100%;box-sizing:border-box;min-height:42px;padding:0 12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;border-radius:0}
 .find input:focus{border-color:var(--ink);outline:none}
@@ -337,6 +339,12 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     <h2>Today in 30 seconds</h2>
     <div class="sumgrid" id="summary"></div>
     <button type="button" class="bigbtn" data-big>Big screen</button>
+  </section>
+  <section id="ask" data-tab="o" class="ask">
+    <h2>Ask a question</h2>
+    <input type="search" id="askq" placeholder="For example: when is the next halving?" aria-label="Ask a question about bitcoin" autocomplete="off" enterkeyhint="search">
+    <ul id="askres" class="askres" aria-live="polite"></ul>
+    <p class="note">Answers come from this site's own pages, written from the data. Nothing here is financial advice.</p>
   </section>
   <section id="forecast" data-tab="o">
     <h2>Forecast</h2>
@@ -800,14 +808,14 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
   </div>
   <p><b>This is not financial advice.</b> These models describe past patterns. Bitcoin has only had four halvings, so every cycle pattern rests on three or four examples, and news can move the price far outside any range here. Do not risk money you cannot afford to lose.</p>
   <p>Prices: daily closes in US dollars, 18 Jul 2010 to 23 May 2026 from the <a href="https://github.com/coinmetrics/data">Coin Metrics free data archive</a> (CC BY-NC 4.0), then <a href="https://github.com/ff137/bitstamp-btcusd-minute-data">Bitstamp minute data</a>, refreshed weekly. Where it can, the page adds today's live price from <a href="https://www.coingecko.com/">CoinGecko</a> or <a href="https://www.coinbase.com/">Coinbase</a>. Events: each links to its source. The next halving date is an estimate from block height. <span id="status"></span></p>
-  <p><a href="learn.html">Bitcoin in 5 minutes</a> · <a href="prediction-2027.html">Prediction for 2027</a> · <a href="prediction-2028.html">Prediction for 2028</a> · <a href="q/">Questions answered</a> · <a href="year/">Year by year</a> · <a href="myth/">Myth checks</a> · <a href="glossary/">Glossary</a> · <a href="fees.html">Fees to buy in Malaysia</a> · <a href="wrapped/2026.html">Bitcoin 2026 wrapped</a> · <a href="halving/">Next halving</a> · <a href="event/">All events</a> · <a href="week/">Weekly recaps</a> · <a href="how-it-was-made.html">How this was made</a> · <a href="api/">API</a> · <a href="privacy.html">Privacy</a></p>
+  <p><a href="learn.html">Bitcoin in 5 minutes</a> · <a href="prediction-2027.html">Prediction for 2027</a> · <a href="prediction-2028.html">Prediction for 2028</a> · <a href="q/">Questions answered</a> · <a href="year/">Year by year</a> · <a href="myth/">Myth checks</a> · <a href="calls/">Famous predictions, scored</a> · <a href="glossary/">Glossary</a> · <a href="fees.html">Fees to buy in Malaysia</a> · <a href="savings.html">Bitcoin vs EPF and ASB</a> · <a href="wrapped/2026.html">Bitcoin 2026 wrapped</a> · <a href="halving/">Next halving</a> · <a href="event/">All events</a> · <a href="week/">Weekly recaps</a> · <a href="how-it-was-made.html">How this was made</a> · <a href="api/">API</a> · <a href="privacy.html">Privacy</a></p>
   <p id="countnote" hidden>Visits are counted with GoatCounter, without cookies or personal data.</p>
 </footer>
 
 <script src="models.js"></script>
 <script src="count.js" defer></script>
 <script src="i18n.js"></script>
-<script src="app.js?v=b79bd6d37e"></script>
+<script src="app.js?v=044efcdc26"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

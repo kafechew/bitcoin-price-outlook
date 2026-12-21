@@ -69,7 +69,7 @@ module.exports = function wrapped(h) {
   };
   const ogOf = (l, w, c) => ({ kicker: T(l, c.kicker), title: c.title ? T(l, c.title) : String(w.y) + (w.done ? '' : ' ' + T(l, 'so far')), big: c.big.includes('range') ? T(l, c.big) : c.big, bigLabel: T(l, c.label), line: c.line ? T(l, c.line) : T(l, `Bitcoin ${w.y} wrapped`), chart: c.chart });
   const pageOf = (l, w) => {
-    const rel = `wrapped/${w.y}.html`, t = w.done ? T(l, `Bitcoin ${w.y} wrapped: the year in ${w.C.length} cards`) : T(l, `Bitcoin ${w.y} wrapped: the year so far in ${w.C.length} cards`), d = T(l, w.C[0].say) + ' ' + T(l, `Best day, worst day, the biggest event and how the forecast did, one card at a time.`);
+    const rel = `wrapped/${w.y}.html`, t = w.done ? T(l, `Bitcoin ${w.y} wrapped: the year in ${w.C.length} cards`) : T(l, `Bitcoin ${w.y} wrapped: the year so far in ${w.C.length} cards`), d = T(l, w.C[0].say) + (l === 'zh' ? '' : ' ') + T(l, `Best day, worst day, the biggest event and how the forecast did, one card at a time.`);
     const body = `<header><div class="wrap">${top(l, rel)}<h1>${esc(t)}</h1><p>${esc(d)}</p></div></header>${CSS}
 <main class="wrap wr">${w.C.map((c, i) => cardHtml(l, w, c, i, false)).join('\n')}
 <p><a href="${base(l)}year/${w.y}.html">${esc(T(l, `Month by month figures for ${w.y}`))}</a> \u00b7 <a href="${base(l)}">${esc(T(l, 'See the live forecast and change the horizon'))}</a></p></main>

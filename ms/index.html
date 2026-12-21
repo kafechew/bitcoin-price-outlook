@@ -234,6 +234,8 @@ nav.jump button[aria-current=page]{box-shadow:inset 0 -3px 0 var(--acc)}
 .sgrid>button,.sgrid>div{text-align:left;display:flex;flex-direction:column;gap:4px;padding:10px 12px;border:1.5px solid var(--line);background:var(--bg);min-height:0}
 .sgrid span{font-size:14px;color:var(--mute);font-weight:400}.sgrid p{margin:4px 0 0;display:flex;flex-wrap:wrap;gap:6px}.sgrid p button{min-height:36px;font-size:14px}
 @media(max-width:700px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+.ask input{width:100%;max-width:560px;box-sizing:border-box;font-size:17px;padding:10px 12px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0}
+.askres{list-style:none;padding:0;margin:8px 0 0;max-width:640px}.askres li{border-bottom:1px solid var(--line);padding:8px 0}.askres a{font-weight:700}.askres span{display:block;color:var(--mute);font-size:15px;margin-top:2px}
 .find{position:relative;margin:14px 0 0;max-width:420px}
 .find input{width:100%;box-sizing:border-box;min-height:42px;padding:0 12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;border-radius:0}
 .find input:focus{border-color:var(--ink);outline:none}
@@ -337,6 +339,12 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     <h2>Hari ini dalam 30 saat</h2>
     <div class="sumgrid" id="summary"></div>
     <button type="button" class="bigbtn" data-big>Skrin besar</button>
+  </section>
+  <section id="ask" data-tab="o" class="ask">
+    <h2>Tanya soalan</h2>
+    <input type="search" id="askq" placeholder="Contoh: bilakah halving seterusnya?" aria-label="Tanya soalan tentang bitcoin" autocomplete="off" enterkeyhint="search">
+    <ul id="askres" class="askres" aria-live="polite"></ul>
+    <p class="note">Jawapan datang daripada halaman laman ini sendiri, ditulis berdasarkan data. Tiada apa-apa di sini merupakan nasihat kewangan.</p>
   </section>
   <section id="forecast" data-tab="o">
     <h2>Ramalan</h2>
@@ -800,14 +808,14 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
   </div>
   <p><b>Ini bukan nasihat kewangan.</b> Model-model ini menggambarkan corak masa lalu. Bitcoin baru melalui empat halving, jadi setiap corak kitaran bergantung pada tiga atau empat contoh, dan berita boleh menggerakkan harga jauh di luar mana-mana julat di sini. Jangan pertaruhkan wang yang anda tidak mampu kehilangan.</p>
   <p>Harga: harga tutup harian dalam dolar AS, 18 Jul 2010 hingga 23 Mei 2026 daripada <a href="https://github.com/coinmetrics/data">arkib data percuma Coin Metrics</a> (CC BY-NC 4.0), kemudian <a href="https://github.com/ff137/bitstamp-btcusd-minute-data">data minit Bitstamp</a>, dikemas kini setiap minggu. Jika boleh, halaman ini menambah harga langsung hari ini daripada <a href="https://www.coingecko.com/">CoinGecko</a> atau <a href="https://www.coinbase.com/">Coinbase</a>. Peristiwa: setiap satu dipautkan ke sumbernya. Tarikh halving seterusnya ialah anggaran berdasarkan ketinggian blok. <span id="status"></span></p>
-  <p><a href="learn.html">Bitcoin dalam 5 minit</a> · <a href="prediction-2027.html">Ramalan untuk 2027</a> · <a href="prediction-2028.html">Ramalan untuk 2028</a> · <a href="q/">Soalan dijawab</a> · <a href="year/">Tahun demi tahun</a> · <a href="myth/">Semakan mitos</a> · <a href="glossary/">Glosari</a> · <a href="fees.html">Yuran membeli di Malaysia</a> · <a href="wrapped/2026.html">Rumusan bitcoin 2026</a> · <a href="halving/">Halving seterusnya</a> · <a href="event/">Semua peristiwa</a> · <a href="week/">Rumusan mingguan</a> · <a href="how-it-was-made.html">Bagaimana ini dibuat</a> · <a href="api/">API</a> · <a href="privacy.html">Privasi</a></p>
+  <p><a href="learn.html">Bitcoin dalam 5 minit</a> · <a href="prediction-2027.html">Ramalan untuk 2027</a> · <a href="prediction-2028.html">Ramalan untuk 2028</a> · <a href="q/">Soalan dijawab</a> · <a href="year/">Tahun demi tahun</a> · <a href="myth/">Semakan mitos</a> · <a href="calls/">Ramalan terkenal, dinilai</a> · <a href="glossary/">Glosari</a> · <a href="fees.html">Yuran membeli di Malaysia</a> · <a href="savings.html">Bitcoin lawan KWSP dan ASB</a> · <a href="wrapped/2026.html">Rumusan bitcoin 2026</a> · <a href="halving/">Halving seterusnya</a> · <a href="event/">Semua peristiwa</a> · <a href="week/">Rumusan mingguan</a> · <a href="how-it-was-made.html">Bagaimana ini dibuat</a> · <a href="api/">API</a> · <a href="privacy.html">Privasi</a></p>
   <p id="countnote" hidden>Lawatan dikira dengan GoatCounter, tanpa kuki atau data peribadi.</p>
 </footer>
 
 <script src="../models.js"></script>
 <script src="../count.js" defer></script>
 <script src="../i18n.js"></script>
-<script src="../app.js?v=b79bd6d37e"></script>
+<script src="../app.js?v=044efcdc26"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

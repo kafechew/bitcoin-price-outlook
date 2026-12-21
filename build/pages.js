@@ -36,7 +36,8 @@ module.exports = function build(c) {
   };
   const shareRow = (l, title, url) => { const t = encodeURIComponent(title.split(' | ')[0]), u = encodeURIComponent(url), tu = encodeURIComponent(title.split(' | ')[0] + ' ' + url);
     return `<p class="wrap share">${esc(T(l, 'Share'))}: <a href="https://wa.me/?text=${tu}" rel="noopener" target="_blank">WhatsApp</a> \u00b7 <a href="https://t.me/share/url?url=${u}&amp;text=${t}" rel="noopener" target="_blank">Telegram</a> \u00b7 <a href="https://x.com/intent/post?text=${t}&amp;url=${u}" rel="noopener" target="_blank">X</a> \u00b7 <a href="https://www.facebook.com/sharer/sharer.php?u=${u}" rel="noopener" target="_blank">Facebook</a></p>`; };
-  const page = (l, title, desc, rel, body0, meta = {}) => { const img = meta.og ? ogFor(l, meta.og.name, meta.og) : SITE + (l === 'en' ? 'og.png' : `og-${l}.png`); meta.image = img;
+  const ASK = { en: [], ms: [], zh: [] };   // every answer page, for the app's Ask box (data/ask-<lang>.json)
+  const page = (l, title, desc, rel, body0, meta = {}) => { if (!/^(week\/\d|wrapped\/\d{4}-|api\/|privacy)/.test(rel) && ASK[l]) ASK[l].push({ t: title.split(' | ')[0], d: desc.length > 240 ? desc.slice(0, 237).replace(/\s+\S*$/, '') + '\u2026' : desc, u: base(l) + rel, ...(meta.ask ? { k: meta.ask } : {}) }); const img = meta.og ? ogFor(l, meta.og.name, meta.og) : SITE + (l === 'en' ? 'og.png' : `og-${l}.png`); meta.image = img;
     const body = body0.replace('</div></header>', `<p class="upd">${esc(T(l, `Updated ${fmt(LAST)}`))}${meta.published ? ' \u00b7 ' + esc(T(l, `First published ${fmt(M.dayOf(meta.published))}`)) : ''}</p></div></header>`).replace('<footer', shareRow(l, title, base(l) + rel) + '\n<footer');
     return `<!DOCTYPE html>
 <html lang="${HTML_LANG[l]}">
@@ -97,7 +98,7 @@ ${body}
   const langLinks = (l, rel) => `<span class="lang">${LANGS.filter((x) => x !== l).map((x) => `<a href="${base(x)}${rel}" hreflang="${HTML_LANG[x]}" lang="${HTML_LANG[x]}">${{ en: 'English', ms: 'Bahasa Melayu', zh: '中文' }[x]}</a>`).join(' \u00b7 ')}</span>`;
   const top = (l, rel, extra = '') => `${langLinks(l, rel)}<a href="${base(l)}">\u2190 ${esc(T(l, 'Bitcoin price outlook'))}</a>${extra}`;
   const WY = Math.max(2026, +M.isoOf(LAST - 20).slice(0, 4));
-  const foot = (l, lead) => `<footer class="wrap">${lead ? esc(T(l, lead)) + ' ' : ''}${esc(T(l, 'Nothing here is financial advice.'))}<br><a href="${base(l)}learn.html">${esc(T(l, 'Bitcoin in 5 minutes'))}</a> \u00b7 <a href="${base(l)}prediction-2027.html">${esc(T(l, 'Prediction for 2027'))}</a> \u00b7 <a href="${base(l)}prediction-2028.html">${esc(T(l, 'Prediction for 2028'))}</a> \u00b7 <a href="${base(l)}q/">${esc(T(l, 'Questions answered'))}</a> \u00b7 <a href="${base(l)}year/">${esc(T(l, 'Year by year'))}</a> \u00b7 <a href="${base(l)}myth/">${esc(T(l, 'Myth checks'))}</a> \u00b7 <a href="${base(l)}glossary/">${esc(T(l, 'Glossary'))}</a> \u00b7 <a href="${base(l)}fees.html">${esc(T(l, 'Fees to buy in Malaysia'))}</a> \u00b7 <a href="${base(l)}wrapped/${WY}.html">${esc(T(l, `Bitcoin ${WY} wrapped`))}</a> \u00b7 <a href="${base(l)}halving/">${esc(T(l, 'Next halving'))}</a> \u00b7 <a href="${base(l)}event/">${esc(T(l, 'All events'))}</a> \u00b7 <a href="${base(l)}week/">${esc(T(l, 'Weekly recaps'))}</a> \u00b7 <a href="${base(l)}how-it-was-made.html">${esc(T(l, 'How this was made'))}</a> \u00b7 <a href="${SITE}api/">API</a> \u00b7 <a href="${base(l)}privacy.html">${esc(T(l, 'Privacy'))}</a>${l === 'en' ? '' : `<br>${esc(T(l, 'This translation was made with AI and has not been checked by a native speaker.'))}`}</footer>`;
+  const foot = (l, lead) => `<footer class="wrap">${lead ? esc(T(l, lead)) + ' ' : ''}${esc(T(l, 'Nothing here is financial advice.'))}<br><a href="${base(l)}learn.html">${esc(T(l, 'Bitcoin in 5 minutes'))}</a> \u00b7 <a href="${base(l)}prediction-2027.html">${esc(T(l, 'Prediction for 2027'))}</a> \u00b7 <a href="${base(l)}prediction-2028.html">${esc(T(l, 'Prediction for 2028'))}</a> \u00b7 <a href="${base(l)}q/">${esc(T(l, 'Questions answered'))}</a> \u00b7 <a href="${base(l)}year/">${esc(T(l, 'Year by year'))}</a> \u00b7 <a href="${base(l)}myth/">${esc(T(l, 'Myth checks'))}</a> \u00b7 <a href="${base(l)}calls/">${esc(T(l, 'Famous predictions, scored'))}</a> \u00b7 <a href="${base(l)}glossary/">${esc(T(l, 'Glossary'))}</a> \u00b7 <a href="${base(l)}fees.html">${esc(T(l, 'Fees to buy in Malaysia'))}</a> \u00b7 <a href="${base(l)}savings.html">${esc(T(l, 'Bitcoin vs EPF and ASB'))}</a> \u00b7 <a href="${base(l)}wrapped/${WY}.html">${esc(T(l, `Bitcoin ${WY} wrapped`))}</a> \u00b7 <a href="${base(l)}halving/">${esc(T(l, 'Next halving'))}</a> \u00b7 <a href="${base(l)}event/">${esc(T(l, 'All events'))}</a> \u00b7 <a href="${base(l)}week/">${esc(T(l, 'Weekly recaps'))}</a> \u00b7 <a href="${base(l)}how-it-was-made.html">${esc(T(l, 'How this was made'))}</a> \u00b7 <a href="${SITE}api/">API</a> \u00b7 <a href="${base(l)}privacy.html">${esc(T(l, 'Privacy'))}</a>${l === 'en' ? '' : `<br>${esc(T(l, 'This translation was made with AI and has not been checked by a native speaker.'))}`}</footer>`;
   const fig = (b, t) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`;
   const cat = (l, k) => T(l, { adoption: 'adoption', 'hack/failure': 'hack or failure', 'leverage/liquidation': 'leverage and liquidations', macro: 'the wider economy', 'market structure': 'market structure', policy: 'policy', regulation: 'regulation' }[k] || k);
 
@@ -200,7 +201,7 @@ ${miniChart(LAST, T(l, 'Bitcoin price since 2012 with each halving marked'), M.d
 </main>
 ${foot(l, 'Block dates are estimates until the block is mined. Prices are daily closes in US dollars from Coin Metrics and Bitstamp, updated every Sunday.')}
 <script>(async()=>{try{const r=await fetch('https://mempool.space/api/blocks/tip/height');const h=+await r.text();if(!(h>0))return;const left=1050000-h,at=new Date(Date.now()+left*6e5),el=document.getElementById('hlive');el.hidden=false;el.textContent=${JSON.stringify(liveTpl)}.replace('{h}',h.toLocaleString('en-US')).replace('{left}',left.toLocaleString('en-US')).replace('{date}',at.toLocaleDateString(${JSON.stringify(HTML_LANG[l] === 'en' ? 'en-GB' : HTML_LANG[l])},{day:'numeric',month:'short',year:'numeric'}))}catch(e){}})()</script>`;
-    return page(l, T(l, 'Next bitcoin halving: around April 2028') + ' | ' + T(l, 'Bitcoin price outlook'), T(l, 'The fifth bitcoin halving is expected around April 2028 at block 1,050,000, when the block reward falls to 1.5625 BTC. What happened after each past halving.'), rel, body, { type: 'Article', og: { name: 'halving', kicker: T(l, 'Next halving'), title: T(l, 'Around April 2028'), big: T(l, `${dTo} days`), bigLabel: T(l, 'to block 1,050,000'), line: T(l, 'The reward falls from 3.125 to 1.5625 BTC'), chart: ptsFor(M.dayOf('2012-01-01'), LAST, null) } });
+    return page(l, T(l, 'Next bitcoin halving: around April 2028') + ' | ' + T(l, 'Bitcoin price outlook'), T(l, 'The fifth bitcoin halving is expected around April 2028 at block 1,050,000, when the block reward falls to 1.5625 BTC. What happened after each past halving.'), rel, body, { ask: 'next halving when date countdown \u4e0b\u6b21\u51cf\u534a \u4e0b\u4e00\u6b21\u51cf\u534a \u4ec0\u4e48\u65f6\u5019\u51cf\u534a halving seterusnya bila', type: 'Article', og: { name: 'halving', kicker: T(l, 'Next halving'), title: T(l, 'Around April 2028'), big: T(l, `${dTo} days`), bigLabel: T(l, 'to block 1,050,000'), line: T(l, 'The reward falls from 3.125 to 1.5625 BTC'), chart: ptsFor(M.dayOf('2012-01-01'), LAST, null) } });
   };
 
   // ----- Bitcoin in 5 minutes -----
@@ -298,6 +299,10 @@ ${foot(l, '')}`;
   // ----- exchange fees in Malaysia (build/fees.js) -----
   const FE = require(path.join(R, 'build/fees.js'))({ T, page, top, foot, fig, base, esc, M, R, CFG });
 
+  // ----- prediction tracker (build/calls.js) and bitcoin against Malaysian savings (build/savings.js) -----
+  const SV = require(path.join(R, 'build/savings.js'))({ T, page, top, foot, fig, esc, sgn, pc, fmt, base, M, P, LAST, asof, RMI, R });
+  const CA = require(path.join(R, 'build/calls.js'))({ T, page, top, foot, fig, esc, usd, pc, fmt, base, M, S, P, LAST, asof, R });
+
   // ----- myth checks (build/myths.js) -----
   const MY = require(path.join(R, 'build/myths.js'))({ T, fig, sgn, ptsFor, esc, usd, pc, fmt, FD, M, S, P, LAST, asof, past, cur, USD });
   const mythPage = (l, x) => {
@@ -393,12 +398,15 @@ ${foot(l, 'Past patterns are not promises.')}`));
     MY.forEach((x) => out(l, `myth/${x.slug}.html`, mythPage(l, x)));
     out(l, 'myth/index.html', mythIndex(l));
     out(l, 'fees.html', FE.pageOf(l));
+    out(l, 'calls/index.html', CA.pageOf(l));
+    out(l, 'savings.html', SV.pageOf(l));
     GL.G.forEach((g) => out(l, `glossary/${g.s}.html`, GL.pageOf(l, g)));
     out(l, 'glossary/index.html', GL.index(l));
     WR.W.forEach((w) => { out(l, `wrapped/${w.y}.html`, WR.pageOf(l, w)); w.C.forEach((c, i) => out(l, `wrapped/${w.y}-${c.id}.html`, WR.cardPage(l, w, c, i))); });
   }
   out('en', 'api/index.html', apiPage().replace(/<link rel="alternate" hreflang="(ms|zh-Hans|x-default)"[^>]*>\n?/g, '').replace(/<span class="lang">[\s\S]*?<\/span>/, ''));
-  pages.push('week/', ...weeks.map((w) => `week/${w.made}.html`), 'event/', ...EVS.map((e) => `event/${e.slug}.html`), 'halving/', 'learn.html', 'prediction-2027.html', 'prediction-2028.html', 'how-it-was-made.html', 'privacy.html', 'q/', ...QS.map((q) => `q/${q.slug}.html`), 'year/', ...YR.Y.map((x) => `year/${x.y}.html`), 'myth/', ...MY.map((x) => `myth/${x.slug}.html`), ...WR.rels(), 'fees.html', 'glossary/', ...GL.G.map((g) => `glossary/${g.s}.html`));
+  pages.push('week/', ...weeks.map((w) => `week/${w.made}.html`), 'event/', ...EVS.map((e) => `event/${e.slug}.html`), 'halving/', 'learn.html', 'prediction-2027.html', 'prediction-2028.html', 'how-it-was-made.html', 'privacy.html', 'q/', ...QS.map((q) => `q/${q.slug}.html`), 'year/', ...YR.Y.map((x) => `year/${x.y}.html`), 'myth/', ...MY.map((x) => `myth/${x.slug}.html`), ...WR.rels(), 'fees.html', 'calls/', 'savings.html', 'glossary/', ...GL.G.map((g) => `glossary/${g.s}.html`));
   fs.writeFileSync(path.join(R, 'data/og_pages.json'), JSON.stringify(OGS));
+  for (const l of LANGS) fs.writeFileSync(path.join(R, `data/ask-${l}.json`), JSON.stringify(ASK[l].filter((x, i, a) => a.findIndex((y) => y.u === x.u) === i)));
   return { recaps: recapsEn, pages, EVS, QS: QS.map((q) => ({ rel: `q/${q.slug}.html`, title: q.title('en'), answer: q.answer('en') })) };
 };

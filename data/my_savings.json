@@ -1,0 +1,22 @@
+{
+ "_about": "Yearly returns in % for Malaysian savings, for savings.html (build/savings.js). fd: the commercial banks' average 12-month fixed deposit rate in December of the year before (a deposit placed on 1 January earns it), Bank Negara Malaysia via data.gov.my (CC BY 4.0). epf: EPF conventional dividend, EPF (kwsp.gov.my and data.gov.my). asb: ASB dividend plus bonus in sen per RM1 unit, PNB. Add each new year when announced: EPF around February, ASB in late December.",
+ "sources": {
+  "fd": "https://data.gov.my/data-catalogue/interestrates",
+  "epf": "https://www.kwsp.gov.my/en/others/resource-centre/dividend",
+  "asb": "https://www.pnb.com.my/sites/default/files/2025-12/Income%20Distribution%20ASB-website.pdf"
+ },
+ "years": {
+  "2014": { "fd": 3.15, "epf": 6.75, "asb": 8.50 },
+  "2015": { "fd": 3.31, "epf": 6.40, "asb": 7.75 },
+  "2016": { "fd": 3.31, "epf": 5.70, "asb": 7.25 },
+  "2017": { "fd": 3.06, "epf": 6.90, "asb": 7.25 },
+  "2018": { "fd": 3.10, "epf": 6.15, "asb": 7.00 },
+  "2019": { "fd": 3.33, "epf": 5.45, "asb": 5.50 },
+  "2020": { "fd": 3.09, "epf": 5.20, "asb": 4.25 },
+  "2021": { "fd": 1.75, "epf": 6.10, "asb": 5.00 },
+  "2022": { "fd": 1.71, "epf": 5.35, "asb": 4.60 },
+  "2023": { "fd": 2.65, "epf": 5.50, "asb": 5.25 },
+  "2024": { "fd": 2.83, "epf": 6.30, "asb": 5.75 },
+  "2025": { "fd": 2.74, "epf": 6.15, "asb": 5.75 }
+ }
+}

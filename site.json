@@ -1,10 +1,12 @@
 {
-  "_about": "Switches for the parts of the site that need one of Kai's own accounts. build/snapshot.js reads this file. Leave a value empty to keep that part switched off. referrals: exchange name as in data/exchange_fees.json, mapped to a referral link; telegramPost: true once Kai has seen the first post.",
+  "_about": "Switches for the parts of the site that need one of Kai's own accounts. build/snapshot.js reads this file. Leave a value empty to keep that part switched off. referrals: exchange name as in data/exchange_fees.json, mapped to a referral link; telegramPost: true once Kai has seen the first post. googleVerify and bingVerify: only the code inside content=\"...\" of each search tool's HTML tag.",
   "buttondown": "",
   "lightning": "kheai@coinos.io",
   "showcase": true,
   "showcaseLink": "https://kheai.com/",
   "liveApi": "",
   "telegramPost": false,
-  "referrals": {}
+  "referrals": {},
+  "googleVerify": "",
+  "bingVerify": ""
 }
