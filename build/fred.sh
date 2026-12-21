@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Downloads the US series the app compares bitcoin with, from FRED (Federal Reserve Bank of St. Louis), into data/us/.
-# Run weekly by .github/workflows/fred.yml. FRED turns away many quick requests, so the six monthly series come in one
-# combined download and the daily dollar index in a second, a minute apart. A series that fails keeps last week's file.
+# Run weekly by .github/workflows/fred.yml. FRED turns away quick repeat requests (and combined downloads), so each series
+# is fetched on its own, 45 seconds apart, with longer waits before a retry. A series that fails keeps last week's file.
 # Sources: Board of Governors of the Federal Reserve System (M2SL, FEDFUNDS, DTWEXBGS), US Bureau of Labor Statistics
 # (CPIAUCSL, UNRATE), Federal Reserve Bank of Philadelphia (GACDFSA066MSFRBPHI, Manufacturing Business Outlook Survey)
 # and Federal Reserve Bank of New York (GACDINA066MSFRBNY, Empire State Manufacturing Survey), all via FRED.
@@ -11,7 +11,7 @@ mkdir -p data/us
 get() {   # $1 = comma-separated ids, $2 = output file
   for try in 1 2 3; do
     if curl -fsSL --http1.1 --max-time 90 "https://fred.stlouisfed.org/graph/fredgraph.csv?id=$1" -o "$2" && head -1 "$2" | grep -qi "date"; then return 0; fi
-    sleep $((try * 60))
+    sleep $((try * 90))
   done
   return 1
 }
@@ -30,7 +30,8 @@ for j, sid in enumerate(head[1:], start=1):
 PY
 }
 tmp="$(mktemp)"
-if get "M2SL,FEDFUNDS,CPIAUCSL,UNRATE,GACDFSA066MSFRBPHI,GACDINA066MSFRBNY" "$tmp"; then split "$tmp"; else echo "fred: monthly series not updated, kept the old files"; fi
-sleep 60
-if get "DTWEXBGS" "$tmp"; then split "$tmp"; else echo "fred: DTWEXBGS not updated, kept the old file"; fi
+for id in M2SL FEDFUNDS CPIAUCSL UNRATE DTWEXBGS GACDFSA066MSFRBPHI GACDINA066MSFRBNY; do
+  if get "$id" "$tmp"; then split "$tmp"; else echo "fred: ${id} not updated, kept the old file"; fi
+  sleep 45
+done
 rm -f "$tmp"
