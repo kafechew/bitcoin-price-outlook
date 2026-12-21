@@ -1,24 +1,36 @@
 #!/usr/bin/env bash
 # Downloads the US series the app compares bitcoin with, from FRED (Federal Reserve Bank of St. Louis), into data/us/.
-# Run weekly by .github/workflows/fred.yml. A series that fails to download, or comes back short, keeps last week's file.
+# Run weekly by .github/workflows/fred.yml. FRED turns away many quick requests, so the six monthly series come in one
+# combined download and the daily dollar index in a second, a minute apart. A series that fails keeps last week's file.
 # Sources: Board of Governors of the Federal Reserve System (M2SL, FEDFUNDS, DTWEXBGS), US Bureau of Labor Statistics
 # (CPIAUCSL, UNRATE), Federal Reserve Bank of Philadelphia (GACDFSA066MSFRBPHI, Manufacturing Business Outlook Survey)
 # and Federal Reserve Bank of New York (GACDINA066MSFRBNY, Empire State Manufacturing Survey), all via FRED.
 set -u
 cd "$(dirname "$0")/.."
 mkdir -p data/us
-for id in M2SL FEDFUNDS CPIAUCSL UNRATE DTWEXBGS GACDFSA066MSFRBPHI GACDINA066MSFRBNY; do
-  tmp="$(mktemp)"
-  ok=""
-  for try in 1 2 3 4; do
-    if curl -fsSL --max-time 60 -A "Mozilla/5.0 (compatible; bitcoin-outlook-data/1.0)" "https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}" -o "$tmp"; then ok=1; break; fi
-    sleep $((try * 15))
+get() {   # $1 = comma-separated ids, $2 = output file
+  for try in 1 2 3; do
+    if curl -fsSL --http1.1 --max-time 90 "https://fred.stlouisfed.org/graph/fredgraph.csv?id=$1" -o "$2" && head -1 "$2" | grep -qi "date"; then return 0; fi
+    sleep $((try * 60))
   done
-  if [ -n "$ok" ] \
-     && head -1 "$tmp" | grep -qi "date" && [ "$(wc -l < "$tmp")" -gt 100 ]; then
-    mv "$tmp" "data/us/${id}.csv"; echo "fred: ${id} $(tail -1 "data/us/${id}.csv")"
-  else
-    rm -f "$tmp"; echo "fred: ${id} not updated, kept the old file"
-  fi
-  sleep 8
-done
+  return 1
+}
+split() {   # writes one data/us/<id>.csv per column of a combined download, skipping short or empty columns
+  python3 - "$1" <<'PY'
+import csv, sys
+rows = list(csv.reader(open(sys.argv[1])))
+head = rows[0]
+for j, sid in enumerate(head[1:], start=1):
+    keep = [(r[0], r[j]) for r in rows[1:] if len(r) > j and r[j] not in ('', '.')]
+    if len(keep) < 100:
+        print(f'fred: {sid} too short ({len(keep)} rows), kept the old file'); continue
+    with open(f'data/us/{sid}.csv', 'w', newline='') as f:
+        w = csv.writer(f); w.writerow(['observation_date', sid]); w.writerows(keep)
+    print(f'fred: {sid} {keep[-1][0]} {keep[-1][1]}')
+PY
+}
+tmp="$(mktemp)"
+if get "M2SL,FEDFUNDS,CPIAUCSL,UNRATE,GACDFSA066MSFRBPHI,GACDINA066MSFRBNY" "$tmp"; then split "$tmp"; else echo "fred: monthly series not updated, kept the old files"; fi
+sleep 60
+if get "DTWEXBGS" "$tmp"; then split "$tmp"; else echo "fred: DTWEXBGS not updated, kept the old file"; fi
+rm -f "$tmp"
