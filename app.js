@@ -532,10 +532,11 @@ function sigData() {
   ];
   const sigs = defs.map((s) => {
     const pastVals = past.map((c) => s.val(c.tr, c));
-    const thr = s.low ? Math.max(...pastVals) : Math.min(...pastVals);
+    const okV = pastVals.filter((v) => Number.isFinite(v)); // the 2015 low has no 200-week average: prices start in 2012
+    const thr = s.low ? Math.max(...okV) : Math.min(...okV);
     const met = (v) => s.low ? v <= thr + 1e-9 : v >= thr - 1e-9;
     const firstMet = (c, end) => { for (let d = c.pk; d <= end; d += s.step) if (met(s.val(d, c))) return d; return null; };
-    const leads = past.map((c) => { const f = firstMet(c, c.tr); return f == null ? 0 : c.tr - f; });
+    const leads = past.filter((c, i) => Number.isFinite(pastVals[i])).map((c) => { const f = firstMet(c, c.tr); return f == null ? 0 : c.tr - f; });
     const nowV = s.deepest ? s.val(cur.tr, cur) : s.val(CLOSE, cur);
     const on = met(nowV), since = on ? firstMet(cur, CLOSE) : null;
     return { ...s, pastVals, thr, nowV, on, since, leads, today: s.val(CLOSE, cur) };
@@ -548,7 +549,7 @@ function drawSignals() {
   $('sigTitle').textContent = `${on} of 5 bottom signals are showing`;
   $('sigs').innerHTML = D.sigs.map((s) => {
     const nowTxt = s.deepest ? `${s.fmt(s.today)} at the last close, ${Math.round(s.nowV * 100)}% at worst so far` : s.g ? `Last close ${s.fmt(s.nowV)}` : `${s.fmt(s.nowV)} at the last close`;
-    const pastTxt = `at the ${D.past.map(yr).join(', ')} lows: ${s.pastVals.map((v) => s.short ? s.short(v) : s.fmt(v).replace(/ (the average|since the peak|down)$/, '')).join(', ')}`;
+    const pastTxt = `at the ${D.past.map(yr).join(', ')} lows: ${s.pastVals.map((v) => !Number.isFinite(v) ? 'too early' : s.short ? s.short(v) : s.fmt(v).replace(/ (the average|since the peak|down)$/, '')).join(', ')}`;
     const mx = Math.max(...s.leads);
     const lead = mx > 0 ? ` It first showed ${Math.min(...s.leads)} to ${mx} days before those lows.` : ' It showed only at the lows themselves.';
     const since = s.on && s.since != null ? ` Showing since ${fmtDate(M.isoOf(s.since))}.` : '';

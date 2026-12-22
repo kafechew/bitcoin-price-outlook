@@ -1845,5 +1845,8 @@
 "New event:": "新事件：",
 "{0} new events, latest:": "{0}个新事件，最新：",
 "Hide": "隐藏",
-"Your language, your guesses in the game, your price alerts, the buys in My stack, your saved day, your best quiz score, the figures from your last visit and whether you’ve seen the Start here cards are kept in your browser’s local storage, on your own device only. Clearing the site’s data removes them.": "你选择的语言、你在游戏中的猜测、价格提醒、“我的持仓”中的买入记录、保存的日子、测验最高分、上次访问时的数字，以及你是否看过“从这里开始”卡片，都保存在浏览器的本地存储中，只在你自己的设备上。清除本网站的数据即可将它们删除。"
+"Your language, your guesses in the game, your price alerts, the buys in My stack, your saved day, your best quiz score, the figures from your last visit and whether you’ve seen the Start here cards are kept in your browser’s local storage, on your own device only. Clearing the site’s data removes them.": "你选择的语言、你在游戏中的猜测、价格提醒、“我的持仓”中的买入记录、保存的日子、测验最高分、上次访问时的数字，以及你是否看过“从这里开始”卡片，都保存在浏览器的本地存储中，只在你自己的设备上。清除本网站的数据即可将它们删除。",
+"No one can know until well after the fact. At the {0} and {1} lows bitcoin was {2} to {3} its {4}-week average; on {5} it was {6}.": "要等事后很久才能知道。在{0}年和{1}年的低点，比特币是其{4}周均线的{2}至{3}；{5}时则是{6}。",
+"too early in the data": "数据起点太晚，无法计算",
+"Last close {0} the average; at the {1} {2} {3} lows: too early, {4}, {5}. It first showed {6} to {7} days before those lows. Showing since {8}.": "最近收盘价{0}均线；在{1}、{2}、{3}年低点时：数据不足、{4}、{5}。它在那些低点前{6}至{7}天首次出现。自{8}起出现。"
 }

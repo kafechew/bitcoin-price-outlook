@@ -83,13 +83,13 @@ ${why(l)}`,
   // 6) Has it hit bottom? Price against its 200-week average at each past low.
   {
     const ma = (d) => { let s = 0, n = 0; for (let x = Math.max(S.day0, d - 1399); x <= d; x++) { s += P(x); n++; } return s / n; };
-    const rows = past.map((c) => ({ c, r: P(c.tr) / ma(c.tr) })), rNow = p / ma(LAST), lowR = Math.min(...rows.map((x) => x.r)), hiR = Math.max(...rows.map((x) => x.r));
+    const rows = past.map((c) => ({ c, r: c.tr - 1399 >= S.day0 ? P(c.tr) / ma(c.tr) : null })), ok = rows.filter((x) => x.r != null), rNow = p / ma(LAST), lowR = Math.min(...ok.map((x) => x.r)), hiR = Math.max(...ok.map((x) => x.r)), yrs = ok.map((x) => M.isoOf(x.c.tr).slice(0, 4));
     Q.push({ slug: 'has-bitcoin-hit-bottom', kicker: 'Bitcoin question',
       title: (l) => T(l, 'Has bitcoin hit bottom yet?'),
-      answer: (l) => T(l, `No one can know until well after the fact. At the last three lows bitcoin was ${mult(lowR)} to ${mult(hiR)} its 200-week average; on ${asof} it was ${mult(rNow)}.`),
+      answer: (l) => ok.length === rows.length ? T(l, `No one can know until well after the fact. At the last three lows bitcoin was ${mult(lowR)} to ${mult(hiR)} its 200-week average; on ${asof} it was ${mult(rNow)}.`) : T(l, `No one can know until well after the fact. At the ${yrs.join(' and ')} lows bitcoin was ${mult(lowR)} to ${mult(hiR)} its 200-week average; on ${asof} it was ${mult(rNow)}.`),
       body: (l) => `<div class="figs">${fig(mult(rNow), T(l, `price against its 200-week average, ${asof}`))}${fig(usd(ma(LAST)), T(l, '200-week average'))}${fig(usd(P(cur.tr)), T(l, `lowest close of this fall, ${fmt(cur.tr)}`))}${fig(usd(p), T(l, `close on ${asof}`))}</div>
 <h2>${esc(T(l, 'Past lows and the 200-week average'))}</h2>
-<div style="overflow-x:auto"><table><thead><tr><th>${esc(T(l, 'Low'))}</th><th>${esc(T(l, 'Price'))}</th><th>${esc(T(l, 'Against the average'))}</th></tr></thead><tbody>${rows.map((x) => `<tr><td>${esc(FD(l, x.c.tr))}</td><td>${esc(usd(P(x.c.tr)))}</td><td>${esc(mult(x.r))}</td></tr>`).join('')}</tbody></table></div>
+<div style="overflow-x:auto"><table><thead><tr><th>${esc(T(l, 'Low'))}</th><th>${esc(T(l, 'Price'))}</th><th>${esc(T(l, 'Against the average'))}</th></tr></thead><tbody>${rows.map((x) => `<tr><td>${esc(FD(l, x.c.tr))}</td><td>${esc(usd(P(x.c.tr)))}</td><td>${esc(x.r == null ? T(l, 'too early in the data') : mult(x.r))}</td></tr>`).join('')}</tbody></table></div>
 <p>${esc(T(l, 'The 200-week average is the mean of the last 1,400 daily closes. The app\u2019s History screen shows it with four other bottom signals.'))}</p>
 ${why(l)}`,
       og: (l) => ({ big: mult(rNow), bigLabel: T(l, 'price against its 200-week average'), line: T(l, `past lows: ${mult(lowR)} to ${mult(hiR)}`), chart: ptsFor(LAST - 3 * 365, LAST, LAST) }) });
