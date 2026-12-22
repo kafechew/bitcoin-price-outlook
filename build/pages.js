@@ -271,7 +271,7 @@ ${foot(l, 'Prices are daily closes in US dollars from Coin Metrics and Bitstamp,
 <h2>${esc(T(l, 'What was left out on purpose'))}</h2>
 <p>${esc(T(l, 'No promise of rankings, since nobody outside a search engine can promise that. No ads and no referral links.'))}${CFG.LN ? ' ' + esc(T(l, 'Tips in sats are welcome but never needed.')) : ''}</p>
 <h2>${esc(T(l, 'Where the data comes from'))}</h2>
-<p>${esc(T(l, 'Daily closes from the Coin Metrics free data archive (CC BY-NC 4.0) to May 2026, then Bitstamp minute data, refreshed every Sunday. Live prices from CoinGecko or Coinbase, network data from mempool.space, exchange rates from the European Central Bank through Frankfurter. Each event links to its own source.'))}</p>
+<p>${esc(T(l, 'Daily closes from the Coin Metrics free data archive (CC BY-NC 4.0) for 2010 and 2011, then Bitstamp minute data (CC BY-SA 4.0 and CC BY 4.0) from 2012, refreshed every Sunday. Live prices from CoinGecko or Coinbase, network data from mempool.space, exchange rates from the European Central Bank through Frankfurter. Each event links to its own source.'))}</p>
 <p><a href="https://kheai.com/"><b>${esc(T(l, 'See kheai.com'))}</b></a> \u00b7 <a href="https://kheai.com/blog/what-is-visibility-engineering">${esc(T(l, 'What is visibility engineering?'))}</a></p>
 </main>
 ${foot(l, 'Bitcoin has had only four halvings, so every pattern rests on a handful of examples.')}`;

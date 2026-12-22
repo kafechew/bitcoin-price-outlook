@@ -68,7 +68,7 @@ Open `index.html` through any web server (for example GitHub Pages, or `python3 
 - Year pages (`year/`, also /ms/ and /zh/): start and end price, high, low, worst fall, month by month and that year's events for every year since 2010; the current year says "so far" until its last close, so the 2026 page becomes the year's review on the first refresh of 2027. Built by `build/years.js`.
 - Myth checks (`myth/`): six common claims tested against the daily closes with a verdict worked out on every refresh (`build/myths.js`).
 - Prices in Singapore dollars, rupiah, baht and pesos (`q/bitcoin-price-in-*.html`), from the European Central Bank's euro reference rates: the Saturday job (`fred.yml`) downloads them and `build/ecb.py` writes `data/fx_monthly.json`; each page appears once that file exists.
-- The mining picture (History screen): mining power since 2014 from the Coin Metrics archive (`data/hashrate.csv`, written by `build/hash.py`; the archive stopped in May 2026) with "miner stress" stretches, when the 30-day average falls below the 60-day one.
+- The mining picture (History screen): mining power since 2014, worked out from the blockchain's difficulty changes (`data/hashrate.csv`, written weekly by `build/hashfacts.py` in `.github/workflows/hashrate.yml`) with "miner stress" stretches, when the 30-day average falls below the 60-day one.
 - Faster start: the code for the Live, Odds, History and Tools screens is in `app-more.js`, which loads the first time one of those screens opens or once the page is idle; screens that aren't open are no longer drawn at start. `snapshot.js` stamps its version in a `more-v` meta tag.
 - Free JSON API (`api/v1/`, docs at `/api/`): `latest.json`, `odds.json`, `forecast.json`, `events.json` and an OpenAPI description, rewritten by `build/api.js` on every refresh.
 - Live odds API and MCP server (`worker/`): a Cloudflare Worker running the same models on request, with tools for AI apps. Deployed by `.github/workflows/worker.yml` once the Cloudflare secrets are added; setup steps in `worker/README.md`. Its address goes in `site.json` as `liveApi`.
@@ -98,19 +98,18 @@ For 1 to 3 months ahead no model beat "the price stays the same". At one year th
 
 | File | Contents | Source |
 | --- | --- | --- |
-| `data/btc_daily.csv` | Daily close in USD, 2010-07-18 onward | 2010-07-18 to 2026-05-23: [Coin Metrics free data archive](https://github.com/coinmetrics/data) `csv/btc.csv` PriceUSD, licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). After that: Bitstamp daily close from [ff137/bitstamp-btcusd-minute-data](https://github.com/ff137/bitstamp-btcusd-minute-data) (MIT, see `data/LICENSE-bitstamp-btcusd-minute-data.txt`). |
+| `data/btc_daily.csv` | Daily close in USD, 2010-07-18 onward | 2010-07-18 to 2011-12-31: [Coin Metrics free data archive](https://github.com/coinmetrics/data) PriceUSD, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). From 2012-01-01: Bitstamp daily close from [ff137/bitstamp-btcusd-minute-data](https://github.com/ff137/bitstamp-btcusd-minute-data), to 2025-01-06 derived from Zielak (mczielinski), Bitcoin Historical Data, Kaggle (CC BY-SA 4.0), then CC BY 4.0; the joined rows are shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See `data/LICENSE-prices.md`. |
 | `data/events.csv`, `data/events.json` | Dated events, each with the page it came from | Wikipedia's History of bitcoin and news reports |
 | `data/backtest.json` | Backtest results | `build/backtest.js` |
 | `data/rm_index.json` | Monthly ringgit per US dollar, monthly gold in USD, monthly S&P 500 (price only), Malaysia's yearly consumer prices and a plate price per year | `build/rmindex.py` from [datasets/exchange-rates](https://github.com/datasets/exchange-rates) (US Federal Reserve H.10), [datasets/gold-prices](https://github.com/datasets/gold-prices), [datasets/s-and-p-500](https://github.com/datasets/s-and-p-500) (ODC-PDDL) and [datasets/cpi](https://github.com/datasets/cpi) (World Bank). Plate prices of RM2.81 (2019) and RM3.70 (2025) are DOSM averages reported by The Star; other years are scaled by consumer prices. |
 
-On the 502 overlapping days the two price sources differ by 0.07% at the median. Because of the Coin Metrics licence, the data here is for non-commercial use.
+From 2013 on, Bitstamp and Coin Metrics closes differ by about 0.1% to 0.3% at the median (more in thin early 2012). Only the 2010 and 2011 rows still carry the non-commercial Coin Metrics licence.
 
 ## Refresh the data
 
 ```
-curl -L -o /tmp/cm.csv https://raw.githubusercontent.com/coinmetrics/data/master/csv/btc.csv
 curl -L -o /tmp/bs.csv https://raw.githubusercontent.com/ff137/bitstamp-btcusd-minute-data/main/data/updates/btcusd_bitstamp_1min_latest.csv
-python3 build/daily.py /tmp/cm.csv /tmp/bs.csv data/btc_daily.csv
+python3 build/daily.py - /tmp/bs.csv data/btc_daily.csv   # appends new full days; the first argument is no longer read
 node build/backtest.js "$PWD/models.js" data/btc_daily.csv > data/backtest.json
 node build/diary.js "$PWD/models.js" data/btc_daily.csv data/diary.csv
 ```

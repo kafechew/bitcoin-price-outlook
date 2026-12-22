@@ -72,7 +72,7 @@ function ldFor(html, l) {
     { '@type': 'WebSite', '@id': SITE + '#site', name: 'Bitcoin price outlook', url: SITE, inLanguage: ['en', 'ms', 'zh-Hans'], publisher: { '@id': pub['@id'] } },
     pub,
     { '@type': 'WebApplication', name: 'Bitcoin price outlook', url, inLanguage: lang, description: desc, applicationCategory: 'FinanceApplication', operatingSystem: 'Any (web browser)', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, dateModified: M.isoOf(LAST), author: { '@id': pub['@id'] }, publisher: { '@id': pub['@id'] }, image: SITE + (l === 'en' ? 'og.png' : `og-${l}.png`) },
-    { '@type': 'Dataset', name: 'Bitcoin daily closing price in US dollars, since 2010', description: 'One closing price per day from July 2010, used by the app\u2019s models and refreshed every Sunday. Coin Metrics data to May 2026, Bitstamp after that; for non-commercial use.', url: SITE + 'data/btc_daily.csv', creditText: 'Coin Metrics (CC BY-NC 4.0) to May 2026, Bitstamp after that; for non-commercial use', isAccessibleForFree: true, creator: { '@id': pub['@id'] }, temporalCoverage: `2010-07-18/${M.isoOf(LAST)}`, dateModified: M.isoOf(LAST), distribution: { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: SITE + 'data/btc_daily.csv' } },
+    { '@type': 'Dataset', name: 'Bitcoin daily closing price in US dollars, since 2010', description: 'One closing price per day from July 2010, used by the app\u2019s models and refreshed every Sunday. Coin Metrics data for 2010 and 2011 (CC BY-NC 4.0), Bitstamp from 2012 (CC BY-SA 4.0).', url: SITE + 'data/btc_daily.csv', creditText: 'Coin Metrics (CC BY-NC 4.0) for 2010 and 2011; from 2012 Zielak (mczielinski), Bitcoin Historical Data, Kaggle (CC BY-SA 4.0) and Bitstamp BTC/USD minute data, github.com/ff137/bitstamp-btcusd-minute-data (CC BY 4.0)', license: 'https://creativecommons.org/licenses/by-sa/4.0/', isAccessibleForFree: true, creator: { '@id': pub['@id'] }, temporalCoverage: `2010-07-18/${M.isoOf(LAST)}`, dateModified: M.isoOf(LAST), distribution: { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: SITE + 'data/btc_daily.csv' } },
   ];
   if (qa.length) g.push({ '@type': 'FAQPage', url, inLanguage: lang, mainEntity: qa });
   return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': g }).replace(/</g, '\\u003c')}</script>`;
@@ -135,7 +135,7 @@ As of the close on ${asof}: bitcoin was ${usd(p)}. ${answer.replace(/<[^>]+>/g, 
 ` + (LIVE ? `- [Live odds](${LIVE}/odds?price=100000&date=2027-12-31): the chance for any price and date\n- MCP server (Streamable HTTP): ${LIVE}/mcp\n` : '') + `
 ## Data
 
-- [Daily closes in US dollars](${SITE}data/btc_daily.csv): Coin Metrics to May 2026 (CC BY-NC 4.0), Bitstamp after that; for non-commercial use
+- [Daily closes in US dollars](${SITE}data/btc_daily.csv): Coin Metrics for 2010 and 2011 (CC BY-NC 4.0), Bitstamp from 2012 (CC BY-SA 4.0); see data/LICENSE-prices.md
 - [Weekly feed](${SITE}feed.xml)
 `);
 const recaps = PG.recaps.map((r) => ({ file: r.rel, title: r.title }));

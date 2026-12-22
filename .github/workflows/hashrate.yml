@@ -1,0 +1,26 @@
+name: Weekly mining power from the blockchain's difficulty changes
+on:
+  schedule:
+    - cron: '41 12 * * 6'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  hashrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the difficulty changes
+        run: curl -sSfL --retry 3 --retry-delay 20 -o /tmp/hr.json https://mempool.space/api/v1/mining/hashrate/all && python3 -c "import json;d=json.load(open('/tmp/hr.json'));print('difficulty changes:',len(d.get('difficulty',[])))"
+      - name: Work out daily mining power
+        run: python3 -I build/hashfacts.py /tmp/hr.json
+      - name: Save it if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add data/hashrate.csv
+          git diff --cached --quiet && exit 0
+          git commit -m "Mining power from difficulty changes"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin main && exit 0; sleep 10; done
+          exit 1

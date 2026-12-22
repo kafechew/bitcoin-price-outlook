@@ -434,7 +434,7 @@ if ($('mailform')) $('mailform').addEventListener('submit', () => tk('mail-subsc
 $('spiplay').addEventListener('click', () => { if (!SPIRAL) drawSpiral(); spiralPlay(); });
 $('spishare').addEventListener('click', () => { shareCard('spiral').catch(() => {}); });
 
-// ----- the mining picture: hash rate (data/hashrate.csv, Coin Metrics) against the price, with miner-stress stretches -----
+// ----- the mining picture: hash rate (data/hashrate.csv, from the chain's difficulty changes) against the price, with miner-stress stretches -----
 let HR = null;
 async function loadHash() {
   try { const r = await fetch(ROOT + 'data/hashrate.csv', { cache: 'no-cache' }); if (!r.ok) return; const t = await r.text(); const d0 = M.dayOf('2013-01-01'); const v = [];
@@ -472,7 +472,7 @@ function drawMining() {
   const md = (a) => { const b = a.slice().sort((x, y) => x - y); return b.length ? b[b.length >> 1] : null; };
   const kp = (b, t) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`;
   $('minekpi').innerHTML = kp(String(st.spells.length), TT('stretches of miner stress since 2014 (two weeks or longer)')) + kp(st.after.length ? pct(md(st.after)) : '\u2013', TT(`bitcoin's median change in the year after stress ended (${st.after.length} cases)`)) + kp(pct(md(st.all)), TT('bitcoin\u2019s median change a year after any day since 2014'));
-  $('minenote').innerHTML = `<span>${esc(TT(`Mining power data runs to ${fmtDate(M.isoOf(HR.end))}, when the Coin Metrics free archive stopped updating.`))}</span> <span>${esc(TT(st.now ? 'At that point miners were in a stress stretch.' : 'At that point miners were not in a stress stretch.'))}</span> <span>${esc(TT('The live screen shows today\u2019s mining power from mempool.space. Few cases, so this is a study, not a signal.'))}</span>`;
+  $('minenote').innerHTML = `<span>${esc(TT(`Mining power is worked out from the blockchain\u2019s own difficulty changes, as an average over each two-week stretch, up to ${fmtDate(M.isoOf(HR.end))}.`))}</span> <span>${esc(TT(st.now ? 'At that point miners were in a stress stretch.' : 'At that point miners were not in a stress stretch.'))}</span> <span>${esc(TT('The live screen shows today\u2019s mining power from mempool.space. Few cases, so this is a study, not a signal.'))}</span>`;
 }
 // ----- run once this file has loaded -----
 try { const m = JSON.parse(localStorage.getItem(MDKEY)); if (m && m.iso && !$('mdate').value) { $('mdate').value = m.iso; $('mwhat').value = m.what || ''; } } catch (e) {}

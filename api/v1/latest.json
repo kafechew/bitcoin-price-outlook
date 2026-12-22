@@ -11,7 +11,7 @@
   "date": "2026-12-19"
  },
  "record": {
-  "usd": 124824,
+  "usd": 124728,
   "date": "2025-10-06",
   "belowRecordPct": 62.3
  },
@@ -29,96 +29,96 @@
    "days": 90,
    "date": "2027-03-19",
    "blend": {
-    "low": 38204,
-    "middle": 57465,
-    "high": 89068
+    "low": 38133,
+    "middle": 57498,
+    "high": 89333
    },
    "powerLawTrend": {
-    "low": 36783,
-    "middle": 61581,
-    "high": 103098
+    "low": 36757,
+    "middle": 61816,
+    "high": 103957
    },
    "halvingCycleAnalog": {
-    "low": 45092,
-    "middle": 60937,
-    "high": 87442
+    "low": 45004,
+    "middle": 60841,
+    "high": 87329
    },
    "last4YearsOfMoves": {
-    "low": 37419,
-    "middle": 50568,
-    "high": 72563
+    "low": 37387,
+    "middle": 50544,
+    "high": 72549
    }
   },
   {
    "days": 182,
    "date": "2027-06-19",
    "blend": {
-    "low": 36863,
-    "middle": 66405,
-    "high": 110210
+    "low": 36857,
+    "middle": 66619,
+    "high": 110684
    },
    "powerLawTrend": {
-    "low": 39976,
-    "middle": 78346,
-    "high": 153548
+    "low": 40041,
+    "middle": 78845,
+    "high": 155257
    },
    "halvingCycleAnalog": {
-    "low": 40007,
-    "middle": 66241,
-    "high": 93100
+    "low": 39951,
+    "middle": 66284,
+    "high": 92920
    },
    "last4YearsOfMoves": {
-    "low": 34076,
-    "middle": 56422,
-    "high": 79298
+    "low": 34098,
+    "middle": 56573,
+    "high": 79307
    }
   },
   {
    "days": 365,
    "date": "2027-12-19",
    "blend": {
-    "low": 33751,
-    "middle": 77989,
-    "high": 153525
+    "low": 33765,
+    "middle": 78123,
+    "high": 153964
    },
    "powerLawTrend": {
-    "low": 51451,
-    "middle": 116560,
-    "high": 264060
+    "low": 51715,
+    "middle": 117576,
+    "high": 267313
    },
    "halvingCycleAnalog": {
-    "low": 25954,
-    "middle": 61171,
-    "high": 104635
+    "low": 25876,
+    "middle": 60930,
+    "high": 104090
    },
    "last4YearsOfMoves": {
-    "low": 28228,
-    "middle": 66529,
-    "high": 113801
+    "low": 28265,
+    "middle": 66556,
+    "high": 113701
    }
   },
   {
    "days": 730,
    "date": "2028-12-18",
    "blend": {
-    "low": 46529,
-    "middle": 116678,
-    "high": 322620
+    "low": 46733,
+    "middle": 117067,
+    "high": 323695
    },
    "powerLawTrend": {
-    "low": 83770,
-    "middle": 207096,
-    "high": 511981
+    "low": 84345,
+    "middle": 208773,
+    "high": 516759
    },
    "halvingCycleAnalog": {
-    "low": 46977,
-    "middle": 119489,
-    "high": 369532
+    "low": 47218,
+    "middle": 119702,
+    "high": 369738
    },
    "last4YearsOfMoves": {
-    "low": 25236,
-    "middle": 64190,
-    "high": 198513
+    "low": 25324,
+    "middle": 64198,
+    "high": 198297
    }
   }
  ]
