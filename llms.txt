@@ -1,6 +1,6 @@
 # Bitcoin price outlook
 
-> An open forecast of where bitcoin's price may be in a year, from daily closes since January 2012, the four halving cycles and 48 dated market events. Updated every Sunday. It shows its own track record. It is a study of past patterns, not financial advice. Pages come in English, Malay (/ms/) and Chinese (/zh/).
+> An open forecast of where bitcoin's price may be in a year, from daily closes since January 2012, the four halving cycles and 48 dated market events. Updated every day. It shows its own track record. It is a study of past patterns, not financial advice. Pages come in English, Malay (/ms/) and Chinese (/zh/).
 
 As of the close on 19 Dec 2026: bitcoin was $47,044. Most likely in a year: $33,765 to $143,643, middle $75,459.
 
@@ -41,7 +41,7 @@ As of the close on 19 Dec 2026: bitcoin was $47,044. Most likely in a year: $33,
 
 ## API
 
-- [API docs](https://bitcoin.kheai.com/api/): free read-only JSON, rebuilt every Sunday
+- [API docs](https://bitcoin.kheai.com/api/): free read-only JSON, rebuilt every day
 - [latest.json](https://bitcoin.kheai.com/api/v1/latest.json): price, record, halving countdown and the forecast at 3, 6, 12 and 24 months
 - [odds.json](https://bitcoin.kheai.com/api/v1/odds.json): chance of closing above round prices at quarter ends
 - [OpenAPI description](https://bitcoin.kheai.com/api/v1/openapi.json)

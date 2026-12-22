@@ -10,7 +10,7 @@ module.exports = function questions(h) {
   const fxNow = RMI.fx[RMI.fxLast];
   const mult = (x) => (x >= 10 ? Math.round(x) : x.toFixed(1)) + 'x';
   const days = (n) => Math.round(n).toLocaleString('en-US');
-  const why = (l) => `<h2>${esc(T(l, 'Why no one can know'))}</h2>\n<p>${esc(T(l, 'Bitcoin has had only four halvings, so every pattern here rests on a handful of examples, and news can push the price far outside any range. The figures update every Sunday as new prices come in. Nothing here is financial advice.'))}</p>`;
+  const why = (l) => `<h2>${esc(T(l, 'Why no one can know'))}</h2>\n<p>${esc(T(l, 'Bitcoin has had only four halvings, so every pattern here rests on a handful of examples, and news can push the price far outside any range. The figures update every day as new prices come in. Nothing here is financial advice.'))}</p>`;
   const lean = (x) => x < 0.35 ? 'less likely than not' : x <= 0.65 ? 'close to a coin toss' : 'more likely than not';
   const Q = [];   // { slug, title(l), answer(l), body(l), og(l) }
 

@@ -555,7 +555,7 @@ function drawSignals() {
     return `<li><span class="ic ${s.on ? 'on' : 'off'}" aria-label="${s.on ? 'Showing' : 'Not yet'}">${s.on ? '✓' : '○'}</span><div><b>${esc(s.name)}</b>${s.g ? ` <button type="button" class="qm" data-g="${s.g}" aria-label="Explain: ${esc(s.name)}">?</button>` : ''}<small>${esc(nowTxt)}; ${esc(pastTxt)}.${esc(lead + since)}</small></div></li>`;
   }).join('');
   const maxLead = Math.max(...D.sigs.flatMap((s) => s.leads));
-  $('signote').textContent = `Readings use the last daily close (${fmtDate(M.isoOf(CLOSE))}), so the count changes with the weekly refresh, not with the live price. A signal counts as showing when that reading is at least as extreme as the mildest of the three past lows. The lows came while most of these were showing, but they also showed for months before, up to ${maxLead} days ahead of a low. Three lows are few to go on.`;
+  $('signote').textContent = `Readings use the last daily close (${fmtDate(M.isoOf(CLOSE))}), so the count changes with the daily refresh, not with the live price. A signal counts as showing when that reading is at least as extreme as the mildest of the three past lows. The lows came while most of these were showing, but they also showed for months before, up to ${maxLead} days ahead of a low. Three lows are few to go on.`;
   const svg = $('wma'); svg.replaceChildren();
   const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
@@ -1350,7 +1350,7 @@ function drawAll() { drawToc(); presets(); headline(); render(); drawSummary(); 
 function statusNote() { $('status').textContent = LIVE ? `Daily closes to ${fmtDate(M.isoOf(CLOSE))}; today's price is live from ${LIVE.src}${LAST - CLOSE > 1 ? `, with the ${LAST - CLOSE - 1} days in between drawn as a straight line` : ''}.` : `Daily closes to ${fmtDate(M.isoOf(CLOSE))}.`; }
 function staleNote() {
   const today = M.dayOf(new Date().toISOString().slice(0, 10)), age = today - CLOSE, el2 = $('stale');
-  if (age > 9) { el2.hidden = false; el2.textContent = `Daily prices were last updated on ${fmtDate(M.isoOf(CLOSE))}, ${age} days ago. The weekly refresh may have missed a run, so the forecasts use older prices${LIVE ? ', with today\u2019s live price joined on by a straight line' : ''}.`; }
+  if (age > 3) { el2.hidden = false; el2.textContent = `Daily prices were last updated on ${fmtDate(M.isoOf(CLOSE))}, ${age} days ago. The daily refresh may have missed a run, so the forecasts use older prices${LIVE ? ', with today\u2019s live price joined on by a straight line' : ''}.`; }
   else el2.hidden = true;
 }
 let ROWS = null;

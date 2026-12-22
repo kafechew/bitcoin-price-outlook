@@ -107,6 +107,8 @@ Prices before 2012 (Coin Metrics, CC BY-NC 4.0) were removed on 22 Dec 2026 so t
 
 ## Refresh the data
 
+Since 22 Dec 2026 this runs by itself every day: `.github/workflows/daily.yml` (06:23 UTC) downloads the Bitstamp file, adds new full days, runs `build/check_daily.py`, rebuilds the pages and pushes. When the newest close is a Saturday it also reruns the backtest and adds the week's line to the forecast diary, so the weekly recaps stay weekly. The source publishes its daily file shortly after midnight UTC. The manual steps below are the fallback.
+
 ```
 curl -L -o /tmp/bs.csv https://raw.githubusercontent.com/ff137/bitstamp-btcusd-minute-data/main/data/updates/btcusd_bitstamp_1min_latest.csv
 python3 build/daily.py - /tmp/bs.csv data/btc_daily.csv   # appends new full days; the first argument is no longer read

@@ -44,7 +44,7 @@ const QA = [
   ['How many sats is a plate of nasi lemak?', [`About ${Math.round(sats).toLocaleString('en-US')} sats (hundred-millionths of a bitcoin) for a ${'RM' + plate.toFixed(2)} plate at the close on ${asof}.`, `In 2012 the same plate took about ${Math.round(y2012).toLocaleString('en-US')} sats at that year's average price.`]],
   ['Which events moved the bitcoin price most?', measured.map((e) => [e.title, `(${fmt(M.dayOf(e.date))}): the price was ${e.m >= 0 ? 'up' : 'down'} ${pc(Math.abs(e.m))} after 30 days.`])],
 ];
-const faq = `<h2>Questions people ask</h2>\n    <p class="sub">Answers use the daily close of ${asof} and update every Sunday. Past patterns are not promises, and nothing here is financial advice.</p>\n` +
+const faq = `<h2>Questions people ask</h2>\n    <p class="sub">Answers use the daily close of ${asof} and update every day. Past patterns are not promises, and nothing here is financial advice.</p>\n` +
   QA.map(([q, a]) => `    <h3>${esc(q)}</h3>\n` + (a.length > 2 && q.startsWith('Which') ? `    <ul>${a.map(([t, x]) => `<li><b data-noi18n>${esc(t)}</b> ${esc(x)}</li>`).join('')}</ul>\n` : a.map((x) => `    <p>${esc(x)}</p>\n`).join(''))).join('');
 // write into the pages
 function put(html, name, content) { const re = new RegExp(`(<!--snap:${name}-->)[\\s\\S]*?(<!--/snap:${name}-->)`); if (!re.test(html)) throw new Error('marker missing: ' + name); return html.replace(re, (m, a, b) => a + content + b); }
@@ -72,7 +72,7 @@ function ldFor(html, l) {
     { '@type': 'WebSite', '@id': SITE + '#site', name: 'Bitcoin price outlook', url: SITE, inLanguage: ['en', 'ms', 'zh-Hans'], publisher: { '@id': pub['@id'] } },
     pub,
     { '@type': 'WebApplication', name: 'Bitcoin price outlook', url, inLanguage: lang, description: desc, applicationCategory: 'FinanceApplication', operatingSystem: 'Any (web browser)', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, dateModified: M.isoOf(LAST), author: { '@id': pub['@id'] }, publisher: { '@id': pub['@id'] }, image: SITE + (l === 'en' ? 'og.png' : `og-${l}.png`) },
-    { '@type': 'Dataset', name: 'Bitcoin daily closing price in US dollars, since 2012', description: 'One closing price per day from January 2012, from Bitstamp (CC BY-SA 4.0), used by the app\u2019s models and refreshed every Sunday.', url: SITE + 'data/btc_daily.csv', creditText: 'Zielak (mczielinski), Bitcoin Historical Data, Kaggle (CC BY-SA 4.0) and Bitstamp BTC/USD minute data, github.com/ff137/bitstamp-btcusd-minute-data (CC BY 4.0)', license: 'https://creativecommons.org/licenses/by-sa/4.0/', isAccessibleForFree: true, creator: { '@id': pub['@id'] }, temporalCoverage: `${M.isoOf(S.day0)}/${M.isoOf(LAST)}`, dateModified: M.isoOf(LAST), distribution: { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: SITE + 'data/btc_daily.csv' } },
+    { '@type': 'Dataset', name: 'Bitcoin daily closing price in US dollars, since 2012', description: 'One closing price per day from January 2012, from Bitstamp (CC BY-SA 4.0), used by the app\u2019s models and refreshed every day.', url: SITE + 'data/btc_daily.csv', creditText: 'Zielak (mczielinski), Bitcoin Historical Data, Kaggle (CC BY-SA 4.0) and Bitstamp BTC/USD minute data, github.com/ff137/bitstamp-btcusd-minute-data (CC BY 4.0)', license: 'https://creativecommons.org/licenses/by-sa/4.0/', isAccessibleForFree: true, creator: { '@id': pub['@id'] }, temporalCoverage: `${M.isoOf(S.day0)}/${M.isoOf(LAST)}`, dateModified: M.isoOf(LAST), distribution: { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: SITE + 'data/btc_daily.csv' } },
   ];
   if (qa.length) g.push({ '@type': 'FAQPage', url, inLanguage: lang, mainEntity: qa });
   return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': g }).replace(/</g, '\\u003c')}</script>`;
@@ -100,7 +100,7 @@ require(path.join(R, 'build/api.js'))({ R, S, M, P, LAST, EV: PG.EVS, SITE });
 // llms.txt: a short plain-text map of the site for AI tools, with this week's answers
 fs.writeFileSync(path.join(R, 'llms.txt'), `# Bitcoin price outlook
 
-> An open forecast of where bitcoin's price may be in a year, from daily closes since January 2012, the four halving cycles and ${PG.EVS.length} dated market events. Updated every Sunday. It shows its own track record. It is a study of past patterns, not financial advice. Pages come in English, Malay (/ms/) and Chinese (/zh/).
+> An open forecast of where bitcoin's price may be in a year, from daily closes since January 2012, the four halving cycles and ${PG.EVS.length} dated market events. Updated every day. It shows its own track record. It is a study of past patterns, not financial advice. Pages come in English, Malay (/ms/) and Chinese (/zh/).
 
 As of the close on ${asof}: bitcoin was ${usd(p)}. ${answer.replace(/<[^>]+>/g, '')}
 
@@ -129,7 +129,7 @@ As of the close on ${asof}: bitcoin was ${usd(p)}. ${answer.replace(/<[^>]+>/g, 
 
 ## API
 
-- [API docs](${SITE}api/): free read-only JSON, rebuilt every Sunday
+- [API docs](${SITE}api/): free read-only JSON, rebuilt every day
 - [latest.json](${SITE}api/v1/latest.json): price, record, halving countdown and the forecast at 3, 6, 12 and 24 months
 - [odds.json](${SITE}api/v1/odds.json): chance of closing above round prices at quarter ends
 - [OpenAPI description](${SITE}api/v1/openapi.json)

@@ -46,11 +46,11 @@ module.exports = function years(h) {
 ${x.evs.length ? `<h2>${esc(T(l, `Events in ${x.y}`))}</h2><ul>${x.evs.map((e) => `<li><a href="${base(l)}event/${e.slug}.html">${esc(T(l, e.title))}</a> (${esc(FD(l, e.d))})</li>`).join('')}</ul>` : ''}
 <p>${prev ? `<a href="${base(l)}year/${prev.y}.html">\u2190 ${prev.y}</a> \u00b7 ` : ''}<a href="${base(l)}year/">${esc(T(l, 'All years'))}</a>${next ? ` \u00b7 <a href="${base(l)}year/${next.y}.html">${next.y} \u2192</a>` : ''} \u00b7 <a href="${base(l)}">${esc(T(l, 'See the live forecast and change the horizon'))}</a></p>
 </main>
-${foot(l, 'Prices are daily closes in US dollars from Bitstamp, updated every Sunday. Past patterns are not promises.')}`;
+${foot(l, 'Prices are daily closes in US dollars from Bitstamp, updated every day. Past patterns are not promises.')}`;
     return page(l, t + ' | ' + T(l, 'Bitcoin price outlook'), ans, rel, body, { type: 'Article', crumb: [T(l, 'Bitcoin year by year'), 'year/'], faq: [t, ans], og: { name: `year/${x.y}`, kicker: T(l, 'Bitcoin year by year'), title: String(x.y) + (x.done ? '' : ' ' + T(l, 'so far')), big: sgn(x.chg), bigLabel: x.done ? T(l, `change over ${x.y}`) : T(l, `change in ${x.y} so far`), line: T(l, `from ${usd(x.open)} to ${usd(x.close)}`), chart: ptsFor(x.a, x.b, null) } });
   };
   const index = (l) => {
-    const t = T(l, 'Bitcoin price year by year'), d = T(l, 'Bitcoin\u2019s start and end price, high, low and worst fall for every year since 2012, from daily closes, updated every Sunday.');
+    const t = T(l, 'Bitcoin price year by year'), d = T(l, 'Bitcoin\u2019s start and end price, high, low and worst fall for every year since 2012, from daily closes, updated every day.');
     return page(l, t + ' | ' + T(l, 'Bitcoin price outlook'), d, 'year/', `<header><div class="wrap">${top(l, 'year/')}<h1>${esc(t)}</h1><p>${esc(d)}</p></div></header>
 <main class="wrap"><div style="overflow-x:auto"><table><thead><tr><th>${esc(T(l, 'Year'))}</th><th>${esc(T(l, 'Start'))}</th><th>${esc(T(l, 'End'))}</th><th>${esc(T(l, 'Change'))}</th><th>${esc(T(l, 'Worst fall'))}</th></tr></thead><tbody>${Y.slice().reverse().map((x) => `<tr><td><a href="${base(l)}year/${x.y}.html">${x.y}</a>${x.done ? '' : ' ' + esc(T(l, 'so far'))}</td><td>${esc(usd(x.open))}</td><td>${esc(usd(x.close))}</td><td>${esc(sgn(x.chg))}</td><td>${esc(sgn(-x.dd))}</td></tr>`).join('')}</tbody></table></div></main>
 ${foot(l, 'Past patterns are not promises.')}`, { crumb: null });

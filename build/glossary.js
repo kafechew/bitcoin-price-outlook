@@ -64,7 +64,7 @@ ${lk ? `<p><a href="${lk}">${esc(T(l, 'See it in the app'))}</a></p>` : ''}
 <h2>${esc(T(l, 'Related terms'))}</h2><ul>${g.r.filter((x) => by[x]).map((x) => `<li><a href="${base(l)}glossary/${x}.html">${esc(T(l, by[x].t))}</a></li>`).join('')}</ul>
 <p><a href="${base(l)}glossary/">${esc(T(l, 'All terms'))}</a> \u00b7 <a href="${base(l)}learn.html">${esc(T(l, 'Bitcoin in 5 minutes'))}</a></p>
 </main>
-${foot(l, 'Figures come from daily closes in US dollars, updated every Sunday.')}`;
+${foot(l, 'Figures come from daily closes in US dollars, updated every day.')}`;
     return page(l, q(l, g) + ' | ' + T(l, 'Bitcoin glossary'), ans, rel, body, { type: 'DefinedTerm', crumb: [T(l, 'Glossary'), 'glossary/'], faq: [q(l, g), ans], og: { name: `glossary/${g.s}`, kicker: T(l, 'Bitcoin glossary'), title: t, big: figs ? T(l, figs[0][0]) : '', bigLabel: figs ? T(l, figs[0][1]) : '', line: T(l, g.a[0]).slice(0, 90) } });
   };
   const index = (l) => {

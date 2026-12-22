@@ -1,0 +1,57 @@
+name: Daily price refresh
+# Adds yesterday's Bitstamp close and rebuilds the forecast and pages every day. On the day the latest close is a
+# Saturday it also saves the week's forecast to the diary and reruns the backtest, so the weekly recaps stay weekly.
+# The source (ff137/bitstamp-btcusd-minute-data) publishes its daily file shortly after midnight UTC.
+on:
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install Pillow for the share pictures
+        run: python3 -m pip install --quiet pillow
+      - name: Download the latest Bitstamp minutes
+        run: curl -sSfL --retry 3 --retry-delay 30 -o /tmp/bs.csv https://raw.githubusercontent.com/ff137/bitstamp-btcusd-minute-data/main/data/updates/btcusd_bitstamp_1min_latest.csv
+      - name: Add new full days and check them
+        id: add
+        run: |
+          before=$(($(wc -l < data/btc_daily.csv) - 1))
+          python3 build/daily.py - /tmp/bs.csv data/btc_daily.csv
+          set +e; python3 -I build/check_daily.py "$before"; rc=$?; set -e
+          if [ $rc -eq 3 ]; then echo "new=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ $rc -ne 0 ]; then exit 1; fi
+          echo "new=yes" >> "$GITHUB_OUTPUT"
+          last=$(tail -1 data/btc_daily.csv | cut -d, -f1)
+          if [ "$(date -u -d "$last" +%u)" = "6" ]; then echo "weekly=yes" >> "$GITHUB_OUTPUT"; else echo "weekly=no" >> "$GITHUB_OUTPUT"; fi
+      - name: Weekly diary and backtest (Saturday closes only)
+        if: steps.add.outputs.new == 'yes' && steps.add.outputs.weekly == 'yes'
+        run: |
+          node build/backtest.js "$PWD/models.js" data/btc_daily.csv > /tmp/backtest.json && mv /tmp/backtest.json data/backtest.json
+          node build/diary.js "$PWD/models.js" data/btc_daily.csv data/diary.csv
+      - name: Rebuild the pages
+        if: steps.add.outputs.new == 'yes'
+        run: |
+          node build/snapshot.js
+          python3 -I build/og.py || echo "og.py failed; keeping the old pictures"
+      - name: Publish
+        if: steps.add.outputs.new == 'yes'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Daily refresh: close of $(tail -1 data/btc_daily.csv | cut -d, -f1)"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin main && exit 0; sleep 15; done
+          exit 1

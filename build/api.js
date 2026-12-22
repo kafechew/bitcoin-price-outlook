@@ -1,4 +1,4 @@
-// The free JSON API: static files under api/v1/, rewritten by build/snapshot.js every Sunday, plus an OpenAPI
+// The free JSON API: static files under api/v1/, rewritten by build/snapshot.js every day, plus an OpenAPI
 // description. GitHub Pages serves them to any site or tool. The same numbers come from the same models as the app.
 const fs = require('fs'), path = require('path');
 module.exports = function api(c) {
@@ -29,7 +29,7 @@ module.exports = function api(c) {
   write('events.json', { about: 'Dated market events and bitcoin\u2019s price change 30 and 90 days later, in percent.', events: EV.map((e) => { const d = M.dayOf(e.date); return { date: e.date, title: e.title, kind: e.cat || null, direction: e.dir || null, note: e.note || null, priceUsd: d <= LAST ? r0(P(d)) : null, after30DaysPct: later(d, 30), after90DaysPct: later(d, 90), source: e.src || null, page: e.slug ? SITE + 'event/' + e.slug + '.html' : null }; }) });
   const spec = {
     openapi: '3.1.0',
-    info: { title: 'Bitcoin price outlook API', version: '1.0.0', description: 'Free, read-only JSON from bitcoin.kheai.com, rebuilt every Sunday from daily closes since 2012. ' + note, contact: { url: 'https://kheai.com/' } },
+    info: { title: 'Bitcoin price outlook API', version: '1.0.0', description: 'Free, read-only JSON from bitcoin.kheai.com, rebuilt every day from daily closes since 2012. ' + note, contact: { url: 'https://kheai.com/' } },
     servers: [{ url: SITE + 'api/v1' }],
     paths: Object.fromEntries([['latest.json', 'Price, record, halving countdown and the forecast at 3, 6, 12 and 24 months'], ['odds.json', 'Chance of closing above round prices at quarter ends'], ['forecast.json', 'The blend forecast week by week for two years'], ['events.json', 'Dated events with the price 30 and 90 days later']].map(([p, s]) => [`/${p}`, { get: { summary: s, operationId: p.replace('.json', ''), responses: { 200: { description: 'JSON', content: { 'application/json': {} } } } } }])),
   };

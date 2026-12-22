@@ -73,7 +73,7 @@ module.exports = function wrapped(h) {
     const body = `<header><div class="wrap">${top(l, rel)}<h1>${esc(t)}</h1><p>${esc(d)}</p></div></header>${CSS}
 <main class="wrap wr">${w.C.map((c, i) => cardHtml(l, w, c, i, false)).join('\n')}
 <p><a href="${base(l)}year/${w.y}.html">${esc(T(l, `Month by month figures for ${w.y}`))}</a> \u00b7 <a href="${base(l)}">${esc(T(l, 'See the live forecast and change the horizon'))}</a></p></main>
-${foot(l, 'Prices are daily closes in US dollars from Bitstamp, updated every Sunday. Past patterns are not promises.')}`;
+${foot(l, 'Prices are daily closes in US dollars from Bitstamp, updated every day. Past patterns are not promises.')}`;
     return page(l, t + ' | ' + T(l, 'Bitcoin price outlook'), d, rel, body, { type: 'Article', crumb: [T(l, 'Bitcoin year by year'), 'year/'], og: { name: `wrapped/${w.y}`, ...ogOf(l, w, w.C[0]) } });
   };
   const cardPage = (l, w, c, i) => {
