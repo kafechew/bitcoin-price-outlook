@@ -3,7 +3,7 @@
  "info": {
   "title": "Bitcoin price outlook API",
   "version": "1.0.0",
-  "description": "Free, read-only JSON from bitcoin.kheai.com, rebuilt every day from daily closes since 2012. A study of past patterns from daily closes since January 2012, the halving cycles and market events. Not financial advice. Ranges are 80% ranges: the real price has landed outside them about one time in five.",
+  "description": "Free, read-only JSON from bitcoin.kheai.com, rebuilt every day from daily closes since 2012. A study of past patterns from daily closes since January 2012, the halving cycles and market events. Not financial advice. Ranges are 80% ranges by design (the 10th to 90th percentile of the models). In tests since 2016 the real price landed outside the one-year range about 1 time in 13; only about ten separate years could be tested, so that rate is rough.",
   "contact": {
    "url": "https://kheai.com/"
   }

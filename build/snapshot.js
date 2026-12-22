@@ -95,7 +95,8 @@ if (CFG.lightning && !LN) console.log('site.json: lightning should be a Lightnin
 if (CFG.showcase === true && !SHOW) console.log('site.json: showcaseLink should be an https link; the kheai panel stays off');
 const USD = require(path.join(R, 'build/us.js'))(R);   // data/us.json from the weekly FRED download, if there is one
 const LIVE = /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}$/i.test(CFG.liveApi || '') ? CFG.liveApi : '';
-const PG = require(path.join(R, 'build/pages.js'))({ CFG: { BD, LN, SHOW, LIVE, REF, REPORT: { on: !!(CFG.report && CFG.report.on === true), price: (CFG.report && typeof CFG.report.price === 'string') ? CFG.report.price.slice(0, 40) : '', url: (CFG.report && /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[^\s"<>]*)?$/i.test(CFG.report.url || '')) ? CFG.report.url : '' }, WORK: { on: CFG.workPage === true, url: /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[^\s"<>]*)?$/i.test(CFG.enquiryUrl || '') ? CFG.enquiryUrl : '', services: Array.isArray(CFG.services) ? CFG.services.filter((x) => x && typeof x.name === 'string').slice(0, 8) : [] } }, USD, BT, R, S, M, P, EV, RMI, LAST, cyc, past, cur, lowFall, now, p, asof, b365, measured, weeks, I18, fmt, usd, rm, pc, esc, SITE, missing });
+const ONE_IN = (() => { try { const c = JSON.parse(require('fs').readFileSync(require('path').join(R, 'data/backtest.json'), 'utf8')).horizons['365'].bl.coverage; return Math.max(2, Math.round(1 / Math.max(0.01, 1 - c))); } catch (e) { return 13; } })();
+const PG = require(path.join(R, 'build/pages.js'))({ CFG: { ONE_IN, BD, LN, SHOW, LIVE, REF, REPORT: { on: !!(CFG.report && CFG.report.on === true), price: (CFG.report && typeof CFG.report.price === 'string') ? CFG.report.price.slice(0, 40) : '', url: (CFG.report && /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[^\s"<>]*)?$/i.test(CFG.report.url || '')) ? CFG.report.url : '' }, WORK: { on: CFG.workPage === true, url: /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[^\s"<>]*)?$/i.test(CFG.enquiryUrl || '') ? CFG.enquiryUrl : '', services: Array.isArray(CFG.services) ? CFG.services.filter((x) => x && typeof x.name === 'string').slice(0, 8) : [] } }, USD, BT, R, S, M, P, EV, RMI, LAST, cyc, past, cur, lowFall, now, p, asof, b365, measured, weeks, I18, fmt, usd, rm, pc, esc, SITE, missing });
 require(path.join(R, 'build/api.js'))({ R, S, M, P, LAST, EV: PG.EVS, SITE });
 // llms.txt: a short plain-text map of the site for AI tools, with this week's answers
 fs.writeFileSync(path.join(R, 'llms.txt'), `# Bitcoin price outlook
@@ -197,7 +198,7 @@ fs.writeFileSync(path.join(R, 'data/snapshot.json'), JSON.stringify({ asof: M.is
 const diary = rd('data/diary.csv').trim().split('\n').slice(1).map((l) => l.split(',')).filter((r) => r.length >= 8).reverse().slice(0, 52);
 // the weekly Telegram post, which .github/workflows/telegram.yml sends once site.json has "telegramPost": true
 if (diary.length) { const [made, close, , , , l1, m1, h1] = diary[0], d = M.dayOf(made), wk = P(d) / P(d - 7) - 1;
-  fs.writeFileSync(path.join(R, 'data/telegram.json'), JSON.stringify({ made, photo: `${SITE}og/en/week/${made}.png`, text: `Bitcoin, week to ${fmt(d)}: ${usd(+close)}, ${wk >= 0 ? '+' : '\u2212'}${pc(Math.abs(wk))} on the week.\nMost likely in a year: ${usd(+l1)} to ${usd(+h1)}, middle ${usd(+m1)}.\nThe real price lands outside this range about one time in five. Not financial advice.\n${SITE}week/${made}.html` }, null, 1) + '\n'); }
+  fs.writeFileSync(path.join(R, 'data/telegram.json'), JSON.stringify({ made, photo: `${SITE}og/en/week/${made}.png`, text: `Bitcoin, week to ${fmt(d)}: ${usd(+close)}, ${wk >= 0 ? '+' : '\u2212'}${pc(Math.abs(wk))} on the week.\nMost likely in a year: ${usd(+l1)} to ${usd(+h1)}, middle ${usd(+m1)}.\nIn tests since 2016 the real price landed outside the one-year range about 1 time in ${ONE_IN}. Not financial advice.\n${SITE}week/${made}.html` }, null, 1) + '\n'); }
 const x = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const rfc = (iso) => new Date(iso + 'T12:00:00Z').toUTCString();
 fs.writeFileSync(path.join(R, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>
@@ -214,7 +215,7 @@ fs.writeFileSync(path.join(R, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"
 <link>${SITE}week/${made}.html</link>
 <guid isPermaLink="false">bitcoin-outlook-${made}</guid>
 <pubDate>${rfc(made)}</pubDate>
-<description>${x(`From the close of ${usd(+close)} on ${d}, the blend of three models puts bitcoin most likely between ${usd(+l1)} and ${usd(+h1)} a year later (middle ${usd(+m1)}), and between ${usd(+l3)} and ${usd(+h3)} in three months (middle ${usd(+m3)}). The real price lands outside these ranges about one time in five.`)}</description>
+<description>${x(`From the close of ${usd(+close)} on ${d}, the blend of three models puts bitcoin most likely between ${usd(+l1)} and ${usd(+h1)} a year later (middle ${usd(+m1)}), and between ${usd(+l3)} and ${usd(+h3)} in three months (middle ${usd(+m3)}). In tests since 2016 the real price landed outside the one-year range about 1 time in ${ONE_IN}.`)}</description>
 </item>
 `; }).join('') + '</channel>\n</rss>\n');
 const miss = Object.keys(missing); if (process.env.MISSJSON) fs.writeFileSync(process.env.MISSJSON, JSON.stringify(miss, null, 1));

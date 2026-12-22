@@ -5,7 +5,7 @@
 import M from '../models.js';
 
 const SITE = 'https://bitcoin.kheai.com/';
-const NOTE = 'A study of past patterns from daily closes since July 2010, the halving cycles and market events. Not financial advice. Ranges are 80% ranges: the real price has landed outside them about one time in five.';
+const NOTE = 'A study of past patterns from daily closes since January 2012, the halving cycles and market events. Not financial advice. Ranges are 80% ranges by design (the 10th to 90th percentile of the models). In tests since 2016 the real price landed outside the one-year range about 1 time in 13; only about ten separate years could be tested, so that rate is rough.';
 const HEAD = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type, Accept, Mcp-Protocol-Version, Mcp-Session-Id' };
 let DATA = { at: 0 };
 

@@ -141,7 +141,7 @@ ${body}
 <main class="wrap">
 <div class="figs">${fig(usd(w.close), T(l, `close on ${fmt(d)}, about ${rm(w.close * fxw)}`))}${fig(sgn(chg), T(l, `from ${usd(p0)} a week earlier`))}${fig(`${usd(P(hiD))} / ${usd(P(loD))}`, T(l, 'highest and lowest close of the week'))}${fig('\u2212' + pc(1 - w.close / P(rec)), T(l, `below the ${usd(P(rec))} record of ${fmt(rec)}`))}</div>
 <h2>${esc(T(l, 'The forecast'))}</h2>
-<p>${esc(fc)} ${esc(T(l, `For three months ahead it is ${usd(w.l3)} to ${usd(w.h3)}. Each range should hold the real price about four times in five.`))}</p>
+<p>${esc(fc)} ${esc(T(l, `For three months ahead it is ${usd(w.l3)} to ${usd(w.h3)}. In tests since 2016, ranges like these held the real price about 9 times in 10.`))}</p>
 <h2>${esc(T(l, 'The cycle'))}</h2>
 <p>${esc(T(l, `Day ${d - M.HALVINGS[4].day} after the April 2024 halving, and about ${M.HALVINGS[5].day - d} days before the next one, expected around April 2028.`))}</p>
 <h2>${esc(T(l, 'In the news'))}</h2>
@@ -355,7 +355,7 @@ ${foot(l, '')}`;
   const YR = require(path.join(R, 'build/years.js'))({ T, page, top, foot, fig, sgn, ptsFor, base, esc, usd, rm, pc, fmt, FD, M, S, P, LAST, asof, EVS, RMI });
 
   // ----- Bitcoin Wrapped, the year-end recap (build/wrapped.js) -----
-  const WR = require(path.join(R, 'build/wrapped.js'))({ T, page, top, foot, sgn, ptsFor, base, esc, usd, pc, fmt, FD, M, S, P, LAST, asof, EVS, RMI });
+  const WR = require(path.join(R, 'build/wrapped.js'))({ ONE_IN: CFG.ONE_IN || 13, T, page, top, foot, sgn, ptsFor, base, esc, usd, pc, fmt, FD, M, S, P, LAST, asof, EVS, RMI });
 
   // ----- glossary (build/glossary.js) -----
   const GL = require(path.join(R, 'build/glossary.js'))({ T, page, top, foot, fig, sgn, base, esc, usd, rm, pc, fmt, M, S, P, LAST, asof, RMI, R });

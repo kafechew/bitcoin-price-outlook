@@ -1848,5 +1848,11 @@
 "Your language, your guesses in the game, your price alerts, the buys in My stack, your saved day, your best quiz score, the figures from your last visit and whether you’ve seen the Start here cards are kept in your browser’s local storage, on your own device only. Clearing the site’s data removes them.": "你选择的语言、你在游戏中的猜测、价格提醒、“我的持仓”中的买入记录、保存的日子、测验最高分、上次访问时的数字，以及你是否看过“从这里开始”卡片，都保存在浏览器的本地存储中，只在你自己的设备上。清除本网站的数据即可将它们删除。",
 "No one can know until well after the fact. At the {0} and {1} lows bitcoin was {2} to {3} its {4}-week average; on {5} it was {6}.": "要等事后很久才能知道。在{0}年和{1}年的低点，比特币是其{4}周均线的{2}至{3}；{5}时则是{6}。",
 "too early in the data": "数据起点太晚，无法计算",
-"Last close {0} the average; at the {1} {2} {3} lows: too early, {4}, {5}. It first showed {6} to {7} days before those lows. Showing since {8}.": "最近收盘价{0}均线；在{1}、{2}、{3}年低点时：数据不足、{4}、{5}。它在那些低点前{6}至{7}天首次出现。自{8}起出现。"
+"Last close {0} the average; at the {1} {2} {3} lows: too early, {4}, {5}. It first showed {6} to {7} days before those lows. Showing since {8}.": "最近收盘价{0}均线；在{1}、{2}、{3}年低点时：数据不足、{4}、{5}。它在那些低点前{6}至{7}天首次出现。自{8}起出现。",
+"In tests since {0} the price ended up outside the one-year cone about {1} time in {2}. Not financial advice.": "自{0}年以来的测试中，价格约每{2}次有{1}次落在一年锥形之外。不构成投资建议。",
+"The band the models are built to hold the price {0} times out of {1}. In tests since {2} the real price landed inside it more often than that, about {3} times in {4}. The other times it fell outside, sometimes far outside.": "模型设计为每{1}次中有{0}次涵盖价格的区间。自{2}年以来的测试中，实际价格落在其中的次数更多，约每{4}次有{3}次。其余时候落在区间外，有时远在区间外。",
+"In tests since {0} one-year ranges like this missed about {1} time in {2}.": "自{0}年以来的测试中，这样的一年区间约每{2}次落空{1}次。",
+"In tests since {0} the real price landed outside the one-year range about {1} time in {2}.": "自{0}年以来的测试中，实际价格约每{2}次有{1}次落在一年区间之外。",
+"For three months ahead it is {0} to {1}. In tests since {2} ranges like these held the real price about {3} times in {4}.": "三个月后的区间为{0}至{1}。自{2}年以来的测试中，这类区间约每{4}次有{3}次涵盖了实际价格。",
+"The orange fan is the chosen model's {0} range: in tests since {1} the real price landed inside it about {2} times out of {3}. The grey band is where the long-run trend has usually sat.": "橙色扇形是所选模型的{0}区间：自{1}年以来的测试中，每{3}次里实际价格约有{2}次落在其中。灰色带是长期趋势通常所在的位置。"
 }

@@ -7,7 +7,8 @@ module.exports = function api(c) {
   const iso = M.isoOf, r0 = (v) => Math.round(v), lin = (lv) => Math.round(Math.pow(10, lv));
   let athD = S.day0; for (let x = S.day0; x <= LAST; x++) if (S.at(x) > S.at(athD)) athD = x;
   const H = M.HALVINGS, k = M.cycleOf(LAST), next = H[k + 1];
-  const note = 'A study of past patterns from daily closes since January 2012, the halving cycles and market events. Not financial advice. Ranges are 80% ranges: the real price has landed outside them about one time in five.';
+  const ONE_IN = (() => { try { const c = JSON.parse(require('fs').readFileSync(require('path').join(R, 'data/backtest.json'), 'utf8')).horizons['365'].bl.coverage; return Math.max(2, Math.round(1 / Math.max(0.01, 1 - c))); } catch (e) { return 13; } })();
+  const note = `A study of past patterns from daily closes since January 2012, the halving cycles and market events. Not financial advice. Ranges are 80% ranges by design (the 10th to 90th percentile of the models). In tests since 2016 the real price landed outside the one-year range about 1 time in ${ONE_IN}; only about ten separate years could be tested, so that rate is rough.`;
   const meta = { asOf: iso(LAST), updated: 'every Sunday', source: SITE, docs: SITE + 'api/', note };
   const write = (name, obj) => fs.writeFileSync(path.join(dir, name), JSON.stringify({ meta, ...obj }, null, 1) + '\n');
   const fc = (h) => { const f = M.forecast(S, LAST, h, 0.6); const one = (a) => (a ? { low: lin(a.lo), middle: lin(a.mid), high: lin(a.hi) } : null);

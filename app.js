@@ -656,7 +656,7 @@ function drawSummary() {
 
 // ----- Plain-word help -----
 const GLOSS = {
-  range80: ['80% range', 'The band the model expects the price to land in 8 times out of 10. In the backtest the real price landed inside it about 8 or 9 times in 10. The other times it fell outside, sometimes far outside.'],
+  range80: ['80% range', 'The band the models are built to hold the price 8 times out of 10. In tests since 2016 the real price landed inside it more often than that, about 9 times in 10. The other times it fell outside, sometimes far outside.'],
   trend: ['Long-run trend', "A single curve fitted through all of bitcoin's history on a log chart, called a power law. The price swings far above and below it, but so far it has always come back towards it. The grey band is where the price has usually sat."],
   models: ['The three models', 'Power-law trend: the price drifts back towards its long-run curve. Halving-cycle analog: copies what earlier cycles did from the same day after their halving, shrunk for each cycle back. Last 4 years of moves: how far the price moved over the same length of time in the last four years. The blend averages all three.'],
   halving: ['Halving', 'About every four years the reward for mining bitcoin is cut in half, so new coins arrive half as fast. The last one was on 20 Apr 2024 and the next is expected around April 2028. Past bull markets came in the year or so after each halving.'],
@@ -1270,7 +1270,7 @@ function drawPlain() {
   const p = Math.pow(10, S.at(LAST)), f = gAt(365);
   $('plain1').textContent = LIVE && LAST > CLOSE ? `One bitcoin is about ${money(p)} right now.` : `One bitcoin closed at ${money(p)} on ${fmtDate(M.isoOf(LAST))}.`;
   $('plain2').textContent = TT('The shaded cone is where past patterns put the price over the next year.');
-  $('plain3').textContent = TT('About one time in five the price ends up outside the cone. Not financial advice.');
+  $('plain3').textContent = TT(`In tests since 2016 the price ended up outside the one-year cone about 1 time in ${BT && BT.horizons[365] ? Math.max(2, Math.round(1 / Math.max(0.01, 1 - BT.horizons[365].bl.coverage))) : 13}. Not financial advice.`);
   drawPlainChart(f);
 }
 // The simple view's one picture: the past year of closes, today's price, and the forecast cone a year ahead.
