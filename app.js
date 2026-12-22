@@ -1275,7 +1275,7 @@ function drawPlain() {
 // The simple view's one picture: the past year of closes, today's price, and the forecast cone a year ahead.
 function drawPlainChart(f) {
   const svg = $('plainsvg'); if (!svg) return; svg.innerHTML = '';
-  const W = 600, H = 300, L = 8, Rt = 92, T = 26, B = 30, a = LAST - 365, b = LAST + 365, K = [0, 15, 30, 60, 90, 120, 150, 180, 240, 300, 365];
+  const W = 600, H = 300, L = 8, Rt = 112, T = 26, B = 34, a = LAST - 365, b = LAST + 365, K = [0, 15, 30, 60, 90, 120, 150, 180, 240, 300, 365];
   const cone = K.map((k) => [LAST + k, gAt(k)]); let lo = Infinity, hi = -Infinity;
   for (let d = a; d <= LAST; d++) { const v = S.at(d); if (!isNaN(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }
   for (const [, g] of cone) { lo = Math.min(lo, g.lo); hi = Math.max(hi, g.hi); }
@@ -1290,9 +1290,9 @@ function drawPlainChart(f) {
   el('circle', { cx: x(LAST), cy: y(S.at(LAST)), r: 7, fill: 'var(--acc)', class: 'pulse' }, svg);
   el('circle', { cx: x(LAST), cy: y(S.at(LAST)), r: 6, fill: 'var(--acc)', stroke: 'var(--bg)', 'stroke-width': 2 }, svg);
   // the three prices at the cone's end, kept at least 22px apart so they never overlap
-  const end = cone[cone.length - 1][1], lab = (v, at, bold) => { const tx = el('text', { x: W - Rt + 8, y: at + 5, 'font-size': bold ? 17 : 15, 'font-weight': bold ? 700 : 400, fill: bold ? 'var(--ink)' : 'var(--mute)' }, svg, money(Math.pow(10, v))); tx.setAttribute('data-noi18n', ''); };
-  const ym = y(end.mid); lab(end.hi, Math.min(y(end.hi), ym - 22), false); lab(end.mid, ym, true); lab(end.lo, Math.max(y(end.lo), ym + 22), false);
-  const xl = (d, t, anc) => el('text', { x: x(d), y: H - 8, 'font-size': 14, fill: 'var(--mute)', 'text-anchor': anc }, svg, TT(t));
+  const end = cone[cone.length - 1][1], lab = (v, at, bold) => { const tx = el('text', { x: W - Rt + 8, y: at + 5, 'font-size': bold ? 22 : 18, 'font-weight': bold ? 700 : 400, fill: bold ? 'var(--ink)' : 'var(--mute)' }, svg, money(Math.pow(10, v))); tx.setAttribute('data-noi18n', ''); };
+  const ym = y(end.mid); lab(end.hi, Math.min(y(end.hi), ym - 26), false); lab(end.mid, ym, true); lab(end.lo, Math.max(y(end.lo), ym + 26), false);
+  const xl = (d, t, anc) => el('text', { x: x(d), y: H - 6, 'font-size': 17, fill: 'var(--mute)', 'text-anchor': anc }, svg, TT(t));
   xl(a, 'A year ago', 'start'); xl(LAST, LIVE && LAST > CLOSE ? 'Now' : 'Latest close', 'middle'); xl(b, 'In a year', 'end');
   svg.setAttribute('aria-label', TT(`Bitcoin over the past year, now ${money(Math.pow(10, S.at(LAST)))}, and the likely range a year ahead: ${money(Math.pow(10, end.lo))} to ${money(Math.pow(10, end.hi))}, middle ${money(Math.pow(10, end.mid))}.`));
 }

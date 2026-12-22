@@ -307,7 +307,7 @@ ${foot(l, '')}`;
 <p class="note"><b>${esc(T(l, 'Contoh Capital is a made-up brand for this demo (contoh is Malay for example). It is not a real company.'))}</b></p>
 <div style="border:2px solid var(--ink);margin:14px 0"><div style="background:#0f766e;color:#fff;padding:10px 14px;font-weight:800">Contoh Capital <small style="font-weight:400;opacity:.85">\u00b7 ${esc(T(l, 'Learn'))}</small></div>
 <div style="padding:14px"><iframe src="${SITE}embed.html?theme=demo${lq}" width="340" height="210" style="border:0;max-width:100%" title="${esc(T(l, 'Branded price card'))}" loading="lazy"></iframe>
-<iframe src="${SITE}chart.html?c=range&amp;theme=demo${lq}" width="640" height="440" style="border:0;max-width:100%;width:640px" title="${esc(T(l, 'Branded forecast chart'))}" loading="lazy"></iframe></div></div>
+<iframe src="${SITE}chart.html?c=range&amp;theme=demo${lq}" width="640" height="430" style="border:0;max-width:100%;width:640px" title="${esc(T(l, 'Branded forecast chart'))}" loading="lazy"></iframe></div></div>
 <h2>${esc(T(l, 'What a branded version includes'))}</h2>
 <ul><li>${esc(T(l, 'Your colours and name on the price card and the charts.'))}</li><li>${esc(T(l, 'The same weekly refresh, live price and credit for the price data.'))}</li><li>${esc(T(l, 'English, Malay and Chinese.'))}</li></ul>
 <p><a class="btnlink" href="${esc(go)}" rel="noopener"><b>${esc(T(l, 'Tell kheai about your project'))}</b></a> <a href="${base(l)}work-with-kheai.html">${esc(T(l, 'Work with kheai'))}</a></p>

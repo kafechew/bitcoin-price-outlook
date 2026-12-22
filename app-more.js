@@ -309,7 +309,7 @@ function mdCard() {
 function drawEmbed() {
   const k = ($('embedkind') && $('embedkind').value) || 'card', card = k === 'card', ln = LANG !== 'en' ? 'lang=' + LANG : '';
   const qs = card ? (ln ? '?' + ln : '') : '?c=' + k + (ln ? '&' + ln : ''), file = card ? 'embed.html' : 'chart.html', src = (CANPAGES ? location.origin + '/' : 'https://bitcoin.kheai.com/') + file + qs;
-  const w = card ? 340 : 640, h = card ? 210 : 440, title = card ? 'Bitcoin price outlook' : { history: 'Bitcoin price since 2012', cycles: 'Bitcoin after each halving', range: 'Where bitcoin may be in a year' }[k];
+  const w = card ? 340 : 640, h = card ? 210 : 430, title = card ? 'Bitcoin price outlook' : { history: 'Bitcoin price since 2012', cycles: 'Bitcoin after each halving', range: 'Where bitcoin may be in a year' }[k];
   $('embedcode').textContent = `<iframe src="${src}" width="${w}" height="${h}" style="border:0;max-width:100%" title="${title}" loading="lazy"></iframe>`;
   if (CANPAGES) { const want = ROOT + file + qs, f = $('embedprev'); if (f.getAttribute('src') !== want) { f.setAttribute('src', want); f.width = w; f.height = h; f.title = TT(title); } }
 }

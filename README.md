@@ -165,3 +165,4 @@ To add an event, add a line to `data/events.csv` and regenerate `data/events.jso
 - work-with-kheai.html: noindex and out of the sitemap until site.json workPage is true. Services come from site.json services [{name, what, price}], the button from enquiryUrl (https) or showcaseLink.
 
 - 22 Dec 2026: prices now start on 2012-01-01 (Kai chose this over keeping the non-commercial 2010-2011 closes). story.html also had leftover duplicate text after the chapters, cleaned out.
+- 22 Dec 2026, visitors round: Challenge a friend (quiz link `?beat=SCORE-SEED-ENDDAY#quiz` replays the same seeded questions), simple view led by one live chart (`drawPlainChart`), `chart.html?c=history|cycles|range&lang=` for other sites (credits the CC BY-SA price data), `brand-demo.html` (noindex; Contoh Capital is a made-up brand; `theme=demo` on embed.html and chart.html). The launch kit is a Claude Doc, not in the repo.

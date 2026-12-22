@@ -6,7 +6,7 @@
 <title>基于减半周期的比特币价格预测 | 比特币价格展望</title>
 <meta name="claude:search" content="An interactive Bitcoin price forecast built from daily prices since 2012, the four halving cycles and 48 dated market events. It opens with a plain one-line forecast and a chart, then lets you pick a horizon and model, check the odds of reaching a target price by a date, and move a time machine back to test the models against what really happened. Includes a cycle overlay chart, an event list, the models' track record and a link to share any view. Also shows prices in US dollars or Malaysian ringgit, a where-are-we gauge comparing this fall with past bear markets, the average path after each kind of event, and a regular-buy calculator, bottom signals such as the 200-week average, odds of a further fall, month-of-year patterns, a weekly forecast diary, phone tabs, a 30-second summary at the top and tap-to-explain notes for terms. Also a live bitcoin network screen (blocks, fees, mining power, halving countdown from mempool.space), a weekly guess-the-price game against the model, a nasi lemak index, bitcoin against gold, US shares and cash in ringgit, a daily-moves calendar, a history replay, in-page price alerts, English, Malay and Chinese text, a share picture of today's outlook, and a scrolling story of bitcoin since 2012.">
 <meta name="theme-color" content="#111111">
-<meta name="more-v" content="228117617b">
+<meta name="more-v" content="642e4176ea">
 <meta name="description" content="根据15年的每日价格、四个减半周期和48个市场事件，推算比特币一年后可能的价位，附带概率、实时网络数据和真实的预测记录。支持美元和令吉。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bitcoin price outlook">
@@ -835,7 +835,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
 <script src="../models.js"></script>
 <script src="../count.js" defer></script>
 <script src="../i18n.js"></script>
-<script src="../app.js?v=56a70c3f53"></script>
+<script src="../app.js?v=6b0d57a737"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
