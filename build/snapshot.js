@@ -95,7 +95,7 @@ if (CFG.lightning && !LN) console.log('site.json: lightning should be a Lightnin
 if (CFG.showcase === true && !SHOW) console.log('site.json: showcaseLink should be an https link; the kheai panel stays off');
 const USD = require(path.join(R, 'build/us.js'))(R);   // data/us.json from the weekly FRED download, if there is one
 const LIVE = /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}$/i.test(CFG.liveApi || '') ? CFG.liveApi : '';
-const PG = require(path.join(R, 'build/pages.js'))({ CFG: { BD, LN, SHOW, LIVE, REF }, USD, BT, R, S, M, P, EV, RMI, LAST, cyc, past, cur, lowFall, now, p, asof, b365, measured, weeks, I18, fmt, usd, rm, pc, esc, SITE, missing });
+const PG = require(path.join(R, 'build/pages.js'))({ CFG: { BD, LN, SHOW, LIVE, REF, WORK: { on: CFG.workPage === true, url: /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[^\s"<>]*)?$/i.test(CFG.enquiryUrl || '') ? CFG.enquiryUrl : '', services: Array.isArray(CFG.services) ? CFG.services.filter((x) => x && typeof x.name === 'string').slice(0, 8) : [] } }, USD, BT, R, S, M, P, EV, RMI, LAST, cyc, past, cur, lowFall, now, p, asof, b365, measured, weeks, I18, fmt, usd, rm, pc, esc, SITE, missing });
 require(path.join(R, 'build/api.js'))({ R, S, M, P, LAST, EV: PG.EVS, SITE });
 // llms.txt: a short plain-text map of the site for AI tools, with this week's answers
 fs.writeFileSync(path.join(R, 'llms.txt'), `# Bitcoin price outlook
@@ -118,6 +118,7 @@ As of the close on ${asof}: bitcoin was ${usd(p)}. ${answer.replace(/<[^>]+>/g, 
 - [Myth checks](${SITE}myth/): common claims tested against the data
 - [Famous predictions, scored](${SITE}calls/): well-known bitcoin price calls checked against what happened
 - [Bitcoin vs EPF, ASB and fixed deposits](${SITE}savings.html): RM1,000 in each, year by year since 2014
+- [Bitcoin, tax and zakat in Malaysia](${SITE}zakat.html): what LHDN and the zakat bodies say, with a zakat estimate
 - [Glossary](${SITE}glossary/): bitcoin terms in plain words, with live figures
 - [Fees to buy bitcoin in Malaysia](${SITE}fees.html): published fees on the exchanges registered with the Securities Commission
 - [Bitcoin ${Math.max(2026, +M.isoOf(LAST - 20).slice(0, 4))} wrapped](${SITE}wrapped/${Math.max(2026, +M.isoOf(LAST - 20).slice(0, 4))}.html): the year in shareable cards

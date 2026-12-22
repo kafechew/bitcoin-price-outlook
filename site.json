@@ -1,5 +1,5 @@
 {
-  "_about": "Switches for the parts of the site that need one of Kai's own accounts. build/snapshot.js reads this file. Leave a value empty to keep that part switched off. referrals: exchange name as in data/exchange_fees.json, mapped to a referral link; telegramPost: true once Kai has seen the first post. googleVerify and bingVerify: only the code inside content=\"...\" of each search tool's HTML tag.",
+  "_about": "Switches for the parts of the site that need one of Kai's own accounts. build/snapshot.js reads this file. Leave a value empty to keep that part switched off. referrals: exchange name as in data/exchange_fees.json, mapped to a referral link; telegramPost: true once Kai has seen the first post. googleVerify and bingVerify: only the code inside content=\"...\" of each search tool's HTML tag. workPage: true puts work-with-kheai.html in search, the sitemap and the kheai panel; services: [{name, what, price}] in Kai's own words; enquiryUrl: where the enquiry button goes (else showcaseLink).",
   "buttondown": "",
   "lightning": "kheai@coinos.io",
   "showcase": true,
@@ -8,5 +8,8 @@
   "telegramPost": false,
   "referrals": {},
   "googleVerify": "",
-  "bingVerify": ""
+  "bingVerify": "",
+  "workPage": false,
+  "enquiryUrl": "",
+  "services": []
 }

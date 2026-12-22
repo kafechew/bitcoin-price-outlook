@@ -6,7 +6,7 @@
 <title>Bitcoin price prediction from halving cycles | Bitcoin price outlook</title>
 <meta name="claude:search" content="An interactive Bitcoin price forecast built from daily prices since 2010, the four halving cycles and 50 dated market events. It opens with a plain one-line forecast and a chart, then lets you pick a horizon and model, check the odds of reaching a target price by a date, and move a time machine back to test the models against what really happened. Includes a cycle overlay chart, an event list, the models' track record and a link to share any view. Also shows prices in US dollars or Malaysian ringgit, a where-are-we gauge comparing this fall with past bear markets, the average path after each kind of event, and a regular-buy calculator, bottom signals such as the 200-week average, odds of a further fall, month-of-year patterns, a weekly forecast diary, phone tabs, a 30-second summary at the top and tap-to-explain notes for terms. Also a live bitcoin network screen (blocks, fees, mining power, halving countdown from mempool.space), a weekly guess-the-price game against the model, a nasi lemak index, bitcoin against gold, US shares and cash in ringgit, a daily-moves calendar, a history replay, in-page price alerts, English, Malay and Chinese text, a share picture of today's outlook, and a scrolling story of bitcoin since 2010.">
 <meta name="theme-color" content="#111111">
-<meta name="more-v" content="0c2b17434e">
+<meta name="more-v" content="ff23888245">
 <meta name="description" content="Where bitcoin may be in a year, from 16 years of daily prices, the four halving cycles and 50 market events, with odds, a live network view and an honest track record. In US dollars and ringgit.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bitcoin price outlook">
@@ -104,6 +104,10 @@ svg{display:block;width:100%;font-family:Archivo,system-ui,sans-serif}
 @media(max-width:760px){.bigg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 body.noscroll{overflow:hidden}
 .bigbtn{margin-top:8px}
+section.lesser{}body:not(.showall) section.lesser{display:none!important}
+.morebar{display:none;margin:24px 0;padding:14px 0;border-top:1px solid var(--line)}.morebar span{color:var(--mute);font-size:15px;margin-left:6px}
+body[data-tab=o]:not(.showall) .morebar[data-tab=o],body[data-tab=l]:not(.showall) .morebar[data-tab=l],body[data-tab=y]:not(.showall) .morebar[data-tab=y],body[data-tab=t]:not(.showall) .morebar[data-tab=t]{display:block}
+
 .plain{display:none}
 body.simple .plain{display:block;font-size:19px;line-height:1.5}
 body.simple .plain p{margin:8px 0}
@@ -422,7 +426,8 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     </div>
   </section>
 
-  <section id="weather" data-tab="o" hidden>
+  <div class="morebar" data-tab="o"><button type="button" data-more>More on this screen</button> <span>Macro weather</span></div>
+  <section id="weather" data-tab="o" class="lesser">
     <h2>Macro weather</h2>
     <p class="sub">Where five US readings point now, and what bitcoin did over the next year in past months like this one. A study of past patterns with few examples, not a signal and not financial advice.</p>
     <ul class="wx" id="wxlist"></ul>
@@ -481,7 +486,8 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     <p class="note" id="supnote"></p>
     <button type="button" id="halvcal">Add the halving to my calendar</button> <a href="halving/">What happened after each halving</a>
   </section>
-  <section id="pools" data-tab="l">
+  <div class="morebar" data-tab="l"><button type="button" data-more>More on this screen</button> <span>Who mines</span></div>
+  <section id="pools" data-tab="l" class="lesser">
     <h2 id="poolTitle">Who mines bitcoin</h2>
     <p class="sub">Which mining pools found the blocks of the last seven days. A pool is a group of miners who share the rewards, not one company's machines.</p>
     <div id="poolbars" class="pbars"></div>
@@ -605,7 +611,8 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
 
 
 
-  <section id="days" data-tab="y">
+  <div class="morebar" data-tab="y"><button type="button" data-more>More on this screen</button> <span>Daily moves, Your day, Quiz</span></div>
+  <section id="days" data-tab="y" class="lesser">
     <h2>Every day since 2013: up or down</h2>
     <p class="sub">Each square is one day: green closed higher, red closed lower, darker for bigger moves. Tap a square for the date and the move.</p>
     <div class="kpis" id="daysk"></div>
@@ -613,7 +620,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     <button type="button" id="daysmore">Show every year since 2013</button>
     <p class="note">Moves are from one daily close to the next, in US dollars.</p>
   </section>
-  <section id="myday" data-tab="y">
+  <section id="myday" data-tab="y" class="lesser">
     <h2>Bitcoin on your day</h2>
     <p class="sub">Pick a birthday, a wedding or any day since 18 July 2010 to see what bitcoin cost then and what was going on. Nothing you type here leaves this device.</p>
     <div class="ctl">
@@ -625,45 +632,45 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     <ul class="evl" id="mdev"></ul>
     <button type="button" id="sharemd" hidden>Share this day</button>
   </section>
-  <section id="quiz" data-tab="y">
+  <section id="quiz" data-tab="y" class="lesser">
     <h2>Bitcoin history quiz</h2>
     <p class="sub">Ten quick questions drawn from the prices and events in this app. A new set each time.</p>
     <div id="quizbox" class="quizbox"></div>
   </section>
-  <section id="nasi" data-tab="t">
-    <h2 id="nasiTitle">Nasi lemak index</h2>
-    <p class="sub">What a plate of nasi lemak costs in bitcoin, and what RM1,000 kept as cash, gold or bitcoin became. Always in ringgit.</p>
-    <div class="gauge" style="margin-top:6px">
-      <div>
-        <h3 class="sm" style="margin-top:0">Sats for one plate, by year</h3>
-        <div class="chartbox"><svg id="nasichart" role="img" aria-label="Satoshis needed for one plate of nasi lemak, by year"></svg><div class="tip" id="tip8"></div></div>
-      </div>
-      <div>
-        <div class="kpis" id="nasik"></div>
-        <div class="ctl"><label>Your plate's price (RM)<input type="number" id="plate" min="0.5" max="50" step="0.1" value="3.70" inputmode="decimal"></label></div>
-      </div>
+  <section id="stack" data-tab="t">
+    <h2>My stack</h2>
+    <p class="sub">Note down what you bought to see what it is worth today and where the forecast range would put it in a year. Everything stays on this device: nothing is sent anywhere, and it won't show on your other phone or computer.</p>
+    <div class="ctl">
+      <label>Date bought<input type="date" id="sdate" min="2010-07-18"></label>
+      <label><span id="spaidl">Paid (US$)</span><input type="number" id="spaid" min="0" step="any" inputmode="decimal"></label>
+      <label>Bitcoin received (optional)<input type="number" id="sbtc" min="0" step="any" inputmode="decimal" placeholder="From that day's price"></label>
     </div>
-    <button type="button" id="sharenasi">Share this</button>
-    <h3 class="sm">RM1,000 put away on 1 January of <select id="nasiy" aria-label="Year"></select></h3>
-    <div class="scroll"><table id="nasitab"></table></div>
-    <p class="note" id="nasinote"></p>
+    <button type="button" id="sadd">Add to my stack</button>
+    <p class="note" id="smsg" role="status"></p>
+    <div id="sbox"></div>
   </section>
 
-  <section id="plist" data-tab="t">
-    <h2 id="plTitle">Malaysian prices in bitcoin</h2>
-    <p class="sub">Everyday things in Malaysia priced in bitcoin, at each year's average price, using only years with a published price.</p>
-    <div class="scroll"><table id="pltab"></table></div>
-    <div class="ctl"><label>Show <select id="plsel" aria-label="Item to show"><option value="pay">Median monthly pay</option><option value="myvi">Perodua Myvi</option><option value="teh">Teh tarik</option><option value="house">KL terrace house</option></select></label></div>
-    <div class="chartbox"><svg id="plchart" role="img" aria-label="Bitcoin needed for the chosen item, by year"></svg><div class="tip" id="tip10"></div></div>
-    <p class="note" id="plnote"></p>
+  <section id="mine" data-tab="t">
+    <h2>Your bitcoin year</h2>
+    <p class="sub">A recap of your own year from the buys in My stack: what your stack did, your best and worst buys, and how your average price compares. It is worked out on this device, and nothing is sent anywhere.</p>
+    <div id="minebox"></div>
+    <p><label class="chk"><input type="checkbox" id="minehide" checked> Leave amounts out of the picture</label></p>
+    <button type="button" id="mineshare">Make a picture to share</button> <button type="button" id="minedemo">Try it with an example</button>
   </section>
-  <section id="vs" data-tab="t">
-    <h2 id="vsTitle">Bitcoin against gold, US shares and cash, in ringgit</h2>
-    <p class="sub">RM1,000 put into each on 1 January of <select id="vsy" aria-label="Start year"></select>, and what it is worth now. Always in ringgit.</p>
-    <div class="chartbox"><svg id="vschart" role="img" aria-label="Value of RM1,000 in bitcoin, gold, US shares and cash over time"></svg><div class="tip" id="tip10"></div></div>
-    <div class="scroll"><table id="vstab"></table></div>
-    <p class="note" id="vsnote"></p>
+
+  <section id="goal" data-tab="t">
+    <h2>Goal planner</h2>
+    <p class="sub">How much a month it could take to reach an amount of bitcoin by a date, if prices followed the low, middle or high end of the forecast range. It shows the arithmetic, not what will happen.</p>
+    <div class="ctl">
+      <label>Goal (BTC)<input type="number" id="ggoal" min="0.00001" step="0.001" value="0.01" inputmode="decimal"></label>
+      <label>I already have (BTC)<input type="number" id="ghave" min="0" step="0.001" value="0" inputmode="decimal"></label>
+      <label>Reach it by<input type="date" id="gby"></label>
+    </div>
+    <div class="kpis" id="gk"></div>
+    <p class="note" id="gnote"></p>
+    <p class="note"><b>Not financial advice.</b> This is an illustration of the sums using the model's range, not a plan or a recommendation to buy. Real prices jump around and can fall far below the low end. Only put in money you can afford to lose.</p>
   </section>
+
   <section id="dcasec" data-tab="t">
     <h2>Regular-buy calculator</h2>
     <p class="sub">What buying a fixed amount every week or month would be worth today, next to putting the same total in at once on the first day. It looks back only and forecasts nothing.</p>
@@ -684,39 +691,48 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     </div>
   </section>
 
-  <section id="stack" data-tab="t">
-    <h2>My stack</h2>
-    <p class="sub">Note down what you bought to see what it is worth today and where the forecast range would put it in a year. Everything stays on this device: nothing is sent anywhere, and it won't show on your other phone or computer.</p>
-    <div class="ctl">
-      <label>Date bought<input type="date" id="sdate" min="2010-07-18"></label>
-      <label><span id="spaidl">Paid (US$)</span><input type="number" id="spaid" min="0" step="any" inputmode="decimal"></label>
-      <label>Bitcoin received (optional)<input type="number" id="sbtc" min="0" step="any" inputmode="decimal" placeholder="From that day's price"></label>
+  <div class="morebar" data-tab="t"><button type="button" data-more>More on this screen</button> <span>Nasi lemak index, Prices in bitcoin, Bitcoin against gold and shares, Weekly recaps, Put it on your site, Questions</span></div>
+  <section id="nasi" data-tab="t" class="lesser">
+    <h2 id="nasiTitle">Nasi lemak index</h2>
+    <p class="sub">What a plate of nasi lemak costs in bitcoin, and what RM1,000 kept as cash, gold or bitcoin became. Always in ringgit.</p>
+    <div class="gauge" style="margin-top:6px">
+      <div>
+        <h3 class="sm" style="margin-top:0">Sats for one plate, by year</h3>
+        <div class="chartbox"><svg id="nasichart" role="img" aria-label="Satoshis needed for one plate of nasi lemak, by year"></svg><div class="tip" id="tip8"></div></div>
+      </div>
+      <div>
+        <div class="kpis" id="nasik"></div>
+        <div class="ctl"><label>Your plate's price (RM)<input type="number" id="plate" min="0.5" max="50" step="0.1" value="3.70" inputmode="decimal"></label></div>
+      </div>
     </div>
-    <button type="button" id="sadd">Add to my stack</button>
-    <p class="note" id="smsg" role="status"></p>
-    <div id="sbox"></div>
+    <button type="button" id="sharenasi">Share this</button>
+    <h3 class="sm">RM1,000 put away on 1 January of <select id="nasiy" aria-label="Year"></select></h3>
+    <div class="scroll"><table id="nasitab"></table></div>
+    <p class="note" id="nasinote"></p>
   </section>
 
-  <section id="goal" data-tab="t">
-    <h2>Goal planner</h2>
-    <p class="sub">How much a month it could take to reach an amount of bitcoin by a date, if prices followed the low, middle or high end of the forecast range. It shows the arithmetic, not what will happen.</p>
-    <div class="ctl">
-      <label>Goal (BTC)<input type="number" id="ggoal" min="0.00001" step="0.001" value="0.01" inputmode="decimal"></label>
-      <label>I already have (BTC)<input type="number" id="ghave" min="0" step="0.001" value="0" inputmode="decimal"></label>
-      <label>Reach it by<input type="date" id="gby"></label>
-    </div>
-    <div class="kpis" id="gk"></div>
-    <p class="note" id="gnote"></p>
-    <p class="note"><b>Not financial advice.</b> This is an illustration of the sums using the model's range, not a plan or a recommendation to buy. Real prices jump around and can fall far below the low end. Only put in money you can afford to lose.</p>
+  <section id="plist" data-tab="t" class="lesser">
+    <h2 id="plTitle">Malaysian prices in bitcoin</h2>
+    <p class="sub">Everyday things in Malaysia priced in bitcoin, at each year's average price, using only years with a published price.</p>
+    <div class="scroll"><table id="pltab"></table></div>
+    <div class="ctl"><label>Show <select id="plsel" aria-label="Item to show"><option value="pay">Median monthly pay</option><option value="myvi">Perodua Myvi</option><option value="teh">Teh tarik</option><option value="house">KL terrace house</option></select></label></div>
+    <div class="chartbox"><svg id="plchart" role="img" aria-label="Bitcoin needed for the chosen item, by year"></svg><div class="tip" id="tip10"></div></div>
+    <p class="note" id="plnote"></p>
   </section>
-
-  <section id="recaps" data-tab="t">
+  <section id="vs" data-tab="t" class="lesser">
+    <h2 id="vsTitle">Bitcoin against gold, US shares and cash, in ringgit</h2>
+    <p class="sub">RM1,000 put into each on 1 January of <select id="vsy" aria-label="Start year"></select>, and what it is worth now. Always in ringgit.</p>
+    <div class="chartbox"><svg id="vschart" role="img" aria-label="Value of RM1,000 in bitcoin, gold, US shares and cash over time"></svg><div class="tip" id="tip10"></div></div>
+    <div class="scroll"><table id="vstab"></table></div>
+    <p class="note" id="vsnote"></p>
+  </section>
+  <section id="recaps" data-tab="t" class="lesser">
     <h2>Weekly recaps</h2>
     <p class="sub">A short page each Sunday on what changed that week: the price, the forecast and the news.</p>
     <ul class="evl" id="recaplist"><!--snap:recaps--><li><a href="https://bitcoin.kheai.com/week/2026-12-19.html" data-noi18n>Bitcoin week to 19 Dec 2026: $47,044, −1% on the week</a></li><li><a href="https://bitcoin.kheai.com/week/2026-12-18.html" data-noi18n>Bitcoin week to 18 Dec 2026: $45,700, −3% on the week</a></li><!--/snap:recaps--></ul>
     <p class="note"><a href="https://bitcoin.kheai.com/week/" data-noi18n>All weekly recaps</a> · <a href="sunday.ics" id="sundaycal" download>Add a Sunday reminder to my calendar</a></p>
   </section>
-  <section id="embedsec" data-tab="t">
+  <section id="embedsec" data-tab="t" class="lesser">
     <h2>Put it on your site</h2>
     <p class="sub">A small card with today's price and the one-year range that updates by itself. Paste this code into a blog post or web page.</p>
     <div class="grid2">
@@ -728,7 +744,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
       </div>
     </div>
   </section>
-  <section id="faq" data-tab="t">
+  <section id="faq" data-tab="t" class="lesser">
     <!--snap:faq-->
     <h2>Questions people ask</h2>
     <p class="sub">Answers use the daily close of 19 Dec 2026 and update every Sunday. Past patterns are not promises, and nothing here is financial advice.</p>
@@ -808,14 +824,14 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
   </div>
   <p><b>This is not financial advice.</b> These models describe past patterns. Bitcoin has only had four halvings, so every cycle pattern rests on three or four examples, and news can move the price far outside any range here. Do not risk money you cannot afford to lose.</p>
   <p>Prices: daily closes in US dollars, 18 Jul 2010 to 31 Dec 2011 from the <a href="https://github.com/coinmetrics/data">Coin Metrics free data archive</a> (CC BY-NC 4.0), then Bitstamp, from <a href="https://www.kaggle.com/datasets/mczielinski/bitcoin-historical-data">Zielak (mczielinski), Bitcoin Historical Data, Kaggle</a> (CC BY-SA 4.0) and <a href="https://github.com/ff137/bitstamp-btcusd-minute-data">Bitstamp BTC/USD minute data, github.com/ff137/bitstamp-btcusd-minute-data</a> (CC BY 4.0), refreshed weekly. Mining power is worked out from the blockchain's own difficulty changes. Where it can, the page adds today's live price from <a href="https://www.coingecko.com/">CoinGecko</a> or <a href="https://www.coinbase.com/">Coinbase</a>. Events: each links to its source. The next halving date is an estimate from block height. <span id="status"></span></p>
-  <p><a href="learn.html">Bitcoin in 5 minutes</a> · <a href="prediction-2027.html">Prediction for 2027</a> · <a href="prediction-2028.html">Prediction for 2028</a> · <a href="q/">Questions answered</a> · <a href="year/">Year by year</a> · <a href="myth/">Myth checks</a> · <a href="calls/">Famous predictions, scored</a> · <a href="glossary/">Glossary</a> · <a href="fees.html">Fees to buy in Malaysia</a> · <a href="savings.html">Bitcoin vs EPF and ASB</a> · <a href="wrapped/2026.html">Bitcoin 2026 wrapped</a> · <a href="halving/">Next halving</a> · <a href="event/">All events</a> · <a href="week/">Weekly recaps</a> · <a href="how-it-was-made.html">How this was made</a> · <a href="api/">API</a> · <a href="privacy.html">Privacy</a></p>
+  <p><a href="learn.html">Bitcoin in 5 minutes</a> · <a href="prediction-2027.html">Prediction for 2027</a> · <a href="prediction-2028.html">Prediction for 2028</a> · <a href="q/">Questions answered</a> · <a href="year/">Year by year</a> · <a href="myth/">Myth checks</a> · <a href="calls/">Famous predictions, scored</a> · <a href="glossary/">Glossary</a> · <a href="fees.html">Fees to buy in Malaysia</a> · <a href="savings.html">Bitcoin vs EPF and ASB</a> · <a href="zakat.html">Tax and zakat</a> · <a href="wrapped/2026.html">Bitcoin 2026 wrapped</a> · <a href="halving/">Next halving</a> · <a href="event/">All events</a> · <a href="week/">Weekly recaps</a> · <a href="how-it-was-made.html">How this was made</a> · <a href="api/">API</a> · <a href="privacy.html">Privacy</a></p>
   <p id="countnote" hidden>Visits are counted with GoatCounter, without cookies or personal data.</p>
 </footer>
 
 <script src="models.js"></script>
 <script src="count.js" defer></script>
 <script src="i18n.js"></script>
-<script src="app.js?v=e4cdfbf6db"></script>
+<script src="app.js?v=08c0baa10e"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

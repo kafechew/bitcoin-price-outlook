@@ -476,6 +476,65 @@ function drawMining() {
 }
 // ----- run once this file has loaded -----
 try { const m = JSON.parse(localStorage.getItem(MDKEY)); if (m && m.iso && !$('mdate').value) { $('mdate').value = m.iso; $('mwhat').value = m.what || ''; } } catch (e) {}
+// ----- Your bitcoin year: a recap of the visitor's own year from the buys in My stack (btc-stack in localStorage).
+// Worked out on the device; nothing is sent. The share picture leaves amounts out unless the visitor unticks the box.
+let MINE_DEMO = null;
+const mineYear = () => +M.isoOf(Math.max(S.day0, LAST - 20)).slice(0, 4);
+function mineData() {
+  const Y = mineYear(), a0 = M.dayOf(`${Y}-01-01`), yEnd = M.dayOf(`${Y}-12-31`), end = Math.min(LAST, yEnd), Pd = (d) => Math.pow(10, S.at(d));
+  const list = (MINE_DEMO || stkLoad()).filter((b) => M.dayOf(b.d) <= end).map((b) => ({ ...b, k: M.dayOf(b.d), usd: b.paid / fxOn(b.c, b.d) }));
+  if (!list.length) return null;
+  const inY = list.filter((b) => b.k >= a0).sort((x, y) => x.k - y.k), before = list.filter((b) => b.k < a0);
+  const sum = (a, f) => a.reduce((t, b) => t + f(b), 0);
+  const btc0 = sum(before, (b) => b.btc), btc1 = sum(list, (b) => b.btc), btcY = sum(inY, (b) => b.btc), paidY = sum(inY, (b) => b.usd);
+  let avgY = 0; for (let d = a0; d <= end; d++) avgY += Pd(d); avgY /= end - a0 + 1;
+  const per = (b) => b.btc > 0 ? b.usd / b.btc : Infinity;
+  const best = inY.length ? inY.reduce((x, y) => per(y) < per(x) ? y : x) : null, worst = inY.length ? inY.reduce((x, y) => per(y) > per(x) ? y : x) : null;
+  return { Y, end, done: LAST >= yEnd, a0, btc0, btc1, btcY, paidY, n: inY.length, avgPaid: btcY > 0 ? paidY / btcY : null, avgY, best, worst, per, P0: Pd(a0 - 1), P1: Pd(end), v0: btc0 * Pd(a0 - 1), v1: btc1 * Pd(end) };
+}
+function drawMine() {
+  const box = $('minebox'); if (!box || typeof S === 'undefined' || !S) return; const m = mineData();
+  $('mineshare').disabled = !m;
+  if (!m) { box.innerHTML = `<p class="note">${esc(TT(`Add what you bought to My stack above, and your ${mineYear()} recap appears here. Or try it with an example.`))}</p>`; return; }
+  const so = m.done ? '' : ' so far', lines = [];
+  lines.push([pct(m.P1 / m.P0 - 1), TT(`bitcoin itself in ${m.Y}${so}`)]);
+  if (m.btc0 > 0) lines.push([pct(m.v1 / (m.v0 + m.paidY) - 1), TT(`your whole stack, against its value on 31 Dec ${m.Y - 1} plus what you put in`)]);
+  if (m.n) {
+    lines.push([String(m.n), TT(m.n === 1 ? `buy in ${m.Y}` : `buys in ${m.Y}`)]);
+    lines.push([pct(m.btcY * m.P1 / m.paidY - 1), TT(`on what you paid in ${m.Y}, at the close on ${fmtDate(M.isoOf(m.end))}`)]);
+    lines.push([money(m.avgPaid), TT(`your average price, against an average close of ${money(m.avgY)} this year`)]);
+  }
+  const extra = [];
+  if (m.n) { extra.push(TT(`Best buy: ${fmtDate(m.best.d)}, at ${money(m.per(m.best))} a bitcoin.`)); if (m.n > 1) extra.push(TT(`Dearest buy: ${fmtDate(m.worst.d)}, at ${money(m.per(m.worst))} a bitcoin.`)); }
+  extra.push(TT(`You hold ${Math.round(m.btc1 * 1e8).toLocaleString('en-US')} sats, worth ${money(m.v1)} at that close.`));
+  if (MINE_DEMO) extra.unshift(TT(`Example: RM100 bought on the first day of every month of ${m.Y}. Your own buys are not changed.`));
+  box.innerHTML = `<div class="kpis">${lines.map(([b, t]) => `<div class="kpi"><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('')}</div>${extra.map((t) => `<p>${esc(t)}</p>`).join('')}`;
+}
+function mineCard() {
+  const m = mineData(), hide = $('minehide').checked, c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const g = c.getContext('2d'), F = 'Archivo, system-ui, sans-serif';
+  g.fillStyle = '#111'; g.fillRect(0, 0, 1080, 1350); g.fillStyle = '#f7931a'; g.fillRect(0, 0, 1080, 14);
+  g.fillStyle = '#a3a3a3'; g.font = `400 40px ${F}`; g.fillText(TT(m.done ? `My bitcoin ${m.Y}` : `My bitcoin ${m.Y} so far`), 64, 120);
+  let big, sub;
+  if (m.n && m.avgPaid) { const r = m.avgPaid / m.avgY - 1; big = pct(r); sub = TT(r <= 0 ? 'below the year\u2019s average price, on my buys' : 'above the year\u2019s average price, on my buys'); }
+  else { big = pct(m.P1 / m.P0 - 1); sub = TT(`bitcoin in ${m.Y}`); }
+  g.fillStyle = '#f7931a'; g.font = `800 150px ${F}`; g.fillText(big, 64, 330);
+  g.fillStyle = '#f4f4f4'; g.font = `400 44px ${F}`; cardText(g, sub, 64, 410, 950, 54);
+  const rows = [];
+  if (m.n) rows.push(TT(m.n === 1 ? `1 buy in ${m.Y}` : `${m.n} buys in ${m.Y}`));
+  if (m.best) rows.push(TT(`Best buy: ${fmtDate(m.best.d)}, at ${money(m.per(m.best))}`));
+  if (m.n) rows.push(TT(`Result on my ${m.Y} buys: ${pct(m.btcY * m.P1 / m.paidY - 1)}`));
+  rows.push(TT(`Bitcoin itself: ${pct(m.P1 / m.P0 - 1)}`));
+  if (!hide) rows.push(TT(`I hold ${Math.round(m.btc1 * 1e8).toLocaleString('en-US')} sats`));
+  g.fillStyle = '#d6d6d6'; g.font = `400 42px ${F}`; let y = 600; for (const r of rows) { cardText(g, r, 64, y, 950, 52); y += 92; }
+  cardFoot(g, F, 1350); return c;
+}
+$('mineshare').addEventListener('click', () => { if (mineData()) shareCard('mine'); });
+$('minedemo').addEventListener('click', () => {
+  if (MINE_DEMO) { MINE_DEMO = null; $('minedemo').textContent = TT('Try it with an example'); drawMine(); return; }
+  const Y = mineYear(), out = []; for (let mo = 1; mo <= 12; mo++) { const iso = `${Y}-${String(mo).padStart(2, '0')}-01`, k = M.dayOf(iso); if (k > LAST) break; const usd = 100 / fxOn('MYR', iso); out.push({ d: iso, paid: 100, c: 'MYR', btc: usd / Math.pow(10, S.at(k)) }); }
+  MINE_DEMO = out; $('minedemo').textContent = TT('Back to my own buys'); drawMine();
+});
+drawMine();
 drawEvents();
 loadHash();
 window.MORE_OK = true;

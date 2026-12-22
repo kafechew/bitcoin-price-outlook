@@ -6,7 +6,7 @@
 <title>基于减半周期的比特币价格预测 | 比特币价格展望</title>
 <meta name="claude:search" content="An interactive Bitcoin price forecast built from daily prices since 2010, the four halving cycles and 50 dated market events. It opens with a plain one-line forecast and a chart, then lets you pick a horizon and model, check the odds of reaching a target price by a date, and move a time machine back to test the models against what really happened. Includes a cycle overlay chart, an event list, the models' track record and a link to share any view. Also shows prices in US dollars or Malaysian ringgit, a where-are-we gauge comparing this fall with past bear markets, the average path after each kind of event, and a regular-buy calculator, bottom signals such as the 200-week average, odds of a further fall, month-of-year patterns, a weekly forecast diary, phone tabs, a 30-second summary at the top and tap-to-explain notes for terms. Also a live bitcoin network screen (blocks, fees, mining power, halving countdown from mempool.space), a weekly guess-the-price game against the model, a nasi lemak index, bitcoin against gold, US shares and cash in ringgit, a daily-moves calendar, a history replay, in-page price alerts, English, Malay and Chinese text, a share picture of today's outlook, and a scrolling story of bitcoin since 2010.">
 <meta name="theme-color" content="#111111">
-<meta name="more-v" content="0c2b17434e">
+<meta name="more-v" content="ff23888245">
 <meta name="description" content="根据16年的每日价格、四个减半周期和50个市场事件，推算比特币一年后可能的价位，附带概率、实时网络数据和真实的预测记录。支持美元和令吉。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bitcoin price outlook">
@@ -104,6 +104,10 @@ svg{display:block;width:100%;font-family:Archivo,system-ui,sans-serif}
 @media(max-width:760px){.bigg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 body.noscroll{overflow:hidden}
 .bigbtn{margin-top:8px}
+section.lesser{}body:not(.showall) section.lesser{display:none!important}
+.morebar{display:none;margin:24px 0;padding:14px 0;border-top:1px solid var(--line)}.morebar span{color:var(--mute);font-size:15px;margin-left:6px}
+body[data-tab=o]:not(.showall) .morebar[data-tab=o],body[data-tab=l]:not(.showall) .morebar[data-tab=l],body[data-tab=y]:not(.showall) .morebar[data-tab=y],body[data-tab=t]:not(.showall) .morebar[data-tab=t]{display:block}
+
 .plain{display:none}
 body.simple .plain{display:block;font-size:19px;line-height:1.5}
 body.simple .plain p{margin:8px 0}
@@ -422,7 +426,8 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     </div>
   </section>
 
-  <section id="weather" data-tab="o" hidden>
+  <div class="morebar" data-tab="o"><button type="button" data-more>本页更多内容</button> <span>宏观天气</span></div>
+  <section id="weather" data-tab="o" class="lesser">
     <h2>宏观天气</h2>
     <p class="sub">美国五项数据现在指向哪里，以及在过去类似的月份里，比特币在随后一年的表现。这是对过去规律的研究，样本很少，不是信号，也不是财务建议。</p>
     <ul class="wx" id="wxlist"></ul>
@@ -481,7 +486,8 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     <p class="note" id="supnote"></p>
     <button type="button" id="halvcal">把减半加入我的日历</button> <a href="halving/">每次减半后发生了什么</a>
   </section>
-  <section id="pools" data-tab="l">
+  <div class="morebar" data-tab="l"><button type="button" data-more>本页更多内容</button> <span>谁在挖矿</span></div>
+  <section id="pools" data-tab="l" class="lesser">
     <h2 id="poolTitle">谁在挖比特币</h2>
     <p class="sub">过去七天的区块由哪些矿池挖出。矿池是一群共享奖励的矿工，而不是一家公司的机器。</p>
     <div id="poolbars" class="pbars"></div>
@@ -605,7 +611,8 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
 
 
 
-  <section id="days" data-tab="y">
+  <div class="morebar" data-tab="y"><button type="button" data-more>本页更多内容</button> <span>每日涨跌、你的日子、问答</span></div>
+  <section id="days" data-tab="y" class="lesser">
     <h2>自2013年以来的每一天：涨还是跌</h2>
     <p class="sub">每个方格代表一天：绿色表示收盘上涨，红色表示收盘下跌，颜色越深波动越大。点按方格可查看日期和涨跌幅。</p>
     <div class="kpis" id="daysk"></div>
@@ -613,7 +620,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     <button type="button" id="daysmore">显示自2013以来的每一年</button>
     <p class="note">涨跌按相邻两天的收盘价计算，以美元计。</p>
   </section>
-  <section id="myday" data-tab="y">
+  <section id="myday" data-tab="y" class="lesser">
     <h2>你那天的比特币</h2>
     <p class="sub">选择生日、婚礼或2010年7月18日以来的任何一天，看看当时比特币的价格和发生了什么。你在这里输入的内容不会离开这台设备。</p>
     <div class="ctl">
@@ -625,45 +632,45 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     <ul class="evl" id="mdev"></ul>
     <button type="button" id="sharemd" hidden>分享这一天</button>
   </section>
-  <section id="quiz" data-tab="y">
+  <section id="quiz" data-tab="y" class="lesser">
     <h2>比特币历史测验</h2>
     <p class="sub">十道快问快答，题目来自本应用的价格和事件，每次都不一样。</p>
     <div id="quizbox" class="quizbox"></div>
   </section>
-  <section id="nasi" data-tab="t">
-    <h2 id="nasiTitle">椰浆饭指数</h2>
-    <p class="sub">一盘椰浆饭用比特币计价要多少，以及RM1,000以现金、黄金或比特币存放后变成了多少。一律以令吉计算。</p>
-    <div class="gauge" style="margin-top:6px">
-      <div>
-        <h3 class="sm" style="margin-top:0">一盘所需的聪，按年份</h3>
-        <div class="chartbox"><svg id="nasichart" role="img" aria-label="按年份计，一盘椰浆饭所需的聪数"></svg><div class="tip" id="tip8"></div></div>
-      </div>
-      <div>
-        <div class="kpis" id="nasik"></div>
-        <div class="ctl"><label>你那盘的价格（RM）<input type="number" id="plate" min="0.5" max="50" step="0.1" value="3.70" inputmode="decimal"></label></div>
-      </div>
+  <section id="stack" data-tab="t">
+    <h2>我的持仓</h2>
+    <p class="sub">记下你买入的比特币，看看它今天值多少，以及一年后按预测区间可能值多少。所有内容只保存在这台设备上：不会发送到任何地方，也不会出现在你的其他手机或电脑上。</p>
+    <div class="ctl">
+      <label>买入日期<input type="date" id="sdate" min="2010-07-18"></label>
+      <label><span id="spaidl">成本（US$）</span><input type="number" id="spaid" min="0" step="any" inputmode="decimal"></label>
+      <label>收到的比特币（可选）<input type="number" id="sbtc" min="0" step="any" inputmode="decimal" placeholder="按当天价格计算"></label>
     </div>
-    <button type="button" id="sharenasi">分享</button>
-    <h3 class="sm">RM1,000，存于以下年份的1月1日： <select id="nasiy" aria-label="年份"></select></h3>
-    <div class="scroll"><table id="nasitab"></table></div>
-    <p class="note" id="nasinote"></p>
+    <button type="button" id="sadd">加入我的持仓</button>
+    <p class="note" id="smsg" role="status"></p>
+    <div id="sbox"></div>
   </section>
 
-  <section id="plist" data-tab="t">
-    <h2 id="plTitle">以比特币计的马来西亚物价</h2>
-    <p class="sub">以比特币计价的马来西亚日常物品，按每年的平均价格计算，只采用有公开价格的年份。</p>
-    <div class="scroll"><table id="pltab"></table></div>
-    <div class="ctl"><label>显示 <select id="plsel" aria-label="要显示的物品"><option value="pay">月薪中位数</option><option value="myvi">Perodua Myvi</option><option value="teh">拉茶</option><option value="house">吉隆坡排屋</option></select></label></div>
-    <div class="chartbox"><svg id="plchart" role="img" aria-label="按年份计，所选物品需要的比特币"></svg><div class="tip" id="tip10"></div></div>
-    <p class="note" id="plnote"></p>
+  <section id="mine" data-tab="t">
+    <h2>你的比特币年度</h2>
+    <p class="sub">根据“我的持仓”中的买入记录，回顾你自己的一年：你的持仓表现如何、最好和最差的买入，以及你的平均价格对比如何。它在这台设备上计算，不会发送任何内容。</p>
+    <div id="minebox"></div>
+    <p><label class="chk"><input type="checkbox" id="minehide" checked> 图片中不显示金额</label></p>
+    <button type="button" id="mineshare">制作分享图片</button> <button type="button" id="minedemo">用示例试试</button>
   </section>
-  <section id="vs" data-tab="t">
-    <h2 id="vsTitle">以令吉计：比特币对比黄金、美股和现金</h2>
-    <p class="sub">1月1日分别投入RM1,000，年份： <select id="vsy" aria-label="起始年份"></select>，以及现在的价值。一律以令吉计。</p>
-    <div class="chartbox"><svg id="vschart" role="img" aria-label="RM1,000投入比特币、黄金、美股和现金的价值变化"></svg><div class="tip" id="tip10"></div></div>
-    <div class="scroll"><table id="vstab"></table></div>
-    <p class="note" id="vsnote"></p>
+
+  <section id="goal" data-tab="t">
+    <h2>目标规划</h2>
+    <p class="sub">如果价格沿着预测区间的低端、中间或高端走，到某个日期攒到一定数量的比特币每月可能需要多少钱。这里展示的是算术，不是将来会发生的事。</p>
+    <div class="ctl">
+      <label>目标（BTC）<input type="number" id="ggoal" min="0.00001" step="0.001" value="0.01" inputmode="decimal"></label>
+      <label>我已有（BTC）<input type="number" id="ghave" min="0" step="0.001" value="0" inputmode="decimal"></label>
+      <label>达成日期<input type="date" id="gby"></label>
+    </div>
+    <div class="kpis" id="gk"></div>
+    <p class="note" id="gnote"></p>
+    <p class="note"><b>不构成投资建议。</b> 这只是用模型区间做的算术示例，不是计划，也不是买入建议。真实价格会大起大落，可能远低于低端。只投入你输得起的钱。</p>
   </section>
+
   <section id="dcasec" data-tab="t">
     <h2>定期购买计算器</h2>
     <p class="sub">每周或每月买入固定金额，到今天值多少，并与第一天一次性投入同样总额作比较。只回顾过去，不作任何预测。</p>
@@ -684,39 +691,48 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     </div>
   </section>
 
-  <section id="stack" data-tab="t">
-    <h2>我的持仓</h2>
-    <p class="sub">记下你买入的比特币，看看它今天值多少，以及一年后按预测区间可能值多少。所有内容只保存在这台设备上：不会发送到任何地方，也不会出现在你的其他手机或电脑上。</p>
-    <div class="ctl">
-      <label>买入日期<input type="date" id="sdate" min="2010-07-18"></label>
-      <label><span id="spaidl">成本（US$）</span><input type="number" id="spaid" min="0" step="any" inputmode="decimal"></label>
-      <label>收到的比特币（可选）<input type="number" id="sbtc" min="0" step="any" inputmode="decimal" placeholder="按当天价格计算"></label>
+  <div class="morebar" data-tab="t"><button type="button" data-more>本页更多内容</button> <span>椰浆饭指数、以比特币计的价格、比特币对比黄金和股票、每周回顾、放到你的网站、常见问题</span></div>
+  <section id="nasi" data-tab="t" class="lesser">
+    <h2 id="nasiTitle">椰浆饭指数</h2>
+    <p class="sub">一盘椰浆饭用比特币计价要多少，以及RM1,000以现金、黄金或比特币存放后变成了多少。一律以令吉计算。</p>
+    <div class="gauge" style="margin-top:6px">
+      <div>
+        <h3 class="sm" style="margin-top:0">一盘所需的聪，按年份</h3>
+        <div class="chartbox"><svg id="nasichart" role="img" aria-label="按年份计，一盘椰浆饭所需的聪数"></svg><div class="tip" id="tip8"></div></div>
+      </div>
+      <div>
+        <div class="kpis" id="nasik"></div>
+        <div class="ctl"><label>你那盘的价格（RM）<input type="number" id="plate" min="0.5" max="50" step="0.1" value="3.70" inputmode="decimal"></label></div>
+      </div>
     </div>
-    <button type="button" id="sadd">加入我的持仓</button>
-    <p class="note" id="smsg" role="status"></p>
-    <div id="sbox"></div>
+    <button type="button" id="sharenasi">分享</button>
+    <h3 class="sm">RM1,000，存于以下年份的1月1日： <select id="nasiy" aria-label="年份"></select></h3>
+    <div class="scroll"><table id="nasitab"></table></div>
+    <p class="note" id="nasinote"></p>
   </section>
 
-  <section id="goal" data-tab="t">
-    <h2>目标规划</h2>
-    <p class="sub">如果价格沿着预测区间的低端、中间或高端走，到某个日期攒到一定数量的比特币每月可能需要多少钱。这里展示的是算术，不是将来会发生的事。</p>
-    <div class="ctl">
-      <label>目标（BTC）<input type="number" id="ggoal" min="0.00001" step="0.001" value="0.01" inputmode="decimal"></label>
-      <label>我已有（BTC）<input type="number" id="ghave" min="0" step="0.001" value="0" inputmode="decimal"></label>
-      <label>达成日期<input type="date" id="gby"></label>
-    </div>
-    <div class="kpis" id="gk"></div>
-    <p class="note" id="gnote"></p>
-    <p class="note"><b>不构成投资建议。</b> 这只是用模型区间做的算术示例，不是计划，也不是买入建议。真实价格会大起大落，可能远低于低端。只投入你输得起的钱。</p>
+  <section id="plist" data-tab="t" class="lesser">
+    <h2 id="plTitle">以比特币计的马来西亚物价</h2>
+    <p class="sub">以比特币计价的马来西亚日常物品，按每年的平均价格计算，只采用有公开价格的年份。</p>
+    <div class="scroll"><table id="pltab"></table></div>
+    <div class="ctl"><label>显示 <select id="plsel" aria-label="要显示的物品"><option value="pay">月薪中位数</option><option value="myvi">Perodua Myvi</option><option value="teh">拉茶</option><option value="house">吉隆坡排屋</option></select></label></div>
+    <div class="chartbox"><svg id="plchart" role="img" aria-label="按年份计，所选物品需要的比特币"></svg><div class="tip" id="tip10"></div></div>
+    <p class="note" id="plnote"></p>
   </section>
-
-  <section id="recaps" data-tab="t">
+  <section id="vs" data-tab="t" class="lesser">
+    <h2 id="vsTitle">以令吉计：比特币对比黄金、美股和现金</h2>
+    <p class="sub">1月1日分别投入RM1,000，年份： <select id="vsy" aria-label="起始年份"></select>，以及现在的价值。一律以令吉计。</p>
+    <div class="chartbox"><svg id="vschart" role="img" aria-label="RM1,000投入比特币、黄金、美股和现金的价值变化"></svg><div class="tip" id="tip10"></div></div>
+    <div class="scroll"><table id="vstab"></table></div>
+    <p class="note" id="vsnote"></p>
+  </section>
+  <section id="recaps" data-tab="t" class="lesser">
     <h2>每周回顾</h2>
     <p class="sub">每周日一页简短回顾，介绍当周的变化：价格、预测和新闻。</p>
     <ul class="evl" id="recaplist"><!--snap:recaps--><li><a href="https://bitcoin.kheai.com/week/2026-12-19.html" data-noi18n>Bitcoin week to 19 Dec 2026: $47,044, −1% on the week</a></li><li><a href="https://bitcoin.kheai.com/week/2026-12-18.html" data-noi18n>Bitcoin week to 18 Dec 2026: $45,700, −3% on the week</a></li><!--/snap:recaps--></ul>
     <p class="note"><a href="https://bitcoin.kheai.com/week/" data-noi18n>All weekly recaps</a> · <a href="../sunday.ics" id="sundaycal" download>在日历中添加周日提醒</a></p>
   </section>
-  <section id="embedsec" data-tab="t">
+  <section id="embedsec" data-tab="t" class="lesser">
     <h2>放到你的网站上</h2>
     <p class="sub">一张会自动更新的小卡片，显示今天的价格和一年区间。把这段代码贴到博客文章或网页中即可。</p>
     <div class="grid2">
@@ -728,7 +744,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
       </div>
     </div>
   </section>
-  <section id="faq" data-tab="t">
+  <section id="faq" data-tab="t" class="lesser">
     <!--snap:faq-->
     <h2>常见问题</h2>
     <p class="sub">答案采用2026年12月19日的每日收盘价，每周日更新。过去的规律不是承诺，本页内容均不构成理财建议。</p>
@@ -807,15 +823,15 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     </div>
   </div>
   <p><b>这不是财务建议。</b> 这些模型描述的是过去的规律。比特币只经历过四次减半，因此每个周期规律都只基于三四个例子，而新闻可能使价格远远超出这里的任何区间。不要拿你承受不起损失的钱去冒险。</p>
-  <p>价格：以美元计的每日收盘价，2010年7月18日至2011年12月31日来自 <a href="https://github.com/coinmetrics/data">Coin Metrics免费数据档案</a> (CC BY-NC 4.0), then Bitstamp, from <a href="https://www.kaggle.com/datasets/mczielinski/bitcoin-historical-data">Zielak (mczielinski), Bitcoin Historical Data, Kaggle</a> (CC BY-SA 4.0) and <a href="https://github.com/ff137/bitstamp-btcusd-minute-data">Bitstamp BTC/USD minute data, github.com/ff137/bitstamp-btcusd-minute-data</a> (CC BY 4.0), refreshed weekly. Mining power is worked out from the blockchain's own difficulty changes. Where it can, the page adds today's live price from <a href="https://www.coingecko.com/">CoinGecko</a> 或 <a href="https://www.coinbase.com/">Coinbase</a>的今日实时价格。事件：每个都附有来源链接。下次减半日期是根据区块高度估算的。 <span id="status"></span></p>
-  <p><a href="learn.html">5分钟了解比特币</a> · <a href="prediction-2027.html">2027年预测</a> · <a href="prediction-2028.html">2028年预测</a> · <a href="q/">问题解答</a> · <a href="year/">逐年回顾</a> · <a href="myth/">迷思检验</a> · <a href="calls/">知名预测评分</a> · <a href="glossary/">词汇表</a> · <a href="fees.html">在马来西亚购买的费用</a> · <a href="savings.html">比特币对比公积金和ASB</a> · <a href="wrapped/2026.html">比特币2026年度回顾</a> · <a href="halving/">下次减半</a> · <a href="event/">全部事件</a> · <a href="week/">每周回顾</a> · <a href="how-it-was-made.html">制作过程</a> · <a href="api/">API</a> · <a href="privacy.html">隐私</a></p>
+  <p>价格：以美元计的每日收盘价，2010年7月18日至2011年12月31日来自 <a href="https://github.com/coinmetrics/data">Coin Metrics免费数据档案</a> （CC BY-NC 4.0），之后是Bitstamp，来自 <a href="https://www.kaggle.com/datasets/mczielinski/bitcoin-historical-data">Zielak (mczielinski), Bitcoin Historical Data, Kaggle</a> （CC BY-SA 4.0）和 <a href="https://github.com/ff137/bitstamp-btcusd-minute-data">Bitstamp BTC/USD minute data, github.com/ff137/bitstamp-btcusd-minute-data</a> （CC BY 4.0），每周更新。挖矿算力根据区块链自身的难度调整计算。在可能的情况下，页面会加入今天的实时价格，来自 <a href="https://www.coingecko.com/">CoinGecko</a> 或 <a href="https://www.coinbase.com/">Coinbase</a>的今日实时价格。事件：每个都附有来源链接。下次减半日期是根据区块高度估算的。 <span id="status"></span></p>
+  <p><a href="learn.html">5分钟了解比特币</a> · <a href="prediction-2027.html">2027年预测</a> · <a href="prediction-2028.html">2028年预测</a> · <a href="q/">问题解答</a> · <a href="year/">逐年回顾</a> · <a href="myth/">迷思检验</a> · <a href="calls/">知名预测评分</a> · <a href="glossary/">词汇表</a> · <a href="fees.html">在马来西亚购买的费用</a> · <a href="savings.html">比特币对比公积金和ASB</a> · <a href="zakat.html">税务与天课</a> · <a href="wrapped/2026.html">比特币2026年度回顾</a> · <a href="halving/">下次减半</a> · <a href="event/">全部事件</a> · <a href="week/">每周回顾</a> · <a href="how-it-was-made.html">制作过程</a> · <a href="api/">API</a> · <a href="privacy.html">隐私</a></p>
   <p id="countnote" hidden>访问量由GoatCounter统计，不使用Cookie，也不收集个人数据。</p>
 </footer>
 
 <script src="../models.js"></script>
 <script src="../count.js" defer></script>
 <script src="../i18n.js"></script>
-<script src="../app.js?v=e4cdfbf6db"></script>
+<script src="../app.js?v=08c0baa10e"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

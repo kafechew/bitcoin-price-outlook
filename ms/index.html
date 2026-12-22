@@ -6,7 +6,7 @@
 <title>Ramalan harga bitcoin daripada kitaran halving | Tinjauan harga bitcoin</title>
 <meta name="claude:search" content="An interactive Bitcoin price forecast built from daily prices since 2010, the four halving cycles and 50 dated market events. It opens with a plain one-line forecast and a chart, then lets you pick a horizon and model, check the odds of reaching a target price by a date, and move a time machine back to test the models against what really happened. Includes a cycle overlay chart, an event list, the models' track record and a link to share any view. Also shows prices in US dollars or Malaysian ringgit, a where-are-we gauge comparing this fall with past bear markets, the average path after each kind of event, and a regular-buy calculator, bottom signals such as the 200-week average, odds of a further fall, month-of-year patterns, a weekly forecast diary, phone tabs, a 30-second summary at the top and tap-to-explain notes for terms. Also a live bitcoin network screen (blocks, fees, mining power, halving countdown from mempool.space), a weekly guess-the-price game against the model, a nasi lemak index, bitcoin against gold, US shares and cash in ringgit, a daily-moves calendar, a history replay, in-page price alerts, English, Malay and Chinese text, a share picture of today's outlook, and a scrolling story of bitcoin since 2010.">
 <meta name="theme-color" content="#111111">
-<meta name="more-v" content="0c2b17434e">
+<meta name="more-v" content="ff23888245">
 <meta name="description" content="Di mana bitcoin mungkin berada dalam setahun, daripada 16 tahun harga harian, empat kitaran halving dan 50 peristiwa pasaran, dengan kebarangkalian, paparan rangkaian langsung dan rekod prestasi yang jujur. Dalam dolar AS dan ringgit.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bitcoin price outlook">
@@ -104,6 +104,10 @@ svg{display:block;width:100%;font-family:Archivo,system-ui,sans-serif}
 @media(max-width:760px){.bigg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 body.noscroll{overflow:hidden}
 .bigbtn{margin-top:8px}
+section.lesser{}body:not(.showall) section.lesser{display:none!important}
+.morebar{display:none;margin:24px 0;padding:14px 0;border-top:1px solid var(--line)}.morebar span{color:var(--mute);font-size:15px;margin-left:6px}
+body[data-tab=o]:not(.showall) .morebar[data-tab=o],body[data-tab=l]:not(.showall) .morebar[data-tab=l],body[data-tab=y]:not(.showall) .morebar[data-tab=y],body[data-tab=t]:not(.showall) .morebar[data-tab=t]{display:block}
+
 .plain{display:none}
 body.simple .plain{display:block;font-size:19px;line-height:1.5}
 body.simple .plain p{margin:8px 0}
@@ -422,7 +426,8 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     </div>
   </section>
 
-  <section id="weather" data-tab="o" hidden>
+  <div class="morebar" data-tab="o"><button type="button" data-more>Lagi di skrin ini</button> <span>Cuaca makro</span></div>
+  <section id="weather" data-tab="o" class="lesser">
     <h2>Cuaca makro</h2>
     <p class="sub">Ke mana lima bacaan AS menunjuk sekarang, dan apa yang dilakukan bitcoin dalam setahun berikutnya pada bulan-bulan lalu yang serupa. Ini kajian corak masa lalu dengan sedikit contoh, bukan isyarat dan bukan nasihat kewangan.</p>
     <ul class="wx" id="wxlist"></ul>
@@ -481,7 +486,8 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     <p class="note" id="supnote"></p>
     <button type="button" id="halvcal">Tambah halving ke kalendar saya</button> <a href="halving/">Apa yang berlaku selepas setiap halving</a>
   </section>
-  <section id="pools" data-tab="l">
+  <div class="morebar" data-tab="l"><button type="button" data-more>Lagi di skrin ini</button> <span>Siapa melombong</span></div>
+  <section id="pools" data-tab="l" class="lesser">
     <h2 id="poolTitle">Siapa yang melombong bitcoin</h2>
     <p class="sub">Kolam perlombongan mana yang menemui blok tujuh hari lalu. Kolam ialah kumpulan pelombong yang berkongsi ganjaran, bukan mesin satu syarikat.</p>
     <div id="poolbars" class="pbars"></div>
@@ -605,7 +611,8 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
 
 
 
-  <section id="days" data-tab="y">
+  <div class="morebar" data-tab="y"><button type="button" data-more>Lagi di skrin ini</button> <span>Pergerakan harian, Hari anda, Kuiz</span></div>
+  <section id="days" data-tab="y" class="lesser">
     <h2>Setiap hari sejak 2013: naik atau turun</h2>
     <p class="sub">Setiap petak ialah satu hari: hijau ditutup lebih tinggi, merah ditutup lebih rendah, lebih gelap untuk pergerakan lebih besar. Ketik petak untuk melihat tarikh dan pergerakannya.</p>
     <div class="kpis" id="daysk"></div>
@@ -613,7 +620,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     <button type="button" id="daysmore">Tunjuk setiap tahun sejak 2013</button>
     <p class="note">Pergerakan dikira dari satu harga tutup harian ke harga tutup seterusnya, dalam dolar AS.</p>
   </section>
-  <section id="myday" data-tab="y">
+  <section id="myday" data-tab="y" class="lesser">
     <h2>Bitcoin pada hari anda</h2>
     <p class="sub">Pilih hari lahir, hari perkahwinan atau mana-mana hari sejak 18 Julai 2010 untuk melihat harga bitcoin ketika itu dan apa yang berlaku. Apa yang anda taip di sini tidak keluar dari peranti ini.</p>
     <div class="ctl">
@@ -625,45 +632,45 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     <ul class="evl" id="mdev"></ul>
     <button type="button" id="sharemd" hidden>Kongsi hari ini</button>
   </section>
-  <section id="quiz" data-tab="y">
+  <section id="quiz" data-tab="y" class="lesser">
     <h2>Kuiz sejarah bitcoin</h2>
     <p class="sub">Sepuluh soalan pantas daripada harga dan peristiwa dalam aplikasi ini. Set baharu setiap kali.</p>
     <div id="quizbox" class="quizbox"></div>
   </section>
-  <section id="nasi" data-tab="t">
-    <h2 id="nasiTitle">Indeks nasi lemak</h2>
-    <p class="sub">Harga sepinggan nasi lemak dalam bitcoin, dan apa jadinya RM1,000 yang disimpan sebagai tunai, emas atau bitcoin. Sentiasa dalam ringgit.</p>
-    <div class="gauge" style="margin-top:6px">
-      <div>
-        <h3 class="sm" style="margin-top:0">Sats untuk sepinggan, mengikut tahun</h3>
-        <div class="chartbox"><svg id="nasichart" role="img" aria-label="Satoshi yang diperlukan untuk sepinggan nasi lemak, mengikut tahun"></svg><div class="tip" id="tip8"></div></div>
-      </div>
-      <div>
-        <div class="kpis" id="nasik"></div>
-        <div class="ctl"><label>Harga sepinggan anda (RM)<input type="number" id="plate" min="0.5" max="50" step="0.1" value="3.70" inputmode="decimal"></label></div>
-      </div>
+  <section id="stack" data-tab="t">
+    <h2>Simpanan saya</h2>
+    <p class="sub">Catat apa yang anda beli untuk melihat nilainya hari ini dan di mana julat ramalan meletakkannya dalam setahun. Semuanya kekal pada peranti ini: tiada apa-apa dihantar ke mana-mana, dan ia tidak akan muncul pada telefon atau komputer anda yang lain.</p>
+    <div class="ctl">
+      <label>Tarikh dibeli<input type="date" id="sdate" min="2010-07-18"></label>
+      <label><span id="spaidl">Dibayar (US$)</span><input type="number" id="spaid" min="0" step="any" inputmode="decimal"></label>
+      <label>Bitcoin diterima (pilihan)<input type="number" id="sbtc" min="0" step="any" inputmode="decimal" placeholder="Daripada harga hari itu"></label>
     </div>
-    <button type="button" id="sharenasi">Kongsi ini</button>
-    <h3 class="sm">RM1,000 disimpan pada 1 Januari tahun <select id="nasiy" aria-label="Tahun"></select></h3>
-    <div class="scroll"><table id="nasitab"></table></div>
-    <p class="note" id="nasinote"></p>
+    <button type="button" id="sadd">Tambah ke simpanan saya</button>
+    <p class="note" id="smsg" role="status"></p>
+    <div id="sbox"></div>
   </section>
 
-  <section id="plist" data-tab="t">
-    <h2 id="plTitle">Harga di Malaysia dalam bitcoin</h2>
-    <p class="sub">Barangan harian di Malaysia dalam harga bitcoin, pada harga purata setiap tahun, hanya bagi tahun yang ada harga diterbitkan.</p>
-    <div class="scroll"><table id="pltab"></table></div>
-    <div class="ctl"><label>Tunjuk <select id="plsel" aria-label="Barang untuk ditunjukkan"><option value="pay">Gaji bulanan penengah</option><option value="myvi">Perodua Myvi</option><option value="teh">Teh tarik</option><option value="house">Rumah teres KL</option></select></label></div>
-    <div class="chartbox"><svg id="plchart" role="img" aria-label="Bitcoin yang diperlukan untuk barang yang dipilih, mengikut tahun"></svg><div class="tip" id="tip10"></div></div>
-    <p class="note" id="plnote"></p>
+  <section id="mine" data-tab="t">
+    <h2>Tahun bitcoin anda</h2>
+    <p class="sub">Rumusan tahun anda sendiri daripada belian dalam Simpanan saya: apa yang berlaku pada simpanan anda, belian terbaik dan terburuk anda, dan bagaimana harga purata anda berbanding. Ia dikira pada peranti ini, dan tiada apa yang dihantar ke mana-mana.</p>
+    <div id="minebox"></div>
+    <p><label class="chk"><input type="checkbox" id="minehide" checked> Jangan tunjukkan jumlah dalam gambar</label></p>
+    <button type="button" id="mineshare">Buat gambar untuk dikongsi</button> <button type="button" id="minedemo">Cuba dengan contoh</button>
   </section>
-  <section id="vs" data-tab="t">
-    <h2 id="vsTitle">Bitcoin berbanding emas, saham AS dan tunai, dalam ringgit</h2>
-    <p class="sub">RM1,000 dimasukkan ke dalam setiap satu pada 1 Januari <select id="vsy" aria-label="Tahun mula"></select>, dan nilainya sekarang. Sentiasa dalam ringgit.</p>
-    <div class="chartbox"><svg id="vschart" role="img" aria-label="Nilai RM1,000 dalam bitcoin, emas, saham AS dan tunai dari masa ke masa"></svg><div class="tip" id="tip10"></div></div>
-    <div class="scroll"><table id="vstab"></table></div>
-    <p class="note" id="vsnote"></p>
+
+  <section id="goal" data-tab="t">
+    <h2>Perancang matlamat</h2>
+    <p class="sub">Berapa banyak sebulan yang mungkin diperlukan untuk mencapai sejumlah bitcoin menjelang satu tarikh, jika harga mengikut hujung rendah, tengah atau tinggi julat ramalan. Ia menunjukkan kiraan, bukan apa yang akan berlaku.</p>
+    <div class="ctl">
+      <label>Matlamat (BTC)<input type="number" id="ggoal" min="0.00001" step="0.001" value="0.01" inputmode="decimal"></label>
+      <label>Saya sudah ada (BTC)<input type="number" id="ghave" min="0" step="0.001" value="0" inputmode="decimal"></label>
+      <label>Capai menjelang<input type="date" id="gby"></label>
+    </div>
+    <div class="kpis" id="gk"></div>
+    <p class="note" id="gnote"></p>
+    <p class="note"><b>Bukan nasihat kewangan.</b> Ini gambaran kiraan menggunakan julat model, bukan pelan atau cadangan untuk membeli. Harga sebenar turun naik dan boleh jatuh jauh di bawah hujung rendah. Hanya masukkan wang yang anda mampu kehilangan.</p>
   </section>
+
   <section id="dcasec" data-tab="t">
     <h2>Kalkulator beli berkala</h2>
     <p class="sub">Berapa nilai hari ini jika membeli jumlah tetap setiap minggu atau bulan, berbanding memasukkan jumlah keseluruhan yang sama sekali gus pada hari pertama. Ia hanya melihat ke belakang dan tidak meramal apa-apa.</p>
@@ -684,39 +691,48 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     </div>
   </section>
 
-  <section id="stack" data-tab="t">
-    <h2>Simpanan saya</h2>
-    <p class="sub">Catat apa yang anda beli untuk melihat nilainya hari ini dan di mana julat ramalan meletakkannya dalam setahun. Semuanya kekal pada peranti ini: tiada apa-apa dihantar ke mana-mana, dan ia tidak akan muncul pada telefon atau komputer anda yang lain.</p>
-    <div class="ctl">
-      <label>Tarikh dibeli<input type="date" id="sdate" min="2010-07-18"></label>
-      <label><span id="spaidl">Dibayar (US$)</span><input type="number" id="spaid" min="0" step="any" inputmode="decimal"></label>
-      <label>Bitcoin diterima (pilihan)<input type="number" id="sbtc" min="0" step="any" inputmode="decimal" placeholder="Daripada harga hari itu"></label>
+  <div class="morebar" data-tab="t"><button type="button" data-more>Lagi di skrin ini</button> <span>Indeks nasi lemak, Harga dalam bitcoin, Bitcoin berbanding emas dan saham, Rumusan mingguan, Letak di laman anda, Soalan</span></div>
+  <section id="nasi" data-tab="t" class="lesser">
+    <h2 id="nasiTitle">Indeks nasi lemak</h2>
+    <p class="sub">Harga sepinggan nasi lemak dalam bitcoin, dan apa jadinya RM1,000 yang disimpan sebagai tunai, emas atau bitcoin. Sentiasa dalam ringgit.</p>
+    <div class="gauge" style="margin-top:6px">
+      <div>
+        <h3 class="sm" style="margin-top:0">Sats untuk sepinggan, mengikut tahun</h3>
+        <div class="chartbox"><svg id="nasichart" role="img" aria-label="Satoshi yang diperlukan untuk sepinggan nasi lemak, mengikut tahun"></svg><div class="tip" id="tip8"></div></div>
+      </div>
+      <div>
+        <div class="kpis" id="nasik"></div>
+        <div class="ctl"><label>Harga sepinggan anda (RM)<input type="number" id="plate" min="0.5" max="50" step="0.1" value="3.70" inputmode="decimal"></label></div>
+      </div>
     </div>
-    <button type="button" id="sadd">Tambah ke simpanan saya</button>
-    <p class="note" id="smsg" role="status"></p>
-    <div id="sbox"></div>
+    <button type="button" id="sharenasi">Kongsi ini</button>
+    <h3 class="sm">RM1,000 disimpan pada 1 Januari tahun <select id="nasiy" aria-label="Tahun"></select></h3>
+    <div class="scroll"><table id="nasitab"></table></div>
+    <p class="note" id="nasinote"></p>
   </section>
 
-  <section id="goal" data-tab="t">
-    <h2>Perancang matlamat</h2>
-    <p class="sub">Berapa banyak sebulan yang mungkin diperlukan untuk mencapai sejumlah bitcoin menjelang satu tarikh, jika harga mengikut hujung rendah, tengah atau tinggi julat ramalan. Ia menunjukkan kiraan, bukan apa yang akan berlaku.</p>
-    <div class="ctl">
-      <label>Matlamat (BTC)<input type="number" id="ggoal" min="0.00001" step="0.001" value="0.01" inputmode="decimal"></label>
-      <label>Saya sudah ada (BTC)<input type="number" id="ghave" min="0" step="0.001" value="0" inputmode="decimal"></label>
-      <label>Capai menjelang<input type="date" id="gby"></label>
-    </div>
-    <div class="kpis" id="gk"></div>
-    <p class="note" id="gnote"></p>
-    <p class="note"><b>Bukan nasihat kewangan.</b> Ini gambaran kiraan menggunakan julat model, bukan pelan atau cadangan untuk membeli. Harga sebenar turun naik dan boleh jatuh jauh di bawah hujung rendah. Hanya masukkan wang yang anda mampu kehilangan.</p>
+  <section id="plist" data-tab="t" class="lesser">
+    <h2 id="plTitle">Harga di Malaysia dalam bitcoin</h2>
+    <p class="sub">Barangan harian di Malaysia dalam harga bitcoin, pada harga purata setiap tahun, hanya bagi tahun yang ada harga diterbitkan.</p>
+    <div class="scroll"><table id="pltab"></table></div>
+    <div class="ctl"><label>Tunjuk <select id="plsel" aria-label="Barang untuk ditunjukkan"><option value="pay">Gaji bulanan penengah</option><option value="myvi">Perodua Myvi</option><option value="teh">Teh tarik</option><option value="house">Rumah teres KL</option></select></label></div>
+    <div class="chartbox"><svg id="plchart" role="img" aria-label="Bitcoin yang diperlukan untuk barang yang dipilih, mengikut tahun"></svg><div class="tip" id="tip10"></div></div>
+    <p class="note" id="plnote"></p>
   </section>
-
-  <section id="recaps" data-tab="t">
+  <section id="vs" data-tab="t" class="lesser">
+    <h2 id="vsTitle">Bitcoin berbanding emas, saham AS dan tunai, dalam ringgit</h2>
+    <p class="sub">RM1,000 dimasukkan ke dalam setiap satu pada 1 Januari <select id="vsy" aria-label="Tahun mula"></select>, dan nilainya sekarang. Sentiasa dalam ringgit.</p>
+    <div class="chartbox"><svg id="vschart" role="img" aria-label="Nilai RM1,000 dalam bitcoin, emas, saham AS dan tunai dari masa ke masa"></svg><div class="tip" id="tip10"></div></div>
+    <div class="scroll"><table id="vstab"></table></div>
+    <p class="note" id="vsnote"></p>
+  </section>
+  <section id="recaps" data-tab="t" class="lesser">
     <h2>Rumusan mingguan</h2>
     <p class="sub">Halaman ringkas setiap Ahad tentang apa yang berubah minggu itu: harga, ramalan dan berita.</p>
     <ul class="evl" id="recaplist"><!--snap:recaps--><li><a href="https://bitcoin.kheai.com/week/2026-12-19.html" data-noi18n>Bitcoin week to 19 Dec 2026: $47,044, −1% on the week</a></li><li><a href="https://bitcoin.kheai.com/week/2026-12-18.html" data-noi18n>Bitcoin week to 18 Dec 2026: $45,700, −3% on the week</a></li><!--/snap:recaps--></ul>
     <p class="note"><a href="https://bitcoin.kheai.com/week/" data-noi18n>All weekly recaps</a> · <a href="../sunday.ics" id="sundaycal" download>Tambah peringatan Ahad ke kalendar saya</a></p>
   </section>
-  <section id="embedsec" data-tab="t">
+  <section id="embedsec" data-tab="t" class="lesser">
     <h2>Letakkan di laman anda</h2>
     <p class="sub">Kad kecil dengan harga hari ini dan julat setahun yang dikemas kini sendiri. Tampal kod ini dalam catatan blog atau halaman web.</p>
     <div class="grid2">
@@ -728,7 +744,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
       </div>
     </div>
   </section>
-  <section id="faq" data-tab="t">
+  <section id="faq" data-tab="t" class="lesser">
     <!--snap:faq-->
     <h2>Soalan lazim</h2>
     <p class="sub">Jawapan menggunakan harga tutup harian 19 Dis 2026 dan dikemas kini setiap Ahad. Corak lampau bukan janji, dan tiada apa-apa di sini nasihat kewangan.</p>
@@ -807,15 +823,15 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     </div>
   </div>
   <p><b>Ini bukan nasihat kewangan.</b> Model-model ini menggambarkan corak masa lalu. Bitcoin baru melalui empat halving, jadi setiap corak kitaran bergantung pada tiga atau empat contoh, dan berita boleh menggerakkan harga jauh di luar mana-mana julat di sini. Jangan pertaruhkan wang yang anda tidak mampu kehilangan.</p>
-  <p>Harga: harga tutup harian dalam dolar AS, 18 Jul 2010 hingga 31 Dis 2011 daripada <a href="https://github.com/coinmetrics/data">arkib data percuma Coin Metrics</a> (CC BY-NC 4.0), then Bitstamp, from <a href="https://www.kaggle.com/datasets/mczielinski/bitcoin-historical-data">Zielak (mczielinski), Bitcoin Historical Data, Kaggle</a> (CC BY-SA 4.0) and <a href="https://github.com/ff137/bitstamp-btcusd-minute-data">Bitstamp BTC/USD minute data, github.com/ff137/bitstamp-btcusd-minute-data</a> (CC BY 4.0), refreshed weekly. Mining power is worked out from the blockchain's own difficulty changes. Where it can, the page adds today's live price from <a href="https://www.coingecko.com/">CoinGecko</a> atau <a href="https://www.coinbase.com/">Coinbase</a>. Peristiwa: setiap satu dipautkan ke sumbernya. Tarikh halving seterusnya ialah anggaran berdasarkan ketinggian blok. <span id="status"></span></p>
-  <p><a href="learn.html">Bitcoin dalam 5 minit</a> · <a href="prediction-2027.html">Ramalan untuk 2027</a> · <a href="prediction-2028.html">Ramalan untuk 2028</a> · <a href="q/">Soalan dijawab</a> · <a href="year/">Tahun demi tahun</a> · <a href="myth/">Semakan mitos</a> · <a href="calls/">Ramalan terkenal, dinilai</a> · <a href="glossary/">Glosari</a> · <a href="fees.html">Yuran membeli di Malaysia</a> · <a href="savings.html">Bitcoin lawan KWSP dan ASB</a> · <a href="wrapped/2026.html">Rumusan bitcoin 2026</a> · <a href="halving/">Halving seterusnya</a> · <a href="event/">Semua peristiwa</a> · <a href="week/">Rumusan mingguan</a> · <a href="how-it-was-made.html">Bagaimana ini dibuat</a> · <a href="api/">API</a> · <a href="privacy.html">Privasi</a></p>
+  <p>Harga: harga tutup harian dalam dolar AS, 18 Jul 2010 hingga 31 Dis 2011 daripada <a href="https://github.com/coinmetrics/data">arkib data percuma Coin Metrics</a> (CC BY-NC 4.0), kemudian Bitstamp, daripada <a href="https://www.kaggle.com/datasets/mczielinski/bitcoin-historical-data">Zielak (mczielinski), Bitcoin Historical Data, Kaggle</a> (CC BY-SA 4.0) dan <a href="https://github.com/ff137/bitstamp-btcusd-minute-data">Bitstamp BTC/USD minute data, github.com/ff137/bitstamp-btcusd-minute-data</a> (CC BY 4.0), dikemas kini setiap minggu. Kuasa perlombongan dikira daripada perubahan kesukaran rantaian blok itu sendiri. Jika boleh, halaman menambah harga langsung hari ini daripada <a href="https://www.coingecko.com/">CoinGecko</a> atau <a href="https://www.coinbase.com/">Coinbase</a>. Peristiwa: setiap satu dipautkan ke sumbernya. Tarikh halving seterusnya ialah anggaran berdasarkan ketinggian blok. <span id="status"></span></p>
+  <p><a href="learn.html">Bitcoin dalam 5 minit</a> · <a href="prediction-2027.html">Ramalan untuk 2027</a> · <a href="prediction-2028.html">Ramalan untuk 2028</a> · <a href="q/">Soalan dijawab</a> · <a href="year/">Tahun demi tahun</a> · <a href="myth/">Semakan mitos</a> · <a href="calls/">Ramalan terkenal, dinilai</a> · <a href="glossary/">Glosari</a> · <a href="fees.html">Yuran membeli di Malaysia</a> · <a href="savings.html">Bitcoin lawan KWSP dan ASB</a> · <a href="zakat.html">Cukai dan zakat</a> · <a href="wrapped/2026.html">Rumusan bitcoin 2026</a> · <a href="halving/">Halving seterusnya</a> · <a href="event/">Semua peristiwa</a> · <a href="week/">Rumusan mingguan</a> · <a href="how-it-was-made.html">Bagaimana ini dibuat</a> · <a href="api/">API</a> · <a href="privacy.html">Privasi</a></p>
   <p id="countnote" hidden>Lawatan dikira dengan GoatCounter, tanpa kuki atau data peribadi.</p>
 </footer>
 
 <script src="../models.js"></script>
 <script src="../count.js" defer></script>
 <script src="../i18n.js"></script>
-<script src="../app.js?v=e4cdfbf6db"></script>
+<script src="../app.js?v=08c0baa10e"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

@@ -160,6 +160,7 @@ function stkAdd() {
 }
 let stkClear = 0;
 function drawStack() {
+  if (typeof drawMine === 'function') setTimeout(() => drawMine());
   const box = $('sbox'), a = stkLoad().sort((x, y) => x.d < y.d ? -1 : 1);
   if (!$('sdate').value) $('sdate').value = M.isoOf(Math.min(LAST, M.dayOf(new Date().toISOString().slice(0, 10))));
   $('sdate').max = M.isoOf(LAST);
@@ -194,7 +195,7 @@ function drawGoal() {
 }
 
 // a section named in the address, as from an app shortcut or a link such as /#quiz
-function secGo(id) { for (const [t, list] of Object.entries(TOC)) if (list.some(([i]) => i === id)) { setTab(t, true); const e2 = document.getElementById(id); if (e2) setTimeout(() => e2.scrollIntoView({ block: 'start' }), 50); return; } }
+function secGo(id) { for (const [t, list] of Object.entries(TOC)) if (list.some(([i]) => i === id)) { reveal(document.getElementById(id)); setTab(t, true); const e2 = document.getElementById(id); if (e2) setTimeout(() => e2.scrollIntoView({ block: 'start' }), 50); return; } }
 // say so when the page is showing saved prices because there is no connection
 function offlineNote() { const n = $('offnote'); if (!n) return; n.hidden = navigator.onLine !== false; n.textContent = `You\u2019re offline, so this shows the prices saved on this device, to ${fmtDate(M.isoOf(CLOSE))}. Live prices and network data come back when you reconnect.`; }
 
@@ -626,10 +627,12 @@ function drawDiary() {
 
 // ----- Phone screens: Outlook, Odds, History, Tools -----
 const TABOF = { mining: 'y', usecon: 'y', weather: 'o', spiral: 'y', today: 'o', forecast: 'o', live: 'l', game: 'l', alerts: 'l', nasi: 't', vs: 't', days: 'y', odds: 'd', cycles: 'y', signals: 'y', events: 'y', months: 'y', dcasec: 't', record: 'o', diary: 'o', faq: 't', draw: 'd', supply: 'l', plist: 't', myday: 'y', embedsec: 't', conv: 'l', pools: 'l', quiz: 'y', recaps: 't' };
-function go(id) { setTab(TABOF[id] || 'o', false, true); $(id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+function showMore() { if (document.body.classList.contains('showall')) return; document.body.classList.add('showall'); tk('more'); DRAWN.delete(tab); drawTab(tab); drawToc(); }
+function reveal(el) { if (el && el.closest && el.closest('section.lesser') && !document.body.classList.contains('showall')) { document.body.classList.add('showall'); DRAWN.clear(); } }
+function go(id) { reveal($(id)); setTab(TABOF[id] || 'o', false, true); $(id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
 let tab = 'o';
 const tk = (n) => { try { if (window.trackEvent) window.trackEvent(n); } catch (e) {} };
-const TOC = { o: [['today', 'Today'], ['forecast', 'Forecast'], ['record', 'Track record'], ['weather', 'Macro weather']], l: [['live', 'Network'], ['alerts', 'Price alert'], ['game', 'Beat the model'], ['conv', 'Converter'], ['supply', '21 million'], ['pools', 'Who mines']], d: [['odds', 'Target odds'], ['draw', 'Draw a path']], y: [['cycles', 'Halving cycles'], ['spiral', 'Halving spiral'], ['usecon', 'US economy'], ['mining', 'Mining'], ['signals', 'Bottom signals'], ['events', 'Events'], ['months', 'Month patterns'], ['days', 'Daily moves'], ['myday', 'Your day'], ['quiz', 'Quiz']], t: [['nasi', 'Nasi lemak'], ['plist', 'Prices in bitcoin'], ['vs', 'Against gold and shares'], ['dcasec', 'Buy calculator'], ['stack', 'My stack'], ['goal', 'Goal planner'], ['recaps', 'Weekly recaps'], ['embedsec', 'Put it on your site'], ['faq', 'Questions']] };
+const TOC = { o: [['today', 'Today'], ['forecast', 'Forecast'], ['record', 'Track record'], ['weather', 'Macro weather']], l: [['live', 'Network'], ['alerts', 'Price alert'], ['game', 'Beat the model'], ['conv', 'Converter'], ['supply', '21 million'], ['pools', 'Who mines']], d: [['odds', 'Target odds'], ['draw', 'Draw a path']], y: [['cycles', 'Halving cycles'], ['spiral', 'Halving spiral'], ['usecon', 'US economy'], ['mining', 'Mining'], ['signals', 'Bottom signals'], ['events', 'Events'], ['months', 'Month patterns'], ['days', 'Daily moves'], ['myday', 'Your day'], ['quiz', 'Quiz']], t: [['stack', 'My stack'], ['mine', 'Your bitcoin year'], ['goal', 'Goal planner'], ['dcasec', 'Buy calculator'], ['nasi', 'Nasi lemak'], ['plist', 'Prices in bitcoin'], ['vs', 'Against gold and shares'], ['recaps', 'Weekly recaps'], ['embedsec', 'Put it on your site'], ['faq', 'Questions']] };
 function drawToc() { const items = (TOC[tab] || []).filter(([id]) => document.getElementById(id)); $('toc').innerHTML = items.length > 2 ? '<small>On this screen</small>' + items.map(([id, l]) => `<button type="button" data-go="${id}">${esc(l)}</button>`).join('') : ''; }
 function setTab(t, scroll, push) { if (!/^[oldyt]$/.test(t)) return; const moved = t !== tab; tab = t; document.body.dataset.tab = t; for (const b of document.querySelectorAll('nav.jump button[data-t]')) { if (b.dataset.t === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); } drawToc(); drawTab(t); if (moved) tk('screen-' + ({ o: 'outlook', l: 'live', d: 'odds', y: 'history', t: 'tools' })[t]); for (const b of document.querySelectorAll('#tabbar button')) { const on = b.dataset.t === t; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; } if (scroll) scrollTo(0, 0); if (push && moved && S) { try { history.pushState(null, '', '#' + viewHash()); return; } catch (e) {} } saveHash(); }
 
@@ -804,10 +807,10 @@ function guessCard() {
 }
 async function shareCard(kind) {
   tk('share-' + (kind || 'outlook'));
-  const btn = $({ nasi: 'sharenasi', guess: 'shareguess', draw: 'sharedraw', myday: 'sharemd', quiz: 'sharequiz', spiral: 'spishare' }[kind] || 'shareimg'); btn.disabled = true;
+  const btn = $({ nasi: 'sharenasi', guess: 'shareguess', draw: 'sharedraw', myday: 'sharemd', quiz: 'sharequiz', spiral: 'spishare', mine: 'mineshare' }[kind] || 'shareimg'); btn.disabled = true;
   try {
-    const name = { nasi: 'nasi-lemak-index.png', guess: 'my-bitcoin-guess.png', draw: 'my-bitcoin-path.png', myday: 'bitcoin-on-my-day.png', quiz: 'my-bitcoin-quiz-score.png', spiral: 'bitcoin-halving-spiral.png' }[kind] || 'bitcoin-outlook.png', label = TT({ nasi: 'The nasi lemak index', guess: 'My bitcoin guess', draw: 'My bitcoin path', myday: 'Bitcoin on my day', quiz: 'Bitcoin history quiz', spiral: 'The halving spiral' }[kind] || 'Bitcoin price outlook');
-    const c = kind === 'nasi' ? nasiCard() : kind === 'guess' ? guessCard() : kind === 'draw' ? drawCard() : kind === 'myday' ? mdCard() : kind === 'quiz' ? quizCard() : kind === 'spiral' ? spiralCard() : outlookCard();
+    const name = { nasi: 'nasi-lemak-index.png', guess: 'my-bitcoin-guess.png', draw: 'my-bitcoin-path.png', myday: 'bitcoin-on-my-day.png', quiz: 'my-bitcoin-quiz-score.png', spiral: 'bitcoin-halving-spiral.png', mine: 'my-bitcoin-year.png' }[kind] || 'bitcoin-outlook.png', label = TT({ nasi: 'The nasi lemak index', guess: 'My bitcoin guess', draw: 'My bitcoin path', myday: 'Bitcoin on my day', quiz: 'Bitcoin history quiz', spiral: 'The halving spiral', mine: 'My bitcoin year' }[kind] || 'Bitcoin price outlook');
+    const c = kind === 'nasi' ? nasiCard() : kind === 'guess' ? guessCard() : kind === 'draw' ? drawCard() : kind === 'myday' ? mdCard() : kind === 'quiz' ? quizCard() : kind === 'spiral' ? spiralCard() : kind === 'mine' ? mineCard() : outlookCard();
     const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
     const file = new File([blob], name, { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: label }); } catch (e) {} }
@@ -1308,7 +1311,7 @@ function findRun() {
   box.innerHTML = findHits.length ? findHits.map((e, i) => `<button type="button" data-i="${i}"${i === 0 ? ' class="on"' : ''}>${esc(e.label)}<small>${esc(TT(TABNAME[e.t]))}</small></button>`).join('') : `<p>Nothing found. Try halving, forecast, nasi or quiz.</p>`;
   box.hidden = false;
 }
-function findGo(i) { const e = findHits[i]; if (!e) return; $('findres').hidden = true; $('find').value = ''; tk('find'); setTab(e.t, false, true); e.el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+function findGo(i) { const e = findHits[i]; if (!e) return; reveal(e.el); $('findres').hidden = true; $('find').value = ''; tk('find'); setTab(e.t, false, true); e.el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
 
 // ----- The halving in your calendar -----
 function halvingIcs() {
@@ -1408,7 +1411,7 @@ $('evmore').addEventListener('click', () => { evAll = !evAll; eventsTable(); });
 $('cat').addEventListener('change', () => { evAll = false; });
 $('tabbar').addEventListener('click', (e) => { const b = e.target.closest('button[data-t]'); if (b) setTab(b.dataset.t, true, true); });
 $('tabbar').addEventListener('keydown', (e) => { const order = ['o', 'l', 'd', 'y', 't']; let i = order.indexOf(tab); if (e.key === 'ArrowRight') i = (i + 1) % 5; else if (e.key === 'ArrowLeft') i = (i + 4) % 5; else if (e.key === 'Home') i = 0; else if (e.key === 'End') i = 4; else return; e.preventDefault(); setTab(order[i], true, true); document.querySelector(`#tabbar button[data-t="${order[i]}"]`).focus(); });
-$('toc').addEventListener('click', (e) => { const b = e.target.closest('button[data-go]'); if (b) { tk('jump-' + b.dataset.go); $(b.dataset.go).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } });
+$('toc').addEventListener('click', (e) => { const b = e.target.closest('button[data-go]'); if (b) { tk('jump-' + b.dataset.go); if ($(b.dataset.go).closest('section.lesser') && !document.body.classList.contains('showall')) showMore(); $(b.dataset.go).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } });
 $('summary').addEventListener('click', (e) => { const b = e.target.closest('button[data-go]'); if (b) go(b.dataset.go); });
 document.querySelector('nav.jump').addEventListener('click', (e) => { const t = e.target.closest('button[data-t]'); if (t) { setTab(t.dataset.t, false, true); return; } const b = e.target.closest('button[data-go]'); if (b) { setTab(TABOF[b.dataset.go] || 'o', false, true); } if (b) $(b.dataset.go).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
 $('replay').addEventListener('click', () => replayStart());
@@ -1429,6 +1432,7 @@ $('plate').addEventListener('input', () => drawNasi());
 $('start').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.go) { tk('start-' + b.dataset.go); startDone(); go(b.dataset.go); } else if (b.id === 'startclose') { tk('start-close'); startDone(); } });
 $('find').addEventListener('input', findRun);
 $('find').addEventListener('keydown', (e) => { if ($('findres').hidden) return; const n = findHits.length; if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); findSel = (findSel + (e.key === 'ArrowDown' ? 1 : n - 1)) % Math.max(1, n); $('findres').querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === findSel)); } else if (e.key === 'Enter') { e.preventDefault(); findGo(findSel); } else if (e.key === 'Escape') { $('findres').hidden = true; } });
+document.querySelectorAll('[data-more]').forEach((b) => b.addEventListener('click', showMore));
 $('findres').addEventListener('click', (e) => { const b = e.target.closest('button[data-i]'); if (b) findGo(+b.dataset.i); });
 document.addEventListener('click', (e) => { if (!e.target.closest('.find')) $('findres').hidden = true; });
 $('halvcal').addEventListener('click', halvingIcs);

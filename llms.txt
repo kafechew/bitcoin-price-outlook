@@ -18,6 +18,7 @@ As of the close on 19 Dec 2026: bitcoin was $47,044. Most likely in a year: $33,
 - [Myth checks](https://bitcoin.kheai.com/myth/): common claims tested against the data
 - [Famous predictions, scored](https://bitcoin.kheai.com/calls/): well-known bitcoin price calls checked against what happened
 - [Bitcoin vs EPF, ASB and fixed deposits](https://bitcoin.kheai.com/savings.html): RM1,000 in each, year by year since 2014
+- [Bitcoin, tax and zakat in Malaysia](https://bitcoin.kheai.com/zakat.html): what LHDN and the zakat bodies say, with a zakat estimate
 - [Glossary](https://bitcoin.kheai.com/glossary/): bitcoin terms in plain words, with live figures
 - [Fees to buy bitcoin in Malaysia](https://bitcoin.kheai.com/fees.html): published fees on the exchanges registered with the Securities Commission
 - [Bitcoin 2026 wrapped](https://bitcoin.kheai.com/wrapped/2026.html): the year in shareable cards

@@ -98,7 +98,7 @@ ${body}
   const langLinks = (l, rel) => `<span class="lang">${LANGS.filter((x) => x !== l).map((x) => `<a href="${base(x)}${rel}" hreflang="${HTML_LANG[x]}" lang="${HTML_LANG[x]}">${{ en: 'English', ms: 'Bahasa Melayu', zh: '中文' }[x]}</a>`).join(' \u00b7 ')}</span>`;
   const top = (l, rel, extra = '') => `${langLinks(l, rel)}<a href="${base(l)}">\u2190 ${esc(T(l, 'Bitcoin price outlook'))}</a>${extra}`;
   const WY = Math.max(2026, +M.isoOf(LAST - 20).slice(0, 4));
-  const foot = (l, lead) => `<footer class="wrap">${lead ? esc(T(l, lead)) + ' ' : ''}${esc(T(l, 'Nothing here is financial advice.'))}<br><a href="${base(l)}learn.html">${esc(T(l, 'Bitcoin in 5 minutes'))}</a> \u00b7 <a href="${base(l)}prediction-2027.html">${esc(T(l, 'Prediction for 2027'))}</a> \u00b7 <a href="${base(l)}prediction-2028.html">${esc(T(l, 'Prediction for 2028'))}</a> \u00b7 <a href="${base(l)}q/">${esc(T(l, 'Questions answered'))}</a> \u00b7 <a href="${base(l)}year/">${esc(T(l, 'Year by year'))}</a> \u00b7 <a href="${base(l)}myth/">${esc(T(l, 'Myth checks'))}</a> \u00b7 <a href="${base(l)}calls/">${esc(T(l, 'Famous predictions, scored'))}</a> \u00b7 <a href="${base(l)}glossary/">${esc(T(l, 'Glossary'))}</a> \u00b7 <a href="${base(l)}fees.html">${esc(T(l, 'Fees to buy in Malaysia'))}</a> \u00b7 <a href="${base(l)}savings.html">${esc(T(l, 'Bitcoin vs EPF and ASB'))}</a> \u00b7 <a href="${base(l)}wrapped/${WY}.html">${esc(T(l, `Bitcoin ${WY} wrapped`))}</a> \u00b7 <a href="${base(l)}halving/">${esc(T(l, 'Next halving'))}</a> \u00b7 <a href="${base(l)}event/">${esc(T(l, 'All events'))}</a> \u00b7 <a href="${base(l)}week/">${esc(T(l, 'Weekly recaps'))}</a> \u00b7 <a href="${base(l)}how-it-was-made.html">${esc(T(l, 'How this was made'))}</a> \u00b7 <a href="${SITE}api/">API</a> \u00b7 <a href="${base(l)}privacy.html">${esc(T(l, 'Privacy'))}</a>${l === 'en' ? '' : `<br>${esc(T(l, 'This translation was made with AI and has not been checked by a native speaker.'))}`}</footer>`;
+  const foot = (l, lead) => `<footer class="wrap">${lead ? esc(T(l, lead)) + ' ' : ''}${esc(T(l, 'Nothing here is financial advice.'))}<br><a href="${base(l)}learn.html">${esc(T(l, 'Bitcoin in 5 minutes'))}</a> \u00b7 <a href="${base(l)}prediction-2027.html">${esc(T(l, 'Prediction for 2027'))}</a> \u00b7 <a href="${base(l)}prediction-2028.html">${esc(T(l, 'Prediction for 2028'))}</a> \u00b7 <a href="${base(l)}q/">${esc(T(l, 'Questions answered'))}</a> \u00b7 <a href="${base(l)}year/">${esc(T(l, 'Year by year'))}</a> \u00b7 <a href="${base(l)}myth/">${esc(T(l, 'Myth checks'))}</a> \u00b7 <a href="${base(l)}calls/">${esc(T(l, 'Famous predictions, scored'))}</a> \u00b7 <a href="${base(l)}glossary/">${esc(T(l, 'Glossary'))}</a> \u00b7 <a href="${base(l)}fees.html">${esc(T(l, 'Fees to buy in Malaysia'))}</a> \u00b7 <a href="${base(l)}savings.html">${esc(T(l, 'Bitcoin vs EPF and ASB'))}</a> \u00b7 <a href="${base(l)}zakat.html">${esc(T(l, 'Tax and zakat'))}</a> \u00b7 <a href="${base(l)}wrapped/${WY}.html">${esc(T(l, `Bitcoin ${WY} wrapped`))}</a> \u00b7 <a href="${base(l)}halving/">${esc(T(l, 'Next halving'))}</a> \u00b7 <a href="${base(l)}event/">${esc(T(l, 'All events'))}</a> \u00b7 <a href="${base(l)}week/">${esc(T(l, 'Weekly recaps'))}</a> \u00b7 <a href="${base(l)}how-it-was-made.html">${esc(T(l, 'How this was made'))}</a> \u00b7 <a href="${SITE}api/">API</a> \u00b7 <a href="${base(l)}privacy.html">${esc(T(l, 'Privacy'))}</a>${l === 'en' ? '' : `<br>${esc(T(l, 'This translation was made with AI and has not been checked by a native speaker.'))}`}</footer>`;
   const fig = (b, t) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`;
   const cat = (l, k) => T(l, { adoption: 'adoption', 'hack/failure': 'hack or failure', 'leverage/liquidation': 'leverage and liquidations', macro: 'the wider economy', 'market structure': 'market structure', policy: 'policy', regulation: 'regulation' }[k] || k);
 
@@ -269,13 +269,32 @@ ${foot(l, 'Prices are daily closes in US dollars from Coin Metrics and Bitstamp,
 <h2>${esc(T(l, 'What makes it findable'))}</h2>
 <ul>${li('The forecast, the figures and the answers are written into the HTML each week, so tools that don\u2019t run scripts can read them.')}${li('Every page comes in English, Malay and Chinese, each at its own address and linked to the others, with its own link preview picture.')}${li('A questions section answers what people search for, with the answer in the first sentence.')}${li(`Each of the ${EVS.length} events has its own page, there is a page for the next halving and a short guide for newcomers, and a recap page is added every week.`)}${li('A sitemap lists every page, and a feed carries the weekly outlook.')}${li('Visitors can share a picture or a short replay video of bitcoin since 2010.')}${li('Question pages answer what people search for, such as whether bitcoin will be above $100,000 at the end of 2027, with this week\u2019s figures in the first sentence.')}${li('Each page has structured data, its own share picture and one-tap share links, and Bing hears about changed pages within minutes through IndexNow.')}${li('An llms.txt file lists the main pages for AI tools, and the questions carry question-and-answer markup; both cost little, though neither has a confirmed effect on rankings.')}</ul>${CFG.SHOW ? `<h2>${esc(T(l, 'Built by kheai'))}</h2><p>${esc(T(l, 'kheai helps businesses get found on Google and in AI answers, and builds data apps like this one. Have a project in mind?'))} <a href="${esc(CFG.SHOW)}">${esc(T(l, 'Get in touch'))}</a></p>` : ''}
 <h2>${esc(T(l, 'What was left out on purpose'))}</h2>
-<p>${esc(T(l, 'No promise of rankings, since nobody outside a search engine can promise that. No ads and no referral links.'))}${CFG.LN ? ' ' + esc(T(l, 'Tips in sats are welcome but never needed.')) : ''}</p>
+<p>${esc(T(l, (CFG.REF && Object.keys(CFG.REF).length) ? 'No promise of rankings, since nobody outside a search engine can promise that. No ads; referral links on the fee page are marked as paid.' : 'No promise of rankings, since nobody outside a search engine can promise that. No ads and no referral links.'))}${CFG.LN ? ' ' + esc(T(l, 'Tips in sats are welcome but never needed.')) : ''}</p>
 <h2>${esc(T(l, 'Where the data comes from'))}</h2>
 <p>${esc(T(l, 'Daily closes from the Coin Metrics free data archive (CC BY-NC 4.0) for 2010 and 2011, then Bitstamp minute data (CC BY-SA 4.0 and CC BY 4.0) from 2012, refreshed every Sunday. Live prices from CoinGecko or Coinbase, network data from mempool.space, exchange rates from the European Central Bank through Frankfurter. Each event links to its own source.'))}</p>
 <p><a href="https://kheai.com/"><b>${esc(T(l, 'See kheai.com'))}</b></a> \u00b7 <a href="https://kheai.com/blog/what-is-visibility-engineering">${esc(T(l, 'What is visibility engineering?'))}</a></p>
 </main>
 ${foot(l, 'Bitcoin has had only four halvings, so every pattern rests on a handful of examples.')}`;
     return page(l, T(l, 'How the Bitcoin price outlook was made') + ' | ' + T(l, 'Bitcoin price outlook'), T(l, 'A small case study in building a forecast site that people, search engines and AI tools can all read.'), rel, body, { type: 'Article' });
+  };
+  // ----- Work with kheai (work-with-kheai.html): this site as a showcase, with an enquiry button. Services and prices
+  // come only from site.json "services" (Kai's own words); until site.json "workPage" is true the page is built but
+  // kept out of search, the sitemap and the menus, so it can be looked over first.
+  const workPage = (l) => {
+    const rel = 'work-with-kheai.html', on = CFG.WORK && CFG.WORK.on, svc = (CFG.WORK && CFG.WORK.services) || [], go = (CFG.WORK && CFG.WORK.url) || CFG.SHOW || 'https://kheai.com/';
+    const n = pages.length * 3 + 3, li = (s) => `<li>${esc(T(l, s))}</li>`;
+    const t = T(l, 'Work with kheai'), d = T(l, 'kheai built this bitcoin site to be found on Google and in AI answers. The same work can make your business easier to find.');
+    const body = `<header><div class="wrap">${top(l, rel)}<h1>${esc(t)}</h1><p class="ans">${esc(d)}</p></div></header>
+<main class="wrap">
+<h2>${esc(T(l, 'What was built here'))}</h2>
+<ul>${li(`About ${n} pages in English, Malay and Chinese, each linked to its other languages and with its own link preview picture.`)}${li('Structured data on every page, so search engines and AI tools can read what each page is about.')}${li('Short, direct answers to the questions people ask, plus a plain-text map for AI tools and a free data feed.')}${li('Figures and pages that rebuild themselves every week, with new pages sent to search engines straight away.')}${li('A fast first screen on phones, with the rest loaded only when needed.')}</ul>
+${svc.length ? `<h2>${esc(T(l, 'What kheai can do for you'))}</h2><ul>${svc.map((x) => `<li><b>${esc(x.name || '')}</b>${x.what ? ': ' + esc(x.what) : ''}${x.price ? ` (${esc(x.price)})` : ''}</li>`).join('')}</ul>` : ''}
+<p><a class="btnlink" href="${esc(go)}" rel="noopener"><b>${esc(T(l, 'Tell kheai about your project'))}</b></a></p>
+<p><a href="${base(l)}how-it-was-made.html">${esc(T(l, 'How the Bitcoin price outlook was made'))}</a> \u00b7 <a href="https://kheai.com/blog/what-is-visibility-engineering">${esc(T(l, 'What is visibility engineering?'))}</a></p>
+</main>
+${foot(l, '')}`;
+    const html = page(l, t + ' | ' + T(l, 'Bitcoin price outlook'), d, rel, body, { og: { name: 'work-with-kheai', kicker: 'kheai', title: t, big: String(n), bigLabel: T(l, 'pages in three languages, built to be found'), line: 'kheai.com' } });
+    return on ? html : html.replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"');
   };
   const privacyPage = (l) => {
     const rel = 'privacy.html', li = (s) => `<li>${esc(T(l, s))}</li>`;
@@ -301,6 +320,7 @@ ${foot(l, '')}`;
 
   // ----- prediction tracker (build/calls.js) and bitcoin against Malaysian savings (build/savings.js) -----
   const SV = require(path.join(R, 'build/savings.js'))({ T, page, top, foot, fig, esc, sgn, pc, fmt, base, M, P, LAST, asof, RMI, R });
+  const ZK = require(path.join(R, 'build/zakat.js'))({ T, page, top, foot, esc, usd, fmt, base, M, P, LAST, asof, RMI });
   const CA = require(path.join(R, 'build/calls.js'))({ T, page, top, foot, fig, esc, usd, pc, fmt, base, M, S, P, LAST, asof, R });
 
   // ----- myth checks (build/myths.js) -----
@@ -399,13 +419,16 @@ ${foot(l, 'Past patterns are not promises.')}`));
     out(l, 'myth/index.html', mythIndex(l));
     out(l, 'fees.html', FE.pageOf(l));
     out(l, 'calls/index.html', CA.pageOf(l));
-    out(l, 'savings.html', SV.pageOf(l));
+    out(l, 'savings.html', 'zakat.html', SV.pageOf(l));
+    out(l, 'zakat.html', ZK.pageOf(l));
     GL.G.forEach((g) => out(l, `glossary/${g.s}.html`, GL.pageOf(l, g)));
     out(l, 'glossary/index.html', GL.index(l));
     WR.W.forEach((w) => { out(l, `wrapped/${w.y}.html`, WR.pageOf(l, w)); w.C.forEach((c, i) => out(l, `wrapped/${w.y}-${c.id}.html`, WR.cardPage(l, w, c, i))); });
   }
   out('en', 'api/index.html', apiPage().replace(/<link rel="alternate" hreflang="(ms|zh-Hans|x-default)"[^>]*>\n?/g, '').replace(/<span class="lang">[\s\S]*?<\/span>/, ''));
   pages.push('week/', ...weeks.map((w) => `week/${w.made}.html`), 'event/', ...EVS.map((e) => `event/${e.slug}.html`), 'halving/', 'learn.html', 'prediction-2027.html', 'prediction-2028.html', 'how-it-was-made.html', 'privacy.html', 'q/', ...QS.map((q) => `q/${q.slug}.html`), 'year/', ...YR.Y.map((x) => `year/${x.y}.html`), 'myth/', ...MY.map((x) => `myth/${x.slug}.html`), ...WR.rels(), 'fees.html', 'calls/', 'savings.html', 'glossary/', ...GL.G.map((g) => `glossary/${g.s}.html`));
+  if (CFG.WORK && CFG.WORK.on) pages.push('work-with-kheai.html');
+  for (const l of LANGS) out(l, 'work-with-kheai.html', workPage(l));
   fs.writeFileSync(path.join(R, 'data/og_pages.json'), JSON.stringify(OGS));
   for (const l of LANGS) fs.writeFileSync(path.join(R, `data/ask-${l}.json`), JSON.stringify(ASK[l].filter((x, i, a) => a.findIndex((y) => y.u === x.u) === i)));
   return { recaps: recapsEn, pages, EVS, QS: QS.map((q) => ({ rel: `q/${q.slug}.html`, title: q.title('en'), answer: q.answer('en') })) };
