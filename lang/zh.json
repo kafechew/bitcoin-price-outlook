@@ -1834,5 +1834,6 @@
 "(CC BY {0}), refreshed daily. Mining power is worked out from the blockchain's own difficulty changes. Where it can, the page adds today's live price from": "（CC BY {0}），每天更新。挖矿算力根据区块链自身的难度调整计算。在可能的情况下，页面会加入今天的实时价格，来自",
 "Readings use the last daily close ({0}), so the count changes with the daily refresh, not with the live price. A signal counts as showing when that reading is at least as extreme as the mildest of the three past lows. The lows came while most of these were showing, but they also showed for months before, up to {1} days ahead of a low. Three lows are few to go on.": "读数采用最近的每日收盘价（{0}），因此计数随每天更新而变，而不随实时价格变化。当读数至少与三次以往低点中最温和的一次一样极端时，该信号就算出现。低点出现时这些信号大多已出现，但它们也曾在低点前数月就出现，最早提前{1}天。三次低点作为依据实在太少。",
 "Daily prices were last updated on {0}, {1} days ago. The daily refresh may have missed a run, so the forecasts use older prices.": "每日价格最后更新于{0}，已过去{1}天。每天的更新可能漏跑了一次，所以预测使用的是较旧的价格。",
-"Daily prices were last updated on {0}, {1} days ago. The daily refresh may have missed a run, so the forecasts use older prices, with today’s live price joined on by a straight line.": "每日价格最后更新于{0}，已过去{1}天。每天的更新可能漏跑了一次，所以预测使用的是较旧的价格，今天的实时价格以直线相连。"
+"Daily prices were last updated on {0}, {1} days ago. The daily refresh may have missed a run, so the forecasts use older prices, with today’s live price joined on by a straight line.": "每日价格最后更新于{0}，已过去{1}天。每天的更新可能漏跑了一次，所以预测使用的是较旧的价格，今天的实时价格以直线相连。",
+"All weekly recaps": "全部每周回顾"
 }

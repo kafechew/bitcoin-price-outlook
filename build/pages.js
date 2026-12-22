@@ -413,11 +413,12 @@ ${foot(l, 'Prices are daily closes in US dollars from Bitstamp, updated every da
     return page(l, 'Bitcoin price outlook API | Bitcoin price outlook', 'Free, read-only JSON with the bitcoin forecast, odds for round prices, the halving countdown and dated events, rebuilt every day.', rel, body, { type: 'WebPage' });
   };
   // ----- write everything -----
-  let recapsEn = [];
+  let recapsEn = []; const recapsBy = {};
   for (const l of LANGS) {
     const recaps = weeks.map((w, i) => recapOf(l, w, i));
     for (const r of recaps) { out(l, r.rel, r.html); }
     if (l === 'en') recapsEn = recaps;
+    recapsBy[l] = recaps.map((r) => ({ rel: r.rel, title: r.title }));
     out(l, 'week/index.html', page(l, T(l, 'Bitcoin weekly recaps') + ' | ' + T(l, 'Bitcoin price outlook'), T(l, 'A short page each Sunday on bitcoin\u2019s price, the one-year forecast and the week\u2019s news.'), 'week/', `<header><div class="wrap">${top(l, 'week/')}<h1>${esc(T(l, 'Bitcoin weekly recaps'))}</h1><p>${esc(T(l, 'A short page each Sunday on bitcoin\u2019s price, the one-year forecast and the week\u2019s news.'))}</p></div></header>
 <main class="wrap"><ul>${recaps.slice().reverse().map((r) => `<li><a href="${base(l)}${r.rel}">${esc(r.title)}</a></li>`).join('')}</ul></main>
 ${foot(l, 'Past patterns are not promises.')}`));
@@ -455,5 +456,5 @@ ${foot(l, 'Past patterns are not promises.')}`));
   for (const l of LANGS) out(l, 'brand-demo.html', brandDemo(l));
   fs.writeFileSync(path.join(R, 'data/og_pages.json'), JSON.stringify(OGS));
   for (const l of LANGS) fs.writeFileSync(path.join(R, `data/ask-${l}.json`), JSON.stringify(ASK[l].filter((x, i, a) => a.findIndex((y) => y.u === x.u) === i)));
-  return { recaps: recapsEn, pages, EVS, QS: QS.map((q) => ({ rel: `q/${q.slug}.html`, title: q.title('en'), answer: q.answer('en') })) };
+  return { recaps: recapsEn, recapsBy, pages, EVS, QS: QS.map((q) => ({ rel: `q/${q.slug}.html`, title: q.title('en'), answer: q.answer('en') })) };
 };

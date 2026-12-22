@@ -45,7 +45,7 @@ const QA = [
   ['Which events moved the bitcoin price most?', measured.map((e) => [e.title, `(${fmt(M.dayOf(e.date))}): the price was ${e.m >= 0 ? 'up' : 'down'} ${pc(Math.abs(e.m))} after 30 days.`])],
 ];
 const faq = `<h2>Questions people ask</h2>\n    <p class="sub">Answers use the daily close of ${asof} and update every day. Past patterns are not promises, and nothing here is financial advice.</p>\n` +
-  QA.map(([q, a]) => `    <h3>${esc(q)}</h3>\n` + (a.length > 2 && q.startsWith('Which') ? `    <ul>${a.map(([t, x]) => `<li><b data-noi18n>${esc(t)}</b> ${esc(x)}</li>`).join('')}</ul>\n` : a.map((x) => `    <p>${esc(x)}</p>\n`).join(''))).join('');
+  QA.map(([q, a]) => `    <h3>${esc(q)}</h3>\n` + (a.length > 2 && q.startsWith('Which') ? `    <ul>${a.map(([t, x]) => `<li><b>${esc(t)}</b> ${esc(x)}</li>`).join('')}</ul>\n` : a.map((x) => `    <p>${esc(x)}</p>\n`).join(''))).join('');
 // write into the pages
 function put(html, name, content) { const re = new RegExp(`(<!--snap:${name}-->)[\\s\\S]*?(<!--/snap:${name}-->)`); if (!re.test(html)) throw new Error('marker missing: ' + name); return html.replace(re, (m, a, b) => a + content + b); }
 const CFG0 = (() => { try { return JSON.parse(rd('site.json')); } catch (e) { return {}; } })();
@@ -159,7 +159,7 @@ let st = rd('story.html'); st = put(st, 'steps', SC.build(S, LAST, EV).html); st
 const LANGS = { ms: { html: 'ms', note: 'Terjemahan ini dibuat dengan AI dan belum disemak oleh penutur asli. Sesetengah nota panjang masih dalam bahasa Inggeris.' }, zh: { html: 'zh-Hans', note: '此翻译由AI完成，尚待母语人士审阅。部分较长的说明仍为英文。' } };
 let inFaq = false; // the questions are written so no comma rides on a number
 for (const [l, cfg] of Object.entries(LANGS)) {
-  const D = JSON.parse(rd(`lang/${l}.json`)), tr = (s) => { const { key, vals } = I18.template(s); const t = D[key]; if (t == null) { if (/[A-Za-z]{3}/.test(key)) missing[key] = 1; return null; } return I18.tidy(t.replace(/\{(\d+)\}/g, (_, i) => vals[+i] == null ? '' : inFaq ? I18.locDate(vals[+i].replace(/,$/, ''), l) : I18.loc(vals[+i], l)), l); };
+  const D = JSON.parse(rd(`lang/${l}.json`)), tr = (s) => { const { key, vals } = I18.template(s); const t = D[key]; if (t == null) { if (/[A-Za-z]{3}/.test(key)) missing[key] = 1; return null; } return I18.tidy(t.replace(/\{(\d+)\}/g, (m, i, at, str) => { if (vals[+i] == null) return ''; const v = /\S/.test(str.charAt(at + m.length)) ? vals[+i].replace(/,$/, '') : vals[+i]; return inFaq ? I18.locDate(v.replace(/,$/, ''), l) : I18.loc(v, l); }), l); };
   const trText = (raw) => { if (!/[A-Za-z]{2}/.test(raw)) return raw; const dec = raw.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"'); const o = tr(dec.trim()); return o == null ? raw : raw.match(/^\s*/)[0] + esc(o) + raw.match(/\s*$/)[0]; };
   // split head/body; translate body text nodes outside scripts and styles, plus a few attributes
   let out = '', inSkip = false, keep = false; inFaq = false; const parts = idx.split(/(<[^>]+>)/);
@@ -175,9 +175,12 @@ for (const [l, cfg] of Object.entries(LANGS)) {
     .replace(/(href|src)="(manifest\.webmanifest|icon-192\.png|apple-touch-icon\.png|story\.html|models\.js|i18n\.js|embed\.html|feed\.xml|count\.js|sunday\.ics|tipqr\.svg|chart\.html|api\/|app\.js\?v=[0-9a-f]+)"/g, '$1="../$2"')
     .replace(`<link rel="canonical" href="${SITE}">`, `<link rel="canonical" href="${SITE}${l}/">`)
     .replace(/og\.png\?v=/g, `og-${l}.png?v=`)
+    .replace(/text=Bitcoin%20price%20outlook/g, 'text=' + encodeURIComponent(tr('Bitcoin price outlook') || 'Bitcoin price outlook'))
     .replace(`<meta property="og:url" content="${SITE}">`, `<meta property="og:url" content="${SITE}${l}/">`)
     .replace(/<meta (name="description"|property="og:title"|property="og:description") content="([^"]*)">/g, (m, a, v) => { const o = tr(v.replace(/&amp;/g, '&')); return o == null ? m : `<meta ${a} content="${esc(o)}">`; })
     .replace(/<small id="langnote" hidden data-noi18n><\/small>/, `<small id="langnote" data-noi18n>${esc(cfg.note)}</small>`);
+  if (l === 'zh') out = out.replace(/<\/b> （/g, '</b>（');
+  out = put(out, 'recaps', (PG.recapsBy[l] || []).slice(-4).reverse().map((r) => `<li><a href="${SITE}${l}/${r.rel}" data-noi18n>${esc(r.title)}</a></li>`).join('')).replace(/<a href="https:\/\/bitcoin\.kheai\.com\/week\/" data-noi18n>All weekly recaps<\/a>/, `<a href="${SITE}${l}/week/" data-noi18n>${esc(tr('All weekly recaps') || 'All weekly recaps')}</a>`);
   out = put(out, 'ld', ldFor(out, l)).replace(/(id="sh(?:wa|tg|x|fb)" data-noi18n href="[^"]*?)https%3A%2F%2Fbitcoin\.kheai\.com%2F/g, `$1https%3A%2F%2Fbitcoin.kheai.com%2F${l}%2F`);
   fs.mkdirSync(path.join(R, l), { recursive: true }); fs.writeFileSync(path.join(R, l, 'index.html'), out);
 }
