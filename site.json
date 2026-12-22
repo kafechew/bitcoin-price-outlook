@@ -10,8 +10,45 @@
   "googleVerify": "",
   "bingVerify": "",
   "workPage": false,
-  "enquiryUrl": "",
-  "services": [],
+  "enquiryUrl": "https://kheai.com/local",
+  "services": [
+    {
+      "name": "Done-for-you local AEO",
+      "what": "For local businesses that want to be found when people ask Google or an AI assistant. A person does the work each month, the same kind of work that built this site.",
+      "includes": [
+        "The fixes from kheai’s free check, applied for you",
+        "Structured data and FAQ content built from facts you give or your site states; nothing goes live until you approve it",
+        "Help claiming or updating your business profiles on directories and review sites",
+        "A monthly re-check of whether AI assistants name your business, with a short summary of what changed"
+      ],
+      "price": "RM500 to RM1,500 a month, set by enquiry. No minimum term; cancel any time.",
+      "note": "kheai makes no promise of traffic, rankings, mentions or revenue. Nobody can promise that an AI model will name you.",
+      "ms": {
+        "name": "AEO tempatan, kami uruskan untuk anda",
+        "what": "Untuk perniagaan tempatan yang mahu ditemui apabila orang bertanya kepada Google atau pembantu AI. Seorang manusia melakukan kerja ini setiap bulan, kerja yang sama yang membina laman ini.",
+        "includes": [
+          "Pembetulan daripada semakan percuma kheai, dilaksanakan untuk anda",
+          "Data berstruktur dan kandungan Soalan Lazim dibina daripada fakta yang anda berikan atau yang dinyatakan di laman anda; tiada apa-apa disiarkan sebelum anda meluluskannya",
+          "Bantuan menuntut atau mengemas kini profil perniagaan anda di direktori dan laman ulasan",
+          "Semakan bulanan sama ada pembantu AI menyebut perniagaan anda, dengan ringkasan pendek tentang apa yang berubah"
+        ],
+        "price": "RM500 hingga RM1,500 sebulan, ditetapkan melalui pertanyaan. Tiada tempoh minimum; boleh berhenti bila-bila masa.",
+        "note": "kheai tidak menjanjikan trafik, kedudukan, sebutan atau hasil. Tiada sesiapa boleh menjanjikan bahawa model AI akan menyebut nama anda."
+      },
+      "zh": {
+        "name": "代办本地AEO服务",
+        "what": "适合希望在人们询问Google或AI助手时被找到的本地商家。每月由真人执行，正是打造本网站的同类工作。",
+        "includes": [
+          "把kheai免费检测发现的问题替你修好",
+          "根据你提供或网站上已写明的事实，设置结构化数据和常见问题内容；未经你批准，不会上线任何内容",
+          "协助你在目录和评论网站上认领或更新商家资料",
+          "每月复查AI助手是否提到你的商家，并附上变化简报"
+        ],
+        "price": "每月RM500至RM1,500，具体价格按询价确定。没有最低期限，可随时取消。",
+        "note": "kheai不承诺流量、排名、提及或收入。没有人能保证AI模型会提到你。"
+      }
+    }
+  ],
   "report": {
     "on": false,
     "price": "",

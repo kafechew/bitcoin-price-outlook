@@ -1854,5 +1854,6 @@
 "In tests since {0} one-year ranges like this missed about {1} time in {2}.": "自{0}年以来的测试中，这样的一年区间约每{2}次落空{1}次。",
 "In tests since {0} the real price landed outside the one-year range about {1} time in {2}.": "自{0}年以来的测试中，实际价格约每{2}次有{1}次落在一年区间之外。",
 "For three months ahead it is {0} to {1}. In tests since {2} ranges like these held the real price about {3} times in {4}.": "三个月后的区间为{0}至{1}。自{2}年以来的测试中，这类区间约每{4}次有{3}次涵盖了实际价格。",
-"The orange fan is the chosen model's {0} range: in tests since {1} the real price landed inside it about {2} times out of {3}. The grey band is where the long-run trend has usually sat.": "橙色扇形是所选模型的{0}区间：自{1}年以来的测试中，每{3}次里实际价格约有{2}次落在其中。灰色带是长期趋势通常所在的位置。"
+"The orange fan is the chosen model's {0} range: in tests since {1} the real price landed inside it about {2} times out of {3}. The grey band is where the long-run trend has usually sat.": "橙色扇形是所选模型的{0}区间：自{1}年以来的测试中，每{3}次里实际价格约有{2}次落在其中。灰色带是长期趋势通常所在的位置。",
+"What kheai can do for you": "kheai能为你做什么"
 }
