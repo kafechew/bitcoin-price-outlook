@@ -174,3 +174,11 @@ To add an event, add a line to `data/events.csv` and regenerate `data/events.jso
 - **Daily refresh** (.github/workflows/daily.yml, build/check_daily.py): see Refresh the data.
 - **Fewer pages** (build/pages.js asMoved): glossary terms are sections of glossary/ and Wrapped cards are sections of wrapped/<year>.html. The old files stay as noindex forwards with their share pictures. Undo list: data/merged.json. The four currency question pages were kept on purpose.
 - **Check-up**: snapshot.js translates the recap list, the event names in the questions and share text on the Malay and Chinese home pages, and fixes a stray comma after numbers in Chinese.
+
+## Round 27 (22 Dec 2026)
+- **Since your last visit** (app.js sinceNote, localStorage `btc-lastvisit`): on a newer close, the header shows how price, the one-year middle and range, the bottom-signal count, a new record and new events changed since the close this browser last saw. Hide clears it.
+- **Sales page** (report-2026.html, build/pages.js reportPage, site.json `report`): English only, noindex, out of the sitemap, menus and Ask box, no price or buy link until `report.on`, `report.price` and an https `report.url` are all set. Sample pages are in report/. The PDF itself stays private, never in this repo.
+- **1 January:** the daily job's 06:23 UTC run adds the 31 Dec close and the 2026 Wrapped and year pages turn final by themselves (tested with made-up closes).
+- **Language polish:** about 160 Malay and 160 Chinese strings reworded; still not checked by a native speaker.
+- **Bottom signals:** since prices start in 2012 the 2015 low has no 200-week average; it shows as "too early" and the threshold uses the 2018 and 2022 lows.
+- **Google Play:** the site is TWA-ready (.nojekyll serves /.well-known/). assetlinks.json goes in .well-known/ once Kai sends the app signing key's SHA-256 from Play Console. Signing keys are git-ignored.
