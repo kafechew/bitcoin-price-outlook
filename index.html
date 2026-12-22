@@ -202,6 +202,7 @@ nav.jump a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 1
 .guess{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin:8px 0}
 .guess p{margin:0;flex-basis:100%}
 #nasiy{min-height:36px;font-size:inherit;font-weight:800;padding:0 6px}
+.since{border:1px solid var(--line);border-left:6px solid var(--acc);padding:8px 12px;margin:0 0 14px;max-width:70ch;font-size:15px}.since ul{margin:6px 0 8px;padding-left:20px}.since li{margin:2px 0}.since button{font-size:14px}
 .stale{background:#4a3200;color:#ffd9a0;border-left:6px solid var(--acc);padding:8px 12px;margin:0 0 14px;max-width:70ch;font-size:15px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .chartbox svg:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -304,6 +305,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
     <p class="lead" id="lead"><!--snap:lead-->Bitcoin is $44,989, 64% below its record, on day 975 after the April 2024 halving. By this day each earlier cycle had already made its low, but three cycles are a thin basis, and the track record below shows how wide the misses can be.<!--/snap:lead--></p>
     <p class="stale" id="stale" role="status" hidden></p>
     <p class="stale" id="offnote" role="status" hidden></p>
+    <div class="since" id="since" role="status" hidden><b id="sinceT"></b><ul id="sinceL"></ul><button type="button" id="sinceX">Hide</button></div>
     <div class="figs" id="figs"><!--snap:figs--><div class="fig"><b class="acc">$44,989</b><span>Close on 21 Dec 2026</span></div><div class="fig"><b>−64%</b><span>Below the $124,728 record of 6 Oct 2025</span></div><div class="fig"><b>Day 975</b><span>Since the 20 Apr 2024 halving</span></div><div class="fig"><b>476 days</b><span>To the next halving, about Apr 2028</span></div><div class="fig"><b>$141,543</b><span>Long-run trend; the price is further below it than on 99.9% of past days</span></div><!--/snap:figs--></div>
     <div class="tools">
       <span class="seg" role="group" aria-label="Currency"><button type="button" id="cUSD" aria-pressed="true">US$</button><button type="button" id="cMYR" aria-pressed="false">RM</button><select id="cMore" aria-label="Other currency"><option value="">More</option><option value="SGD">S$ SGD</option><option value="IDR">Rp IDR</option><option value="THB">฿ THB</option><option value="PHP">₱ PHP</option></select></span>
@@ -841,7 +843,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
 <script src="models.js"></script>
 <script src="count.js" defer></script>
 <script src="i18n.js"></script>
-<script src="app.js?v=26d0f05bef"></script>
+<script src="app.js?v=63f2accaca"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

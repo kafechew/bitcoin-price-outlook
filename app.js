@@ -1346,8 +1346,35 @@ function halvingIcs() {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/calendar' })); a.download = 'bitcoin-halving-2028.ics'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); tk('calendar-halving');
 }
 
-function drawAll() { drawToc(); presets(); headline(); render(); drawSummary(); staleNote(); statusNote(); if (document.body.classList.contains('simple')) drawPlain(); DRAWN.clear(); drawTab(tab); }
+function drawAll() { drawToc(); presets(); headline(); render(); drawSummary(); staleNote(); statusNote(); sinceNote(); if (document.body.classList.contains('simple')) drawPlain(); DRAWN.clear(); drawTab(tab); }
 function statusNote() { $('status').textContent = LIVE ? `Daily closes to ${fmtDate(M.isoOf(CLOSE))}; today's price is live from ${LIVE.src}${LAST - CLOSE > 1 ? `, with the ${LAST - CLOSE - 1} days in between drawn as a straight line` : ''}.` : `Daily closes to ${fmtDate(M.isoOf(CLOSE))}.`; }
+// ----- Since your last visit: compares today's close with the one this browser last saw. Stored only in this browser. -----
+const LVKEY = 'btc-lastvisit';
+function sinceNote() {
+  const box = $('since'); if (!box || !S || !EVENTS) return;
+  const P = (d) => Math.pow(10, S.at(d)); let ath = S.day0; for (let d = S.day0; d <= CLOSE; d++) if (S.at(d) > S.at(ath)) ath = d;
+  const f = M.forecast(S, CLOSE, 365, st.damp).bl.at; let sig = null; try { sig = sigData().sigs.filter((x) => x.on).length; } catch (e) {}
+  const cur = { c: CLOSE, p: P(CLOSE), mid: Math.pow(10, f.mid), lo: Math.pow(10, f.lo), hi: Math.pow(10, f.hi), rec: P(ath), sig, ev: EVENTS.length };
+  let st0 = null; try { st0 = JSON.parse(localStorage.getItem(LVKEY)); } catch (e) {}
+  const ok = (o) => o && typeof o.c === 'number' && o.c < CLOSE && o.p > 0 && o.mid > 0;
+  let prev = null;
+  if (st0 && st0.cur && st0.cur.c === CLOSE) prev = ok(st0.prev) ? st0.prev : null;
+  else if (st0 && ok(st0.cur)) prev = st0.cur;
+  try { localStorage.setItem(LVKEY, JSON.stringify({ cur, prev })); } catch (e) {}
+  if (!prev || st.asOf !== LAST) { box.hidden = true; return; }
+  const ch = (a, b) => b / a - 1, lines = [];
+  lines.push(`Price: ${money(prev.p)} then, ${money(cur.p)} now (${pct(ch(prev.p, cur.p))})`);
+  lines.push(`One-year middle: ${money(prev.mid)} then, ${money(cur.mid)} now`);
+  lines.push(`Most likely in a year: ${money(cur.lo)} to ${money(cur.hi)}`);
+  if (cur.rec > prev.rec * 1.0001) lines.push(`New record close: ${money(cur.rec)}`);
+  if (prev.sig != null && cur.sig != null && prev.sig !== cur.sig) lines.push(`Bottom signals showing: ${prev.sig} of 5 then, ${cur.sig} of 5 now`);
+  const nev = EVENTS.filter((e) => M.dayOf(e.date) > prev.c);
+  if (nev.length) lines.push([nev.length === 1 ? 'New event:' : `${nev.length} new events, latest:`, TT(nev[nev.length - 1].title)]);
+  $('sinceT').textContent = `Since your last visit (close of ${fmtDate(M.isoOf(prev.c))})`;
+  $('sinceL').innerHTML = lines.map((t) => Array.isArray(t) ? `<li>${esc(t[0])}${LANG === 'zh' ? '' : ' '}<span data-noi18n>${esc(t[1])}</span></li>` : `<li>${esc(t)}</li>`).join('');
+  box.hidden = false;
+}
+$('sinceX').addEventListener('click', () => { $('since').hidden = true; try { const o = JSON.parse(localStorage.getItem(LVKEY)) || {}; o.prev = null; localStorage.setItem(LVKEY, JSON.stringify(o)); } catch (e) {} });
 function staleNote() {
   const today = M.dayOf(new Date().toISOString().slice(0, 10)), age = today - CLOSE, el2 = $('stale');
   if (age > 3) { el2.hidden = false; el2.textContent = `Daily prices were last updated on ${fmtDate(M.isoOf(CLOSE))}, ${age} days ago. The daily refresh may have missed a run, so the forecasts use older prices${LIVE ? ', with today\u2019s live price joined on by a straight line' : ''}.`; }

@@ -1835,5 +1835,15 @@
 "Readings use the last daily close ({0}), so the count changes with the daily refresh, not with the live price. A signal counts as showing when that reading is at least as extreme as the mildest of the three past lows. The lows came while most of these were showing, but they also showed for months before, up to {1} days ahead of a low. Three lows are few to go on.": "Bacaan menggunakan harga tutup harian terakhir ({0}), jadi kiraan berubah bersama kemas kini harian, bukan bersama harga langsung. Sesuatu isyarat dikira muncul apabila bacaannya sekurang-kurangnya seekstrem yang paling ringan antara tiga paras terendah lalu. Paras terendah itu berlaku ketika kebanyakan isyarat ini muncul, tetapi isyarat itu juga muncul berbulan-bulan sebelumnya, sehingga {1} hari lebih awal daripada paras terendah. Tiga paras terendah terlalu sedikit untuk dijadikan sandaran.",
 "Daily prices were last updated on {0}, {1} days ago. The daily refresh may have missed a run, so the forecasts use older prices.": "Harga harian kali terakhir dikemas kini pada {0}, {1} hari lalu. Kemas kini harian mungkin terlepas, jadi ramalan menggunakan harga yang lebih lama.",
 "Daily prices were last updated on {0}, {1} days ago. The daily refresh may have missed a run, so the forecasts use older prices, with today’s live price joined on by a straight line.": "Harga harian kali terakhir dikemas kini pada {0}, {1} hari lalu. Kemas kini harian mungkin terlepas, jadi ramalan menggunakan harga yang lebih lama, dengan harga langsung hari ini disambung dengan garis lurus.",
-"All weekly recaps": "Semua rumusan mingguan"
+"All weekly recaps": "Semua rumusan mingguan",
+"Since your last visit (close of {0})": "Sejak lawatan terakhir anda (harga tutup {0})",
+"Price: {0} then, {1} now ({2})": "Harga: {0} ketika itu, {1} sekarang ({2})",
+"One-year middle: {0} then, {1} now": "Nilai tengah setahun: {0} ketika itu, {1} sekarang",
+"Most likely in a year: {0} to {1}": "Paling mungkin dalam setahun: {0} hingga {1}",
+"Bottom signals showing: {0} of {1} then, {2} of {3} now": "Isyarat dasar yang muncul: {0} daripada {1} ketika itu, {2} daripada {3} sekarang",
+"New record close: {0}": "Harga tutup rekod baharu: {0}",
+"New event:": "Peristiwa baharu:",
+"{0} new events, latest:": "{0} peristiwa baharu, terkini:",
+"Hide": "Sembunyi",
+"Your language, your guesses in the game, your price alerts, the buys in My stack, your saved day, your best quiz score, the figures from your last visit and whether you’ve seen the Start here cards are kept in your browser’s local storage, on your own device only. Clearing the site’s data removes them.": "Bahasa anda, tekaan anda dalam permainan, amaran harga anda, pembelian dalam My stack, hari yang anda simpan, skor kuiz terbaik anda, angka daripada lawatan terakhir anda dan sama ada anda telah melihat kad Start here disimpan dalam storan tempatan pelayar anda, pada peranti anda sendiri sahaja. Mengosongkan data laman ini akan memadamkannya."
 }
