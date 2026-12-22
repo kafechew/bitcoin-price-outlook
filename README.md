@@ -157,3 +157,9 @@ To add an event, add a line to `data/events.csv` and regenerate `data/events.jso
 - **Search tools**: site.json googleVerify and bingVerify take only the code from each tool's HTML tag; snapshot.js puts the tags on the home page.
 - **Weekly short video** (build/video.py, .github/workflows/video.yml): video/week.mp4, its poster and video/index.html, made after each Sunday refresh.
 - **Ask box** (app.js askRun): matches a question against data/ask-<lang>.json, which build/pages.js writes from every answer page's title and description, plus a page's own `ask` keywords.
+
+## Round 24 (22 Dec 2026)
+- Prices: 2012 on from Bitstamp minute data (build/bsdaily.py made the history; build/daily.py now appends new full UTC days from the Bitstamp latest file and ignores its first argument, so the old Sunday command still works). 2010-2011 stays Coin Metrics (CC BY-NC) until Kai decides. See data/LICENSE-prices.md.
+- Mining power: build/hashfacts.py from the mempool.space difficulty list, run by .github/workflows/hashrate.yml on Saturdays.
+- Your bitcoin year (Tools, #mine), zakat.html (sources read 22 Dec 2026: re-read them before changing a rule, and update the nisab each year), tidier screens (section.lesser plus a More on this screen button; go, secGo, Find and the section list reveal hidden ones).
+- work-with-kheai.html: noindex and out of the sitemap until site.json workPage is true. Services come from site.json services [{name, what, price}], the button from enquiryUrl (https) or showcaseLink.
