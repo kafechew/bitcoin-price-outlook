@@ -172,7 +172,7 @@ for (const [l, cfg] of Object.entries(LANGS)) {
     } else { out += inSkip || keep ? part : trText(part); keep = false; }
   }
   out = out.replace('<html lang="en">', `<html lang="${cfg.html}" data-root="../" data-pagelang="${l}">`)
-    .replace(/(href|src)="(manifest\.webmanifest|icon-192\.png|apple-touch-icon\.png|story\.html|models\.js|i18n\.js|embed\.html|feed\.xml|count\.js|sunday\.ics|tipqr\.svg|app\.js\?v=[0-9a-f]+)"/g, '$1="../$2"')
+    .replace(/(href|src)="(manifest\.webmanifest|icon-192\.png|apple-touch-icon\.png|story\.html|models\.js|i18n\.js|embed\.html|feed\.xml|count\.js|sunday\.ics|tipqr\.svg|chart\.html|api\/|app\.js\?v=[0-9a-f]+)"/g, '$1="../$2"')
     .replace(`<link rel="canonical" href="${SITE}">`, `<link rel="canonical" href="${SITE}${l}/">`)
     .replace(/og\.png\?v=/g, `og-${l}.png?v=`)
     .replace(`<meta property="og:url" content="${SITE}">`, `<meta property="og:url" content="${SITE}${l}/">`)
