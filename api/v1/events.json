@@ -1,6 +1,6 @@
 {
  "meta": {
-  "asOf": "2026-12-19",
+  "asOf": "2026-12-21",
   "updated": "every Sunday",
   "source": "https://bitcoin.kheai.com/",
   "docs": "https://bitcoin.kheai.com/api/",
@@ -496,7 +496,7 @@
    "note": "Falling oil, a US-China trade deal extension and short liquidations lift bitcoin to a 33-week high.",
    "priceUsd": 86587,
    "after30DaysPct": -3,
-   "after90DaysPct": null,
+   "after90DaysPct": -46.4,
    "source": "https://cointelegraph.com/news/bitcoin-price-86k-analysis-sees-crypto-new-bull-market",
    "page": "https://bitcoin.kheai.com/event/2026-09-21-rally-to-86-000.html"
   },
