@@ -632,7 +632,7 @@ function reveal(el) { if (el && el.closest && el.closest('section.lesser') && !d
 function go(id) { reveal($(id)); setTab(TABOF[id] || 'o', false, true); $(id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
 let tab = 'o';
 const tk = (n) => { try { if (window.trackEvent) window.trackEvent(n); } catch (e) {} };
-const TOC = { o: [['today', 'Today'], ['forecast', 'Forecast'], ['record', 'Track record'], ['weather', 'Macro weather']], l: [['live', 'Network'], ['alerts', 'Price alert'], ['game', 'Beat the model'], ['conv', 'Converter'], ['supply', '21 million'], ['pools', 'Who mines']], d: [['odds', 'Target odds'], ['draw', 'Draw a path']], y: [['cycles', 'Halving cycles'], ['spiral', 'Halving spiral'], ['usecon', 'US economy'], ['mining', 'Mining'], ['signals', 'Bottom signals'], ['events', 'Events'], ['months', 'Month patterns'], ['days', 'Daily moves'], ['myday', 'Your day'], ['quiz', 'Quiz']], t: [['stack', 'My stack'], ['mine', 'Your bitcoin year'], ['goal', 'Goal planner'], ['dcasec', 'Buy calculator'], ['nasi', 'Nasi lemak'], ['plist', 'Prices in bitcoin'], ['vs', 'Against gold and shares'], ['recaps', 'Weekly recaps'], ['embedsec', 'Put it on your site'], ['faq', 'Questions']] };
+const TOC = { o: [['today', 'Today'], ['forecast', 'Forecast'], ['record', 'Track record'], ['weather', 'Macro weather']], l: [['live', 'Network'], ['alerts', 'Price alert'], ['game', 'Beat the model'], ['conv', 'Converter'], ['supply', '21 million'], ['pools', 'Who mines']], d: [['odds', 'Target odds'], ['draw', 'Draw a path']], y: [['cycles', 'Halving cycles'], ['spiral', 'Halving spiral'], ['usecon', 'US economy'], ['mining', 'Mining'], ['signals', 'Bottom signals'], ['events', 'Events'], ['months', 'Month patterns'], ['hold', 'Beat holding'], ['days', 'Daily moves'], ['myday', 'Your day'], ['quiz', 'Quiz']], t: [['stack', 'My stack'], ['mine', 'Your bitcoin year'], ['goal', 'Goal planner'], ['dcasec', 'Buy calculator'], ['nasi', 'Nasi lemak'], ['plist', 'Prices in bitcoin'], ['vs', 'Against gold and shares'], ['recaps', 'Weekly recaps'], ['embedsec', 'Put it on your site'], ['faq', 'Questions']] };
 function drawToc() { const items = (TOC[tab] || []).filter(([id]) => document.getElementById(id)); $('toc').innerHTML = items.length > 2 ? '<small>On this screen</small>' + items.map(([id, l]) => `<button type="button" data-go="${id}">${esc(l)}</button>`).join('') : ''; }
 function setTab(t, scroll, push) { if (!/^[oldyt]$/.test(t)) return; const moved = t !== tab; tab = t; document.body.dataset.tab = t; for (const b of document.querySelectorAll('nav.jump button[data-t]')) { if (b.dataset.t === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); } drawToc(); drawTab(t); if (moved) tk('screen-' + ({ o: 'outlook', l: 'live', d: 'odds', y: 'history', t: 'tools' })[t]); for (const b of document.querySelectorAll('#tabbar button')) { const on = b.dataset.t === t; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; } if (scroll) scrollTo(0, 0); if (push && moved && S) { try { history.pushState(null, '', '#' + viewHash()); return; } catch (e) {} } saveHash(); }
 
@@ -807,10 +807,10 @@ function guessCard() {
 }
 async function shareCard(kind) {
   tk('share-' + (kind || 'outlook'));
-  const btn = $({ nasi: 'sharenasi', guess: 'shareguess', draw: 'sharedraw', myday: 'sharemd', quiz: 'sharequiz', spiral: 'spishare', mine: 'mineshare' }[kind] || 'shareimg'); btn.disabled = true;
+  const btn = $({ nasi: 'sharenasi', guess: 'shareguess', draw: 'sharedraw', myday: 'sharemd', quiz: 'sharequiz', hold: 'sharehold', spiral: 'spishare', mine: 'mineshare' }[kind] || 'shareimg'); btn.disabled = true;
   try {
-    const name = { nasi: 'nasi-lemak-index.png', guess: 'my-bitcoin-guess.png', draw: 'my-bitcoin-path.png', myday: 'bitcoin-on-my-day.png', quiz: 'my-bitcoin-quiz-score.png', spiral: 'bitcoin-halving-spiral.png', mine: 'my-bitcoin-year.png' }[kind] || 'bitcoin-outlook.png', label = TT({ nasi: 'The nasi lemak index', guess: 'My bitcoin guess', draw: 'My bitcoin path', myday: 'Bitcoin on my day', quiz: 'Bitcoin history quiz', spiral: 'The halving spiral', mine: 'My bitcoin year' }[kind] || 'Bitcoin price outlook');
-    const c = kind === 'nasi' ? nasiCard() : kind === 'guess' ? guessCard() : kind === 'draw' ? drawCard() : kind === 'myday' ? mdCard() : kind === 'quiz' ? quizCard() : kind === 'spiral' ? spiralCard() : kind === 'mine' ? mineCard() : outlookCard();
+    const name = { nasi: 'nasi-lemak-index.png', guess: 'my-bitcoin-guess.png', draw: 'my-bitcoin-path.png', myday: 'bitcoin-on-my-day.png', quiz: 'my-bitcoin-quiz-score.png', hold: 'beat-holding.png', spiral: 'bitcoin-halving-spiral.png', mine: 'my-bitcoin-year.png' }[kind] || 'bitcoin-outlook.png', label = TT({ nasi: 'The nasi lemak index', guess: 'My bitcoin guess', draw: 'My bitcoin path', myday: 'Bitcoin on my day', quiz: 'Bitcoin history quiz', hold: 'Beat holding', spiral: 'The halving spiral', mine: 'My bitcoin year' }[kind] || 'Bitcoin price outlook');
+    const c = kind === 'nasi' ? nasiCard() : kind === 'guess' ? guessCard() : kind === 'draw' ? drawCard() : kind === 'myday' ? mdCard() : kind === 'quiz' ? quizCard() : kind === 'hold' ? holdCard() : kind === 'spiral' ? spiralCard() : kind === 'mine' ? mineCard() : outlookCard();
     const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
     const file = new File([blob], name, { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: label }); } catch (e) {} }
@@ -1218,7 +1218,7 @@ const TABDRAW = {
   o: () => { backtestTable(); drawDiary(); },
   l: () => { drawGame(); drawAlerts(); if (NET.ok) drawNet(); drawSupply(); drawConv(); drawPools(); },
   d: () => { drawPath(); drawScore(); },
-  y: () => { drawCycles(); drawSpiral(); drawUS(); drawMining(); cycleTable(); eventsTable(); drawDrawdown(); drawSignals(); drawMonths(); drawDays(); drawMyDay(); drawQuiz(); },
+  y: () => { drawCycles(); drawSpiral(); drawUS(); drawMining(); cycleTable(); eventsTable(); drawDrawdown(); drawSignals(); drawMonths(); drawDays(); drawMyDay(); drawQuiz(); drawHold(); },
   t: () => { drawNasi(); drawPlist(); drawVS(); drawDCA(); drawStack(); drawGoal(); drawEmbed(); },
 };
 const DRAWN = new Set();
@@ -1465,6 +1465,7 @@ $('sundaycal').addEventListener('click', () => tk('calendar-sunday'));
 for (const [id, k] of [['cvRM', 'RM'], ['cvUSD', 'USD'], ['cvSAT', 'SAT'], ['cvBTC', 'BTC']]) $(id).addEventListener('input', () => { if ($(id).value !== '') drawConv(k); });
 $('conv').addEventListener('change', () => tk('converter'), { once: true });
 $('quizbox').addEventListener('click', (e) => quizClick(e));
+$('holdbox').addEventListener('click', (e) => { if (window.MORE_OK) holdClick(e); });
 $('plsel').addEventListener('change', () => drawPlist());
 $('mdate').addEventListener('change', () => { drawMyDay(); tk('your-day'); }); $('mwhat').addEventListener('input', () => drawMyDay());
 $('sharedraw').addEventListener('click', () => { shareCard('draw').catch(() => {}); });

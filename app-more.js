@@ -305,6 +305,71 @@ function mdCard() {
   cardFoot(g, F, 1080); return c;
 }
 
+// ----- Beat holding: a history game with pretend money -----
+// A year of real daily closes from a hidden start, played a week at a time. The start date and prices stay hidden
+// (the chart is rebased to 100) until the end. A link ?hold=STARTDAY.RETURN#hold gives a friend the same year.
+const HCH = (() => { const m = /[?&]hold=(\d{4,6})\.(-?\d{1,5})(?:&|$)/.exec(location.search); return m ? { start: +m[1], ret: +m[2] } : null; })();
+let HG = null;
+const rmOf = (d) => Math.pow(10, S.at(d)) * fxOn('MYR', M.isoOf(d)), rmTxt = (v) => 'RM' + Math.round(v).toLocaleString('en-US');
+function holdNew(ch) {
+  const lo = Math.max(S.day0 + 120, M.dayOf('2013-01-01')), hi = CLOSE - 365;
+  const start = ch && ch.start >= lo && ch.start <= hi ? ch.start : lo + Math.floor(Math.random() * (hi - lo));
+  HG = { start, wk: 0, cash: 1000, btc: 0, trades: 0, friend: ch ? ch.ret : null, done: false };
+}
+const holdDay = () => HG.start + HG.wk * 7, holdVal = (d) => HG.cash + HG.btc * rmOf(d);
+function holdChart() {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), W = 600, H = 220, P = 30, a = HG.start - 90, b = HG.start + 364, now = HG.done ? b : holdDay(), base = S.at(HG.start);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', TT('Price so far, with the start at 100'));
+  let lo = Infinity, hi = -Infinity; for (let d = a; d <= now; d++) { const v = S.at(d) - base; lo = Math.min(lo, v); hi = Math.max(hi, v); }
+  lo = Math.min(lo, -0.15) - 0.03; hi = Math.max(hi, 0.15) + 0.03;
+  const x = (d) => 4 + (d - a) / (b - a) * (W - 8 - P), y = (v) => 8 + (hi - v) / (hi - lo) * (H - 30);
+  for (const g of [50, 100, 200, 400]) { const v = Math.log10(g / 100); if (v > lo && v < hi) { el('line', { x1: 4, x2: W - P, y1: y(v), y2: y(v), stroke: 'var(--line)', 'stroke-width': 1 }, svg); el('text', { x: W - P + 4, y: y(v) + 4, 'font-size': 13, fill: 'var(--mute)' }, svg, String(g)); } }
+  el('line', { x1: x(HG.start), x2: x(HG.start), y1: 4, y2: H - 22, stroke: 'var(--acc)', 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }, svg);
+  let pth = ''; for (let d = a; d <= now; d++) pth += (pth ? 'L' : 'M') + `${x(d).toFixed(1)},${y(S.at(d) - base).toFixed(1)}`;
+  el('path', { d: pth, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2, 'stroke-linejoin': 'round' }, svg);
+  for (const t of HG.marks || []) el('circle', { cx: x(t.d), cy: y(S.at(t.d) - base), r: 5, fill: t.buy ? 'var(--up)' : 'var(--dn)' }, svg);
+  el('text', { x: x(HG.start), y: H - 6, 'font-size': 13, 'text-anchor': 'middle', fill: 'var(--mute)' }, svg, HG.done ? I18.loc(fmtDate(M.isoOf(HG.start)), LANG) : TT('Day one'));
+  if (HG.done) el('text', { x: x(b), y: H - 6, 'font-size': 13, 'text-anchor': 'end', fill: 'var(--mute)' }, svg, I18.loc(fmtDate(M.isoOf(b)), LANG));
+  return svg;
+}
+function drawHold() {
+  const box = $('holdbox'); if (!box || !S) return;
+  if (!HG) { box.innerHTML = HCH ? `<p class="q">${esc(TT(`A friend got ${pct(HCH.ret / 100)} from the same hidden year. Can you do better?`))}</p><div class="opts"><button type="button" id="hstart" data-ch="1">Take the challenge</button></div>` : `<p class="q">${esc(TT('52 weeks, about three minutes.'))}</p><div class="opts"><button type="button" id="hstart">Start the game</button></div>`; return; }
+  const d = holdDay(), v = holdVal(d), end = HG.start + 364;
+  if (HG.done) {
+    const hold = 1000 * rmOf(end) / rmOf(HG.start), mine = holdVal(end), r = mine / 1000 - 1, rh = hold / 1000 - 1, beat = mine > hold;
+    HG.ret = Math.round(r * 100);
+    box.innerHTML = `<p class="big">${rmTxt(mine)}</p><p class="q">${esc(TT(beat ? `You beat holding. Buying on day one and holding would have made ${rmTxt(hold)}.` : `Holding won this time. Buying on day one and holding would have made ${rmTxt(hold)}.`))}</p><p>${esc(TT(`These were real prices from ${fmtDate(M.isoOf(HG.start))} to ${fmtDate(M.isoOf(end))}. You made ${HG.trades} trades; your result was ${pct(r)} against ${pct(rh)} for holding.`))}</p>${HG.friend != null ? `<p class="q">${esc(TT(HG.ret > HG.friend ? `You beat your friend's ${pct(HG.friend / 100)}.` : HG.ret === HG.friend ? `A tie with your friend's ${pct(HG.friend / 100)}.` : `Your friend's ${pct(HG.friend / 100)} still stands.`))}</p>` : ''}<div id="hchart"></div><div class="opts"><button type="button" id="hchal">Challenge a friend</button><button type="button" id="hagain">Play another year</button><button type="button" id="sharehold">Share my result</button></div><p class="ex" id="hok" role="status"></p><p><small>${esc(TT('A game with past prices. It shows how hard timing is, not what to do next.'))}</small></p>`;
+    $('hchart').appendChild(holdChart()); return;
+  }
+  box.innerHTML = `<p><b>${esc(TT(`Week ${HG.wk + 1} of 52`))}</b> \u00b7 ${esc(TT(`You have ${rmTxt(v)}`))} ${HG.btc > 0 ? esc(TT('(in bitcoin)')) : esc(TT('(in cash)'))}</p><div id="hchart"></div><div class="opts">${HG.btc > 0 ? '<button type="button" id="hsell">Sell everything</button>' : '<button type="button" id="hbuy">Buy with all my cash</button>'}<button type="button" id="hnext">Next week</button><button type="button" id="hjump">Skip 4 weeks</button></div>`;
+  $('hchart').appendChild(holdChart());
+}
+function holdStep(n) { HG.wk = Math.min(52, HG.wk + n); if (HG.wk >= 52) { HG.done = true; tk('hold-finish'); } drawHold(); }
+function holdClick(e) {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'hstart' || b.id === 'hagain') { tk(b.dataset.ch ? 'hold-challenge-take' : 'hold-start'); holdNew(b.dataset.ch ? HCH : null); drawHold(); const f = $('holdbox').querySelector('.opts button'); if (f) f.focus(); return; }
+  if (!HG) return;
+  const d = holdDay();
+  if (b.id === 'hbuy' && HG.cash > 0) { HG.btc = HG.cash / rmOf(d); HG.cash = 0; HG.trades++; (HG.marks = HG.marks || []).push({ d, buy: true }); drawHold(); $('hnext').focus(); return; }
+  if (b.id === 'hsell' && HG.btc > 0) { HG.cash = HG.btc * rmOf(d); HG.btc = 0; HG.trades++; (HG.marks = HG.marks || []).push({ d, buy: false }); drawHold(); $('hnext').focus(); return; }
+  if (b.id === 'hnext') { holdStep(1); const f = $('hnext') || $('hchal'); if (f) f.focus(); return; }
+  if (b.id === 'hjump') { holdStep(4); const f = $('hjump') || $('hchal'); if (f) f.focus(); return; }
+  if (b.id === 'sharehold') { shareCard('hold').catch(() => {}); return; }
+  if (b.id === 'hchal') { tk('hold-challenge-send'); const url = `${location.origin}${location.pathname}?hold=${HG.start}.${HG.ret}#hold`, text = TT(`I got ${pct(HG.ret / 100)} trading a hidden year of real bitcoin prices with pretend money. Same year for you: can you beat me?`), say = (t) => { const o = $('hok'); if (o) o.textContent = t; };
+    if (navigator.share) { navigator.share({ title: TT('Beat holding'), text, url }).catch(() => {}); return; }
+    try { navigator.clipboard.writeText(text + ' ' + url).then(() => say(TT('Link copied. Send it to a friend.')), () => say(url)); } catch (e2) { say(url); } }
+}
+function holdCard() {
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1080; const g = c.getContext('2d'), F = 'Archivo, system-ui, sans-serif', end = HG.start + 364, hold = 1000 * rmOf(end) / rmOf(HG.start), mine = holdVal(end);
+  g.fillStyle = '#111'; g.fillRect(0, 0, 1080, 1080); g.fillStyle = '#f7931a'; g.fillRect(0, 0, 1080, 14);
+  g.fillStyle = '#f4f4f4'; g.font = `800 60px ${F}`; g.fillText(TT('Beat holding'), 64, 120);
+  g.fillStyle = '#d6d6d6'; g.font = `400 40px ${F}`; g.fillText(TT('My pretend RM1,000 became'), 64, 300);
+  g.fillStyle = '#f7931a'; g.font = `800 180px ${F}`; g.fillText(rmTxt(mine), 64, 490);
+  g.fillStyle = '#d6d6d6'; g.font = `400 40px ${F}`; cardText(g, TT(`Holding would have made ${rmTxt(hold)}. A game with real past prices. Can you beat me?`), 64, 620, 950, 50);
+  cardFoot(g, F, 1080); return c;
+}
+
 // ----- Put it on your site -----
 function drawEmbed() {
   const k = ($('embedkind') && $('embedkind').value) || 'card', card = k === 'card', ln = LANG !== 'en' ? 'lang=' + LANG : '';
