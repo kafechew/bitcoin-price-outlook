@@ -180,6 +180,7 @@ for (const [l, cfg] of Object.entries(LANGS)) {
     .replace(/<meta (name="description"|property="og:title"|property="og:description") content="([^"]*)">/g, (m, a, v) => { const o = tr(v.replace(/&amp;/g, '&')); return o == null ? m : `<meta ${a} content="${esc(o)}">`; })
     .replace(/<small id="langnote" hidden data-noi18n><\/small>/, `<small id="langnote" data-noi18n>${esc(cfg.note)}</small>`);
   if (l === 'zh') out = out.replace(/<\/b> （/g, '</b>（');
+  out = out.replace(/(<button type="button" data-lang="(en|ms|zh)" aria-pressed=")(true|false)"/g, (m, a1, bl) => a1 + (bl === l ? 'true' : 'false') + '"');
   out = put(out, 'recaps', (PG.recapsBy[l] || []).slice(-4).reverse().map((r) => `<li><a href="${SITE}${l}/${r.rel}" data-noi18n>${esc(r.title)}</a></li>`).join('')).replace(/<a href="https:\/\/bitcoin\.kheai\.com\/week\/" data-noi18n>All weekly recaps<\/a>/, `<a href="${SITE}${l}/week/" data-noi18n>${esc(tr('All weekly recaps') || 'All weekly recaps')}</a>`);
   out = put(out, 'ld', ldFor(out, l)).replace(/(id="sh(?:wa|tg|x|fb)" data-noi18n href="[^"]*?)https%3A%2F%2Fbitcoin\.kheai\.com%2F/g, `$1https%3A%2F%2Fbitcoin.kheai.com%2F${l}%2F`);
   fs.mkdirSync(path.join(R, l), { recursive: true }); fs.writeFileSync(path.join(R, l, 'index.html'), out);
