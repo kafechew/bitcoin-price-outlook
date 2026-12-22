@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  issues: write
 concurrency:
   group: refresh
   cancel-in-progress: false
@@ -43,8 +44,11 @@ jobs:
       - name: Rebuild the pages
         if: steps.add.outputs.new == 'yes'
         run: |
-          node build/snapshot.js
+          MISSJSON=/tmp/miss.json node build/snapshot.js
           python3 -I build/og.py || echo "og.py failed; keeping the old pictures"
+      - name: Safety checks (a failure stops the publish and keeps the last good site)
+        if: steps.add.outputs.new == 'yes'
+        run: node build/check_site.js /tmp/miss.json | tee /tmp/check.txt
       - name: Publish
         if: steps.add.outputs.new == 'yes'
         run: |
@@ -55,3 +59,13 @@ jobs:
           git commit -q -m "Daily refresh: close of $(tail -1 data/btc_daily.csv | cut -d, -f1)"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin main && exit 0; sleep 15; done
           exit 1
+      - name: Open an issue when something failed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          title="Daily update stopped by a safety check"
+          body="The daily price update did not publish, so the site still shows the last good version. Details: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          [ -s /tmp/check.txt ] && body="$body"$'\n\n'"$(tail -20 /tmp/check.txt)"
+          n=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number' || true)
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$body"; else gh issue create --title "$title" --body "$body"; fi

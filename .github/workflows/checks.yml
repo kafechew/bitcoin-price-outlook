@@ -1,0 +1,19 @@
+name: Safety checks
+# Runs the same checks as the daily job on every push to main, so a broken change shows a red cross and an email.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Check prices, forecast, signals, pages, links and the API
+        run: node build/check_site.js
