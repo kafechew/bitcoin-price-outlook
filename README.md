@@ -168,3 +168,9 @@ To add an event, add a line to `data/events.csv` and regenerate `data/events.jso
 
 - 22 Dec 2026: prices now start on 2012-01-01 (Kai chose this over keeping the non-commercial 2010-2011 closes). story.html also had leftover duplicate text after the chapters, cleaned out.
 - 22 Dec 2026, visitors round: Challenge a friend (quiz link `?beat=SCORE-SEED-ENDDAY#quiz` replays the same seeded questions), simple view led by one live chart (`drawPlainChart`), `chart.html?c=history|cycles|range&lang=` for other sites (credits the CC BY-SA price data), `brand-demo.html` (noindex; Contoh Capital is a made-up brand; `theme=demo` on embed.html and chart.html). The launch kit is a Claude Doc, not in the repo.
+
+## Round 26 (22 Dec 2026)
+- **Beat holding** (History, #hold; app-more.js holdNew/drawHold/holdCard): pretend RM1,000 at a hidden date, 52 weeks of real closes, buy or sell each week against holding. Challenge link `?hold=START.RET#hold`. No real money, prizes or trading prompts.
+- **Daily refresh** (.github/workflows/daily.yml, build/check_daily.py): see Refresh the data.
+- **Fewer pages** (build/pages.js asMoved): glossary terms are sections of glossary/ and Wrapped cards are sections of wrapped/<year>.html. The old files stay as noindex forwards with their share pictures. Undo list: data/merged.json. The four currency question pages were kept on purpose.
+- **Check-up**: snapshot.js translates the recap list, the event names in the questions and share text on the Malay and Chinese home pages, and fixes a stray comma after numbers in Chinese.
