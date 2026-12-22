@@ -1,6 +1,6 @@
 # Bitcoin price outlook
 
-A one-page app that forecasts Bitcoin's price from its daily history since 2010, the four halving cycles and 50 dated market events, and shows how well each forecast method would have done in the past.
+A one-page app that forecasts Bitcoin's price from its daily history since 2012, the four halving cycles and 48 dated market events, and shows how well each forecast method would have done in the past.
 
 Open `index.html` through any web server (for example GitHub Pages, or `python3 -m http.server`). Everything runs in the browser; there is no backend.
 
@@ -27,15 +27,15 @@ Open `index.html` through any web server (for example GitHub Pages, or `python3 
 - Events with the price move 30 and 90 days after, plus the median path from 90 days before to 180 days after each kind of event.
 - Bottom signals (worked out from the last daily close, so the count changes with the weekly refresh): five readings that showed at the 2015, 2018 and 2022 lows (price against its 200-week and 200-day averages, against the long-run trend, how long and how deep the fall is), with how long before each low they first showed.
 - Odds of a further fall: how often the price dipped another 10%, 20% or 30% within 3, 6 and 12 months, from every starting day in the four years before, plus the usual worst dip.
-- Month patterns: each calendar month's middle change since 2011, with a shuffle test showing the spread may well be chance.
+- Month patterns: each calendar month's middle change since 2012, with a shuffle test showing the spread may well be chance.
 - Forecast diary: each weekly refresh saves the blend forecast for 3 months and 1 year (`data/diary.csv`), shown later next to what happened.
 - On phones, a bottom tab bar splits the page into Outlook, Live, Odds, History and Tools.
 - Bitcoin right now: the latest blocks, fees, mining power, the next difficulty change, the halving countdown and coins mined so far, live from the [mempool.space](https://mempool.space/docs/api/rest) public API (checked every minute while the page is open). Some networks block it, and then the page says so.
 - Beat the model: guess the next Saturday close and see later whether you or the model came closer. Guesses stay in the browser (localStorage); there is no account, leaderboard or prize.
 - Nasi lemak index: what a plate costs in sats each year, and RM1,000 kept as cash, gold or bitcoin from 1 January of a chosen year. Always in ringgit.
 - Share picture: today's outlook as a 1080×1350 image, shared from the phone or saved.
-- `story.html`: the story so far, fourteen chapters from 2010 to today, with a chart that follows the scroll.
-- History replay: a button under the main chart animates 2010 to today in about 22 seconds, with halvings and events appearing as it passes them.
+- `story.html`: the story so far, twelve chapters from 2012 to today, with a chart that follows the scroll.
+- History replay: a button under the main chart animates 2012 to today in about 22 seconds, with halvings and events appearing as it passes them.
 - Daily moves: every day since 2013 as a green or red square, with the share of up days, the best and worst days and how many days moved 10% or more.
 - Bitcoin against gold, US shares (S&P 500, price only) and cash, from RM1,000 on 1 January of a chosen year, with the worst fall along the way. The KLCI and fixed deposits are left out: no free data with a clear licence was found.
 - Price alerts: above or below a price, checked every minute while the page or installed app is open (no server, so not when it is closed). Alerts stay in the browser.
@@ -43,7 +43,7 @@ Open `index.html` through any web server (for example GitHub Pages, or `python3 
 - Draw your own path (Odds tab): sketch the next year by dragging, or pick a preset, and see the blend model's odds for your end price, how often past stretches since 2013 moved that far, and the three most similar past stretches. It can be shared as a picture.
 - 21 million supply clock (Live tab): mined, probably lost (Chainalysis's 2.8 to 3.8 million estimate) and unmined coins as 2,100 squares, with a live countdown to the 2028 halving. It uses the live block height from mempool.space, or an estimate when that can't be reached.
 - Malaysian prices in bitcoin (Tools tab): median monthly pay (DOSM Salaries & Wages Survey), the cheapest new Perodua Myvi (The Star, paultan.org), teh tarik (DOSM average prices) and an average KL terrace house (NAPIC), in bitcoin at each year's average price. Only years with a published price are shown. These prices are typed into `index.html` (`PLIST`); add a new year by hand when DOSM, NAPIC or Perodua publishes one.
-- Bitcoin on your day (History tab): the price on any date since July 2010, what RM100 then is worth now, where it fell in the halving cycle and the events nearby, with a share picture. The date and label stay in the browser.
+- Bitcoin on your day (History tab): the price on any date since January 2012, what RM100 then is worth now, where it fell in the halving cycle and the events nearby, with a share picture. The date and label stay in the browser.
 - Put it on your site: `embed.html` is a small card (price, distance from the record, one-year range) for an iframe on other sites, with `?lang=ms`, `?lang=zh` and `?cur=rm`. `feed.xml` is an RSS feed with one entry per weekly forecast, built by `build/snapshot.js` from the forecast diary.
 - Five screens on every device (Outlook, Live, Odds, History, Tools), each opening with a short list of its sections. The track record now sits on the Outlook screen.
 - Sats converter (Live): RM, US$, sats and BTC at the live price, or the last close when there is none.
@@ -59,13 +59,13 @@ Open `index.html` through any web server (for example GitHub Pages, or `python3 
 - My stack: buys noted in the browser's local storage (`btc-stack`), never sent anywhere; value now, average price, gain or loss and the one-year forecast range.
 - Goal planner: monthly amount to reach a bitcoin goal by a date within two years if prices tracked the low, middle or high end of the blend forecast; shown as an illustration with a not-financial-advice note.
 - Big screen: a full-screen view for a TV or spare monitor (button on Today and Live, or open `/#big`) with the live price, next halving countdown, latest block, one-year outlook and sats per unit; keeps the screen awake where the browser allows.
-- Replay video: "Make a replay video to share" records about 12 seconds of bitcoin since 2010 (vertical, 720x1280) in the browser with MediaRecorder, then offers Share or Save. Browsers that can't record get a picture instead.
+- Replay video: "Make a replay video to share" records about 12 seconds of bitcoin since 2012 (vertical, 720x1280) in the browser with MediaRecorder, then offers Share or Save. Browsers that can't record get a picture instead.
 - Event pages: `snapshot.js` writes `event/<date>-<title>.html` for every event (price that day and 7, 30, 90 and 365 days later, a small chart, where it fell in the cycle, related events) and `event/index.html`; the app's event list links to them.
 - Next halving page: `halving/index.html`, with what happened after each halving and a live block count from mempool.space.
 - `how-it-was-made.html` (with a kheai.com credit) and `privacy.html`, linked from the footer of every page.
 - Link previews per language: `og.py` draws `og.png`, `og-ms.png` and `og-zh.png` (Chinese needs a CJK font such as WenQuanYi Zen Hei); the /ms/ and /zh/ pages point to their own picture.
 - Every standalone page (weekly recaps, event pages, the halving page, Bitcoin in 5 minutes, how it was made, privacy) is built by `build/pages.js` in English, Malay and Chinese, under `/`, `/ms/` and `/zh/`, linked to each other with hreflang. Sentences come from `lang/ms.json` and `lang/zh.json`; a sentence with no translation stays in English and `snapshot.js` lists it.
-- Year pages (`year/`, also /ms/ and /zh/): start and end price, high, low, worst fall, month by month and that year's events for every year since 2010; the current year says "so far" until its last close, so the 2026 page becomes the year's review on the first refresh of 2027. Built by `build/years.js`.
+- Year pages (`year/`, also /ms/ and /zh/): start and end price, high, low, worst fall, month by month and that year's events for every year since 2012; the current year says "so far" until its last close, so the 2026 page becomes the year's review on the first refresh of 2027. Built by `build/years.js`.
 - Myth checks (`myth/`): six common claims tested against the daily closes with a verdict worked out on every refresh (`build/myths.js`).
 - Prices in Singapore dollars, rupiah, baht and pesos (`q/bitcoin-price-in-*.html`), from the European Central Bank's euro reference rates: the Saturday job (`fred.yml`) downloads them and `build/ecb.py` writes `data/fx_monthly.json`; each page appears once that file exists.
 - The mining picture (History screen): mining power since 2014, worked out from the blockchain's difficulty changes (`data/hashrate.csv`, written weekly by `build/hashfacts.py` in `.github/workflows/hashrate.yml`) with "miner stress" stretches, when the 30-day average falls below the 60-day one.
@@ -98,12 +98,12 @@ For 1 to 3 months ahead no model beat "the price stays the same". At one year th
 
 | File | Contents | Source |
 | --- | --- | --- |
-| `data/btc_daily.csv` | Daily close in USD, 2010-07-18 onward | 2010-07-18 to 2011-12-31: [Coin Metrics free data archive](https://github.com/coinmetrics/data) PriceUSD, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). From 2012-01-01: Bitstamp daily close from [ff137/bitstamp-btcusd-minute-data](https://github.com/ff137/bitstamp-btcusd-minute-data), to 2025-01-06 derived from Zielak (mczielinski), Bitcoin Historical Data, Kaggle (CC BY-SA 4.0), then CC BY 4.0; the joined rows are shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See `data/LICENSE-prices.md`. |
+| `data/btc_daily.csv` | Daily close in USD, 2012-01-01 onward | Bitstamp minute data via [ff137/bitstamp-btcusd-minute-data](https://github.com/ff137/bitstamp-btcusd-minute-data): to 2025-01-06 from Zielak (mczielinski), Bitcoin Historical Data, Kaggle ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)), later [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the file is shared under CC BY-SA 4.0, see `data/LICENSE-prices.md` |
 | `data/events.csv`, `data/events.json` | Dated events, each with the page it came from | Wikipedia's History of bitcoin and news reports |
 | `data/backtest.json` | Backtest results | `build/backtest.js` |
 | `data/rm_index.json` | Monthly ringgit per US dollar, monthly gold in USD, monthly S&P 500 (price only), Malaysia's yearly consumer prices and a plate price per year | `build/rmindex.py` from [datasets/exchange-rates](https://github.com/datasets/exchange-rates) (US Federal Reserve H.10), [datasets/gold-prices](https://github.com/datasets/gold-prices), [datasets/s-and-p-500](https://github.com/datasets/s-and-p-500) (ODC-PDDL) and [datasets/cpi](https://github.com/datasets/cpi) (World Bank). Plate prices of RM2.81 (2019) and RM3.70 (2025) are DOSM averages reported by The Star; other years are scaled by consumer prices. |
 
-From 2013 on, Bitstamp and Coin Metrics closes differ by about 0.1% to 0.3% at the median (more in thin early 2012). Only the 2010 and 2011 rows still carry the non-commercial Coin Metrics licence.
+Prices before 2012 (Coin Metrics, CC BY-NC 4.0) were removed on 22 Dec 2026 so that every price can be used commercially. The old 2010 and 2011 year pages and the two 2011 event pages are now noindex redirects to the year and event lists; `build/pages.js` keeps event files that hold a redirect.
 
 ## Refresh the data
 
@@ -159,7 +159,9 @@ To add an event, add a line to `data/events.csv` and regenerate `data/events.jso
 - **Ask box** (app.js askRun): matches a question against data/ask-<lang>.json, which build/pages.js writes from every answer page's title and description, plus a page's own `ask` keywords.
 
 ## Round 24 (22 Dec 2026)
-- Prices: 2012 on from Bitstamp minute data (build/bsdaily.py made the history; build/daily.py now appends new full UTC days from the Bitstamp latest file and ignores its first argument, so the old Sunday command still works). 2010-2011 stays Coin Metrics (CC BY-NC) until Kai decides. See data/LICENSE-prices.md.
+- Prices: Bitstamp minute data (build/bsdaily.py made the history; build/daily.py appends new full UTC days from the Bitstamp latest file and ignores its first argument, so the old Sunday command still works). See data/LICENSE-prices.md.
 - Mining power: build/hashfacts.py from the mempool.space difficulty list, run by .github/workflows/hashrate.yml on Saturdays.
 - Your bitcoin year (Tools, #mine), zakat.html (sources read 22 Dec 2026: re-read them before changing a rule, and update the nisab each year), tidier screens (section.lesser plus a More on this screen button; go, secGo, Find and the section list reveal hidden ones).
 - work-with-kheai.html: noindex and out of the sitemap until site.json workPage is true. Services come from site.json services [{name, what, price}], the button from enquiryUrl (https) or showcaseLink.
+
+- 22 Dec 2026: prices now start on 2012-01-01 (Kai chose this over keeping the non-commercial 2010-2011 closes). story.html also had leftover duplicate text after the chapters, cleaned out.
