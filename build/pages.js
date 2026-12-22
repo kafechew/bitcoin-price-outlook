@@ -419,14 +419,14 @@ ${foot(l, 'Past patterns are not promises.')}`));
     out(l, 'myth/index.html', mythIndex(l));
     out(l, 'fees.html', FE.pageOf(l));
     out(l, 'calls/index.html', CA.pageOf(l));
-    out(l, 'savings.html', 'zakat.html', SV.pageOf(l));
+    out(l, 'savings.html', SV.pageOf(l));
     out(l, 'zakat.html', ZK.pageOf(l));
     GL.G.forEach((g) => out(l, `glossary/${g.s}.html`, GL.pageOf(l, g)));
     out(l, 'glossary/index.html', GL.index(l));
     WR.W.forEach((w) => { out(l, `wrapped/${w.y}.html`, WR.pageOf(l, w)); w.C.forEach((c, i) => out(l, `wrapped/${w.y}-${c.id}.html`, WR.cardPage(l, w, c, i))); });
   }
   out('en', 'api/index.html', apiPage().replace(/<link rel="alternate" hreflang="(ms|zh-Hans|x-default)"[^>]*>\n?/g, '').replace(/<span class="lang">[\s\S]*?<\/span>/, ''));
-  pages.push('week/', ...weeks.map((w) => `week/${w.made}.html`), 'event/', ...EVS.map((e) => `event/${e.slug}.html`), 'halving/', 'learn.html', 'prediction-2027.html', 'prediction-2028.html', 'how-it-was-made.html', 'privacy.html', 'q/', ...QS.map((q) => `q/${q.slug}.html`), 'year/', ...YR.Y.map((x) => `year/${x.y}.html`), 'myth/', ...MY.map((x) => `myth/${x.slug}.html`), ...WR.rels(), 'fees.html', 'calls/', 'savings.html', 'glossary/', ...GL.G.map((g) => `glossary/${g.s}.html`));
+  pages.push('week/', ...weeks.map((w) => `week/${w.made}.html`), 'event/', ...EVS.map((e) => `event/${e.slug}.html`), 'halving/', 'learn.html', 'prediction-2027.html', 'prediction-2028.html', 'how-it-was-made.html', 'privacy.html', 'q/', ...QS.map((q) => `q/${q.slug}.html`), 'year/', ...YR.Y.map((x) => `year/${x.y}.html`), 'myth/', ...MY.map((x) => `myth/${x.slug}.html`), ...WR.rels(), 'fees.html', 'calls/', 'savings.html', 'zakat.html', 'glossary/', ...GL.G.map((g) => `glossary/${g.s}.html`));
   if (CFG.WORK && CFG.WORK.on) pages.push('work-with-kheai.html');
   for (const l of LANGS) out(l, 'work-with-kheai.html', workPage(l));
   fs.writeFileSync(path.join(R, 'data/og_pages.json'), JSON.stringify(OGS));
