@@ -360,7 +360,7 @@ ${q.body(l)}
 ${foot(l, 'Prices are daily closes in US dollars from Bitstamp, updated every Sunday. Past patterns are not promises.')}`;
     return page(l, title + ' | ' + T(l, 'Bitcoin price outlook'), ans, rel, body, { type: 'Article', crumb: [T(l, 'Bitcoin questions'), 'q/'], faq: [title, ans], og: { name: `q/${q.slug}`, kicker: T(l, q.kicker), title, ...q.og(l) } });
   };
-  const qIndex = (l) => page(l, T(l, 'Bitcoin questions, answered with figures') + ' | ' + T(l, 'Bitcoin price outlook'), T(l, 'Short answers to what people ask about bitcoin\u2019s price, from 16 years of daily prices, updated every Sunday.'), 'q/', `<header><div class="wrap">${top(l, 'q/')}<h1>${esc(T(l, 'Bitcoin questions, answered with figures'))}</h1><p>${esc(T(l, 'Short answers to what people ask about bitcoin\u2019s price, from 16 years of daily prices, updated every Sunday.'))}</p></div></header>
+  const qIndex = (l) => page(l, T(l, 'Bitcoin questions, answered with figures') + ' | ' + T(l, 'Bitcoin price outlook'), T(l, 'Short answers to what people ask about bitcoin\u2019s price, from 15 years of daily prices, updated every Sunday.'), 'q/', `<header><div class="wrap">${top(l, 'q/')}<h1>${esc(T(l, 'Bitcoin questions, answered with figures'))}</h1><p>${esc(T(l, 'Short answers to what people ask about bitcoin\u2019s price, from 16 years of daily prices, updated every Sunday.'))}</p></div></header>
 <main class="wrap"><ul>${QS.map((x) => `<li><a href="${base(l)}q/${x.slug}.html">${esc(x.title(l))}</a><br><small>${esc(x.answer(l))}</small></li>`).join('')}</ul></main>
 ${foot(l, 'Past patterns are not promises.')}`, { crumb: null });
 

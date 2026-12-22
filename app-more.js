@@ -376,7 +376,7 @@ function quizCard() {
   g.fillStyle = '#f4f4f4'; g.font = `800 60px ${F}`; g.fillText(TT('Bitcoin history quiz'), 64, 120);
   g.fillStyle = '#d6d6d6'; g.font = `400 40px ${F}`; g.fillText(TT('I scored'), 64, 300);
   g.fillStyle = '#f7931a'; g.font = `800 220px ${F}`; g.fillText(`${QZ.score}/10`, 64, 520);
-  g.fillStyle = '#d6d6d6'; g.font = `400 40px ${F}`; cardText(g, TT('Ten questions on 16 years of bitcoin prices and news. Can you beat me?'), 64, 650, 950, 50);
+  g.fillStyle = '#d6d6d6'; g.font = `400 40px ${F}`; cardText(g, TT('Ten questions on 15 years of bitcoin prices and news. Can you beat me?'), 64, 650, 950, 50);
   cardFoot(g, F, 1080); return c;
 }
 
