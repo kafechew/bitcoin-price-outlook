@@ -307,9 +307,11 @@ function mdCard() {
 
 // ----- Put it on your site -----
 function drawEmbed() {
-  const src = (CANPAGES ? location.origin + '/' : 'https://bitcoin.kheai.com/') + 'embed.html' + (LANG !== 'en' ? '?lang=' + LANG : '');
-  $('embedcode').textContent = `<iframe src="${src}" width="340" height="210" style="border:0;max-width:100%" title="Bitcoin price outlook" loading="lazy"></iframe>`;
-  if (CANPAGES && LANG !== 'en' && !$('embedprev').src.includes('lang=')) $('embedprev').src = ROOT + 'embed.html?lang=' + LANG;
+  const k = ($('embedkind') && $('embedkind').value) || 'card', card = k === 'card', ln = LANG !== 'en' ? 'lang=' + LANG : '';
+  const qs = card ? (ln ? '?' + ln : '') : '?c=' + k + (ln ? '&' + ln : ''), file = card ? 'embed.html' : 'chart.html', src = (CANPAGES ? location.origin + '/' : 'https://bitcoin.kheai.com/') + file + qs;
+  const w = card ? 340 : 640, h = card ? 210 : 440, title = card ? 'Bitcoin price outlook' : { history: 'Bitcoin price since 2012', cycles: 'Bitcoin after each halving', range: 'Where bitcoin may be in a year' }[k];
+  $('embedcode').textContent = `<iframe src="${src}" width="${w}" height="${h}" style="border:0;max-width:100%" title="${title}" loading="lazy"></iframe>`;
+  if (CANPAGES) { const want = ROOT + file + qs, f = $('embedprev'); if (f.getAttribute('src') !== want) { f.setAttribute('src', want); f.width = w; f.height = h; f.title = TT(title); } }
 }
 
 // ----- Sats converter -----
@@ -341,23 +343,31 @@ function drawPools() {
 // ----- Bitcoin history quiz -----
 const QKEY = 'btc-quiz-best';
 let QZ = null;
-const rnd = (n) => Math.floor(Math.random() * n), pickOne = (a) => a[rnd(a.length)], shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-function quizMake() {
-  const qs = [], d0 = M.dayOf('2013-01-01'), evs = EVENTS.filter((e) => M.dayOf(e.date) <= CLOSE), meas = EVENTS.filter((e) => e.m30 != null && Math.abs(e.m30) > 0.05);
-  const priceQ = () => { const d = d0 + rnd(CLOSE - d0), p = Math.pow(10, S.at(d)), f = pickOne([3, 4, 5, 8]), opts = shuffle([p, p * f, p / f]), r = (v) => money(Number(v.toPrecision(2))); return { q: `About what did one bitcoin cost on ${fmtDate(M.isoOf(d))}?`, o: opts.map(r), a: opts.indexOf(p), ex: `It closed at ${money(p)} that day.` }; };
-  const hlQ = () => { let a, b; do { a = d0 + rnd(CLOSE - d0); b = d0 + rnd(CLOSE - d0); } while (Math.abs(a - b) < 180 || Math.abs(S.at(a) - S.at(b)) < 0.03); const o = [fmtDate(M.isoOf(a)), fmtDate(M.isoOf(b))]; return { q: 'On which day did bitcoin close higher?', o, a: S.at(a) > S.at(b) ? 0 : 1, ex: `${o[0]}: ${money(Math.pow(10, S.at(a)))}. ${o[1]}: ${money(Math.pow(10, S.at(b)))}.` }; };
+let RNG = Math.random;
+const seeded = (a) => () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+// A challenge link carries the friend's score, the question seed and the last day used, so the same ten questions come back: ?beat=7-123456-17500#quiz
+const QCH = (() => { const m = /[?&]beat=(\d{1,2})-(\d{1,10})-(\d{4,6})(?:&|$)/.exec(location.search); return m && +m[1] <= 10 ? { score: +m[1], seed: +m[2], end: +m[3] } : null; })();
+const rnd = (n) => Math.floor(RNG() * n), pickOne = (a) => a[rnd(a.length)], shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function quizMake(ch) {
+  const seed = ch ? ch.seed : Math.floor(Math.random() * 2147483647), END = ch && ch.end <= CLOSE && ch.end > M.dayOf('2014-01-01') ? ch.end : CLOSE; RNG = seeded(seed);
+  const CLOSE_ = END, qs = [], d0 = M.dayOf('2013-01-01'), evs = EVENTS.filter((e) => M.dayOf(e.date) <= END), meas = EVENTS.filter((e) => e.m30 != null && Math.abs(e.m30) > 0.05 && M.dayOf(e.date) + 30 <= END);
+  const priceQ = () => { const d = d0 + rnd(CLOSE_ - d0), p = Math.pow(10, S.at(d)), f = pickOne([3, 4, 5, 8]), opts = shuffle([p, p * f, p / f]), r = (v) => money(Number(v.toPrecision(2))); return { q: `About what did one bitcoin cost on ${fmtDate(M.isoOf(d))}?`, o: opts.map(r), a: opts.indexOf(p), ex: `It closed at ${money(p)} that day.` }; };
+  const hlQ = () => { let a, b; do { a = d0 + rnd(CLOSE_ - d0); b = d0 + rnd(CLOSE_ - d0); } while (Math.abs(a - b) < 180 || Math.abs(S.at(a) - S.at(b)) < 0.03); const o = [fmtDate(M.isoOf(a)), fmtDate(M.isoOf(b))]; return { q: 'On which day did bitcoin close higher?', o, a: S.at(a) > S.at(b) ? 0 : 1, ex: `${o[0]}: ${money(Math.pow(10, S.at(a)))}. ${o[1]}: ${money(Math.pow(10, S.at(b)))}.` }; };
   const firstQ = () => { let a, b; do { a = pickOne(evs); b = pickOne(evs); } while (a === b || Math.abs(M.dayOf(a.date) - M.dayOf(b.date)) < 60); return { q: 'Which came first?', o: [a.title, b.title], ev: true, a: a.date < b.date ? 0 : 1, ex: `${a.title}: ${fmtDate(a.date)}. ${b.title}: ${fmtDate(b.date)}.`, exev: true }; };
   const afterQ = () => { const e = pickOne(meas); return { q: `30 days after this event, was bitcoin higher or lower?`, sub: e.title, subd: fmtDate(e.date), o: ['Higher', 'Lower'], a: e.m30 > 0 ? 0 : 1, ex: `It was ${e.m30 > 0 ? 'up' : 'down'} ${Math.round(Math.abs(e.m30) * 100)}% 30 days later.` }; };
   const kinds = shuffle([hlQ, hlQ, hlQ, firstQ, firstQ, afterQ, afterQ, afterQ, priceQ, priceQ]);
   for (const k of kinds) qs.push(k());
-  QZ = { qs, i: 0, score: 0, answered: null };
+  RNG = Math.random; QZ = { qs, i: 0, score: 0, answered: null, seed, end: END, beat: ch ? ch.score : null };
 }
+function quizLink() { return `${location.origin}${location.pathname}?beat=${QZ.score}-${QZ.seed}-${QZ.end}#quiz`; }
 function drawQuiz() {
-  const box = $('quizbox'); if (!QZ) { const best = +localStorage.getItem(QKEY) || 0; box.innerHTML = `<p class="q">Ten questions, about two minutes.</p>${best ? `<p><small>Your best so far: ${best} of 10.</small></p>` : ''}<button type="button" id="qstart">Start the quiz</button>`; return; }
+  const box = $('quizbox'); if (!QZ && QCH) { box.innerHTML = `<p class="q">${esc(TT(`A friend scored ${QCH.score} of 10 on these ten questions. Can you beat that?`))}</p><button type="button" id="qchal">Take the challenge</button>`; return; }
+  if (!QZ) { const best = +localStorage.getItem(QKEY) || 0; box.innerHTML = `<p class="q">Ten questions, about two minutes.</p>${best ? `<p><small>Your best so far: ${best} of 10.</small></p>` : ''}<button type="button" id="qstart">Start the quiz</button>`; return; }
   if (QZ.i >= QZ.qs.length) {
     let best = 0; try { best = Math.max(+localStorage.getItem(QKEY) || 0, QZ.score); localStorage.setItem(QKEY, best); } catch (e) {}
     const msg = QZ.score >= 9 ? 'You know your bitcoin history.' : QZ.score >= 6 ? 'A solid score.' : 'Bitcoin history is full of surprises.';
-    box.innerHTML = `<p class="big">${QZ.score} of 10</p><p class="q">${esc(msg)}</p><p><small>Your best so far: ${best} of 10.</small></p><div class="opts"><button type="button" id="qagain">New questions</button><button type="button" id="sharequiz">Share my score</button></div>`; return;
+    const vs = QZ.beat == null ? '' : `<p class="q">${esc(QZ.score > QZ.beat ? TT(`You beat your friend's ${QZ.beat} of 10.`) : QZ.score === QZ.beat ? TT(`A tie with your friend's ${QZ.beat} of 10.`) : TT(`Your friend's ${QZ.beat} of 10 still stands.`))}</p>`;
+    box.innerHTML = `<p class="big">${QZ.score} of 10</p>${vs}<p class="q">${esc(msg)}</p><p><small>Your best so far: ${best} of 10.</small></p><div class="opts"><button type="button" id="qchallenge">Challenge a friend</button><button type="button" id="qagain">New questions</button><button type="button" id="sharequiz">Share my score</button></div><p class="ex" id="qchalok" role="status"></p>`; return;
   }
   const q = QZ.qs[QZ.i], ans = QZ.answered;
   box.innerHTML = `<small>Question ${QZ.i + 1} of 10 \u00b7 Score ${QZ.score}</small><p class="q">${esc(q.q)}</p>${q.sub ? `<p><b data-noi18n>${esc(q.sub)}</b> <small>${esc(q.subd)}</small></p>` : ''}<div class="opts">${q.o.map((o, k) => `<button type="button" data-k="${k}"${q.ev ? ' data-noi18n' : ''}${ans != null ? ` disabled class="${k === q.a ? 'right' : k === ans ? 'wrong' : ''}"` : ''}>${esc(o)}</button>`).join('')}</div>${ans != null ? `<p class="ex"${q.exev ? ' data-noi18n' : ''}><b>${ans === q.a ? 'Right.' : 'Not quite.'}</b> ${esc(q.ex)}</p><button type="button" id="qnext">${QZ.i === 9 ? 'See my score' : 'Next question'}</button>` : ''}`;
@@ -365,6 +375,10 @@ function drawQuiz() {
 }
 function quizClick(e) {
   const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'qchal') { tk('quiz-challenge-take'); quizMake(QCH); drawQuiz(); const f = $('quizbox').querySelector('.opts button'); if (f) f.focus(); return; }
+  if (b.id === 'qchallenge') { tk('quiz-challenge-send'); const url = quizLink(), text = TT(`I scored ${QZ.score} of 10 on this bitcoin history quiz. Same ten questions for you: can you beat me?`), say = (t) => { const o = $('qchalok'); if (o) o.textContent = t; };
+    if (navigator.share) { navigator.share({ title: TT('Bitcoin history quiz'), text, url }).catch(() => {}); return; }
+    try { navigator.clipboard.writeText(text + ' ' + url).then(() => say(TT('Link copied. Send it to a friend.')), () => say(url)); } catch (e) { say(url); } return; }
   if (b.id === 'qstart' || b.id === 'qagain') { tk('quiz-start'); quizMake(); drawQuiz(); const f = $('quizbox').querySelector('.opts button'); if (f) f.focus(); return; }
   if (b.id === 'qnext') { QZ.i++; if (QZ.i >= QZ.qs.length) tk('quiz-finish'); QZ.answered = null; drawQuiz(); const f = $('quizbox').querySelector('.opts button, #qagain'); if (f) f.focus(); return; }
   if (b.id === 'sharequiz') { shareCard('quiz').catch(() => {}); return; }
@@ -535,6 +549,7 @@ $('minedemo').addEventListener('click', () => {
   MINE_DEMO = out; $('minedemo').textContent = TT('Back to my own buys'); drawMine();
 });
 drawMine();
+if ($('embedkind')) $('embedkind').addEventListener('change', () => { tk('embed-' + $('embedkind').value); drawEmbed(); });
 drawEvents();
 loadHash();
 window.MORE_OK = true;

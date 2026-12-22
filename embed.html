@@ -40,6 +40,8 @@ a.card:hover .go,a.card:focus-visible .go{text-decoration:underline}
   document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
   const $ = (id) => document.getElementById(id);
   $('t').textContent = T.t; $('go').textContent = T.go;
+  // theme=demo: Contoh Capital is a made-up brand for the Work with kheai demo, not a real company
+  if (q.get('theme') === 'demo') { const r = document.documentElement.style; r.setProperty('--acc', '#0f766e'); r.setProperty('--acc2', 'light-dark(#0f766e,#5eead4)'); $('t').textContent = 'Contoh Capital \u00b7 ' + T.t; $('go').textContent = 'bitcoin.kheai.com \u2192'; }
   if (lang !== 'en') $('card').href = 'https://bitcoin.kheai.com/' + lang + '/';
   let snap; try { snap = await (await fetch('data/snapshot.json', { cache: 'no-cache' })).json(); } catch (e) { $('p').textContent = '–'; return; }
   const fx = rm ? (snap.fx || 4.2) : 1, money = (v) => (rm ? 'RM' : '$') + Math.round(v * fx).toLocaleString('en-US');

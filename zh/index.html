@@ -6,7 +6,7 @@
 <title>基于减半周期的比特币价格预测 | 比特币价格展望</title>
 <meta name="claude:search" content="An interactive Bitcoin price forecast built from daily prices since 2012, the four halving cycles and 48 dated market events. It opens with a plain one-line forecast and a chart, then lets you pick a horizon and model, check the odds of reaching a target price by a date, and move a time machine back to test the models against what really happened. Includes a cycle overlay chart, an event list, the models' track record and a link to share any view. Also shows prices in US dollars or Malaysian ringgit, a where-are-we gauge comparing this fall with past bear markets, the average path after each kind of event, and a regular-buy calculator, bottom signals such as the 200-week average, odds of a further fall, month-of-year patterns, a weekly forecast diary, phone tabs, a 30-second summary at the top and tap-to-explain notes for terms. Also a live bitcoin network screen (blocks, fees, mining power, halving countdown from mempool.space), a weekly guess-the-price game against the model, a nasi lemak index, bitcoin against gold, US shares and cash in ringgit, a daily-moves calendar, a history replay, in-page price alerts, English, Malay and Chinese text, a share picture of today's outlook, and a scrolling story of bitcoin since 2012.">
 <meta name="theme-color" content="#111111">
-<meta name="more-v" content="1f92fb777c">
+<meta name="more-v" content="228117617b">
 <meta name="description" content="根据15年的每日价格、四个减半周期和48个市场事件，推算比特币一年后可能的价位，附带概率、实时网络数据和真实的预测记录。支持美元和令吉。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bitcoin price outlook">
@@ -111,6 +111,9 @@ body[data-tab=o]:not(.showall) .morebar[data-tab=o],body[data-tab=l]:not(.showal
 .plain{display:none}
 body.simple .plain{display:block;font-size:19px;line-height:1.5}
 body.simple .plain p{margin:8px 0}
+.plainbig{font-size:26px;font-weight:800;line-height:1.25}.plainsvg{display:block;width:100%;height:auto;margin:8px 0 4px;overflow:visible}.plainnote{font-size:15px;color:var(--mute)}
+@keyframes pulse{0%{r:7;opacity:.7}100%{r:20;opacity:0}}.plainsvg .pulse{animation:pulse 1.8s ease-out infinite}@media (prefers-reduced-motion:reduce){.plainsvg .pulse{animation:none;opacity:0}}
+body.simple #figs,body.simple #forecast{display:none!important}
 body.simple #figs .fig:nth-child(2){grid-column:1/-1}
 body.simple .find,body.simple #toc,body.simple #start,body.simple #today,body.simple #record,body.simple #weather,body.simple #tabbar,body.simple nav.jump,body.simple #sharerow,body.simple #shareimg,body.simple .storylink,body.simple #figs .fig:nth-child(n+3),body.simple #lead,body.simple #forecast .ctl label:nth-child(n+2),body.simple #forecast .zoomctl,body.simple #forecast .replaybtn,body.simple #forecast .note,body.simple #verdict,body.simple #forecast .scroll,body.simple #forecast details.more,body.simple #forecast .legend span:nth-child(n+4){display:none!important}
 
@@ -334,7 +337,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
   </section>
   <section id="plain" class="plain" aria-labelledby="plainT">
     <h2 id="plainT">简单来说</h2>
-    <p id="plain1"></p><p id="plain2"></p><p id="plain3"></p>
+    <p id="plain1" class="plainbig"></p><svg id="plainsvg" class="plainsvg" role="img" aria-label="过去一年的比特币以及一年后可能的区间"></svg><p id="plain2"></p><p id="plain3" class="plainnote"></p>
     <p><button type="button" id="plainall">显示全部</button> <a href="learn.html">5分钟了解比特币</a></p>
   </section>
   <div class="find"><input type="search" id="find" placeholder="搜索：减半、椰浆饭、测验…" aria-label="查找栏目" autocomplete="off"><div id="findres" class="findres" hidden></div></div>
@@ -634,7 +637,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
   </section>
   <section id="quiz" data-tab="y" class="lesser">
     <h2>比特币历史测验</h2>
-    <p class="sub">十道快问快答，题目来自本应用的价格和事件，每次都不一样。</p>
+    <p class="sub">十道快速问题，取自本应用中的价格和事件。每次都是新的一组，你还可以把同样的十道题发给朋友。</p>
     <div id="quizbox" class="quizbox"></div>
   </section>
   <section id="stack" data-tab="t">
@@ -734,7 +737,8 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
   </section>
   <section id="embedsec" data-tab="t" class="lesser">
     <h2>放到你的网站上</h2>
-    <p class="sub">一张会自动更新的小卡片，显示今天的价格和一年区间。把这段代码贴到博客文章或网页中即可。</p>
+    <p class="sub">可自动更新的卡片或图表，博客和新闻网站可免费使用。把代码粘贴到网页中；每个都会注明价格数据来源并链接回这里。</p>
+    <p class="ctl"><label>显示 <select id="embedkind"><option value="card">价格卡片</option><option value="history">图表：2012年以来的价格</option><option value="cycles">图表：每个减半周期</option><option value="range">图表：一年后的区间</option></select></label></p>
     <div class="grid2">
       <div><iframe id="embedprev" title="比特币价格展望卡片" src="../embed.html" width="340" height="210" loading="lazy" style="border:0;max-width:100%"></iframe></div>
       <div>
@@ -831,7 +835,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--line);paddin
 <script src="../models.js"></script>
 <script src="../count.js" defer></script>
 <script src="../i18n.js"></script>
-<script src="../app.js?v=7b53dcf76d"></script>
+<script src="../app.js?v=56a70c3f53"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

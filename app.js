@@ -1268,8 +1268,33 @@ const VKEY = 'btc-view';
 function drawPlain() {
   const p = Math.pow(10, S.at(LAST)), f = gAt(365);
   $('plain1').textContent = LIVE && LAST > CLOSE ? `One bitcoin is about ${money(p)} right now.` : `One bitcoin closed at ${money(p)} on ${fmtDate(M.isoOf(LAST))}.`;
-  $('plain2').textContent = `Going by past patterns, a year from then it is most likely between ${money(Math.pow(10, f.lo))} and ${money(Math.pow(10, f.hi))}, with ${money(Math.pow(10, f.mid))} in the middle.`;
-  $('plain3').textContent = 'About one time in five the real price lands outside that range, and news can move it anywhere. This is a study of past prices, not financial advice.';
+  $('plain2').textContent = TT('The shaded cone is where past patterns put the price over the next year.');
+  $('plain3').textContent = TT('About one time in five the price ends up outside the cone. Not financial advice.');
+  drawPlainChart(f);
+}
+// The simple view's one picture: the past year of closes, today's price, and the forecast cone a year ahead.
+function drawPlainChart(f) {
+  const svg = $('plainsvg'); if (!svg) return; svg.innerHTML = '';
+  const W = 600, H = 300, L = 8, Rt = 92, T = 26, B = 30, a = LAST - 365, b = LAST + 365, K = [0, 15, 30, 60, 90, 120, 150, 180, 240, 300, 365];
+  const cone = K.map((k) => [LAST + k, gAt(k)]); let lo = Infinity, hi = -Infinity;
+  for (let d = a; d <= LAST; d++) { const v = S.at(d); if (!isNaN(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }
+  for (const [, g] of cone) { lo = Math.min(lo, g.lo); hi = Math.max(hi, g.hi); }
+  const pad = (hi - lo) * 0.06, y0 = lo - pad, y1 = hi + pad, x = (d) => L + (d - a) / (b - a) * (W - L - Rt), y = (v) => T + (y1 - v) / (y1 - y0) * (H - T - B);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  for (const m of [1, 2, 5]) for (let e = Math.floor(y0); e <= Math.ceil(y1); e++) { const v = Math.log10(m) + e; if (v > y0 && v < y1) el('line', { x1: L, x2: W - Rt, y1: y(v), y2: y(v), stroke: 'var(--line)', 'stroke-width': 1 }, svg); }
+  el('line', { x1: x(LAST), x2: x(LAST), y1: T - 8, y2: H - B, stroke: 'var(--line)', 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }, svg);
+  el('polygon', { points: cone.map(([d, g]) => `${x(d).toFixed(1)},${y(g.hi).toFixed(1)}`).concat(cone.slice().reverse().map(([d, g]) => `${x(d).toFixed(1)},${y(g.lo).toFixed(1)}`)).join(' '), fill: 'var(--band)', stroke: 'none' }, svg);
+  el('path', { d: 'M' + cone.map(([d, g]) => `${x(d).toFixed(1)},${y(g.mid).toFixed(1)}`).join('L'), fill: 'none', stroke: 'var(--acc2)', 'stroke-width': 2, 'stroke-dasharray': '6 5' }, svg);
+  let pth = ''; for (let d = a; d <= LAST; d += 2) { const v = S.at(d); if (!isNaN(v)) pth += (pth ? 'L' : 'M') + `${x(d).toFixed(1)},${y(v).toFixed(1)}`; }
+  el('path', { d: pth + `L${x(LAST).toFixed(1)},${y(S.at(LAST)).toFixed(1)}`, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2.5, 'stroke-linejoin': 'round' }, svg);
+  el('circle', { cx: x(LAST), cy: y(S.at(LAST)), r: 7, fill: 'var(--acc)', class: 'pulse' }, svg);
+  el('circle', { cx: x(LAST), cy: y(S.at(LAST)), r: 6, fill: 'var(--acc)', stroke: 'var(--bg)', 'stroke-width': 2 }, svg);
+  // the three prices at the cone's end, kept at least 22px apart so they never overlap
+  const end = cone[cone.length - 1][1], lab = (v, at, bold) => { const tx = el('text', { x: W - Rt + 8, y: at + 5, 'font-size': bold ? 17 : 15, 'font-weight': bold ? 700 : 400, fill: bold ? 'var(--ink)' : 'var(--mute)' }, svg, money(Math.pow(10, v))); tx.setAttribute('data-noi18n', ''); };
+  const ym = y(end.mid); lab(end.hi, Math.min(y(end.hi), ym - 22), false); lab(end.mid, ym, true); lab(end.lo, Math.max(y(end.lo), ym + 22), false);
+  const xl = (d, t, anc) => el('text', { x: x(d), y: H - 8, 'font-size': 14, fill: 'var(--mute)', 'text-anchor': anc }, svg, TT(t));
+  xl(a, 'A year ago', 'start'); xl(LAST, LIVE && LAST > CLOSE ? 'Now' : 'Latest close', 'middle'); xl(b, 'In a year', 'end');
+  svg.setAttribute('aria-label', TT(`Bitcoin over the past year, now ${money(Math.pow(10, S.at(LAST)))}, and the likely range a year ahead: ${money(Math.pow(10, end.lo))} to ${money(Math.pow(10, end.hi))}, middle ${money(Math.pow(10, end.mid))}.`));
 }
 function setView(on, save) {
   document.body.classList.toggle('simple', on);

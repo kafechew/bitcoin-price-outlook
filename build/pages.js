@@ -289,12 +289,31 @@ ${foot(l, 'Bitcoin has had only four halvings, so every pattern rests on a handf
 <h2>${esc(T(l, 'What was built here'))}</h2>
 <ul>${li(`About ${n} pages in English, Malay and Chinese, each linked to its other languages and with its own link preview picture.`)}${li('Structured data on every page, so search engines and AI tools can read what each page is about.')}${li('Short, direct answers to the questions people ask, plus a plain-text map for AI tools and a free data feed.')}${li('Figures and pages that rebuild themselves every week, with new pages sent to search engines straight away.')}${li('A fast first screen on phones, with the rest loaded only when needed.')}</ul>
 ${svc.length ? `<h2>${esc(T(l, 'What kheai can do for you'))}</h2><ul>${svc.map((x) => `<li><b>${esc(x.name || '')}</b>${x.what ? ': ' + esc(x.what) : ''}${x.price ? ` (${esc(x.price)})` : ''}</li>`).join('')}</ul>` : ''}
+<p><a href="${base(l)}brand-demo.html">${esc(T(l, 'See a demo in a client\u2019s own colours'))}</a></p>
 <p><a class="btnlink" href="${esc(go)}" rel="noopener"><b>${esc(T(l, 'Tell kheai about your project'))}</b></a></p>
 <p><a href="${base(l)}how-it-was-made.html">${esc(T(l, 'How the Bitcoin price outlook was made'))}</a> \u00b7 <a href="https://kheai.com/blog/what-is-visibility-engineering">${esc(T(l, 'What is visibility engineering?'))}</a></p>
 </main>
 ${foot(l, '')}`;
     const html = page(l, t + ' | ' + T(l, 'Bitcoin price outlook'), d, rel, body, { og: { name: 'work-with-kheai', kicker: 'kheai', title: t, big: String(n), bigLabel: T(l, 'pages in three languages, built to be found'), line: 'kheai.com' } });
     return on ? html : html.replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"');
+  };
+  // A demo of the card and a chart in a client's own colours, for the Work with kheai page. Contoh Capital is a
+  // made-up brand; the page says so and stays out of search. No price is shown: pricing is Kai's to set.
+  const brandDemo = (l) => {
+    const rel = 'brand-demo.html', go = (CFG.WORK && CFG.WORK.url) || CFG.SHOW || 'https://kheai.com/', lq = l === 'en' ? '' : '&lang=' + l;
+    const t = T(l, 'Your own branded bitcoin card and charts'), d = T(l, 'A demo of the forecast card and a chart in a client\u2019s own colours and name, updating by itself every week.');
+    const body = `<header><div class="wrap">${top(l, rel)}<h1>${esc(t)}</h1><p class="ans">${esc(d)}</p></div></header>
+<main class="wrap">
+<p class="note"><b>${esc(T(l, 'Contoh Capital is a made-up brand for this demo (contoh is Malay for example). It is not a real company.'))}</b></p>
+<div style="border:2px solid var(--ink);margin:14px 0"><div style="background:#0f766e;color:#fff;padding:10px 14px;font-weight:800">Contoh Capital <small style="font-weight:400;opacity:.85">\u00b7 ${esc(T(l, 'Learn'))}</small></div>
+<div style="padding:14px"><iframe src="${SITE}embed.html?theme=demo${lq}" width="340" height="210" style="border:0;max-width:100%" title="${esc(T(l, 'Branded price card'))}" loading="lazy"></iframe>
+<iframe src="${SITE}chart.html?c=range&amp;theme=demo${lq}" width="640" height="440" style="border:0;max-width:100%;width:640px" title="${esc(T(l, 'Branded forecast chart'))}" loading="lazy"></iframe></div></div>
+<h2>${esc(T(l, 'What a branded version includes'))}</h2>
+<ul><li>${esc(T(l, 'Your colours and name on the price card and the charts.'))}</li><li>${esc(T(l, 'The same weekly refresh, live price and credit for the price data.'))}</li><li>${esc(T(l, 'English, Malay and Chinese.'))}</li></ul>
+<p><a class="btnlink" href="${esc(go)}" rel="noopener"><b>${esc(T(l, 'Tell kheai about your project'))}</b></a> <a href="${base(l)}work-with-kheai.html">${esc(T(l, 'Work with kheai'))}</a></p>
+</main>
+${foot(l, '')}`;
+    return page(l, t + ' | ' + T(l, 'Bitcoin price outlook'), d, rel, body, { og: { name: 'brand-demo', kicker: 'kheai', title: t, big: 'Demo', bigLabel: T(l, 'Contoh Capital is a made-up brand'), line: 'kheai.com' } }).replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"');
   };
   const privacyPage = (l) => {
     const rel = 'privacy.html', li = (s) => `<li>${esc(T(l, s))}</li>`;
@@ -429,6 +448,7 @@ ${foot(l, 'Past patterns are not promises.')}`));
   pages.push('week/', ...weeks.map((w) => `week/${w.made}.html`), 'event/', ...EVS.map((e) => `event/${e.slug}.html`), 'halving/', 'learn.html', 'prediction-2027.html', 'prediction-2028.html', 'how-it-was-made.html', 'privacy.html', 'q/', ...QS.map((q) => `q/${q.slug}.html`), 'year/', ...YR.Y.map((x) => `year/${x.y}.html`), 'myth/', ...MY.map((x) => `myth/${x.slug}.html`), ...WR.rels(), 'fees.html', 'calls/', 'savings.html', 'zakat.html', 'glossary/', ...GL.G.map((g) => `glossary/${g.s}.html`));
   if (CFG.WORK && CFG.WORK.on) pages.push('work-with-kheai.html');
   for (const l of LANGS) out(l, 'work-with-kheai.html', workPage(l));
+  for (const l of LANGS) out(l, 'brand-demo.html', brandDemo(l));
   fs.writeFileSync(path.join(R, 'data/og_pages.json'), JSON.stringify(OGS));
   for (const l of LANGS) fs.writeFileSync(path.join(R, `data/ask-${l}.json`), JSON.stringify(ASK[l].filter((x, i, a) => a.findIndex((y) => y.u === x.u) === i)));
   return { recaps: recapsEn, pages, EVS, QS: QS.map((q) => ({ rel: `q/${q.slug}.html`, title: q.title('en'), answer: q.answer('en') })) };
