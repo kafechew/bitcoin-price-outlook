@@ -40,7 +40,7 @@ module.exports = function build(c) {
   // still preview, but tells search engines to use the target and forwards visitors there.
   const asMoved = (html, target, label) => html.replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${target.split('#')[0]}">`).replace(/<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?/g, '').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, '').replace('<meta charset="utf-8">', `<meta charset="utf-8">\n<meta name="robots" content="noindex">\n<meta http-equiv="refresh" content="0; url=${target}">`).replace(/<body([^>]*)>[\s\S]*<\/body>/, `<body$1><p style="padding:20px"><a href="${target}">${esc(label)}</a></p></body>`);
   const ASK = { en: [], ms: [], zh: [] };   // every answer page, for the app's Ask box (data/ask-<lang>.json)
-  const page = (l, title, desc, rel, body0, meta = {}) => { if (!/^(week\/\d|wrapped\/\d{4}-|api\/|privacy)/.test(rel) && ASK[l]) ASK[l].push({ t: title.split(' | ')[0], d: desc.length > 240 ? desc.slice(0, 237).replace(/\s+\S*$/, '') + '\u2026' : desc, u: base(l) + rel.replace(/^glossary\/([a-z0-9-]+)\.html$/, 'glossary/#$1'), ...(meta.ask ? { k: meta.ask } : {}) }); const img = meta.og ? ogFor(l, meta.og.name, meta.og) : SITE + (l === 'en' ? 'og.png' : `og-${l}.png`); meta.image = img;
+  const page = (l, title, desc, rel, body0, meta = {}) => { if (!/^(week\/\d|wrapped\/\d{4}-|api\/|privacy|report-)/.test(rel) && ASK[l]) ASK[l].push({ t: title.split(' | ')[0], d: desc.length > 240 ? desc.slice(0, 237).replace(/\s+\S*$/, '') + '\u2026' : desc, u: base(l) + rel.replace(/^glossary\/([a-z0-9-]+)\.html$/, 'glossary/#$1'), ...(meta.ask ? { k: meta.ask } : {}) }); const img = meta.og ? ogFor(l, meta.og.name, meta.og) : SITE + (l === 'en' ? 'og.png' : `og-${l}.png`); meta.image = img;
 
     const body = body0.replace('</div></header>', `<p class="upd">${esc(T(l, `Updated ${fmt(LAST)}`))}${meta.published ? ' \u00b7 ' + esc(T(l, `First published ${fmt(M.dayOf(meta.published))}`)) : ''}</p></div></header>`).replace('<footer', shareRow(l, title, base(l) + rel) + '\n<footer');
     return `<!DOCTYPE html>
@@ -319,6 +319,28 @@ ${foot(l, '')}`;
 ${foot(l, '')}`;
     return page(l, t + ' | ' + T(l, 'Bitcoin price outlook'), d, rel, body, { og: { name: 'brand-demo', kicker: 'kheai', title: t, big: 'Demo', bigLabel: T(l, 'Contoh Capital is a made-up brand'), line: 'kheai.com' } }).replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"');
   };
+  // The sales page for the paid report (report-2026.html, English only, like the report). It stays out of search,
+  // the sitemap, the menus and the Ask box, and shows no price or buy link until site.json "report" has both a price
+  // and an https buy link from Kai and "on" is true. The PDF itself is never in this public repo.
+  const reportPage = () => {
+    const R0 = CFG.REPORT || {}, live = !!(R0.on && R0.price && R0.url), rel = 'report-2026.html';
+    const t = 'Bitcoin in Malaysia 2026: the report', d = 'An 11-page PDF on bitcoin\u2019s 2026 in ringgit: prices, the halving cycle, the year\u2019s events, savings compared, buying costs, tax and zakat, and what the forecast said.';
+    const li = (x) => `<li>${esc(x)}</li>`, smp = [[2, 'The year at a glance'], [5, 'Where 2026 sits in the halving cycle'], [9, 'Tax and zakat']];
+    const body = `<header><div class="wrap"><a href="${SITE}">\u2190 Bitcoin price outlook</a><h1>${esc(t)}</h1><p class="ans">${esc(d)}</p></div></header>
+<main class="wrap">
+<h2>What\u2019s inside</h2>
+<ul>${li('The year at a glance: the change in dollars and ringgit, the best and worst days, and five things to take from the year.')}${li('Month by month, in US dollars and ringgit.')}${li('In ringgit and in sats, with the price of a plate of nasi lemak.')}${li('Where 2026 sits in the halving cycle, beside 2014, 2018 and 2022.')}${li('The events of 2026 and what the price did 30 and 90 days later.')}${li('RM1,000 in bitcoin against EPF, ASB and a fixed deposit since 2014.')}${li('What it costs to buy on each exchange registered with the Securities Commission.')}${li('Income tax and zakat on bitcoin in Malaysia, with a worked example.')}${li('How the forecast did in 2026, and its range for 2027.')}</ul>
+<h2>Sample pages</h2>
+<p class="note">From the December draft. The final edition uses the close of 31 December 2026.</p>
+${smp.map(([n, c]) => `<figure style="margin:14px 0"><img src="${SITE}report/2026-sample-p${n}.png" alt="${esc('Sample page: ' + c)}" width="662" height="936" loading="lazy" style="max-width:100%;height:auto;border:1px solid var(--line)"><figcaption>${esc(c)}</figcaption></figure>`).join('')}
+<h2>${live ? esc('Get the report') : 'Price and how to buy'}</h2>
+${live ? `<p><b>${esc(R0.price)}</b> \u00b7 PDF, 11 pages, English.</p><p><a class="btnlink" href="${esc(R0.url)}" rel="noopener"><b>Buy the report</b></a></p>` : '<p>The final edition will be ready in early January 2027. Price and how to buy: coming soon.</p>'}
+<h2>The small print</h2>
+<ul>${li('A study of past prices, not financial, tax or religious advice. Bitcoin can lose most of its value.')}${li('Every chart and table built from bitcoin prices is shared under CC BY-SA 4.0, as the price data\u2019s licence requires, so you may share those freely. The written text is kheai\u2019s.')}${li('Everything in it also has a free version on this site, updated every day.')}</ul>
+</main>
+${foot('en', '')}`;
+    return page('en', t + ' | Bitcoin price outlook', d, rel, body, { og: { name: 'report-2026', kicker: 'Bitcoin in Malaysia 2026', title: 'The report', big: '11 pages', bigLabel: 'PDF, in ringgit', line: 'bitcoin.kheai.com' } }).replace(/<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?/g, '').replace('<meta name="viewport"', live ? '<meta name="viewport"' : '<meta name="robots" content="noindex">\n<meta name="viewport"');
+  };
   const privacyPage = (l) => {
     const rel = 'privacy.html', li = (s) => `<li>${esc(T(l, s))}</li>`;
     const body = `<header><div class="wrap">${top(l, rel)}<h1>${esc(T(l, 'Privacy'))}</h1><p>${esc(T(l, 'This site has no accounts and no sign-up. What you type stays in your browser.'))}</p></div></header>
@@ -454,6 +476,7 @@ ${foot(l, 'Past patterns are not promises.')}`));
   if (CFG.WORK && CFG.WORK.on) pages.push('work-with-kheai.html');
   for (const l of LANGS) out(l, 'work-with-kheai.html', workPage(l));
   for (const l of LANGS) out(l, 'brand-demo.html', brandDemo(l));
+  out('en', 'report-2026.html', reportPage());
   fs.writeFileSync(path.join(R, 'data/og_pages.json'), JSON.stringify(OGS));
   for (const l of LANGS) fs.writeFileSync(path.join(R, `data/ask-${l}.json`), JSON.stringify(ASK[l].filter((x, i, a) => a.findIndex((y) => y.u === x.u) === i)));
   return { recaps: recapsEn, recapsBy, pages, EVS, QS: QS.map((q) => ({ rel: `q/${q.slug}.html`, title: q.title('en'), answer: q.answer('en') })) };
