@@ -145,7 +145,8 @@ const recaps = PG.recaps.map((r) => ({ file: r.rel, title: r.title }));
 idx = put(idx, 'recaps', recaps.slice(-4).reverse().map((r) => `<li><a href="${SITE}${r.file}" data-noi18n>${esc(r.title)}</a></li>`).join(''));
 idx = idx.replace(/<div id="mailbox" class="xbox"( hidden)?>/, `<div id="mailbox" class="xbox"${BD ? '' : ' hidden'}>`).replace(/<form id="mailform" method="post" target="_blank" action="[^"]*">/, `<form id="mailform" method="post" target="_blank" action="${BD ? 'https://buttondown.com/api/emails/embed-subscribe/' + BD : ''}">`)
   .replace(/<div id="tipbox" class="xbox"( hidden)?>/, `<div id="tipbox" class="xbox"${LN ? '' : ' hidden'}>`).replace(/<img id="tipqr" src="[^"]*"/, `<img id="tipqr" src="${LN ? 'tipqr.svg' : ''}"`).replace(/<code id="tipaddr" data-noi18n>[^<]*<\/code>/, `<code id="tipaddr" data-noi18n>${esc(LN)}</code>`).replace(/<a id="tiplink" href="[^"]*">/, `<a id="tiplink" href="${LN ? 'lightning:' + LN : ''}">`)
-  .replace(/<div id="showcase" class="xbox"( hidden)?>/, `<div id="showcase" class="xbox"${SHOW ? '' : ' hidden'}>`).replace(/<a id="showlink" href="[^"]*">/, `<a id="showlink" href="${esc(SHOW)}">`);
+  .replace(/<div id="showcase" class="xbox"( hidden)?>/, `<div id="showcase" class="xbox"${SHOW ? '' : ' hidden'}>`).replace(/<a id="showlink" href="[^"]*">/, `<a id="showlink" href="${esc(SHOW)}">`)
+  .replace(/<!--work-->(?: · <a href="work-with-kheai\.html">Work with kheai<\/a>)?/, CFG.workPage === true ? '<!--work--> · <a href="work-with-kheai.html">Work with kheai</a>' : '<!--work-->');
 fs.writeFileSync(path.join(R, 'data/site_on.json'), JSON.stringify({ lightning: LN }));
 const stamp = M.isoOf(LAST).replace(/-/g, '');
 // cache-bust the page script so a new index.html never runs an old app.js

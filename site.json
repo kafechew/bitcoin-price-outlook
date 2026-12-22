@@ -9,7 +9,7 @@
   "referrals": {},
   "googleVerify": "",
   "bingVerify": "",
-  "workPage": false,
+  "workPage": true,
   "enquiryUrl": "https://kheai.com/local",
   "services": [
     {
