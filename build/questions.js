@@ -143,7 +143,7 @@ ${why(l)}`,
     const tab = FX && FX.perUsd && FX.perUsd[code]; if (!tab) continue;
     const ks = Object.keys(tab).sort(), lastK = ks[ks.length - 1], rate = tab[lastK], at = (d) => tab[M.isoOf(d).slice(0, 7)];
     const money = (v) => sym + (v < 10 ? v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : Math.round(v).toLocaleString('en-US')), unit = per === 1 ? `${sym}1` : `${sym}${per.toLocaleString('en-US')}`;
-    const ys = []; for (let y = 2011; y <= +M.isoOf(LAST).slice(0, 4); y++) { const d = M.dayOf(`${y}-01-01`); if (d <= LAST && at(d)) ys.push({ y, v: P(d) * at(d) }); }
+    const ys = []; for (let y = 2012; y <= +M.isoOf(LAST).slice(0, 4); y++) { const d = M.dayOf(`${y}-01-01`); if (d <= LAST && at(d)) ys.push({ y, v: P(d) * at(d) }); }
     const satsFor = Math.round(per * 1e8 / (p * rate));
     Q.push({ slug, kicker: 'Bitcoin question',
       title: (l) => T(l, `How much is one bitcoin in ${name}?`),

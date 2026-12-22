@@ -1755,5 +1755,13 @@
 "Money supply (M{0}), yearly change": "货币供应量（M{0}），年度变化",
 "Mining power is worked out from the blockchain’s own difficulty changes, as an average over each two-week stretch, up to {0}.": "挖矿算力根据区块链自身的难度调整计算，为每个两周时段的平均值，截至{0}。",
 "My bitcoin {0}": "我的比特币{0}年",
-"bitcoin itself in {0}": "比特币本身在{0}年"
+"bitcoin itself in {0}": "比特币本身在{0}年",
+"Prices are daily closes in US dollars from Bitstamp. Past patterns are not promises.": "价格为Bitstamp的美元每日收盘价。过去的规律不是承诺。",
+"Prices are daily closes in US dollars from Bitstamp, updated every Sunday. Past patterns are not promises.": "价格为Bitstamp的美元每日收盘价，每周日更新。过去的规律不是承诺。",
+"Block dates are estimates until the block is mined. Prices are daily closes in US dollars from Bitstamp, updated every Sunday.": "区块日期在区块被挖出之前均为估计。价格为Bitstamp的美元每日收盘价，每周日更新。",
+"Daily closes from Bitstamp minute data (CC BY-SA {0} and CC BY {1}) since {2} January {3} refreshed every Sunday. Live prices from CoinGecko or Coinbase, network data from mempool.space, exchange rates from the European Central Bank through Frankfurter. Each event links to its own source.": "每日收盘价来自Bitstamp分钟数据（CC BY-SA {0}和CC BY {1}），自{3}年1月{2}日起，每周日更新。实时价格来自CoinGecko或Coinbase，网络数据来自mempool.space，汇率来自欧洲中央银行（经Frankfurter）。每个事件都链接到各自的来源。",
+"Prices are daily closes in US dollars from Bitstamp, updated every Sunday. Nothing here rates any person or firm beyond these calls.": "价格为Bitstamp的美元每日收盘价，每周日更新。除这些预测外，本页不对任何个人或机构作评价。",
+"Pick a birthday, a wedding or any day since {0} January {1} to see what bitcoin cost then and what was going on. Nothing you type here leaves this device.": "选择一个生日、婚礼或{1}年1月{0}日以来的任何一天，看看当时比特币的价格和发生了什么。你在这里输入的内容不会离开这台设备。",
+"Prices: daily closes in US dollars since {0}, from Bitstamp minute data:": "价格：自{0}起的美元每日收盘价，来自Bitstamp分钟数据：",
+"The first close in this site’s data is {0}, on {1}.": "本网站数据中的第一个收盘价是{0}，日期为{1}。"
 }

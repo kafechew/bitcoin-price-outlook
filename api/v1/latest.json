@@ -4,7 +4,7 @@
   "updated": "every Sunday",
   "source": "https://bitcoin.kheai.com/",
   "docs": "https://bitcoin.kheai.com/api/",
-  "note": "A study of past patterns from daily closes since July 2010, the halving cycles and market events. Not financial advice. Ranges are 80% ranges: the real price has landed outside them about one time in five."
+  "note": "A study of past patterns from daily closes since January 2012, the halving cycles and market events. Not financial advice. Ranges are 80% ranges: the real price has landed outside them about one time in five."
  },
  "price": {
   "usd": 47044,
@@ -29,14 +29,14 @@
    "days": 90,
    "date": "2027-03-19",
    "blend": {
-    "low": 38133,
-    "middle": 57498,
-    "high": 89333
+    "low": 38797,
+    "middle": 56732,
+    "high": 85480
    },
    "powerLawTrend": {
-    "low": 36757,
-    "middle": 61816,
-    "high": 103957
+    "low": 37540,
+    "middle": 59376,
+    "high": 93914
    },
    "halvingCycleAnalog": {
     "low": 45004,
@@ -53,14 +53,14 @@
    "days": 182,
    "date": "2027-06-19",
    "blend": {
-    "low": 36857,
-    "middle": 66619,
-    "high": 110684
+    "low": 37316,
+    "middle": 65086,
+    "high": 104349
    },
    "powerLawTrend": {
-    "low": 40041,
-    "middle": 78845,
-    "high": 155257
+    "low": 40099,
+    "middle": 73526,
+    "high": 134816
    },
    "halvingCycleAnalog": {
     "low": 39951,
@@ -78,13 +78,13 @@
    "date": "2027-12-19",
    "blend": {
     "low": 33765,
-    "middle": 78123,
-    "high": 153964
+    "middle": 75459,
+    "high": 143643
    },
    "powerLawTrend": {
-    "low": 51715,
-    "middle": 117576,
-    "high": 267313
+    "low": 49952,
+    "middle": 105954,
+    "high": 224742
    },
    "halvingCycleAnalog": {
     "low": 25876,
@@ -101,14 +101,14 @@
    "days": 730,
    "date": "2028-12-18",
    "blend": {
-    "low": 46733,
-    "middle": 117067,
-    "high": 323695
+    "low": 46124,
+    "middle": 112492,
+    "high": 302842
    },
    "powerLawTrend": {
-    "low": 84345,
-    "middle": 208773,
-    "high": 516759
+    "low": 78949,
+    "middle": 185243,
+    "high": 434647
    },
    "halvingCycleAnalog": {
     "low": 47218,

@@ -43,7 +43,7 @@ function monthData() {
   const iso = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
   const endOf = (y, m) => M.dayOf(new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10)); // m is 1-based
   const by = Array.from({ length: 12 }, () => []); let cur = null;
-  for (let y = 2011; ; y++) { let stop = false; for (let m = 1; m <= 12; m++) {
+  for (let y = 2012; ; y++) { let stop = false; for (let m = 1; m <= 12; m++) {
     const prev = m === 1 ? endOf(y - 1, 12) : endOf(y, m - 1), end = endOf(y, m);
     if (prev >= CLOSE) { stop = true; break; }
     if (end > CLOSE) { cur = { m: m - 1, y, r: Math.pow(10, S.at(LAST) - S.at(prev)) - 1, to: LAST }; stop = true; break; }
@@ -240,8 +240,8 @@ function drawCard() {
 
 // ----- Malaysian prices in bitcoin -----
 const PLIST = {
-  pay: { name: 'Median monthly pay', short: 'A month\u2019s median pay', v: { 2011: 1500, 2012: 1566, 2013: 1700, 2014: 1800, 2015: 1942, 2016: 2000, 2017: 2160, 2018: 2308, 2019: 2442, 2020: 2076, 2021: 2256, 2022: 2429, 2023: 2602, 2024: 2793, 2025: 2940 }, src: 'DOSM Salaries & Wages Survey, median for Malaysian citizens (2020 to 2022 as revised)' },
-  myvi: { name: 'Perodua Myvi', short: 'The cheapest new Myvi', v: { 2011: 43900, 2014: 40650, 2015: 39515, 2016: 39515, 2017: 44300, 2018: 41808, 2020: 41292, 2021: 45700, 2022: 45700, 2023: 46500, 2026: 46500 }, src: 'cheapest version, on the road without insurance, from The Star (2011) and paultan.org price lists' },
+  pay: { name: 'Median monthly pay', short: 'A month\u2019s median pay', v: { 2012: 1566, 2013: 1700, 2014: 1800, 2015: 1942, 2016: 2000, 2017: 2160, 2018: 2308, 2019: 2442, 2020: 2076, 2021: 2256, 2022: 2429, 2023: 2602, 2024: 2793, 2025: 2940 }, src: 'DOSM Salaries & Wages Survey, median for Malaysian citizens (2020 to 2022 as revised)' },
+  myvi: { name: 'Perodua Myvi', short: 'The cheapest new Myvi', v: { 2014: 40650, 2015: 39515, 2016: 39515, 2017: 44300, 2018: 41808, 2020: 41292, 2021: 45700, 2022: 45700, 2023: 46500, 2026: 46500 }, src: 'cheapest version, on the road without insurance, from The Star (2011) and paultan.org price lists' },
   teh: { name: 'Teh tarik', short: 'A glass of teh tarik', v: { 2018: 1.55, 2019: 1.59, 2020: 1.61, 2023: 2.05, 2024: 2.16, 2025: 2.17 }, src: 'DOSM average prices, one month in each year' },
   house: { name: 'KL terrace house', short: 'An average KL terrace house', v: { 2015: 759051, 2018: 864465, 2024: 937267 }, src: 'NAPIC average prices for Kuala Lumpur (late 2015, early 2018 and mid 2024)' },
 };

@@ -1,21 +1,5 @@
 [
 {
-"date": "2011-02-09",
-"title": "Bitcoin reaches $1",
-"note": "Bitcoin trades at parity with the US dollar for the first time.",
-"cat": "adoption",
-"dir": "up",
-"src": "https://en.wikipedia.org/wiki/History_of_bitcoin"
-},
-{
-"date": "2011-06-19",
-"title": "Mt. Gox breach",
-"note": "A breach at the biggest exchange briefly drops its price to one cent; the 2011 bubble deflates over the next five months.",
-"cat": "hack/failure",
-"dir": "down",
-"src": "https://en.wikipedia.org/wiki/History_of_bitcoin"
-},
-{
 "date": "2013-03-12",
 "title": "Chain split from v0.8.0 bug",
 "note": "A software incompatibility splits the blockchain; price falls 23% before recovering.",

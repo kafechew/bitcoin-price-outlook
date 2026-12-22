@@ -45,7 +45,7 @@ ${rows}
 <h2>${esc(T(l, 'Why this matters'))}</h2>
 <p>${esc(T(l, 'Even well-known forecasters miss by wide margins, in both directions. This app gives a range instead of one number for the same reason, and its own track record is on the main page.'))} <a href="${base(l)}#record">${esc(T(l, 'How good is this app?'))}</a></p>
 </main>
-${foot(l, 'Prices are daily closes in US dollars from Coin Metrics and Bitstamp, updated every Sunday. Nothing here rates any person or firm beyond these calls.')}`;
+${foot(l, 'Prices are daily closes in US dollars from Bitstamp, updated every Sunday. Nothing here rates any person or firm beyond these calls.')}`;
     return page(l, t + ' | ' + T(l, 'Bitcoin price outlook'), ans, rel, body, { type: 'Article', ask: [...new Set(X.map((x) => x.who))].join(' ') + ' forecast target call', faq: [T(l, 'How accurate are famous bitcoin price predictions?'), ans], og: { name: 'calls', kicker: T(l, 'Prediction tracker'), title: t, big: `${hits} / ${n}`, bigLabel: T(l, 'came true in time'), line: T(l, `scored against daily closes to ${asof}`) } });
   };
   return { X, pageOf };

@@ -145,7 +145,7 @@ ${evs.length ? '<ul>' + evs.map((e) => `<li><b>${esc(FD(l, (M.dayOf(e.date))))}:
 ${nav ? `<p>${nav}</p>` : ''}
 <p><a href="${base(l)}">${esc(T(l, 'Open the full forecast, odds and charts'))}</a></p>
 </main>
-${foot(l, 'Prices are daily closes in US dollars from Coin Metrics and Bitstamp. Past patterns are not promises.')}`;
+${foot(l, 'Prices are daily closes in US dollars from Bitstamp. Past patterns are not promises.')}`;
     return { rel, title, html: page(l, title + ' | ' + T(l, 'Bitcoin price outlook'), desc, rel, body, { type: 'Article', published: w.made, crumb: [T(l, 'Weekly recaps'), 'week/'], og: { name: `week/${w.made}`, kicker: T(l, 'Weekly recap'), title: T(l, `Week to ${fmt(d)}`), big: usd(w.close), bigLabel: T(l, `${sgn(chg)} on the week`), line: T(l, `One-year range ${usd(w.l1)} to ${usd(w.h1)}`), chart: ptsFor(d - 120, d, d) } }) };
   };
 
@@ -176,7 +176,7 @@ ${same.length ? `<h2>${esc(T(l, 'Related events'))}</h2><ul>${same.map((x) => `<
 <p>${[prev ? `<a href="${base(l)}event/${prev.slug}.html">\u2190 ${esc(T(l, prev.title))}</a>` : '', next ? `<a href="${base(l)}event/${next.slug}.html">${esc(T(l, next.title))} \u2192</a>` : ''].filter(Boolean).join(' \u00b7 ')}</p>
 <p><a href="${base(l)}">${esc(T(l, 'Open the forecast and the average path after each kind of event'))}</a></p>
 </main>
-${foot(l, 'Prices are daily closes in US dollars from Coin Metrics and Bitstamp, updated every Sunday. Past patterns are not promises.')}`;
+${foot(l, 'Prices are daily closes in US dollars from Bitstamp, updated every Sunday. Past patterns are not promises.')}`;
     return page(l, title + ' | ' + T(l, 'Bitcoin price outlook'), desc, rel, body, { type: 'Article', crumb: [T(l, 'All events'), 'event/'], about: { '@type': 'Event', name: e.title, startDate: e.date }, og: { name: `event/${e.slug}`, kicker: T(l, 'Bitcoin event') + ' \u00b7 ' + FD(l, e.d), title: et, big: m30 == null ? usd(p0) : sgn(m30), bigLabel: m30 == null ? T(l, `close on ${fmt(e.d)}`) : T(l, '30 days later'), line: m30 == null ? T(l, 'Too soon to measure what came after') : m90 == null ? T(l, `close on ${fmt(e.d)}`) + ' ' + usd(p0) : T(l, `${sgn(m90)} after 90 days`), chart: ptsFor(e.d - 90, e.d + 180, e.d) } });
   };
 
@@ -199,7 +199,7 @@ ${miniChart(LAST, T(l, 'Bitcoin price since 2012 with each halving marked'), M.d
 <p>${esc(T(l, 'Three finished cycles are very few to learn from. Each peak was smaller than the one before, and big buyers such as funds now trade bitcoin, so the next cycle may not look like the last ones. The app\u2019s track record shows how wide forecasts miss.'))}</p>
 <p><a href="${base(l)}">${esc(T(l, 'See the one-year forecast, the cycle chart and the live countdown'))}</a> \u00b7 <a href="${base(l)}learn.html">${esc(T(l, 'Bitcoin in 5 minutes'))}</a></p>
 </main>
-${foot(l, 'Block dates are estimates until the block is mined. Prices are daily closes in US dollars from Coin Metrics and Bitstamp, updated every Sunday.')}
+${foot(l, 'Block dates are estimates until the block is mined. Prices are daily closes in US dollars from Bitstamp, updated every Sunday.')}
 <script>(async()=>{try{const r=await fetch('https://mempool.space/api/blocks/tip/height');const h=+await r.text();if(!(h>0))return;const left=1050000-h,at=new Date(Date.now()+left*6e5),el=document.getElementById('hlive');el.hidden=false;el.textContent=${JSON.stringify(liveTpl)}.replace('{h}',h.toLocaleString('en-US')).replace('{left}',left.toLocaleString('en-US')).replace('{date}',at.toLocaleDateString(${JSON.stringify(HTML_LANG[l] === 'en' ? 'en-GB' : HTML_LANG[l])},{day:'numeric',month:'short',year:'numeric'}))}catch(e){}})()</script>`;
     return page(l, T(l, 'Next bitcoin halving: around April 2028') + ' | ' + T(l, 'Bitcoin price outlook'), T(l, 'The fifth bitcoin halving is expected around April 2028 at block 1,050,000, when the block reward falls to 1.5625 BTC. What happened after each past halving.'), rel, body, { ask: 'next halving when date countdown \u4e0b\u6b21\u51cf\u534a \u4e0b\u4e00\u6b21\u51cf\u534a \u4ec0\u4e48\u65f6\u5019\u51cf\u534a halving seterusnya bila', type: 'Article', og: { name: 'halving', kicker: T(l, 'Next halving'), title: T(l, 'Around April 2028'), big: T(l, `${dTo} days`), bigLabel: T(l, 'to block 1,050,000'), line: T(l, 'The reward falls from 3.125 to 1.5625 BTC'), chart: ptsFor(M.dayOf('2012-01-01'), LAST, null) } });
   };
@@ -253,7 +253,7 @@ ${foot(l, '')}`;
 <p>${esc(T(l, 'Bitcoin has had only four halvings, so every pattern here rests on a handful of examples, and news can push the price far outside any range. The figures update every Sunday as new prices come in. Nothing here is financial advice.'))}</p>
 <p><a href="${base(l)}">${esc(T(l, 'See the live forecast and change the horizon'))}</a> \u00b7 <a href="${base(l)}prediction-${other}.html">${esc(T(l, `Bitcoin price prediction for ${other}`))}</a> \u00b7 <a href="${base(l)}halving/">${esc(T(l, 'Next halving'))}</a></p>
 </main>
-${foot(l, 'Prices are daily closes in US dollars from Coin Metrics and Bitstamp, updated every Sunday. Past patterns are not promises.')}`;
+${foot(l, 'Prices are daily closes in US dollars from Bitstamp, updated every Sunday. Past patterns are not promises.')}`;
     return page(l, title + ' | ' + T(l, 'Bitcoin price outlook'), lead, rel, body, { type: 'Article', og: { name: `prediction-${Y}`, kicker: T(l, 'Bitcoin price prediction'), title: String(Y), big: `${Q(f.bl.at.lo)} \u2013 ${Q(f.bl.at.hi)}`, bigLabel: T(l, `most likely range at the end of ${Y}`), line: T(l, `middle ${Q(f.bl.at.mid)} \u00b7 not financial advice`), chart: ptsFor(LAST - 4 * 365, LAST, LAST) } });
   };
 
@@ -267,11 +267,11 @@ ${foot(l, 'Prices are daily closes in US dollars from Coin Metrics and Bitstamp,
 <h2>${esc(T(l, 'How the forecast works'))}</h2>
 <p>${esc(T(l, `Three simple models are blended: a long-run power-law trend, the paths of earlier halving cycles shrunk toward each other, and the spread of the last four years of moves. A backtest made a forecast from the 1st of every month since 2016 using only prices known then. At one year, ${pc(b365.bl.coverage)} of the blend's ranges held the real price, but its typical miss on the middle was ${Math.round(b365.bl.medianMissPct)}%. A forecast diary saves each week's forecast so the real record builds up over time.`))}</p>
 <h2>${esc(T(l, 'What makes it findable'))}</h2>
-<ul>${li('The forecast, the figures and the answers are written into the HTML each week, so tools that don\u2019t run scripts can read them.')}${li('Every page comes in English, Malay and Chinese, each at its own address and linked to the others, with its own link preview picture.')}${li('A questions section answers what people search for, with the answer in the first sentence.')}${li(`Each of the ${EVS.length} events has its own page, there is a page for the next halving and a short guide for newcomers, and a recap page is added every week.`)}${li('A sitemap lists every page, and a feed carries the weekly outlook.')}${li('Visitors can share a picture or a short replay video of bitcoin since 2010.')}${li('Question pages answer what people search for, such as whether bitcoin will be above $100,000 at the end of 2027, with this week\u2019s figures in the first sentence.')}${li('Each page has structured data, its own share picture and one-tap share links, and Bing hears about changed pages within minutes through IndexNow.')}${li('An llms.txt file lists the main pages for AI tools, and the questions carry question-and-answer markup; both cost little, though neither has a confirmed effect on rankings.')}</ul>${CFG.SHOW ? `<h2>${esc(T(l, 'Built by kheai'))}</h2><p>${esc(T(l, 'kheai helps businesses get found on Google and in AI answers, and builds data apps like this one. Have a project in mind?'))} <a href="${esc(CFG.SHOW)}">${esc(T(l, 'Get in touch'))}</a></p>` : ''}
+<ul>${li('The forecast, the figures and the answers are written into the HTML each week, so tools that don\u2019t run scripts can read them.')}${li('Every page comes in English, Malay and Chinese, each at its own address and linked to the others, with its own link preview picture.')}${li('A questions section answers what people search for, with the answer in the first sentence.')}${li(`Each of the ${EVS.length} events has its own page, there is a page for the next halving and a short guide for newcomers, and a recap page is added every week.`)}${li('A sitemap lists every page, and a feed carries the weekly outlook.')}${li('Visitors can share a picture or a short replay video of bitcoin since 2012.')}${li('Question pages answer what people search for, such as whether bitcoin will be above $100,000 at the end of 2027, with this week\u2019s figures in the first sentence.')}${li('Each page has structured data, its own share picture and one-tap share links, and Bing hears about changed pages within minutes through IndexNow.')}${li('An llms.txt file lists the main pages for AI tools, and the questions carry question-and-answer markup; both cost little, though neither has a confirmed effect on rankings.')}</ul>${CFG.SHOW ? `<h2>${esc(T(l, 'Built by kheai'))}</h2><p>${esc(T(l, 'kheai helps businesses get found on Google and in AI answers, and builds data apps like this one. Have a project in mind?'))} <a href="${esc(CFG.SHOW)}">${esc(T(l, 'Get in touch'))}</a></p>` : ''}
 <h2>${esc(T(l, 'What was left out on purpose'))}</h2>
 <p>${esc(T(l, (CFG.REF && Object.keys(CFG.REF).length) ? 'No promise of rankings, since nobody outside a search engine can promise that. No ads; referral links on the fee page are marked as paid.' : 'No promise of rankings, since nobody outside a search engine can promise that. No ads and no referral links.'))}${CFG.LN ? ' ' + esc(T(l, 'Tips in sats are welcome but never needed.')) : ''}</p>
 <h2>${esc(T(l, 'Where the data comes from'))}</h2>
-<p>${esc(T(l, 'Daily closes from the Coin Metrics free data archive (CC BY-NC 4.0) for 2010 and 2011, then Bitstamp minute data (CC BY-SA 4.0 and CC BY 4.0) from 2012, refreshed every Sunday. Live prices from CoinGecko or Coinbase, network data from mempool.space, exchange rates from the European Central Bank through Frankfurter. Each event links to its own source.'))}</p>
+<p>${esc(T(l, 'Daily closes from Bitstamp minute data (CC BY-SA 4.0 and CC BY 4.0) since 1 January 2012, refreshed every Sunday. Live prices from CoinGecko or Coinbase, network data from mempool.space, exchange rates from the European Central Bank through Frankfurter. Each event links to its own source.'))}</p>
 <p><a href="https://kheai.com/"><b>${esc(T(l, 'See kheai.com'))}</b></a> \u00b7 <a href="https://kheai.com/blog/what-is-visibility-engineering">${esc(T(l, 'What is visibility engineering?'))}</a></p>
 </main>
 ${foot(l, 'Bitcoin has had only four halvings, so every pattern rests on a handful of examples.')}`;
@@ -337,10 +337,10 @@ ${x.body(l)}
 <h2>${esc(T(l, 'More myth checks'))}</h2>
 <ul>${others}</ul>
 </main>
-${foot(l, 'Prices are daily closes in US dollars from Coin Metrics and Bitstamp, updated every Sunday. Past patterns are not promises.')}`;
+${foot(l, 'Prices are daily closes in US dollars from Bitstamp, updated every Sunday. Past patterns are not promises.')}`;
     return page(l, t + ' | ' + T(l, 'Bitcoin price outlook'), verdict + '. ' + ans, rel, body, { type: 'Article', crumb: [T(l, 'Myth checks'), 'myth/'], faq: [claim + '?', verdict + '. ' + ans], og: { name: `myth/${x.slug}`, kicker: T(l, 'Myth check') + ' \u00b7 ' + verdict, title: claim, line: T(l, `checked against daily closes to ${asof}`), ...x.og(l) } });
   };
-  const mythIndex = (l) => { const t = T(l, 'Bitcoin myth checks'), d = T(l, 'Common claims about bitcoin\u2019s price, tested against every daily close since 2010 and checked again every Sunday.');
+  const mythIndex = (l) => { const t = T(l, 'Bitcoin myth checks'), d = T(l, 'Common claims about bitcoin\u2019s price, tested against every daily close since 2012 and checked again every Sunday.');
     return page(l, t + ' | ' + T(l, 'Bitcoin price outlook'), d, 'myth/', `<header><div class="wrap">${top(l, 'myth/')}<h1>${esc(t)}</h1><p>${esc(d)}</p></div></header>
 <main class="wrap"><ul>${MY.map((x) => `<li><a href="${base(l)}myth/${x.slug}.html">${esc(T(l, x.claim))}</a>: <b>${esc(T(l, { yes: 'True so far', mostly: 'Mostly true', mixed: 'Partly true', no: 'Not supported by the data' }[x.v]))}</b></li>`).join('')}</ul></main>
 ${foot(l, 'Past patterns are not promises.')}`, { crumb: null }); };
@@ -357,7 +357,7 @@ ${q.body(l)}
 <h2>${esc(T(l, 'More questions'))}</h2>
 <ul>${others}</ul>
 </main>
-${foot(l, 'Prices are daily closes in US dollars from Coin Metrics and Bitstamp, updated every Sunday. Past patterns are not promises.')}`;
+${foot(l, 'Prices are daily closes in US dollars from Bitstamp, updated every Sunday. Past patterns are not promises.')}`;
     return page(l, title + ' | ' + T(l, 'Bitcoin price outlook'), ans, rel, body, { type: 'Article', crumb: [T(l, 'Bitcoin questions'), 'q/'], faq: [title, ans], og: { name: `q/${q.slug}`, kicker: T(l, q.kicker), title, ...q.og(l) } });
   };
   const qIndex = (l) => page(l, T(l, 'Bitcoin questions, answered with figures') + ' | ' + T(l, 'Bitcoin price outlook'), T(l, 'Short answers to what people ask about bitcoin\u2019s price, from 16 years of daily prices, updated every Sunday.'), 'q/', `<header><div class="wrap">${top(l, 'q/')}<h1>${esc(T(l, 'Bitcoin questions, answered with figures'))}</h1><p>${esc(T(l, 'Short answers to what people ask about bitcoin\u2019s price, from 16 years of daily prices, updated every Sunday.'))}</p></div></header>
@@ -376,7 +376,7 @@ ${foot(l, 'Past patterns are not promises.')}`, { crumb: null });
 <li><a href="${A}odds.json">odds.json</a>: the chance of closing above round prices from $20,000 to $300,000 at each of the next nine quarter ends.</li>
 <li><a href="${A}forecast.json">forecast.json</a>: the blend forecast week by week for two years, as an 80% range and its middle.</li>
 <li><a href="${A}events.json">events.json</a>: ${EVS.length} dated market events with the price 30 and 90 days later.</li>
-<li><a href="${SITE}data/btc_daily.csv">btc_daily.csv</a>: one close a day since 18 July 2010.</li>
+<li><a href="${SITE}data/btc_daily.csv">btc_daily.csv</a>: one close a day since 1 January 2012.</li>
 <li><a href="${A}openapi.json">openapi.json</a>: an OpenAPI 3.1 description of the files.</li></ul>
 <h2>Example</h2>
 ${code(`curl ${A}latest.json`)}
@@ -384,9 +384,9 @@ ${code(`curl ${A}latest.json`)}
 ${live ? `<h2>Live odds and MCP</h2>
 <p>For any price and date, ask the live API: <code>${esc(live)}/odds?price=100000&amp;date=2027-12-31</code>. AI apps that speak the Model Context Protocol can connect to <code>${esc(live)}/mcp</code>, which offers the outlook, the odds for any price and date, the halving countdown and the events.</p>` : ''}
 <h2>Terms</h2>
-<p>Use it freely, and link to bitcoin.kheai.com where you show the figures. The daily prices to May 2026 come from Coin Metrics under CC BY-NC 4.0, so the data is for non-commercial use. These are ranges from a study of past patterns, not predictions anyone can rely on, and nothing here is financial advice. Files can change shape between versions; this is version 1.</p>
+<p>Use it freely, and link to bitcoin.kheai.com where you show the figures. The daily prices come from Bitstamp data shared under CC BY-SA 4.0: credit the source, and share any changed copy of the price file under the same licence. These are ranges from a study of past patterns, not predictions anyone can rely on, and nothing here is financial advice. Files can change shape between versions; this is version 1.</p>
 </main>
-${foot(l, 'Prices are daily closes in US dollars from Coin Metrics and Bitstamp, updated every Sunday. Past patterns are not promises.')}`;
+${foot(l, 'Prices are daily closes in US dollars from Bitstamp, updated every Sunday. Past patterns are not promises.')}`;
     return page(l, 'Bitcoin price outlook API | Bitcoin price outlook', 'Free, read-only JSON with the bitcoin forecast, odds for round prices, the halving countdown and dated events, rebuilt every Sunday.', rel, body, { type: 'WebPage' });
   };
   // ----- write everything -----
@@ -399,10 +399,10 @@ ${foot(l, 'Prices are daily closes in US dollars from Coin Metrics and Bitstamp,
 <main class="wrap"><ul>${recaps.slice().reverse().map((r) => `<li><a href="${base(l)}${r.rel}">${esc(r.title)}</a></li>`).join('')}</ul></main>
 ${foot(l, 'Past patterns are not promises.')}`));
     const evDir = path.join(R, l === 'en' ? '' : l, 'event');
-    if (fs.existsSync(evDir)) for (const f of fs.readdirSync(evDir)) if (/\.html$/.test(f) && f !== 'index.html' && !EVS.some((e) => e.slug + '.html' === f)) fs.unlinkSync(path.join(evDir, f));
+    if (fs.existsSync(evDir)) for (const f of fs.readdirSync(evDir)) if (/\.html$/.test(f) && f !== 'index.html' && !EVS.some((e) => e.slug + '.html' === f) && !fs.readFileSync(path.join(evDir, f), 'utf8').includes('http-equiv="refresh"')) fs.unlinkSync(path.join(evDir, f));
     EVS.forEach((e, i) => out(l, `event/${e.slug}.html`, eventPage(l, e, i)));
     const years = [...new Set(EVS.map((e) => e.date.slice(0, 4)))].reverse();
-    out(l, 'event/index.html', page(l, T(l, 'Bitcoin events and what the price did next') + ' | ' + T(l, 'Bitcoin price outlook'), T(l, `${EVS.length} dated events since 2011, from hacks and bans to ETFs and rate rises, with bitcoin's price 30 and 90 days later.`), 'event/', `<header><div class="wrap">${top(l, 'event/')}<h1>${esc(T(l, 'Bitcoin events and what the price did next'))}</h1><p>${esc(T(l, `${EVS.length} dated events since 2011, each with bitcoin's close that day and the move 30 days later. Of those old enough to measure, ${measured.filter((x) => x.m < 0).length} of ${measured.length} were followed by a lower price.`))}</p></div></header>
+    out(l, 'event/index.html', page(l, T(l, 'Bitcoin events and what the price did next') + ' | ' + T(l, 'Bitcoin price outlook'), T(l, `${EVS.length} dated events since ${EVS.map((e) => e.date).sort()[0].slice(0, 4)}, from hacks and bans to ETFs and rate rises, with bitcoin's price 30 and 90 days later.`), 'event/', `<header><div class="wrap">${top(l, 'event/')}<h1>${esc(T(l, 'Bitcoin events and what the price did next'))}</h1><p>${esc(T(l, `${EVS.length} dated events since ${EVS.map((e) => e.date).sort()[0].slice(0, 4)}, each with bitcoin's close that day and the move 30 days later. Of those old enough to measure, ${measured.filter((x) => x.m < 0).length} of ${measured.length} were followed by a lower price.`))}</p></div></header>
 <main class="wrap">${years.map((y) => `<h2>${y}</h2><ul>${EVS.filter((e) => e.date.startsWith(y)).reverse().map((e) => { const m = later(e.d, 30); return `<li><a href="${base(l)}event/${e.slug}.html">${esc(T(l, e.title))}</a> (${esc(FD(l, (e.d)))}): ${esc(m == null ? T(l, 'too recent to measure') : T(l, `${sgn(m)} after 30 days`))}</li>`; }).join('')}</ul>`).join('\n')}</main>
 ${foot(l, 'Past patterns are not promises.')}`));
     out(l, 'halving/index.html', halvingPage(l));

@@ -23,16 +23,16 @@ module.exports = function myths(h) {
   // 2) December
   {
     const byM = Array.from({ length: 12 }, () => []);
-    for (let y = 2011; ; y++) { let done = false; for (let m = 0; m < 12; m++) { const a = M.dayOf(`${y}-${String(m + 1).padStart(2, '0')}-01`), b = M.dayOf(m === 11 ? `${y + 1}-01-01` : `${y}-${String(m + 2).padStart(2, '0')}-01`) - 1; if (b > LAST) { done = true; break; } byM[m].push(P(b) / P(a - 1) - 1); } if (done) break; }
+    for (let y = 2012; ; y++) { let done = false; for (let m = 0; m < 12; m++) { const a = M.dayOf(`${y}-${String(m + 1).padStart(2, '0')}-01`), b = M.dayOf(m === 11 ? `${y + 1}-01-01` : `${y}-${String(m + 2).padStart(2, '0')}-01`) - 1; if (b > LAST) { done = true; break; } byM[m].push(P(b) / P(a - 1) - 1); } if (done) break; }
     const dec = byM[11], decMed = med(dec), decUp = dec.filter((x) => x > 0).length, all = byM.flat(), allMed = med(all), allUp = all.filter((x) => x > 0).length / all.length;
     const rank = byM.map((a, m) => ({ m, v: med(a) })).sort((a, b) => a.v - b.v).findIndex((x) => x.m === 11) + 1;
     const v = decMed < allMed && decUp / dec.length < 0.5 ? 'mostly' : decMed < allMed ? 'mixed' : 'no';
     const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     L.push({ slug: 'is-december-a-bad-month-for-bitcoin', claim: 'December is a bad month for bitcoin',
-      v, answer: (l) => T(l, `Since 2011 bitcoin rose in ${decUp} of ${dec.length} Decembers, with a median change of ${sgn(decMed)}, against ${sgn(allMed)} for all months.`) + ' ' + T(l, `That makes December the ${['', 'weakest', 'second weakest', 'third weakest'][rank] || `number ${rank} from the bottom`} month by its median, from only ${dec.length} examples.`),
+      v, answer: (l) => T(l, `Since 2012 bitcoin rose in ${decUp} of ${dec.length} Decembers, with a median change of ${sgn(decMed)}, against ${sgn(allMed)} for all months.`) + ' ' + T(l, `That makes December the ${['', 'weakest', 'second weakest', 'third weakest'][rank] || `number ${rank} from the bottom`} month by its median, from only ${dec.length} examples.`),
       body: (l) => `<div style="overflow-x:auto"><table><thead><tr><th>${esc(T(l, 'Month'))}</th><th>${esc(T(l, 'Median change'))}</th><th>${esc(T(l, 'Years up'))}</th></tr></thead><tbody>${byM.map((a, m) => `<tr><td>${esc(T(l, MON[m]))}</td><td>${esc(sgn(med(a)))}</td><td>${a.filter((x) => x > 0).length}/${a.length}</td></tr>`).join('')}</tbody></table></div>
 <p>${esc(T(l, `Across all months, bitcoin rose in ${pc(allUp)} of them. Month-of-year patterns rest on about fifteen examples each, so one wild year moves them a lot.`))}</p>`,
-      og: (l) => ({ big: sgn(decMed), bigLabel: T(l, 'median December change since 2011'), chart: ptsFor(LAST - 3 * 365, LAST, null) }) });
+      og: (l) => ({ big: sgn(decMed), bigLabel: T(l, 'median December change since 2012'), chart: ptsFor(LAST - 3 * 365, LAST, null) }) });
   }
 
   // 3) inflation hedge (needs the US data)

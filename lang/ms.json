@@ -1755,5 +1755,13 @@
 "Money supply (M{0}), yearly change": "Bekalan wang (M{0}), perubahan tahunan",
 "Mining power is worked out from the blockchain’s own difficulty changes, as an average over each two-week stretch, up to {0}.": "Kuasa perlombongan dikira daripada perubahan kesukaran rantaian blok itu sendiri, sebagai purata bagi setiap tempoh dua minggu, sehingga {0}.",
 "My bitcoin {0}": "Bitcoin saya {0}",
-"bitcoin itself in {0}": "bitcoin sendiri pada {0}"
+"bitcoin itself in {0}": "bitcoin sendiri pada {0}",
+"Prices are daily closes in US dollars from Bitstamp. Past patterns are not promises.": "Harga ialah harga tutup harian dalam dolar AS daripada Bitstamp. Corak lalu bukan janji.",
+"Prices are daily closes in US dollars from Bitstamp, updated every Sunday. Past patterns are not promises.": "Harga ialah harga tutup harian dalam dolar AS daripada Bitstamp, dikemas kini setiap Ahad. Corak lalu bukan janji.",
+"Block dates are estimates until the block is mined. Prices are daily closes in US dollars from Bitstamp, updated every Sunday.": "Tarikh blok ialah anggaran sehingga blok dilombong. Harga ialah harga tutup harian dalam dolar AS daripada Bitstamp, dikemas kini setiap Ahad.",
+"Daily closes from Bitstamp minute data (CC BY-SA {0} and CC BY {1}) since {2} January {3} refreshed every Sunday. Live prices from CoinGecko or Coinbase, network data from mempool.space, exchange rates from the European Central Bank through Frankfurter. Each event links to its own source.": "Harga tutup harian daripada data minit Bitstamp (CC BY-SA {0} dan CC BY {1}) sejak {2} Januari {3} dikemas kini setiap Ahad. Harga langsung daripada CoinGecko atau Coinbase, data rangkaian daripada mempool.space, kadar pertukaran daripada Bank Pusat Eropah melalui Frankfurter. Setiap peristiwa dipautkan ke sumbernya sendiri.",
+"Prices are daily closes in US dollars from Bitstamp, updated every Sunday. Nothing here rates any person or firm beyond these calls.": "Harga ialah harga tutup harian dalam dolar AS daripada Bitstamp, dikemas kini setiap Ahad. Tiada apa di sini menilai mana-mana orang atau firma selain ramalan ini.",
+"Pick a birthday, a wedding or any day since {0} January {1} to see what bitcoin cost then and what was going on. Nothing you type here leaves this device.": "Pilih hari jadi, hari perkahwinan atau mana-mana hari sejak {0} Januari {1} untuk melihat harga bitcoin ketika itu dan apa yang berlaku. Apa yang anda taip di sini tidak meninggalkan peranti ini.",
+"Prices: daily closes in US dollars since {0}, from Bitstamp minute data:": "Harga: harga tutup harian dalam dolar AS sejak {0}, daripada data minit Bitstamp:",
+"The first close in this site’s data is {0}, on {1}.": "Harga tutup pertama dalam data laman ini ialah {0}, pada {1}."
 }

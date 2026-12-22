@@ -4,634 +4,634 @@
   "updated": "every Sunday",
   "source": "https://bitcoin.kheai.com/",
   "docs": "https://bitcoin.kheai.com/api/",
-  "note": "A study of past patterns from daily closes since July 2010, the halving cycles and market events. Not financial advice. Ranges are 80% ranges: the real price has landed outside them about one time in five."
+  "note": "A study of past patterns from daily closes since January 2012, the halving cycles and market events. Not financial advice. Ranges are 80% ranges: the real price has landed outside them about one time in five."
  },
  "about": "The blend of three models, week by week for two years, as an 80% range and its middle.",
  "fromPrice": 47044,
  "path": [
   {
    "date": "2026-12-26",
-   "low": 42456,
-   "middle": 47530,
-   "high": 53626
+   "low": 42844,
+   "middle": 47473,
+   "high": 53012
   },
   {
    "date": "2027-01-02",
-   "low": 40783,
-   "middle": 47931,
-   "high": 56787
+   "low": 41274,
+   "middle": 47817,
+   "high": 55845
   },
   {
    "date": "2027-01-09",
-   "low": 39699,
-   "middle": 48483,
-   "high": 60380
+   "low": 40250,
+   "middle": 48312,
+   "high": 59136
   },
   {
    "date": "2027-01-16",
-   "low": 39794,
-   "middle": 50183,
-   "high": 64582
+   "low": 40396,
+   "middle": 49951,
+   "high": 63032
   },
   {
    "date": "2027-01-23",
-   "low": 38807,
-   "middle": 50762,
-   "high": 67091
+   "low": 39430,
+   "middle": 50472,
+   "high": 65280
   },
   {
    "date": "2027-01-30",
-   "low": 38343,
-   "middle": 51530,
-   "high": 70205
+   "low": 38982,
+   "middle": 51181,
+   "high": 68122
   },
   {
    "date": "2027-02-06",
-   "low": 37633,
-   "middle": 51854,
-   "high": 71919
+   "low": 38277,
+   "middle": 51450,
+   "high": 69610
   },
   {
    "date": "2027-02-13",
-   "low": 37721,
-   "middle": 52983,
-   "high": 75083
+   "low": 38378,
+   "middle": 52516,
+   "high": 72504
   },
   {
    "date": "2027-02-20",
-   "low": 38134,
-   "middle": 54659,
-   "high": 79157
+   "low": 38805,
+   "middle": 54124,
+   "high": 76275
   },
   {
    "date": "2027-02-27",
-   "low": 38307,
-   "middle": 55306,
-   "high": 81526
+   "low": 38982,
+   "middle": 54712,
+   "high": 78402
   },
   {
    "date": "2027-03-06",
-   "low": 38665,
-   "middle": 56734,
-   "high": 85250
+   "low": 39346,
+   "middle": 56072,
+   "high": 81831
   },
   {
    "date": "2027-03-13",
-   "low": 38804,
-   "middle": 57504,
-   "high": 88240
+   "low": 39484,
+   "middle": 56781,
+   "high": 84553
   },
   {
    "date": "2027-03-20",
-   "low": 38037,
-   "middle": 57556,
-   "high": 89468
+   "low": 38697,
+   "middle": 56781,
+   "high": 85589
   },
   {
    "date": "2027-03-27",
-   "low": 38722,
-   "middle": 58687,
-   "high": 92869
+   "low": 39387,
+   "middle": 57847,
+   "high": 88707
   },
   {
    "date": "2027-04-03",
-   "low": 38549,
-   "middle": 58665,
-   "high": 94857
+   "low": 39201,
+   "middle": 57776,
+   "high": 90474
   },
   {
    "date": "2027-04-10",
-   "low": 38703,
-   "middle": 59382,
-   "high": 97100
+   "low": 39347,
+   "middle": 58434,
+   "high": 92487
   },
   {
    "date": "2027-04-17",
-   "low": 38445,
-   "middle": 59757,
-   "high": 98469
+   "low": 39072,
+   "middle": 58756,
+   "high": 93668
   },
   {
    "date": "2027-04-24",
-   "low": 37979,
-   "middle": 60130,
-   "high": 99725
+   "low": 38584,
+   "middle": 59076,
+   "high": 94747
   },
   {
    "date": "2027-05-01",
-   "low": 37460,
-   "middle": 60440,
-   "high": 100577
+   "low": 38043,
+   "middle": 59334,
+   "high": 95446
   },
   {
    "date": "2027-05-08",
-   "low": 37620,
-   "middle": 61490,
-   "high": 102481
+   "low": 38190,
+   "middle": 60320,
+   "high": 97146
   },
   {
    "date": "2027-05-15",
-   "low": 36567,
-   "middle": 61366,
-   "high": 101734
+   "low": 37106,
+   "middle": 60155,
+   "high": 96338
   },
   {
    "date": "2027-05-22",
-   "low": 36289,
-   "middle": 62005,
-   "high": 102972
+   "low": 36808,
+   "middle": 60738,
+   "high": 97415
   },
   {
    "date": "2027-05-29",
-   "low": 36514,
-   "middle": 62898,
-   "high": 104734
+   "low": 37020,
+   "middle": 61571,
+   "high": 98989
   },
   {
    "date": "2027-06-05",
-   "low": 37463,
-   "middle": 65140,
-   "high": 108583
+   "low": 37965,
+   "middle": 63722,
+   "high": 102535
   },
   {
    "date": "2027-06-12",
-   "low": 37156,
-   "middle": 65363,
-   "high": 108891
+   "low": 37637,
+   "middle": 63899,
+   "high": 102740
   },
   {
    "date": "2027-06-19",
-   "low": 36857,
-   "middle": 66619,
-   "high": 110684
+   "low": 37316,
+   "middle": 65086,
+   "high": 104349
   },
   {
    "date": "2027-06-26",
-   "low": 36561,
-   "middle": 67135,
-   "high": 112938
+   "low": 36998,
+   "middle": 65550,
+   "high": 106393
   },
   {
    "date": "2027-07-03",
-   "low": 36154,
-   "middle": 67303,
-   "high": 114401
+   "low": 36569,
+   "middle": 65674,
+   "high": 107695
   },
   {
    "date": "2027-07-10",
-   "low": 34923,
-   "middle": 66531,
-   "high": 113751
+   "low": 35306,
+   "middle": 64883,
+   "high": 107010
   },
   {
    "date": "2027-07-17",
-   "low": 34530,
-   "middle": 67110,
-   "high": 114320
+   "low": 34891,
+   "middle": 65410,
+   "high": 107476
   },
   {
    "date": "2027-07-24",
-   "low": 34556,
-   "middle": 67750,
-   "high": 115321
+   "low": 34901,
+   "middle": 65997,
+   "high": 108352
   },
   {
    "date": "2027-07-31",
-   "low": 34318,
-   "middle": 67884,
-   "high": 115542
+   "low": 34643,
+   "middle": 66093,
+   "high": 108497
   },
   {
    "date": "2027-08-07",
-   "low": 34083,
-   "middle": 68317,
-   "high": 116108
+   "low": 34389,
+   "middle": 66480,
+   "high": 108969
   },
   {
    "date": "2027-08-14",
-   "low": 34004,
-   "middle": 69115,
-   "high": 117315
+   "low": 34292,
+   "middle": 67222,
+   "high": 110044
   },
   {
    "date": "2027-08-21",
-   "low": 33772,
-   "middle": 69273,
-   "high": 118621
+   "low": 34041,
+   "middle": 67343,
+   "high": 111216
   },
   {
    "date": "2027-08-28",
-   "low": 34088,
-   "middle": 71009,
-   "high": 122555
+   "low": 34343,
+   "middle": 68998,
+   "high": 114851
   },
   {
    "date": "2027-09-04",
-   "low": 33552,
-   "middle": 70641,
-   "high": 122973
+   "low": 33786,
+   "middle": 68608,
+   "high": 115192
   },
   {
    "date": "2027-09-11",
-   "low": 33460,
-   "middle": 71333,
-   "high": 125560
+   "low": 33678,
+   "middle": 69249,
+   "high": 117568
   },
   {
    "date": "2027-09-18",
-   "low": 33337,
-   "middle": 71932,
-   "high": 128453
+   "low": 33537,
+   "middle": 69800,
+   "high": 120230
   },
   {
    "date": "2027-09-25",
-   "low": 32985,
-   "middle": 72178,
-   "high": 129651
+   "low": 33167,
+   "middle": 70009,
+   "high": 121308
   },
   {
    "date": "2027-10-02",
-   "low": 33015,
-   "middle": 72761,
-   "high": 131859
+   "low": 33181,
+   "middle": 70545,
+   "high": 123332
   },
   {
    "date": "2027-10-09",
-   "low": 33134,
-   "middle": 73619,
-   "high": 133408
+   "low": 33285,
+   "middle": 71350,
+   "high": 124741
   },
   {
    "date": "2027-10-16",
-   "low": 32969,
-   "middle": 74080,
-   "high": 135731
+   "low": 33103,
+   "middle": 71768,
+   "high": 126875
   },
   {
    "date": "2027-10-23",
-   "low": 32730,
-   "middle": 74758,
-   "high": 139910
+   "low": 32848,
+   "middle": 72398,
+   "high": 130745
   },
   {
    "date": "2027-10-30",
-   "low": 33006,
-   "middle": 76060,
-   "high": 143978
+   "low": 33109,
+   "middle": 73633,
+   "high": 134511
   },
   {
    "date": "2027-11-06",
-   "low": 32735,
-   "middle": 75530,
-   "high": 143469
+   "low": 32823,
+   "middle": 73093,
+   "high": 134004
   },
   {
    "date": "2027-11-13",
-   "low": 33277,
-   "middle": 76762,
-   "high": 147183
+   "low": 33351,
+   "middle": 74261,
+   "high": 137442
   },
   {
    "date": "2027-11-20",
-   "low": 33813,
-   "middle": 77532,
-   "high": 150140
+   "low": 33873,
+   "middle": 74981,
+   "high": 140174
   },
   {
    "date": "2027-11-27",
-   "low": 33895,
-   "middle": 78025,
-   "high": 151428
+   "low": 33940,
+   "middle": 75434,
+   "high": 141349
   },
   {
    "date": "2027-12-04",
-   "low": 33912,
-   "middle": 78430,
-   "high": 153017
+   "low": 33943,
+   "middle": 75803,
+   "high": 142806
   },
   {
    "date": "2027-12-11",
-   "low": 33581,
-   "middle": 78007,
-   "high": 152078
+   "low": 33597,
+   "middle": 75371,
+   "high": 141907
   },
   {
    "date": "2027-12-18",
-   "low": 34098,
-   "middle": 78858,
-   "high": 155829
+   "low": 34100,
+   "middle": 76173,
+   "high": 145386
   },
   {
    "date": "2027-12-25",
-   "low": 32278,
-   "middle": 76076,
-   "high": 149706
+   "low": 32267,
+   "middle": 73465,
+   "high": 139654
   },
   {
    "date": "2028-01-01",
-   "low": 32420,
-   "middle": 76945,
-   "high": 152499
+   "low": 32395,
+   "middle": 74284,
+   "high": 142242
   },
   {
    "date": "2028-01-08",
-   "low": 32603,
-   "middle": 77468,
-   "high": 154558
+   "low": 32565,
+   "middle": 74769,
+   "high": 144147
   },
   {
    "date": "2028-01-15",
-   "low": 33002,
-   "middle": 78835,
-   "high": 157761
+   "low": 32950,
+   "middle": 76070,
+   "high": 147120
   },
   {
    "date": "2028-01-22",
-   "low": 33176,
-   "middle": 79441,
-   "high": 159331
+   "low": 33112,
+   "middle": 76638,
+   "high": 148572
   },
   {
    "date": "2028-01-29",
-   "low": 33474,
-   "middle": 80364,
-   "high": 162844
+   "low": 33396,
+   "middle": 77510,
+   "high": 151836
   },
   {
    "date": "2028-02-05",
-   "low": 33621,
-   "middle": 81333,
-   "high": 165506
+   "low": 33530,
+   "middle": 78428,
+   "high": 154308
   },
   {
    "date": "2028-02-12",
-   "low": 34570,
-   "middle": 84027,
-   "high": 170837
+   "low": 34464,
+   "middle": 81008,
+   "high": 159269
   },
   {
    "date": "2028-02-19",
-   "low": 34799,
-   "middle": 85320,
-   "high": 173870
+   "low": 34680,
+   "middle": 82238,
+   "high": 162090
   },
   {
    "date": "2028-02-26",
-   "low": 34754,
-   "middle": 85570,
-   "high": 176006
+   "low": 34622,
+   "middle": 82463,
+   "high": 164076
   },
   {
    "date": "2028-03-04",
-   "low": 34818,
-   "middle": 85824,
-   "high": 179068
+   "low": 34674,
+   "middle": 82692,
+   "high": 166926
   },
   {
    "date": "2028-03-11",
-   "low": 35099,
-   "middle": 86299,
-   "high": 183314
+   "low": 34942,
+   "middle": 83135,
+   "high": 170881
   },
   {
    "date": "2028-03-18",
-   "low": 35538,
-   "middle": 86890,
-   "high": 186321
+   "low": 35368,
+   "middle": 83689,
+   "high": 173682
   },
   {
    "date": "2028-03-25",
-   "low": 35236,
-   "middle": 87146,
-   "high": 188897
+   "low": 35055,
+   "middle": 83923,
+   "high": 176084
   },
   {
    "date": "2028-04-01",
-   "low": 35072,
-   "middle": 87552,
-   "high": 190268
+   "low": 34881,
+   "middle": 84300,
+   "high": 177363
   },
   {
    "date": "2028-04-08",
-   "low": 34853,
-   "middle": 87822,
-   "high": 191174
+   "low": 34652,
+   "middle": 84547,
+   "high": 178210
   },
   {
    "date": "2028-04-15",
-   "low": 33921,
-   "middle": 89179,
-   "high": 195502
+   "low": 33716,
+   "middle": 85841,
+   "high": 182249
   },
   {
    "date": "2028-04-22",
-   "low": 34237,
-   "middle": 89929,
-   "high": 197856
+   "low": 34019,
+   "middle": 86551,
+   "high": 184449
   },
   {
    "date": "2028-04-29",
-   "low": 33934,
-   "middle": 90205,
-   "high": 198555
+   "low": 33708,
+   "middle": 86806,
+   "high": 185106
   },
   {
    "date": "2028-05-06",
-   "low": 33815,
-   "middle": 90608,
-   "high": 202065
+   "low": 33580,
+   "middle": 87183,
+   "high": 188387
   },
   {
    "date": "2028-05-13",
-   "low": 35203,
-   "middle": 92521,
-   "high": 208522
+   "low": 34949,
+   "middle": 89013,
+   "high": 194416
   },
   {
    "date": "2028-05-20",
-   "low": 35036,
-   "middle": 92559,
-   "high": 210246
+   "low": 34773,
+   "middle": 89040,
+   "high": 196034
   },
   {
    "date": "2028-05-27",
-   "low": 34950,
-   "middle": 92396,
-   "high": 213918
+   "low": 34678,
+   "middle": 88874,
+   "high": 199469
   },
   {
    "date": "2028-06-03",
-   "low": 34896,
-   "middle": 91831,
-   "high": 215832
+   "low": 34616,
+   "middle": 88322,
+   "high": 201267
   },
   {
    "date": "2028-06-10",
-   "low": 35424,
-   "middle": 91071,
-   "high": 217257
+   "low": 35131,
+   "middle": 87583,
+   "high": 202610
   },
   {
    "date": "2028-06-17",
-   "low": 35470,
-   "middle": 89453,
-   "high": 214294
+   "low": 35167,
+   "middle": 86019,
+   "high": 199861
   },
   {
    "date": "2028-06-24",
-   "low": 36005,
-   "middle": 90138,
-   "high": 216222
+   "low": 35689,
+   "middle": 86671,
+   "high": 201676
   },
   {
    "date": "2028-07-01",
-   "low": 36952,
-   "middle": 90925,
-   "high": 219420
+   "low": 36619,
+   "middle": 87420,
+   "high": 204676
   },
   {
    "date": "2028-07-08",
-   "low": 37310,
-   "middle": 91300,
-   "high": 218569
+   "low": 36965,
+   "middle": 87775,
+   "high": 203899
   },
   {
    "date": "2028-07-15",
-   "low": 37674,
-   "middle": 91025,
-   "high": 220023
+   "low": 37317,
+   "middle": 87504,
+   "high": 205275
   },
   {
    "date": "2028-07-22",
-   "low": 37900,
-   "middle": 91788,
-   "high": 224563
+   "low": 37533,
+   "middle": 88233,
+   "high": 209531
   },
   {
    "date": "2028-07-29",
-   "low": 38784,
-   "middle": 91338,
-   "high": 227486
+   "low": 38400,
+   "middle": 87795,
+   "high": 212279
   },
   {
    "date": "2028-08-05",
-   "low": 39593,
-   "middle": 92969,
-   "high": 233869
+   "low": 39193,
+   "middle": 89358,
+   "high": 218258
   },
   {
    "date": "2028-08-12",
-   "low": 39586,
-   "middle": 93820,
-   "high": 236390
+   "low": 39178,
+   "middle": 90171,
+   "high": 220634
   },
   {
    "date": "2028-08-19",
-   "low": 40002,
-   "middle": 94680,
-   "high": 241080
+   "low": 39582,
+   "middle": 90994,
+   "high": 225036
   },
   {
    "date": "2028-08-26",
-   "low": 39874,
-   "middle": 95695,
-   "high": 245236
+   "low": 39448,
+   "middle": 91967,
+   "high": 228941
   },
   {
    "date": "2028-09-02",
-   "low": 40447,
-   "middle": 97593,
-   "high": 252369
+   "low": 40007,
+   "middle": 93787,
+   "high": 235628
   },
   {
    "date": "2028-09-09",
-   "low": 40083,
-   "middle": 96939,
-   "high": 251751
+   "low": 39640,
+   "middle": 93156,
+   "high": 235079
   },
   {
    "date": "2028-09-16",
-   "low": 40703,
-   "middle": 97569,
-   "high": 256514
+   "low": 40246,
+   "middle": 93759,
+   "high": 239555
   },
   {
    "date": "2028-09-23",
-   "low": 40587,
-   "middle": 97603,
-   "high": 257591
+   "low": 40125,
+   "middle": 93789,
+   "high": 240591
   },
   {
    "date": "2028-09-30",
-   "low": 41526,
-   "middle": 100522,
-   "high": 268827
+   "low": 41047,
+   "middle": 96592,
+   "high": 251118
   },
   {
    "date": "2028-10-07",
-   "low": 41749,
-   "middle": 101479,
-   "high": 275428
+   "low": 41261,
+   "middle": 97511,
+   "high": 257317
   },
   {
    "date": "2028-10-14",
-   "low": 41743,
-   "middle": 104478,
-   "high": 288728
+   "low": 41248,
+   "middle": 100391,
+   "high": 269777
   },
   {
    "date": "2028-10-21",
-   "low": 42737,
-   "middle": 107623,
-   "high": 299554
+   "low": 42224,
+   "middle": 103412,
+   "high": 279930
   },
   {
    "date": "2028-10-28",
-   "low": 41733,
-   "middle": 106321,
-   "high": 297953
+   "low": 41226,
+   "middle": 102161,
+   "high": 278471
   },
   {
    "date": "2028-11-04",
-   "low": 41347,
-   "middle": 105019,
-   "high": 297034
+   "low": 40839,
+   "middle": 100909,
+   "high": 277650
   },
   {
    "date": "2028-11-11",
-   "low": 42602,
-   "middle": 105912,
-   "high": 301341
+   "low": 42074,
+   "middle": 101768,
+   "high": 281715
   },
   {
    "date": "2028-11-18",
-   "low": 43608,
-   "middle": 108323,
-   "high": 309362
+   "low": 43061,
+   "middle": 104085,
+   "high": 289254
   },
   {
    "date": "2028-11-25",
-   "low": 45023,
-   "middle": 111876,
-   "high": 317123
+   "low": 44452,
+   "middle": 107500,
+   "high": 296552
   },
   {
    "date": "2028-12-02",
-   "low": 45660,
-   "middle": 116440,
-   "high": 322940
+   "low": 45077,
+   "middle": 111886,
+   "high": 302035
   },
   {
    "date": "2028-12-09",
-   "low": 45443,
-   "middle": 114565,
-   "high": 316247
+   "low": 44857,
+   "middle": 110086,
+   "high": 295818
   },
   {
    "date": "2028-12-16",
-   "low": 46114,
-   "middle": 116024,
-   "high": 321221
+   "low": 45515,
+   "middle": 111490,
+   "high": 300515
   }
  ]
 }

@@ -7,7 +7,7 @@ module.exports = function api(c) {
   const iso = M.isoOf, r0 = (v) => Math.round(v), lin = (lv) => Math.round(Math.pow(10, lv));
   let athD = S.day0; for (let x = S.day0; x <= LAST; x++) if (S.at(x) > S.at(athD)) athD = x;
   const H = M.HALVINGS, k = M.cycleOf(LAST), next = H[k + 1];
-  const note = 'A study of past patterns from daily closes since July 2010, the halving cycles and market events. Not financial advice. Ranges are 80% ranges: the real price has landed outside them about one time in five.';
+  const note = 'A study of past patterns from daily closes since January 2012, the halving cycles and market events. Not financial advice. Ranges are 80% ranges: the real price has landed outside them about one time in five.';
   const meta = { asOf: iso(LAST), updated: 'every Sunday', source: SITE, docs: SITE + 'api/', note };
   const write = (name, obj) => fs.writeFileSync(path.join(dir, name), JSON.stringify({ meta, ...obj }, null, 1) + '\n');
   const fc = (h) => { const f = M.forecast(S, LAST, h, 0.6); const one = (a) => (a ? { low: lin(a.lo), middle: lin(a.mid), high: lin(a.hi) } : null);
@@ -29,7 +29,7 @@ module.exports = function api(c) {
   write('events.json', { about: 'Dated market events and bitcoin\u2019s price change 30 and 90 days later, in percent.', events: EV.map((e) => { const d = M.dayOf(e.date); return { date: e.date, title: e.title, kind: e.cat || null, direction: e.dir || null, note: e.note || null, priceUsd: d <= LAST ? r0(P(d)) : null, after30DaysPct: later(d, 30), after90DaysPct: later(d, 90), source: e.src || null, page: e.slug ? SITE + 'event/' + e.slug + '.html' : null }; }) });
   const spec = {
     openapi: '3.1.0',
-    info: { title: 'Bitcoin price outlook API', version: '1.0.0', description: 'Free, read-only JSON from bitcoin.kheai.com, rebuilt every Sunday from daily closes since 2010. ' + note, contact: { url: 'https://kheai.com/' } },
+    info: { title: 'Bitcoin price outlook API', version: '1.0.0', description: 'Free, read-only JSON from bitcoin.kheai.com, rebuilt every Sunday from daily closes since 2012. ' + note, contact: { url: 'https://kheai.com/' } },
     servers: [{ url: SITE + 'api/v1' }],
     paths: Object.fromEntries([['latest.json', 'Price, record, halving countdown and the forecast at 3, 6, 12 and 24 months'], ['odds.json', 'Chance of closing above round prices at quarter ends'], ['forecast.json', 'The blend forecast week by week for two years'], ['events.json', 'Dated events with the price 30 and 90 days later']].map(([p, s]) => [`/${p}`, { get: { summary: s, operationId: p.replace('.json', ''), responses: { 200: { description: 'JSON', content: { 'application/json': {} } } } } }])),
   };

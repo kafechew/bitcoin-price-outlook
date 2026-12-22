@@ -24,14 +24,14 @@ const cyc = []; for (let k = 1; k <= 4; k++) { const hd = M.HALVINGS[k].day, end
 const past = cyc.slice(0, 3), cur = cyc[3];
 const lowDays = past.map((c) => c.tr - c.pk), lowFall = past.map((c) => 1 - P(c.tr) / P(c.pk));
 const fxNow = RMI.fx[RMI.fxLast], plate = RMI.plate[String(+M.isoOf(LAST).slice(0, 4))] || 3.7, sats = plate / (p * fxNow) * 1e8;
-const y2011 = (() => { let s = 0, n = 0; for (let d = M.dayOf('2011-01-01'); d <= M.dayOf('2011-12-31'); d++) { s += P(d); n++; } const fx = Object.entries(RMI.fx).filter(([k]) => k.startsWith('2011-')).map(([, v]) => v); return RMI.plate['2011'] / (s / n * fx.reduce((a, b) => a + b) / fx.length) * 1e8; })();
+const y2012 = (() => { let s = 0, n = 0; for (let d = M.dayOf('2012-01-01'); d <= M.dayOf('2012-12-31'); d++) { s += P(d); n++; } const fx = Object.entries(RMI.fx).filter(([k]) => k.startsWith('2012-')).map(([, v]) => v); return RMI.plate['2012'] / (s / n * fx.reduce((a, b) => a + b) / fx.length) * 1e8; })();
 const b365 = BT.horizons['365'], b90 = BT.horizons['90'];
 const measured = EV.map((e) => { const d = M.dayOf(e.date); return d + 30 <= LAST ? { ...e, m: P(d + 30) / P(d) - 1 } : null; }).filter(Boolean).sort((a, b) => Math.abs(b.m) - Math.abs(a.m)).slice(0, 6);
 const asof = fmt(LAST);
 // headline (same wording as the app's headline(), at the last close, in US dollars)
 const answer = `Most likely in a year: <b>${Q(f1.lo)} to ${Q(f1.hi)}</b>, middle ${Q(f1.mid)}.`;
 const lead = `Bitcoin is ${usd(p)}, ${pc(1 - p / P(ath))} below its record, on day ${now} after the April 2024 halving. By this day each earlier cycle had already made its low, but three cycles are a thin basis, and the track record below shows how wide the misses can be.`;
-const figs = [[usd(p), `Close on ${asof}`, true], [`\u2212${pc(1 - p / P(ath))}`, `Below the ${usd(P(ath))} record of ${fmt(ath)}`], [`Day ${now}`, 'Since the 20 Apr 2024 halving'], [`${toNext} days`, 'To the next halving, about Apr 2028'], [usd(Math.pow(10, pl.trend(LAST))), `Long-run trend; the price is further below it than on ${Math.round((1 - pl.resPct) * 100)}% of past days`]]
+const figs = [[usd(p), `Close on ${asof}`, true], [`\u2212${pc(1 - p / P(ath))}`, `Below the ${usd(P(ath))} record of ${fmt(ath)}`], [`Day ${now}`, 'Since the 20 Apr 2024 halving'], [`${toNext} days`, 'To the next halving, about Apr 2028'], [usd(Math.pow(10, pl.trend(LAST))), `Long-run trend; the price is further below it than on ${(1 - pl.resPct) * 100 >= 99.5 ? ((1 - pl.resPct) * 100).toFixed(1) : Math.round((1 - pl.resPct) * 100)}% of past days`]]
   .map(([b, t, a]) => `<div class="fig"><b${a ? ' class="acc"' : ''}>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
 // questions and answers
 const QA = [
@@ -41,7 +41,7 @@ const QA = [
   ['Has bitcoin hit bottom yet?', [`No one can know that in advance.`, `The last three bear markets bottomed ${Math.min(...lowDays)} to ${Math.max(...lowDays)} days after the peak, ${pc(Math.min(...lowFall))} to ${pc(Math.max(...lowFall))} below it.`, `This fall had lasted ${LAST - cur.pk} days on ${asof}, and its worst close so far was ${usd(P(cur.tr))} on ${fmt(cur.tr)}, ${pc(1 - P(cur.tr) / P(cur.pk))} below the peak. It has run longer than past bear markets but not as deep, and three examples can't settle which way it goes.`]],
   ['How much is one bitcoin in ringgit?', [`At the close on ${asof}, one bitcoin was about ${rm(p * fxNow)}, at ${fxNow.toFixed(2)} ringgit per US dollar (the average for ${fmt(M.dayOf(RMI.fxLast + '-01')).replace(/^1 /, '')}).`, 'The live page shows today\u2019s price in ringgit with the RM button.']],
   ['How accurate are bitcoin price predictions?', [`For one to three months ahead, none of this app's models beat simply assuming the price stays the same: the typical three-month miss was ${Math.round(b90.naive.medianMissPct)}% for "no change" and ${Math.round(b90.bl.medianMissPct)}% for the blend.`, `At one year the models help: the best typical miss was ${Math.round(Math.min(b365.pl.medianMissPct, b365.ca.medianMissPct))}%, against ${Math.round(b365.naive.medianMissPct)}% for "no change". Even then, missing by half the price is normal.`]],
-  ['How many sats is a plate of nasi lemak?', [`About ${Math.round(sats).toLocaleString('en-US')} sats (hundred-millionths of a bitcoin) for a ${'RM' + plate.toFixed(2)} plate at the close on ${asof}.`, `In 2011 the same plate took about ${Math.round(y2011).toLocaleString('en-US')} sats at that year's average price.`]],
+  ['How many sats is a plate of nasi lemak?', [`About ${Math.round(sats).toLocaleString('en-US')} sats (hundred-millionths of a bitcoin) for a ${'RM' + plate.toFixed(2)} plate at the close on ${asof}.`, `In 2012 the same plate took about ${Math.round(y2012).toLocaleString('en-US')} sats at that year's average price.`]],
   ['Which events moved the bitcoin price most?', measured.map((e) => [e.title, `(${fmt(M.dayOf(e.date))}): the price was ${e.m >= 0 ? 'up' : 'down'} ${pc(Math.abs(e.m))} after 30 days.`])],
 ];
 const faq = `<h2>Questions people ask</h2>\n    <p class="sub">Answers use the daily close of ${asof} and update every Sunday. Past patterns are not promises, and nothing here is financial advice.</p>\n` +
@@ -72,7 +72,7 @@ function ldFor(html, l) {
     { '@type': 'WebSite', '@id': SITE + '#site', name: 'Bitcoin price outlook', url: SITE, inLanguage: ['en', 'ms', 'zh-Hans'], publisher: { '@id': pub['@id'] } },
     pub,
     { '@type': 'WebApplication', name: 'Bitcoin price outlook', url, inLanguage: lang, description: desc, applicationCategory: 'FinanceApplication', operatingSystem: 'Any (web browser)', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, dateModified: M.isoOf(LAST), author: { '@id': pub['@id'] }, publisher: { '@id': pub['@id'] }, image: SITE + (l === 'en' ? 'og.png' : `og-${l}.png`) },
-    { '@type': 'Dataset', name: 'Bitcoin daily closing price in US dollars, since 2010', description: 'One closing price per day from July 2010, used by the app\u2019s models and refreshed every Sunday. Coin Metrics data for 2010 and 2011 (CC BY-NC 4.0), Bitstamp from 2012 (CC BY-SA 4.0).', url: SITE + 'data/btc_daily.csv', creditText: 'Coin Metrics (CC BY-NC 4.0) for 2010 and 2011; from 2012 Zielak (mczielinski), Bitcoin Historical Data, Kaggle (CC BY-SA 4.0) and Bitstamp BTC/USD minute data, github.com/ff137/bitstamp-btcusd-minute-data (CC BY 4.0)', license: 'https://creativecommons.org/licenses/by-sa/4.0/', isAccessibleForFree: true, creator: { '@id': pub['@id'] }, temporalCoverage: `2010-07-18/${M.isoOf(LAST)}`, dateModified: M.isoOf(LAST), distribution: { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: SITE + 'data/btc_daily.csv' } },
+    { '@type': 'Dataset', name: 'Bitcoin daily closing price in US dollars, since 2012', description: 'One closing price per day from January 2012, from Bitstamp (CC BY-SA 4.0), used by the app\u2019s models and refreshed every Sunday.', url: SITE + 'data/btc_daily.csv', creditText: 'Zielak (mczielinski), Bitcoin Historical Data, Kaggle (CC BY-SA 4.0) and Bitstamp BTC/USD minute data, github.com/ff137/bitstamp-btcusd-minute-data (CC BY 4.0)', license: 'https://creativecommons.org/licenses/by-sa/4.0/', isAccessibleForFree: true, creator: { '@id': pub['@id'] }, temporalCoverage: `${M.isoOf(S.day0)}/${M.isoOf(LAST)}`, dateModified: M.isoOf(LAST), distribution: { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: SITE + 'data/btc_daily.csv' } },
   ];
   if (qa.length) g.push({ '@type': 'FAQPage', url, inLanguage: lang, mainEntity: qa });
   return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': g }).replace(/</g, '\\u003c')}</script>`;
@@ -100,7 +100,7 @@ require(path.join(R, 'build/api.js'))({ R, S, M, P, LAST, EV: PG.EVS, SITE });
 // llms.txt: a short plain-text map of the site for AI tools, with this week's answers
 fs.writeFileSync(path.join(R, 'llms.txt'), `# Bitcoin price outlook
 
-> An open forecast of where bitcoin's price may be in a year, from daily closes since July 2010, the four halving cycles and ${PG.EVS.length} dated market events. Updated every Sunday. It shows its own track record. It is a study of past patterns, not financial advice. Pages come in English, Malay (/ms/) and Chinese (/zh/).
+> An open forecast of where bitcoin's price may be in a year, from daily closes since January 2012, the four halving cycles and ${PG.EVS.length} dated market events. Updated every Sunday. It shows its own track record. It is a study of past patterns, not financial advice. Pages come in English, Malay (/ms/) and Chinese (/zh/).
 
 As of the close on ${asof}: bitcoin was ${usd(p)}. ${answer.replace(/<[^>]+>/g, '')}
 
@@ -114,7 +114,7 @@ As of the close on ${asof}: bitcoin was ${usd(p)}. ${answer.replace(/<[^>]+>/g, 
 - [All events](${SITE}event/): ${PG.EVS.length} events with the price 30 and 90 days later
 - [Weekly recaps](${SITE}week/)
 - [How it was made](${SITE}how-it-was-made.html): the models and the backtest
-- [Year by year](${SITE}year/): start, end, high, low and worst fall for every year since 2010
+- [Year by year](${SITE}year/): start, end, high, low and worst fall for every year since 2012
 - [Myth checks](${SITE}myth/): common claims tested against the data
 - [Famous predictions, scored](${SITE}calls/): well-known bitcoin price calls checked against what happened
 - [Bitcoin vs EPF, ASB and fixed deposits](${SITE}savings.html): RM1,000 in each, year by year since 2014
@@ -136,7 +136,7 @@ As of the close on ${asof}: bitcoin was ${usd(p)}. ${answer.replace(/<[^>]+>/g, 
 ` + (LIVE ? `- [Live odds](${LIVE}/odds?price=100000&date=2027-12-31): the chance for any price and date\n- MCP server (Streamable HTTP): ${LIVE}/mcp\n` : '') + `
 ## Data
 
-- [Daily closes in US dollars](${SITE}data/btc_daily.csv): Coin Metrics for 2010 and 2011 (CC BY-NC 4.0), Bitstamp from 2012 (CC BY-SA 4.0); see data/LICENSE-prices.md
+- [Daily closes in US dollars](${SITE}data/btc_daily.csv): Bitstamp, from 1 Jan 2012 (CC BY-SA 4.0); see data/LICENSE-prices.md
 - [Weekly feed](${SITE}feed.xml)
 `);
 const recaps = PG.recaps.map((r) => ({ file: r.rel, title: r.title }));

@@ -1,7 +1,7 @@
 {
   "name": "Bitcoin price outlook",
   "short_name": "BTC outlook",
-  "description": "Bitcoin price forecasts from daily prices since 2010, the halving cycles and major events, with their track record.",
+  "description": "Bitcoin price forecasts from daily prices since 2012, the halving cycles and major events, with their track record.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

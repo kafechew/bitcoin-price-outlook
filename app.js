@@ -148,7 +148,7 @@ let FC1 = null;
 function fc1() { if (!FC1 || FC1.last !== LAST) FC1 = { last: LAST, at: M.forecast(S, LAST, 365, st.damp).bl.at }; return FC1.at; }
 function stkAdd() {
   const d = $('sdate').value, paidV = $('spaid').value, btcV = $('sbtc').value, paid = +paidV, bIn = +btcV;
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || M.dayOf(d) < S.day0 || M.dayOf(d) > LAST) { $('smsg').textContent = `Pick a date between 18 Jul 2010 and ${fmtDate(M.isoOf(LAST))}.`; return; }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || M.dayOf(d) < S.day0 || M.dayOf(d) > LAST) { $('smsg').textContent = `Pick a date between ${fmtDate(M.isoOf(S.day0))} and ${fmtDate(M.isoOf(LAST))}.`; return; }
   if (!(paid > 0) && !(bIn > 0)) { $('smsg').textContent = 'Type what you paid, the bitcoin you got, or both.'; return; }
   if ((paidV !== '' && !(paid >= 0)) || (btcV !== '' && !(bIn >= 0))) { $('smsg').textContent = 'Use positive numbers only.'; return; }
   const pUsd = Math.pow(10, S.at(M.dayOf(d))), fx = fxOn(CUR.code, d);
@@ -238,7 +238,7 @@ function bigTick() {
 let ZOOM = null, MG = null, zRaf = 0;
 function baseView() {
   const h = horizon(), end = st.asOf + h;
-  const startIso = { all: '2010-07-18', 2016: '2016-01-01', 2020: '2020-01-01' }[st.z];
+  const startIso = { all: '2012-01-01', 2016: '2016-01-01', 2020: '2020-01-01' }[st.z];
   const d0 = startIso ? M.dayOf(startIso) : LAST - (st.z === '1y' ? 365 : 3 * 365);
   return [d0, Math.max(LAST, end) + Math.round((Math.max(LAST, end) - d0) * 0.02)];
 }
@@ -377,7 +377,7 @@ function headline() {
   $('answer').innerHTML = `Most likely in a year: <b>${esc(Q(f.bl.at.lo))} to ${esc(Q(f.bl.at.hi))}</b>, middle ${esc(Q(f.bl.at.mid))}.`;
   $('lead').textContent = `Bitcoin is ${money(p)}, ${Math.round((1 - p / P(ath)) * 100)}% below its record, on day ${now} after the April 2024 halving. By this day each earlier cycle had already made its low, but three cycles are a thin basis, and the track record below shows how wide the misses can be.`;
   const priceLabel = LIVE ? `Live, ${LIVE.when} · ${LIVE.src}` : `Close on ${fmtDate(M.isoOf(CLOSE))}`;
-  const figs = [[money(p), priceLabel, true, !!LIVE], [`−${Math.round((1 - p / P(ath)) * 100)}%`, `Below the ${money(P(ath))} record of ${fmtDate(M.isoOf(ath))}`], [`Day ${now}`, 'Since the 20 Apr 2024 halving'], [`${toNext} days`, 'To the next halving, about Apr 2028'], [money(Math.pow(10, pl.trend(LAST))), `Long-run trend; the price is further below it than on ${Math.round((1 - pl.resPct) * 100)}% of past days`]];
+  const figs = [[money(p), priceLabel, true, !!LIVE], [`−${Math.round((1 - p / P(ath)) * 100)}%`, `Below the ${money(P(ath))} record of ${fmtDate(M.isoOf(ath))}`], [`Day ${now}`, 'Since the 20 Apr 2024 halving'], [`${toNext} days`, 'To the next halving, about Apr 2028'], [money(Math.pow(10, pl.trend(LAST))), `Long-run trend; the price is further below it than on ${(1 - pl.resPct) * 100 >= 99.5 ? ((1 - pl.resPct) * 100).toFixed(1) : Math.round((1 - pl.resPct) * 100)}% of past days`]];
   $('figs').innerHTML = figs.map(([b, t, a, live]) => `<div class="fig"><b${a ? ' class="acc"' : ''}>${esc(b)}${live ? '<span class="live">LIVE</span>' : ''}</b><span>${esc(t)}</span></div>`).join('');
 }
 
@@ -850,7 +850,7 @@ function outlookCard() {
   }
 }
 
-// ----- History replay: 2010 to today on the main chart -----
+// ----- History replay: 2012 to today on the main chart -----
 let RP = null;
 // ----- Hear bitcoin's history: the replay as sound, pitch following the price (log scale) -----
 const SND = { on: false, ctx: null, osc: null, gain: null, lo: 0, hi: 1 };
@@ -875,12 +875,12 @@ function sndToggle() {
   replayStart();
 }
 
-// ----- Replay video: bitcoin since 2010 as a short vertical clip to share -----
+// ----- Replay video: bitcoin since 2012 as a short vertical clip to share -----
 let VID = false;
 function vidFrame(g, t, D) {
   const W = 720, H = 1280, prog = Math.min(1, t / D.grow), i = Math.max(1, Math.floor(prog * (D.xs.length - 1))), cur = D.xs[i];
   g.fillStyle = '#0b0b0b'; g.fillRect(0, 0, W, H); g.fillStyle = '#f7931a'; g.fillRect(0, 0, W, 12);
-  g.textBaseline = 'alphabetic'; g.fillStyle = '#f1f1f1'; g.font = '800 46px system-ui, sans-serif'; g.fillText(TT('Bitcoin since 2010'), 48, 100);
+  g.textBaseline = 'alphabetic'; g.fillStyle = '#f1f1f1'; g.font = '800 46px system-ui, sans-serif'; g.fillText(TT('Bitcoin since 2012'), 48, 100);
   const day = cur.d, y = new Date(M.GENESIS + day * M.DAY).getUTCFullYear();
   g.fillStyle = '#a3a3a3'; g.font = '600 30px system-ui, sans-serif'; g.fillText(fmtDate(M.isoOf(day)), 48, 150);
   g.fillStyle = '#f7931a'; g.font = '800 110px system-ui, sans-serif'; g.fillText(money(Math.pow(10, cur.v)), 44, 270);
@@ -935,13 +935,13 @@ async function replayVideo() {
   } finally { btn.disabled = false; VID = false; }
 }
 function vidShow(blob, ext) {
-  const name = ext === 'png' ? 'bitcoin-since-2010.png' : `bitcoin-since-2010.${ext}`, file = new File([blob], name, { type: blob.type }), u = URL.createObjectURL(blob), framed = window.top !== window;
+  const name = ext === 'png' ? 'bitcoin-since-2012.png' : `bitcoin-since-2012.${ext}`, file = new File([blob], name, { type: blob.type }), u = URL.createObjectURL(blob), framed = window.top !== window;
   const canShare = !!(navigator.canShare && navigator.canShare({ files: [file] }));
   const ov = document.createElement('div'); ov.className = 'picov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Replay video');
-  ov.innerHTML = `<div>${ext === 'png' ? `<img alt="Bitcoin since 2010" src="${u}">` : `<video src="${u}" controls playsinline loop muted autoplay style="width:100%;display:block;background:#000"></video>`}<p>${ext === 'png' ? 'This browser can\u2019t record video, so here\u2019s the picture instead.' : 'About 12 seconds of bitcoin since 2010, ready for Reels, TikTok or WhatsApp.'}</p>${canShare ? '<button type="button" data-a="share">Share</button> ' : ''}${framed ? '' : `<a class="btnlink" href="${u}" download="${name}">${ext === 'png' ? 'Save picture' : 'Save video'}</a> `}<button type="button" data-a="close">Close</button></div>`;
+  ov.innerHTML = `<div>${ext === 'png' ? `<img alt="Bitcoin since 2012" src="${u}">` : `<video src="${u}" controls playsinline loop muted autoplay style="width:100%;display:block;background:#000"></video>`}<p>${ext === 'png' ? 'This browser can\u2019t record video, so here\u2019s the picture instead.' : 'About 12 seconds of bitcoin since 2010, ready for Reels, TikTok or WhatsApp.'}</p>${canShare ? '<button type="button" data-a="share">Share</button> ' : ''}${framed ? '' : `<a class="btnlink" href="${u}" download="${name}">${ext === 'png' ? 'Save picture' : 'Save video'}</a> `}<button type="button" data-a="close">Close</button></div>`;
   const back = $('vidbtn'), close = () => { ov.remove(); URL.revokeObjectURL(u); back.focus(); };
   ov.querySelector('[data-a="close"]').onclick = close; ov.addEventListener('click', (e) => { if (e.target === ov) close(); }); ov.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-  const sb = ov.querySelector('[data-a="share"]'); if (sb) sb.onclick = async () => { tk('share-video'); try { await navigator.share({ files: [file], title: TT('Bitcoin since 2010') }); } catch (e) {} };
+  const sb = ov.querySelector('[data-a="share"]'); if (sb) sb.onclick = async () => { tk('share-video'); try { await navigator.share({ files: [file], title: TT('Bitcoin since 2012') }); } catch (e) {} };
   document.body.appendChild(ov); (sb || ov.querySelector('a') || ov.querySelector('button')).focus();
 }
 
@@ -956,7 +956,7 @@ function replayStart() {
   const x = (d) => L + (d - d0) / (d1 - d0) * (W - L - R), y = (v) => T + (hi - v) / (hi - lo) * (H - T - B), off = Math.log10(CUR.rate);
   niceTicks(lo + off, hi + off).filter((v, i, a) => a.length < 9 || Math.abs(v - Math.round(v)) < 1e-9).forEach((v) => { el('line', { x1: L, x2: W - R, y1: y(v - off), y2: y(v - off), stroke: 'var(--line)' }, svg); el('text', { x: L - 6, y: y(v - off) + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mute)' }, svg, tickLabel(v)); });
   const ys = Math.max(1, Math.ceil(17 / (W / 60)));
-  for (let yr = 2011; yr <= +M.isoOf(d1).slice(0, 4); yr += ys) el('text', { x: x(M.dayOf(yr + '-01-01')), y: H - 8, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--mute)' }, svg, W < 520 ? "'" + String(yr).slice(2) : yr);
+  for (let yr = 2012; yr <= +M.isoOf(d1).slice(0, 4); yr += ys) el('text', { x: x(M.dayOf(yr + '-01-01')), y: H - 8, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--mute)' }, svg, W < 520 ? "'" + String(yr).slice(2) : yr);
   const lineEl = el('polyline', { fill: 'none', stroke: 'var(--acc)', 'stroke-width': 2.2 }, svg), dots = el('g', {}, svg), head = el('circle', { r: 5, fill: 'var(--acc)', stroke: 'var(--bg)', 'stroke-width': 2 }, svg);
   const step = Math.max(1, Math.floor((d1 - d0) / (W * 1.5))), pts = []; for (let d = d0; d <= d1; d += step) pts.push([d, x(d).toFixed(1) + ',' + y(S.at(d)).toFixed(1)]); pts.push([d1, x(d1).toFixed(1) + ',' + y(S.at(d1)).toFixed(1)]);
   const marks = EVENTS.map((e) => ({ d: M.dayOf(e.date), t: e.title, kind: 'ev', up: e.m30 == null ? null : e.m30 >= 0 })).concat(M.HALVINGS.slice(1).filter((h) => !h.estimate).map((h, i) => ({ d: h.day, t: `${['First', 'Second', 'Third', 'Fourth'][i]} halving: the reward falls to ${h.reward} BTC`, kind: 'hv' }))).filter((m) => m.d >= d0 && m.d <= d1).sort((a, b) => a.d - b.d);
@@ -1363,7 +1363,7 @@ async function load() {
   const cats = [...new Set(EVENTS.map((e) => e.cat))].sort();
   $('cat').insertAdjacentHTML('beforeend', cats.map((c) => `<option value="${esc(c)}">${esc(c[0].toUpperCase() + c.slice(1))}</option>`).join(''));
   const measured = EVENTS.filter((e) => e.m30 != null);
-  $('evsub').textContent = `${EVENTS.length} dated events since 2011. Of the ${measured.length} old enough to measure, ${measured.filter((e) => e.m30 < 0).length} were followed by a lower price 30 days later, but where the cycle stood mattered more than the news itself. Each event links to its source.`;
+  $('evsub').textContent = `${EVENTS.length} dated events since ${EVENTS.map((e) => e.date).sort()[0].slice(0, 4)}. Of the ${measured.length} old enough to measure, ${measured.filter((e) => e.m30 < 0).length} were followed by a lower price 30 days later, but where the cycle stood mattered more than the news itself. Each event links to its source.`;
   const a = $('asof'); a.min = M.dayOf('2016-01-01'); a.max = LAST;
   st.h = $('h').value; st.m = $('m').value; st.z = $('z').value; st.damp = +$('damp').value;
   st.asOf = LAST; readHash(); if (wantCur) { setCurrency(wantCur, false); if (!gotT) $('target').value = Math.round(100000 * CUR.rate / 100) * 100; if (!gotP) $('damt').value = Math.round(100 * CUR.rate); } if (st.asOf < M.dayOf('2016-01-01') || st.asOf > LAST) st.asOf = LAST; a.value = st.asOf;

@@ -1,8 +1,8 @@
 # Bitcoin price outlook
 
-> An open forecast of where bitcoin's price may be in a year, from daily closes since July 2010, the four halving cycles and 50 dated market events. Updated every Sunday. It shows its own track record. It is a study of past patterns, not financial advice. Pages come in English, Malay (/ms/) and Chinese (/zh/).
+> An open forecast of where bitcoin's price may be in a year, from daily closes since January 2012, the four halving cycles and 48 dated market events. Updated every Sunday. It shows its own track record. It is a study of past patterns, not financial advice. Pages come in English, Malay (/ms/) and Chinese (/zh/).
 
-As of the close on 19 Dec 2026: bitcoin was $47,044. Most likely in a year: $33,765 to $153,964, middle $78,123.
+As of the close on 19 Dec 2026: bitcoin was $47,044. Most likely in a year: $33,765 to $143,643, middle $75,459.
 
 ## Main pages
 
@@ -11,10 +11,10 @@ As of the close on 19 Dec 2026: bitcoin was $47,044. Most likely in a year: $33,
 - [Bitcoin price prediction for 2028](https://bitcoin.kheai.com/prediction-2028.html)
 - [Next halving](https://bitcoin.kheai.com/halving/): expected around April 2028 at block 1,050,000
 - [Bitcoin in 5 minutes](https://bitcoin.kheai.com/learn.html): a plain guide for newcomers
-- [All events](https://bitcoin.kheai.com/event/): 50 events with the price 30 and 90 days later
+- [All events](https://bitcoin.kheai.com/event/): 48 events with the price 30 and 90 days later
 - [Weekly recaps](https://bitcoin.kheai.com/week/)
 - [How it was made](https://bitcoin.kheai.com/how-it-was-made.html): the models and the backtest
-- [Year by year](https://bitcoin.kheai.com/year/): start, end, high, low and worst fall for every year since 2010
+- [Year by year](https://bitcoin.kheai.com/year/): start, end, high, low and worst fall for every year since 2012
 - [Myth checks](https://bitcoin.kheai.com/myth/): common claims tested against the data
 - [Famous predictions, scored](https://bitcoin.kheai.com/calls/): well-known bitcoin price calls checked against what happened
 - [Bitcoin vs EPF, ASB and fixed deposits](https://bitcoin.kheai.com/savings.html): RM1,000 in each, year by year since 2014
@@ -25,10 +25,10 @@ As of the close on 19 Dec 2026: bitcoin was $47,044. Most likely in a year: $33,
 
 ## Questions
 
-- [Will bitcoin be above $100,000 at the end of 2027?](https://bitcoin.kheai.com/q/will-bitcoin-reach-100000-in-2027.html): The models put the chance of bitcoin closing 2027 above $100,000 at about 30%, which is less likely than not. That is from the close of $47,044 on 19 Dec 2026; reaching $100,000 would take 2.1x that price.
-- [Will bitcoin be above $150,000 at the end of 2028?](https://bitcoin.kheai.com/q/will-bitcoin-reach-150000-in-2028.html): The models put the chance of bitcoin closing 2028 above $150,000 at about 46%, which is close to a coin toss. That is from the close of $47,044 on 19 Dec 2026; reaching $150,000 would take 3.2x that price.
+- [Will bitcoin be above $100,000 at the end of 2027?](https://bitcoin.kheai.com/q/will-bitcoin-reach-100000-in-2027.html): The models put the chance of bitcoin closing 2027 above $100,000 at about 28%, which is less likely than not. That is from the close of $47,044 on 19 Dec 2026; reaching $100,000 would take 2.1x that price.
+- [Will bitcoin be above $150,000 at the end of 2028?](https://bitcoin.kheai.com/q/will-bitcoin-reach-150000-in-2028.html): The models put the chance of bitcoin closing 2028 above $150,000 at about 45%, which is close to a coin toss. That is from the close of $47,044 on 19 Dec 2026; reaching $150,000 would take 3.2x that price.
 - [Could bitcoin fall below $30,000 before the end of 2027?](https://bitcoin.kheai.com/q/could-bitcoin-fall-below-30000.html): The last four years of moves give about a 28% chance that bitcoin trades below $30,000 at some point before the end of 2027. The blend of three models gives about 14% for it ending 2027 below that.
-- [When could bitcoin set a new record high?](https://bitcoin.kheai.com/q/when-will-bitcoin-set-a-new-record.html): If it follows past cycles, not before about 31 Jan 2028: earlier records took 847 to 1,177 days to be beaten, and the $124,728 record was set on 6 Oct 2025. The models give about 17% odds of bitcoin being above it at the end of 2027.
+- [When could bitcoin set a new record high?](https://bitcoin.kheai.com/q/when-will-bitcoin-set-a-new-record.html): If it follows past cycles, not before about 31 Jan 2028: earlier records took 847 to 1,177 days to be beaten, and the $124,728 record was set on 6 Oct 2025. The models give about 15% odds of bitcoin being above it at the end of 2027.
 - [Is bitcoin in a bear market?](https://bitcoin.kheai.com/q/is-bitcoin-in-a-bear-market.html): Yes, by the usual rule of a fall of 20% or more: on 19 Dec 2026 bitcoin closed 62% below its $124,728 record of 6 Oct 2025.
 - [Has bitcoin hit bottom yet?](https://bitcoin.kheai.com/q/has-bitcoin-hit-bottom.html): No one can know until well after the fact. At the last three lows bitcoin was 0.7x to 1.0x its 200-week average; on 19 Dec 2026 it was 0.7x.
 - [How much is one bitcoin in ringgit?](https://bitcoin.kheai.com/q/bitcoin-price-in-ringgit.html): About RM195,438 at the close on 19 Dec 2026, using 4.15 ringgit to the US dollar. The app shows today’s live price in ringgit with its RM button.
@@ -48,5 +48,5 @@ As of the close on 19 Dec 2026: bitcoin was $47,044. Most likely in a year: $33,
 
 ## Data
 
-- [Daily closes in US dollars](https://bitcoin.kheai.com/data/btc_daily.csv): Coin Metrics for 2010 and 2011 (CC BY-NC 4.0), Bitstamp from 2012 (CC BY-SA 4.0); see data/LICENSE-prices.md
+- [Daily closes in US dollars](https://bitcoin.kheai.com/data/btc_daily.csv): Bitstamp, from 1 Jan 2012 (CC BY-SA 4.0); see data/LICENSE-prices.md
 - [Weekly feed](https://bitcoin.kheai.com/feed.xml)

@@ -6,9 +6,7 @@ const usd = (v) => v >= 100 ? '$' + Math.round(v).toLocaleString('en-US') : v >=
 const fmt = (d) => new Date(M.GENESIS + d * M.DAY).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 let S, LAST;
 const CH = [
-  { a: '2010-07-18', b: '2010-12-31', t: 'Pocket change', x: 'The first daily price on record is {p:a}. A whole bitcoin cost less than a cup of coffee, and the network was a hobby for a few hundred people.', ev: [] },
-  { a: '2011-01-01', b: '2011-12-31', t: 'The first bubble', x: 'Bitcoin reached one dollar in February, then ran to {max} in June. A breach at the biggest exchange started a slide to {minAfter} by November, a fall of {fallAfter}.', ev: ['2011-02-09', '2011-06-19'] },
-  { a: '2012-01-01', b: '2013-04-30', t: 'The first halving', x: 'On 28 Nov 2012 the reward for each new block fell from 50 to 25 bitcoin, cutting new supply in half. The price was {p:2012-11-28} that day and {p:b} five months later.', ev: ['2013-03-12', '2013-03-18'] },
+  { a: '2012-01-01', b: '2013-04-30', t: 'The first halving', x: 'The daily prices here start on 1 Jan 2012, at {p:a}. On 28 Nov 2012 the reward for each new block fell from 50 to 25 bitcoin, cutting new supply in half. The price was {p:2012-11-28} that day and {p:b} five months later.', ev: ['2013-03-12', '2013-03-18'] },
   { a: '2013-05-01', b: '2014-01-31', t: '$1,000 and China', x: 'A wave of buying from China lifted bitcoin past $1,000 for the first time, to a close of {max}. Then China told its banks to stay away.', ev: ['2013-10-02', '2013-11-28', '2013-12-05'] },
   { a: '2014-02-01', b: '2015-12-31', t: 'Mt. Gox falls', x: 'The exchange that handled most trades froze withdrawals and collapsed. Bitcoin sank for almost two years, to a low of {min}, down {fromPeak:2013-05-01} from the 2013 peak.', ev: ['2014-02-07', '2015-01-05'] },
   { a: '2016-01-01', b: '2017-03-31', t: 'The second halving', x: 'The reward fell again on 9 Jul 2016, to 12.5 bitcoin. A month later Bitfinex was hacked. The price still went from {p:a} to {p:b}.', ev: ['2016-08-02'] },
