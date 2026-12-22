@@ -30,14 +30,18 @@ module.exports = function build(c) {
     if (meta.published) o.datePublished = meta.published;
     if (meta.about) o.about = meta.about;
     if (meta.image) o.image = meta.image;
-    const extra = meta.faq ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: HTML_LANG[l], mainEntity: [{ '@type': 'Question', name: meta.faq[0], acceptedAnswer: { '@type': 'Answer', text: meta.faq[1] } }] }] : [];
+    const fq = meta.faqs || (meta.faq ? [meta.faq] : null), extra = fq ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: HTML_LANG[l], mainEntity: fq.map(([qq, aa]) => ({ '@type': 'Question', name: qq, acceptedAnswer: { '@type': 'Answer', text: aa } })) }] : [];
     const crumbs = [{ '@type': 'ListItem', position: 1, name: T(l, 'Bitcoin price outlook'), item: base(l) }].concat(meta.crumb ? [{ '@type': 'ListItem', position: 2, name: meta.crumb[0], item: base(l) + meta.crumb[1] }] : []).concat([{ '@type': 'ListItem', position: meta.crumb ? 3 : 2, name: title.split(' | ')[0], item: base(l) + rel }]);
     return `<script type="application/ld+json">${JSON.stringify([o, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs }].concat(extra)).replace(/</g, '\\u003c')}</script>`;
   };
   const shareRow = (l, title, url) => { const t = encodeURIComponent(title.split(' | ')[0]), u = encodeURIComponent(url), tu = encodeURIComponent(title.split(' | ')[0] + ' ' + url);
     return `<p class="wrap share">${esc(T(l, 'Share'))}: <a href="https://wa.me/?text=${tu}" rel="noopener" target="_blank">WhatsApp</a> \u00b7 <a href="https://t.me/share/url?url=${u}&amp;text=${t}" rel="noopener" target="_blank">Telegram</a> \u00b7 <a href="https://x.com/intent/post?text=${t}&amp;url=${u}" rel="noopener" target="_blank">X</a> \u00b7 <a href="https://www.facebook.com/sharer/sharer.php?u=${u}" rel="noopener" target="_blank">Facebook</a></p>`; };
+  // A page that was merged into another (see data/merged.json): keeps its share picture tags, so links already shared
+  // still preview, but tells search engines to use the target and forwards visitors there.
+  const asMoved = (html, target, label) => html.replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${target.split('#')[0]}">`).replace(/<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?/g, '').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, '').replace('<meta charset="utf-8">', `<meta charset="utf-8">\n<meta name="robots" content="noindex">\n<meta http-equiv="refresh" content="0; url=${target}">`).replace(/<body([^>]*)>[\s\S]*<\/body>/, `<body$1><p style="padding:20px"><a href="${target}">${esc(label)}</a></p></body>`);
   const ASK = { en: [], ms: [], zh: [] };   // every answer page, for the app's Ask box (data/ask-<lang>.json)
-  const page = (l, title, desc, rel, body0, meta = {}) => { if (!/^(week\/\d|wrapped\/\d{4}-|api\/|privacy)/.test(rel) && ASK[l]) ASK[l].push({ t: title.split(' | ')[0], d: desc.length > 240 ? desc.slice(0, 237).replace(/\s+\S*$/, '') + '\u2026' : desc, u: base(l) + rel, ...(meta.ask ? { k: meta.ask } : {}) }); const img = meta.og ? ogFor(l, meta.og.name, meta.og) : SITE + (l === 'en' ? 'og.png' : `og-${l}.png`); meta.image = img;
+  const page = (l, title, desc, rel, body0, meta = {}) => { if (!/^(week\/\d|wrapped\/\d{4}-|api\/|privacy)/.test(rel) && ASK[l]) ASK[l].push({ t: title.split(' | ')[0], d: desc.length > 240 ? desc.slice(0, 237).replace(/\s+\S*$/, '') + '\u2026' : desc, u: base(l) + rel.replace(/^glossary\/([a-z0-9-]+)\.html$/, 'glossary/#$1'), ...(meta.ask ? { k: meta.ask } : {}) }); const img = meta.og ? ogFor(l, meta.og.name, meta.og) : SITE + (l === 'en' ? 'og.png' : `og-${l}.png`); meta.image = img;
+
     const body = body0.replace('</div></header>', `<p class="upd">${esc(T(l, `Updated ${fmt(LAST)}`))}${meta.published ? ' \u00b7 ' + esc(T(l, `First published ${fmt(M.dayOf(meta.published))}`)) : ''}</p></div></header>`).replace('<footer', shareRow(l, title, base(l) + rel) + '\n<footer');
     return `<!DOCTYPE html>
 <html lang="${HTML_LANG[l]}">
@@ -440,12 +444,12 @@ ${foot(l, 'Past patterns are not promises.')}`));
     out(l, 'calls/index.html', CA.pageOf(l));
     out(l, 'savings.html', SV.pageOf(l));
     out(l, 'zakat.html', ZK.pageOf(l));
-    GL.G.forEach((g) => out(l, `glossary/${g.s}.html`, GL.pageOf(l, g)));
+    GL.G.forEach((g) => out(l, `glossary/${g.s}.html`, asMoved(GL.pageOf(l, g), `${SITE}${base(l).replace(SITE, '')}glossary/#${g.s}`, T(l, 'Bitcoin glossary'))));
     out(l, 'glossary/index.html', GL.index(l));
-    WR.W.forEach((w) => { out(l, `wrapped/${w.y}.html`, WR.pageOf(l, w)); w.C.forEach((c, i) => out(l, `wrapped/${w.y}-${c.id}.html`, WR.cardPage(l, w, c, i))); });
+    WR.W.forEach((w) => { out(l, `wrapped/${w.y}.html`, WR.pageOf(l, w)); w.C.forEach((c, i) => out(l, `wrapped/${w.y}-${c.id}.html`, asMoved(WR.cardPage(l, w, c, i), `${SITE}${base(l).replace(SITE, '')}wrapped/${w.y}.html#${c.id}`, T(l, `Bitcoin ${w.y} wrapped`)))); });
   }
   out('en', 'api/index.html', apiPage().replace(/<link rel="alternate" hreflang="(ms|zh-Hans|x-default)"[^>]*>\n?/g, '').replace(/<span class="lang">[\s\S]*?<\/span>/, ''));
-  pages.push('week/', ...weeks.map((w) => `week/${w.made}.html`), 'event/', ...EVS.map((e) => `event/${e.slug}.html`), 'halving/', 'learn.html', 'prediction-2027.html', 'prediction-2028.html', 'how-it-was-made.html', 'privacy.html', 'q/', ...QS.map((q) => `q/${q.slug}.html`), 'year/', ...YR.Y.map((x) => `year/${x.y}.html`), 'myth/', ...MY.map((x) => `myth/${x.slug}.html`), ...WR.rels(), 'fees.html', 'calls/', 'savings.html', 'zakat.html', 'glossary/', ...GL.G.map((g) => `glossary/${g.s}.html`));
+  pages.push('week/', ...weeks.map((w) => `week/${w.made}.html`), 'event/', ...EVS.map((e) => `event/${e.slug}.html`), 'halving/', 'learn.html', 'prediction-2027.html', 'prediction-2028.html', 'how-it-was-made.html', 'privacy.html', 'q/', ...QS.map((q) => `q/${q.slug}.html`), 'year/', ...YR.Y.map((x) => `year/${x.y}.html`), 'myth/', ...MY.map((x) => `myth/${x.slug}.html`), ...WR.rels(), 'fees.html', 'calls/', 'savings.html', 'zakat.html', 'glossary/');
   if (CFG.WORK && CFG.WORK.on) pages.push('work-with-kheai.html');
   for (const l of LANGS) out(l, 'work-with-kheai.html', workPage(l));
   for (const l of LANGS) out(l, 'brand-demo.html', brandDemo(l));

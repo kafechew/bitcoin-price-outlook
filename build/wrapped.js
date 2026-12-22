@@ -84,6 +84,6 @@ ${foot(l, 'Prices are daily closes in US dollars from Bitstamp, updated every da
 ${foot(l, 'Past patterns are not promises.')}`;
     return page(l, t + ' | ' + T(l, 'Bitcoin price outlook'), d, rel, body, { type: 'Article', crumb: [T(l, `Bitcoin ${w.y} wrapped`), `wrapped/${w.y}.html`], og: { name: `wrapped/${w.y}-${c.id}`, ...ogOf(l, w, c) } });
   };
-  const rels = () => W.flatMap((w) => [`wrapped/${w.y}.html`, ...w.C.map((c) => `wrapped/${w.y}-${c.id}.html`)]);
+  const rels = () => W.map((w) => `wrapped/${w.y}.html`);   // the card pages forward to their place on this page
   return { W, pageOf, cardPage, rels };
 };

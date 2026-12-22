@@ -35,7 +35,7 @@ ${anyRef ? `<p class="verdict">${esc(T(l, 'Some links on this page are paid: khe
 <h2>${esc(T(l, 'Where these figures come from'))}</h2>
 <p>${esc(T(l, `Read by hand from each exchange\u2019s own pages on ${chk}. Fees change, so check the exchange\u2019s page before you buy.`))}</p>
 <ul>${src}</ul>
-<p>${esc(T(l, 'Nothing here is a recommendation to buy bitcoin or to use any exchange. Bitcoin can lose more than half its value in a year.'))} <a href="${base(l)}glossary/exchange.html">${esc(T(l, 'What is a bitcoin exchange?'))}</a> \u00b7 <a href="${base(l)}">${esc(T(l, 'See the live forecast and change the horizon'))}</a></p>
+<p>${esc(T(l, 'Nothing here is a recommendation to buy bitcoin or to use any exchange. Bitcoin can lose more than half its value in a year.'))} <a href="${base(l)}glossary/#exchange">${esc(T(l, 'What is a bitcoin exchange?'))}</a> \u00b7 <a href="${base(l)}">${esc(T(l, 'See the live forecast and change the horizon'))}</a></p>
 </main>
 ${foot(l, 'Fees as published by each exchange; the price you pay also depends on the exchange\u2019s own price.')}`;
     return page(l, t + ' | ' + T(l, 'Bitcoin price outlook'), ans, rel, body, { type: 'Article', ask: 'Luno Hata SINEGY KDX MX Global exchange fee fees buy where Malaysia \u4ea4\u6613\u6240 \u8d39\u7528 \u624b\u7eed\u8d39 yuran bursa beli', faq: [T(l, 'How much does it cost to buy bitcoin in Malaysia?'), ans], og: { name: 'fees', kicker: T(l, 'Buying bitcoin in Malaysia'), title: T(l, 'Fees on RM1,000'), big: `${on1000(lo.taker)} \u2013 ${on1000(hiF.taker)}`, bigLabel: T(l, 'published order fees on the registered exchanges'), line: T(l, `checked ${chk}`) } });

@@ -71,8 +71,10 @@ ${foot(l, 'Figures come from daily closes in US dollars, updated every day.')}`;
     const t = T(l, 'Bitcoin glossary'), d = T(l, `${G.length} bitcoin terms in plain words, with live figures where the data allows.`);
     const sorted = G.slice().sort((a, b) => T(l, a.t).localeCompare(T(l, b.t), l === 'zh' ? 'zh' : l));
     return page(l, t + ' | ' + T(l, 'Bitcoin price outlook'), d, 'glossary/', `<header><div class="wrap">${top(l, 'glossary/')}<h1>${esc(t)}</h1><p>${esc(d)}</p></div></header>
-<main class="wrap"><ul>${sorted.map((g) => `<li><a href="${base(l)}glossary/${g.s}.html">${esc(T(l, g.t))}</a>: ${esc(T(l, g.a[0]))}</li>`).join('')}</ul></main>
-${foot(l, 'Past patterns are not promises.')}`, { crumb: null });
+<main class="wrap"><nav class="toc"><p>${sorted.map((g) => `<a href="#${g.s}">${esc(T(l, g.t))}</a>`).join(' \u00b7 ')}</p></nav>
+${sorted.map((g) => { const figs = g.f && g.f(), lk = g.link ? base(l) + g.link : null; return `<section id="${g.s}"><h2>${esc(q(l, g))}</h2>${g.a.map((x) => `<p>${esc(T(l, x))}</p>`).join('')}${figs ? `<div class="figs">${figs.map(([b, s]) => fig(T(l, b), T(l, s))).join('')}</div>` : ''}<p><small>${lk ? `<a href="${lk}">${esc(T(l, 'See it in the app'))}</a> \u00b7 ` : ''}${esc(T(l, 'Related terms'))}: ${g.r.filter((x) => by[x]).map((x) => `<a href="#${x}">${esc(T(l, by[x].t))}</a>`).join(', ')}</small></p></section>`; }).join('\n')}
+<p><a href="${base(l)}learn.html">${esc(T(l, 'Bitcoin in 5 minutes'))}</a></p></main>
+${foot(l, 'Figures come from daily closes in US dollars, updated every day.')}`, { crumb: null, faqs: sorted.map((g) => [q(l, g), g.a.map((x) => T(l, x)).join(l === 'zh' ? '' : ' ')]) });
   };
   return { G, pageOf, index };
 };

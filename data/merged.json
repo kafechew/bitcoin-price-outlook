@@ -1,0 +1,11 @@
+{
+  "_about": "Pages merged on 22 Dec 2026 to make fewer, stronger pages. Each old address still exists as a noindex page that forwards to the new place and keeps its share picture. To undo: in build/pages.js, write the old pages with GL.pageOf / WR.cardPage again instead of asMoved(...), and add them back to the sitemap list (pages.push) and to WR.rels().",
+  "merged": [
+    { "from": "glossary/<term>.html (31 terms, in en, ms and zh)", "to": "glossary/#<term>", "why": "each term page had 30 to 80 words; one page with every term reads better and is easier to keep current" },
+    { "from": "wrapped/2026-<card>.html (10 cards, in en, ms and zh)", "to": "wrapped/2026.html#<card>", "why": "each card page repeated one card from the main page; shared card links still show the card's picture" }
+  ],
+  "kept": [
+    { "pages": "q/bitcoin-price-in-singapore-dollars, -rupiah, -baht, -pesos", "why": "each answers a different search, with its own currency's figures and yearly table" },
+    { "pages": "event/, myth/, year/, week/", "why": "each page has its own facts (125 to 500 words); none repeats another" }
+  ]
+}
