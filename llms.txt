@@ -2,7 +2,7 @@
 
 > An open forecast of where bitcoin's price may be in a year, from daily closes since January 2012, the four halving cycles and 48 dated market events. Updated every day. It shows its own track record. It is a study of past patterns, not financial advice. Pages come in English, Malay (/ms/) and Chinese (/zh/).
 
-As of the close on 22 Dec 2026: bitcoin was $47,965. Most likely in a year: $34,365 to $146,080, middle $76,770.
+As of the close on 23 Dec 2026: bitcoin was $47,013. Most likely in a year: $32,701 to $139,157, middle $73,092.
 
 ## Main pages
 
@@ -25,19 +25,19 @@ As of the close on 22 Dec 2026: bitcoin was $47,965. Most likely in a year: $34,
 
 ## Questions
 
-- [Will bitcoin be above $100,000 at the end of 2027?](https://bitcoin.kheai.com/q/will-bitcoin-reach-100000-in-2027.html): The models put the chance of bitcoin closing 2027 above $100,000 at about 30%, which is less likely than not. That is from the close of $47,965 on 22 Dec 2026; reaching $100,000 would take 2.1x that price.
-- [Will bitcoin be above $150,000 at the end of 2028?](https://bitcoin.kheai.com/q/will-bitcoin-reach-150000-in-2028.html): The models put the chance of bitcoin closing 2028 above $150,000 at about 45%, which is close to a coin toss. That is from the close of $47,965 on 22 Dec 2026; reaching $150,000 would take 3.1x that price.
+- [Will bitcoin be above $100,000 at the end of 2027?](https://bitcoin.kheai.com/q/will-bitcoin-reach-100000-in-2027.html): The models put the chance of bitcoin closing 2027 above $100,000 at about 28%, which is less likely than not. That is from the close of $47,013 on 23 Dec 2026; reaching $100,000 would take 2.1x that price.
+- [Will bitcoin be above $150,000 at the end of 2028?](https://bitcoin.kheai.com/q/will-bitcoin-reach-150000-in-2028.html): The models put the chance of bitcoin closing 2028 above $150,000 at about 44%, which is close to a coin toss. That is from the close of $47,013 on 23 Dec 2026; reaching $150,000 would take 3.2x that price.
 - [Could bitcoin fall below $30,000 before the end of 2027?](https://bitcoin.kheai.com/q/could-bitcoin-fall-below-30000.html): The last four years of moves give about a 27% chance that bitcoin trades below $30,000 at some point before the end of 2027. The blend of three models gives about 14% for it ending 2027 below that.
-- [When could bitcoin set a new record high?](https://bitcoin.kheai.com/q/when-will-bitcoin-set-a-new-record.html): If it follows past cycles, not before about 31 Jan 2028: earlier records took 847 to 1,177 days to be beaten, and the $124,728 record was set on 6 Oct 2025. The models give about 15% odds of bitcoin being above it at the end of 2027.
-- [Is bitcoin in a bear market?](https://bitcoin.kheai.com/q/is-bitcoin-in-a-bear-market.html): Yes, by the usual rule of a fall of 20% or more: on 22 Dec 2026 bitcoin closed 62% below its $124,728 record of 6 Oct 2025.
-- [Has bitcoin hit bottom yet?](https://bitcoin.kheai.com/q/has-bitcoin-hit-bottom.html): No one can know until well after the fact. At the 2018 and 2022 lows bitcoin was 0.7x to 1.0x its 200-week average; on 22 Dec 2026 it was 0.7x.
-- [How much is one bitcoin in ringgit?](https://bitcoin.kheai.com/q/bitcoin-price-in-ringgit.html): About RM199,267 at the close on 22 Dec 2026, using 4.15 ringgit to the US dollar. The app shows today’s live price in ringgit with its RM button.
-- [What would RM1,000 in bitcoin be worth today?](https://bitcoin.kheai.com/q/rm1000-in-bitcoin.html): RM1,000 of bitcoin bought a year earlier was worth about RM551 at the close on 22 Dec 2026; bought four years earlier, about RM2,687. Every one of these buys was worth less than RM1,000 at some point along the way.
+- [When could bitcoin set a new record high?](https://bitcoin.kheai.com/q/when-will-bitcoin-set-a-new-record.html): If it follows past cycles, not before about 31 Jan 2028: earlier records took 847 to 1,177 days to be beaten, and the $124,728 record was set on 6 Oct 2025. The models give about 14% odds of bitcoin being above it at the end of 2027.
+- [Is bitcoin in a bear market?](https://bitcoin.kheai.com/q/is-bitcoin-in-a-bear-market.html): Yes, by the usual rule of a fall of 20% or more: on 23 Dec 2026 bitcoin closed 62% below its $124,728 record of 6 Oct 2025.
+- [Has bitcoin hit bottom yet?](https://bitcoin.kheai.com/q/has-bitcoin-hit-bottom.html): No one can know until well after the fact. At the 2018 and 2022 lows bitcoin was 0.7x to 1.0x its 200-week average; on 23 Dec 2026 it was 0.7x.
+- [How much is one bitcoin in ringgit?](https://bitcoin.kheai.com/q/bitcoin-price-in-ringgit.html): About RM195,312 at the close on 23 Dec 2026, using 4.15 ringgit to the US dollar. The app shows today’s live price in ringgit with its RM button.
+- [What would RM1,000 in bitcoin be worth today?](https://bitcoin.kheai.com/q/rm1000-in-bitcoin.html): RM1,000 of bitcoin bought a year earlier was worth about RM546 at the close on 23 Dec 2026; bought four years earlier, about RM2,640. Every one of these buys was worth less than RM1,000 at some point along the way.
 - [Is bitcoin’s four-year cycle still working?](https://bitcoin.kheai.com/q/is-the-bitcoin-four-year-cycle-still-working.html): Partly. The 2024 cycle peaked 534 days after its halving, against 371 to 546 days before; its peak was 1.9x the halving-day price, against 7.9x to 93x. So the timing held better than the size.
-- [How much is one bitcoin in Singapore dollars?](https://bitcoin.kheai.com/q/bitcoin-price-in-singapore-dollars.html): About S$62,182 at the close on 22 Dec 2026, using 1.296 SGD to the US dollar. S$1 buys about 1,608 sats.
-- [How much is one bitcoin in Indonesian rupiah?](https://bitcoin.kheai.com/q/bitcoin-price-in-rupiah.html): About Rp882,622,587 at the close on 22 Dec 2026, using 18,401 IDR to the US dollar. Rp1,000 buys about 113 sats.
-- [How much is one bitcoin in Thai baht?](https://bitcoin.kheai.com/q/bitcoin-price-in-baht.html): About ฿1,628,904 at the close on 22 Dec 2026, using 33.96 THB to the US dollar. ฿1 buys about 61 sats.
-- [How much is one bitcoin in Philippine pesos?](https://bitcoin.kheai.com/q/bitcoin-price-in-pesos.html): About ₱3,073,377 at the close on 22 Dec 2026, using 64.075 PHP to the US dollar. ₱1 buys about 33 sats.
+- [How much is one bitcoin in Singapore dollars?](https://bitcoin.kheai.com/q/bitcoin-price-in-singapore-dollars.html): About S$60,948 at the close on 23 Dec 2026, using 1.296 SGD to the US dollar. S$1 buys about 1,641 sats.
+- [How much is one bitcoin in Indonesian rupiah?](https://bitcoin.kheai.com/q/bitcoin-price-in-rupiah.html): About Rp865,106,021 at the close on 23 Dec 2026, using 18,401 IDR to the US dollar. Rp1,000 buys about 116 sats.
+- [How much is one bitcoin in Thai baht?](https://bitcoin.kheai.com/q/bitcoin-price-in-baht.html): About ฿1,596,577 at the close on 23 Dec 2026, using 33.96 THB to the US dollar. ฿1 buys about 63 sats.
+- [How much is one bitcoin in Philippine pesos?](https://bitcoin.kheai.com/q/bitcoin-price-in-pesos.html): About ₱3,012,383 at the close on 23 Dec 2026, using 64.075 PHP to the US dollar. ₱1 buys about 33 sats.
 
 ## API
 
