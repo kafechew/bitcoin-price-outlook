@@ -1,124 +1,124 @@
 {
  "meta": {
-  "asOf": "2026-12-28",
+  "asOf": "2026-12-29",
   "updated": "every Sunday",
   "source": "https://bitcoin.kheai.com/",
   "docs": "https://bitcoin.kheai.com/api/",
   "note": "A study of past patterns from daily closes since January 2012, the halving cycles and market events. Not financial advice. Ranges are 80% ranges by design (the 10th to 90th percentile of the models). In tests since 2016 the real price landed outside the one-year range about 1 time in 13; only about ten separate years could be tested, so that rate is rough."
  },
  "price": {
-  "usd": 48968,
-  "date": "2026-12-28"
+  "usd": 48026,
+  "date": "2026-12-29"
  },
  "record": {
   "usd": 124728,
   "date": "2025-10-06",
-  "belowRecordPct": 60.7
+  "belowRecordPct": 61.5
  },
  "halving": {
   "last": "2024-04-20",
-  "daysSince": 982,
+  "daysSince": 983,
   "next": {
    "estimate": "2028-04-10",
-   "daysTo": 469,
+   "daysTo": 468,
    "block": 1050000
   }
  },
  "forecast": [
   {
    "days": 90,
-   "date": "2027-03-28",
+   "date": "2027-03-29",
    "blend": {
-    "low": 39860,
-    "middle": 58458,
-    "high": 88063
+    "low": 38548,
+    "middle": 56541,
+    "high": 85182
    },
    "powerLawTrend": {
-    "low": 38915,
-    "middle": 61525,
-    "high": 97273
+    "low": 38236,
+    "middle": 60462,
+    "high": 95607
    },
    "halvingCycleAnalog": {
-    "low": 45366,
-    "middle": 61715,
-    "high": 88584
+    "low": 42584,
+    "middle": 57937,
+    "high": 83162
    },
    "last4YearsOfMoves": {
-    "low": 38674,
-    "middle": 52612,
-    "high": 75518
+    "low": 37925,
+    "middle": 51600,
+    "high": 74064
    }
   },
   {
    "days": 182,
-   "date": "2027-06-28",
+   "date": "2027-06-29",
    "blend": {
-    "low": 37200,
-    "middle": 64883,
-    "high": 103981
+    "low": 36350,
+    "middle": 63415,
+    "high": 101651
    },
    "powerLawTrend": {
-    "low": 41413,
-    "middle": 75872,
-    "high": 139005
+    "low": 40755,
+    "middle": 74700,
+    "high": 136917
    },
    "halvingCycleAnalog": {
-    "low": 36817,
-    "middle": 61134,
-    "high": 85701
+    "low": 35598,
+    "middle": 59110,
+    "high": 82864
    },
    "last4YearsOfMoves": {
-    "low": 35464,
-    "middle": 58888,
-    "high": 82552
+    "low": 34782,
+    "middle": 57754,
+    "high": 80963
    }
   },
   {
    "days": 365,
-   "date": "2027-12-28",
+   "date": "2027-12-29",
    "blend": {
-    "low": 33872,
-    "middle": 75639,
-    "high": 143870
+    "low": 33448,
+    "middle": 74731,
+    "high": 142216
    },
    "powerLawTrend": {
-    "low": 51272,
-    "middle": 108581,
-    "high": 229948
+    "low": 50590,
+    "middle": 107247,
+    "high": 227353
    },
    "halvingCycleAnalog": {
-    "low": 24431,
-    "middle": 57527,
-    "high": 98277
+    "low": 24323,
+    "middle": 57273,
+    "high": 97843
    },
    "last4YearsOfMoves": {
-    "low": 29422,
-    "middle": 69279,
-    "high": 118353
+    "low": 28856,
+    "middle": 67946,
+    "high": 116076
    }
   },
   {
    "days": 730,
-   "date": "2028-12-27",
+   "date": "2028-12-28",
    "blend": {
-    "low": 47983,
-    "middle": 117517,
-    "high": 315955
+    "low": 47004,
+    "middle": 115318,
+    "high": 310327
    },
    "powerLawTrend": {
-    "low": 80330,
-    "middle": 187990,
-    "high": 439938
+    "low": 79571,
+    "middle": 186555,
+    "high": 437379
    },
    "halvingCycleAnalog": {
-    "low": 50404,
-    "middle": 129190,
-    "high": 399045
+    "low": 48856,
+    "middle": 125427,
+    "high": 387420
    },
    "last4YearsOfMoves": {
-    "low": 26072,
-    "middle": 66825,
-    "high": 206410
+    "low": 25528,
+    "middle": 65539,
+    "high": 202437
    }
   }
  ]
