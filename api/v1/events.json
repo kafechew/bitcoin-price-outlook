@@ -1,6 +1,6 @@
 {
  "meta": {
-  "asOf": "2026-12-29",
+  "asOf": "2026-12-30",
   "updated": "every Sunday",
   "source": "https://bitcoin.kheai.com/",
   "docs": "https://bitcoin.kheai.com/api/",
@@ -531,7 +531,7 @@
    "direction": "down",
    "note": "Bitcoin falls about 23% in November as spot ETFs record about $6.2 billion of outflows.",
    "priceUsd": 59539,
-   "after30DaysPct": null,
+   "after30DaysPct": -16.1,
    "after90DaysPct": null,
    "source": "https://unchainedcrypto.com/spot-bitcoin-etfs-bleed-a-record-sum-as-btc-posts-steepest-monthly-drop-since-june-2022/",
    "page": "https://bitcoin.kheai.com/event/2026-11-30-worst-month-since-june-2022.html"
